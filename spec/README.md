@@ -33,6 +33,8 @@ Inlay draws its header, tab bar and other pieces of its frame in the primary col
 
 Drape shows the primary colour as a light, calm shade of it with dark text, on buttons and switches, so a strong colour gets quieter there. Its layers come from `--ui-surface`: a `ui-card` that fills the width of a page becomes a layer from edge to edge, and each one after it is a tone deeper. The page needs no extra markup for that. A card beside another one, or in a box with a colour of its own, stays an ordinary card.
 
+Fan works the same way: a `ui-card` that fills the width of a page becomes a curved band from edge to edge, the bands take turns between two tones of `--ui-surface`, and the header and the tab bar are a tone deeper than both. In dark, what is chosen is a light shade of the primary colour and main buttons are a deep one.
+
 Set all four together, light and dark. Whatever sits on the primary colour takes `--ui-on-primary`, never the page's colour.
 
 ## Palettes

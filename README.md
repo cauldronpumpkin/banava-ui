@@ -11,6 +11,7 @@ A **set** is a complete family of the same 36 components in one design. Every se
 | [Etch](sets/etch) | Fine lines on a plain page, serif titles, one deep colour for what is chosen | Complete, 1.0.1 |
 | [Inlay](sets/inlay) | A deep frame with a warm page let into it; what is chosen opens into the page | Complete, 1.1.0 |
 | [Drape](sets/drape) | Soft fog-blue layers that lie over each other, with a light piece that glides to what is chosen | Complete, 1.0.1 |
+| [Fan](sets/fan) | A hand fan: blades and curved bands instead of boxes, one deep colour, and a blade that swings to what is chosen | Complete, 1.0.1 |
 
 ![Fold in light and dark: a practice app, charts, a sheet and the basics](gallery/fold.png)
 
@@ -19,6 +20,8 @@ A **set** is a complete family of the same 36 components in one design. Every se
 ![Inlay in light and dark: the basics, a date picker, a list with its actions, and charts](gallery/inlay.png)
 
 ![Drape in light and dark: the basics, a date picker, a list with its actions, and charts](gallery/drape.png)
+
+![Fan in light and dark: the basics, a date picker, a list with its actions, and charts](gallery/fan.png)
 
 Every set can be recoloured: it comes with 9 palettes, and `spec/colour.mjs` makes one from any colour, light and dark, with text that stays readable.
 
