@@ -9,4 +9,4 @@ A surface that groups things.
 - `flush`: no side padding, for `ui-row` and full-width pictures
 - `pressable`: the whole card is one button; listen for `click`
 
-Don't put a card in a card. On a sheet or dialog, group rows with a background of `var(--ui-fill)` instead.
+Don't put a card in a card. On a sheet or dialog, group rows with `background: var(--ui-fill); border-radius: var(--ui-round, 16px)` instead.

@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-slider> 1.0.0. How to use it: spec/notes/slider.md */
+/* Banava UI, Drift set. <ui-slider> 1.1.0. How to use it: spec/notes/slider.md */
 (() => {
   "use strict";
   /* core */
@@ -28,13 +28,29 @@
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
 
+  const mender = new MutationObserver((list) => new Set(list.map((change) => change.target)).forEach((el) => el.mend()));
+
   class UI extends HTMLElement {
     connectedCallback() {
       if (this._ready) return;
       const go = () => {
         if (this._ready || !this.isConnected) return;
+        // Without the app's own input there is nothing to show yet. It may be on its way; if not, say what is missing.
+        const { needs } = this.constructor;
+        if (needs && ![...this.children].some((el) => el.matches(needs))) {
+          mender.observe(this, { childList: true });
+          setTimeout(() => { if (!this._ready && this.isConnected) console.error(`<${this.localName}> needs its own <${needs.replace(",", "> or <")}> inside`); });
+          return;
+        }
+        // A property the app set before the browser knew the tag would hide the component's own: set it again.
+        for (const key of Object.keys(this)) if (key in Object.getPrototypeOf(this)) { const value = this[key]; delete this[key]; this[key] = value; }
         this._ready = true;
+        // A copy (cloneNode, innerHTML +=) brings the parts its original drew; this one draws its own.
+        for (const el of [...this.children]) if (el.dataset.ui) { if (el.hasAttribute("data-ui-holds")) el.before(...el.children); el.remove(); }
         this.build?.();
+        const all = [...this.children], mine = (el) => el.dataset.ui, first = all.findIndex((el) => !mine(el));
+        this._parts = [first < 0 ? all : all.slice(0, first), first < 0 ? [] : all.slice(first).filter(mine)];
+        if (all.some(mine)) mender.observe(this, { childList: true });
         this.draw?.();
       };
       // The children may not be parsed yet when the script sits in <head>.
@@ -45,6 +61,19 @@
     }
     attributeChangedCallback(name, was, now) {
       if (this._ready && was !== now) this.draw?.(name);
+    }
+    /** innerHTML throws the component's own parts out with the rest. They come back before the next frame. */
+    mend() {
+      if (!this._ready) return this.connectedCallback();
+      const [ahead, after] = this._parts;
+      if ([...ahead, ...after].every((el) => el.parentNode === this)) {
+        if (this.constructor.needs) { this.mended?.(); this.draw?.(); } // The app may have swapped its input.
+        return;
+      }
+      this.prepend(...ahead);
+      this.append(...after);
+      this.mended?.();
+      this.draw?.();
     }
     /** A part the component draws itself. Parts carry data-ui, so an app's own children stay apart. */
     part(tag, name, attrs = {}) {
@@ -59,7 +88,8 @@
       return Number.isFinite(value) ? value : or;
     }
     flag(name, on) { this.toggleAttribute(name, !!on); }
-    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: true, detail })); }
+    /** open and close stay on the element, as with the browser's own dialog; the others bubble. */
+    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: !/^(open|close)$/.test(type), detail })); }
   }
 
   /** Attributes that are also properties, so app code can write el.value = "week". */
@@ -136,8 +166,15 @@
       for (const other of node.parentNode.children) if (other !== node) cover(other);
     }
     const end = step(dismiss, host);
+    let veil = null;
+    if (!host.showPopover && host.getAttribute("role") === "dialog") { // Before Chrome 114 there is no ::backdrop to shade the page.
+      veil = doc.createElement("div");
+      veil.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:rgb(0 0 0/.5)`;
+      doc.body.append(veil);
+    }
     return (byBack) => {
       if (!end(byBack)) return;
+      veil?.remove();
       covered.forEach((el) => { el.inert = false; });
       if (before?.isConnected) before.focus?.({ preventScroll: true });
     };
@@ -175,6 +212,7 @@ ui-slider:has(input:disabled){opacity:.38}
 @media (prefers-reduced-motion:reduce){ui-slider>[data-ui="track"],ui-slider>[data-ui="track"]::after{transition:none}}`);
 
   class Slider extends UI {
+    static needs = "input";
     static observedAttributes = ["label", "unit"];
     get input() { return this.querySelector(":scope>input"); }
     get value() { return Number(this.input.value); }
@@ -184,14 +222,22 @@ ui-slider:has(input:disabled){opacity:.38}
       this.figure = this.part("output", "value", { "aria-hidden": "true" });
       this.track = this.part("span", "track", { "aria-hidden": "true" });
       this.prepend(this.labelText, this.figure, this.track);
+      this.wire();
+    }
+    mended() { this.wire(); }
+    wire() {
       const input = this.input;
+      if (!input || input === this._wired) return;
+      this._wired = input;
       for (const type of ["input", "change"]) input.addEventListener(type, () => this.draw());
       input.form?.addEventListener("reset", () => setTimeout(() => this.draw()));
       const real = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
       Object.defineProperty(input, "value", { configurable: true, get() { return real.get.call(this); }, set: (value) => { real.set.call(input, value); this.draw(); } });
     }
     draw() {
-      const input = this.input, min = Number(input.min || 0), max = Number(input.max || 100), value = Number(input.value);
+      const input = this.input;
+      if (!input) return;
+      const min = Number(input.min || 0), max = Number(input.max || 100), value = Number(input.value);
       this.style.setProperty("--_at", max > min ? (value - min) / (max - min) : 0);
       this.labelText.textContent = this.label;
       if (this.label) input.setAttribute("aria-label", this.label);

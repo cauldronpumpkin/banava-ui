@@ -1,6 +1,7 @@
 {
- "version": "1.0.0",
+ "version": "1.1.0",
  "theme": ["--ui-bg", "--ui-surface", "--ui-raised", "--ui-fill", "--ui-line", "--ui-ink", "--ui-ink-2", "--ui-ink-3", "--ui-accent", "--ui-on-accent", "--ui-good", "--ui-warn", "--ui-bad", "--ui-shade", "--ui-font", "--ui-text", "--ui-gap"],
+ "optional": ["--ui-display", "--ui-round"],
  "published": ["--ui-tab-bar-room", "--ui-chart-height"],
  "components": {
   "header": {
@@ -24,7 +25,7 @@
   "screens": {
    "use": "Holds the app's screens and moves between them",
    "attributes": ["value"],
-   "events": ["change"],
+   "events": ["screen"],
    "children": "<section data-screen=\"name\">; add data-over to one that opens on top",
    "focus": false
   },
@@ -152,13 +153,13 @@
   "accordion": {
    "use": "Sections that open and close",
    "attributes": ["single"],
-   "events": ["change"],
+   "events": ["section"],
    "children": "The app's own <details><summary>"
   },
   "carousel": {
    "use": "Cards to swipe through sideways",
    "attributes": ["label", "value", "bleed"],
-   "events": ["change"],
+   "events": ["slide"],
    "children": "One element per slide"
   },
   "sheet": {

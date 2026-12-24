@@ -1,5 +1,5 @@
 # ui-tab-bar
-The app's 2 to 5 main screens, in a bar that floats at the bottom and stays clear of the phone's own bar.
+The app's 2 to 5 main screens, in a bar that stays at the bottom, clear of the phone's own bar.
 
 ```html
 <ui-tab-bar id="tabs" value="today" label="Main">

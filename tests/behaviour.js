@@ -7,7 +7,7 @@
   const ok = (yes, what) => { if (!yes) bad++; count++; if (!yes) out.push(`FAIL ${what}`); };
   let bad = 0, count = 0;
   const said = [];
-  for (const type of ["change", "open", "close", "swipe", "remove", "month", "action", "back"]) document.addEventListener(type, (e) => said.push([type, e.target.id || e.target.localName, e.detail]));
+  for (const type of ["change", "screen", "slide", "section", "open", "close", "swipe", "remove", "month", "action", "back"]) document.addEventListener(type, (e) => said.push([type, e.target.id || e.target.localName, e.detail]), true);
   /** Taps what is really on top at the middle of el; reports it when something else covers it. */
   const tap = async (el, ms = 60) => {
     el.scrollIntoView({ block: "center", behavior: "instant" });
@@ -37,6 +37,7 @@
   };
   try {
     measure();
+    q('[data-screen="lists"]').style.minHeight = "90vh";
     // basics
     await tap(q('[value="month"]', $("span"))); ok($("span").value === "month", "segment changes");
     key($("span"), "ArrowLeft"); ok($("span").value === "week", "segments follow the arrow keys");
@@ -54,7 +55,7 @@
     for (const id of ["title", "mail", "note", "find", "volume"]) { const el = $(id); el.scrollIntoView({ block: "center" }); const b = el.getBoundingClientRect(); ok(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === el, `${id} is on top`); }
     type($("title"), "Tent"); await wait(400); ok($("titleField").hasAttribute("data-full"), "label lifts"); $("title").value = ""; ok(!$("titleField").hasAttribute("data-full"), "label comes back when code clears it");
     type($("mail"), "a@b"); ok(!$("mailField").error, "error clears");
-    type($("find"), "soup"); await wait(300); await tap(q('[data-ui="clear"]', $("find").parentElement)); ok($("find").value === "", "search clears");
+    type($("find"), "soup"); await wait(300); await tap(q('[data-ui="clear"]', $("find").parentElement)); ok($("find").value === "", "search clears"); $("find").value = "tea"; ok($("find").parentElement.hasAttribute("data-full"), "search shows a value set by code"); $("find").value = ""; ok(!$("find").parentElement.hasAttribute("data-full"), "and one cleared by code");
     await tap($("list"), 700); const list = q('[data-ui="choices"]'); ok(shown(list), "select opens"); await tap(list.children[2], 700); ok($("list").value === "trip" && !shown(list.parentElement), "select picks");
     await tap($("day"), 700); await tap(q('[data-ui="month-days"] [data-day="2027-01-20"]')); await tap(q('[data-ui="done"]'), 600); ok($("day").value === "2027-01-20", `date picks: ${$("day").value}`);
     await tap($("at"), 900); const wheel = [...document.querySelectorAll('[data-ui="wheel"]')].filter((el) => el.offsetWidth); ok(wheel.length >= 2 && wheel[0].scrollTop > 0, "time wheels stand at the time"); wheel[0].scrollTop += 44; await wait(400); await tap([...document.querySelectorAll('[data-ui="done"]')].find((el) => el.offsetWidth), 600); ok($("at").value === "19:30", `time picks: ${$("at").value}`);
@@ -91,6 +92,25 @@
     const full = getComputedStyle(q('[data-ui="fill"]', $("packing"))).getPropertyValue("--_r"); ok(parseFloat(full) > 32 && parseFloat(full) < 34, `progress stands at two thirds: ${full}`);
     await tap($("drink"), 400); ok($("water").textContent.includes("6"), "ring fills");
     await tap(q('[data-day="2026-12-12"]', $("days"))); ok($("days").value === "2026-12-12", "day picks"); await tap(q('[data-ui="month-turn"]:last-child', $("days"))); ok($("days").month === "2027-01", "month turns");
+    // the ways apps add components: from a template, as a copy, and through innerHTML
+    const box = document.createElement("div"); q('[data-screen="data"] .page').append(box); const heard = []; const hear = (where, type) => $(where).addEventListener(type, () => heard.push(type));
+    hear("screens", "screen"); hear("screens", "close"); type($("title"), "Typed"); ok(!heard.length, "typing doesn't reach the screens' own event");
+    box.innerHTML = "<template><ui-row></ui-row></template>"; const one = box.firstChild.content.cloneNode(true).firstChild; one.label = "Read"; box.append(one); ok(one.textContent.includes("Read"), "a row from a template takes a label set first"); one.label = "More"; ok(one.textContent.includes("More"), "and one set later");
+    const bare = { row: 'label="Tea"', field: 'label="Tea"', dialog: 'label="Tea"', stepper: 'value="2"', chart: 'values="1,2"', calendar: "", ring: 'value="1"' };
+    const kids = { row: "<button data-swipe>Go</button>", field: "<input>", dialog: '<button value="a">Yes</button>' };
+    for (const name in bare) {
+      box.innerHTML = `<ui-${name} ${bare[name]}>${kids[name] || ""}</ui-${name}>`; await wait(20); const n = box.querySelectorAll("*").length;
+      box.innerHTML += " "; await wait(20); ok(box.querySelectorAll("*").length === n, `${name} added again through innerHTML is drawn once`);
+      if (kids[name]) { box.firstChild.innerHTML = kids[name]; await wait(20); ok(box.querySelectorAll("*").length === n && box.textContent.includes("Tea"), `${name} keeps its parts when its innerHTML changes`); }
+    }
+    const log = console.error, errors = []; console.error = (...text) => errors.push(text.join(" "));
+    box.innerHTML = '<ui-select label="Tea"></ui-select>'; await wait(20); console.error = log; ok(errors.length === 1 && errors[0].includes("<ui-select> needs its own <select>"), `a missing select is reported: ${errors}`);
+    const later = document.createElement("select"); later.innerHTML = "<option>Oolong</option>"; box.firstChild.append(later); await wait(20); ok(box.textContent.includes("Tea"), "and it starts when the select comes");
+    box.innerHTML = '<ui-field label="Tea"><input id="oldTea"></ui-field>'; await wait(20); box.querySelector("input").replaceWith(Object.assign(document.createElement("input"), { id: "newTea" })); await wait(20); ok(q("label", box).htmlFor === "newTea", "a field takes a new input");
+    const words = '<select><option value="a">A</option><option value="b">B</option></select>'; box.innerHTML = `<ui-select label="Tea">${words}</ui-select>`; await wait(20); box.firstChild.addEventListener("change", (e) => { e.currentTarget.innerHTML = words; });
+    await tap(q("select", box), 700); await tap([...document.querySelectorAll('[data-ui="choices"]')].find((el) => el.offsetWidth).children[1], 900); ok(!window.__uiLayers.open.length && !$("screens").inert, "a select the app writes again on change lets the page go");
+    ok(q('[data-screen="lists"]').style.minHeight === "90vh", "screens leave the app's own styles alone");
+    box.innerHTML = '<ui-menu><button>Open</button><button value="a">A</button></ui-menu>'; await wait(20); box.firstChild.innerHTML = '<button>Open</button><button value="b">B</button><button value="c">C</button>'; await wait(20); ok(box.querySelectorAll('[data-ui="menu-list"] button').length === 2, "a menu takes new items"); box.remove();
     await go("popups"); await wait(900);
     const moving = document.getAnimations().filter((a) => a.effect.target.checkVisibility?.()); ok(moving.length === 0, `nothing moves at rest: ${moving.map((a) => a.effect.target.dataset.ui || a.effect.target.localName)}`);
     ok(window.__uiLayers.open.length === 0, "nothing is left open");

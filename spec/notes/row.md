@@ -9,9 +9,9 @@ One line of a list. Put rows in `<ui-card flush>`.
 <ui-row icon="bell" label="Reminder"><ui-switch data-end id="remind"></ui-switch></ui-row>
 ```
 - `label`, `note`, `icon`, `value` (text at the end), all also properties
-- `pressable`: the row opens something; listen for `click`
+- `pressable`: the row opens something; listen for `click`. A tap on an action or on the `data-end` control passes the row too, so start that listener with `if (e.target.closest("[data-swipe],[data-end]")) return;`
 - One control with `data-end` at the end
-- Up to three `data-swipe` buttons, shown by pulling left or by a long press. A long pull runs the last one. Listen for their `click`.
+- Up to three `data-swipe` buttons, shown by pulling left or by a long press. A long pull runs the last one. Listen for their `click`; the event `swipe` says when the row is pulled open or shut.
 - `await row.leave()` closes the gap and removes the row. Offer Undo.
 
 Swiping is easy to miss, so also offer delete where the row opens. In a test, set `row.open = true` before tapping an action.

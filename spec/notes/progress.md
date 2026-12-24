@@ -9,4 +9,4 @@ Shows how far something is.
 - Without `value` it shows that something runs, for a length you don't know
 - Without `label` it is only the bar
 
-For a daily goal, `ui-ring` is nicer.
+It has no surface of its own: put it on the page or in a `<ui-card>`. For a daily goal, `ui-ring` is nicer.

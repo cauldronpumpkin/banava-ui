@@ -8,4 +8,4 @@ Progress to one goal, as a circle.
 - `max`, `unit`: shown as "of 8 cups". Without them it shows a percentage with `label` under it.
 - Its size is its CSS `width`, 156px if left out: `style="width:96px"`
 
-One ring per screen has the most effect. For several things at once, use `ui-progress` in rows.
+It has no surface of its own: put it on the page or in a `<ui-card>`. One ring per screen has the most effect. For several things at once, use `ui-progress` in rows.

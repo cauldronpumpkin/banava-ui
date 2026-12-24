@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-select> 1.0.0. How to use it: spec/notes/select.md */
+/* Banava UI, Drift set. <ui-select> 1.1.0. How to use it: spec/notes/select.md */
 (() => {
   "use strict";
   /* core */
@@ -28,13 +28,29 @@
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
 
+  const mender = new MutationObserver((list) => new Set(list.map((change) => change.target)).forEach((el) => el.mend()));
+
   class UI extends HTMLElement {
     connectedCallback() {
       if (this._ready) return;
       const go = () => {
         if (this._ready || !this.isConnected) return;
+        // Without the app's own input there is nothing to show yet. It may be on its way; if not, say what is missing.
+        const { needs } = this.constructor;
+        if (needs && ![...this.children].some((el) => el.matches(needs))) {
+          mender.observe(this, { childList: true });
+          setTimeout(() => { if (!this._ready && this.isConnected) console.error(`<${this.localName}> needs its own <${needs.replace(",", "> or <")}> inside`); });
+          return;
+        }
+        // A property the app set before the browser knew the tag would hide the component's own: set it again.
+        for (const key of Object.keys(this)) if (key in Object.getPrototypeOf(this)) { const value = this[key]; delete this[key]; this[key] = value; }
         this._ready = true;
+        // A copy (cloneNode, innerHTML +=) brings the parts its original drew; this one draws its own.
+        for (const el of [...this.children]) if (el.dataset.ui) { if (el.hasAttribute("data-ui-holds")) el.before(...el.children); el.remove(); }
         this.build?.();
+        const all = [...this.children], mine = (el) => el.dataset.ui, first = all.findIndex((el) => !mine(el));
+        this._parts = [first < 0 ? all : all.slice(0, first), first < 0 ? [] : all.slice(first).filter(mine)];
+        if (all.some(mine)) mender.observe(this, { childList: true });
         this.draw?.();
       };
       // The children may not be parsed yet when the script sits in <head>.
@@ -45,6 +61,19 @@
     }
     attributeChangedCallback(name, was, now) {
       if (this._ready && was !== now) this.draw?.(name);
+    }
+    /** innerHTML throws the component's own parts out with the rest. They come back before the next frame. */
+    mend() {
+      if (!this._ready) return this.connectedCallback();
+      const [ahead, after] = this._parts;
+      if ([...ahead, ...after].every((el) => el.parentNode === this)) {
+        if (this.constructor.needs) { this.mended?.(); this.draw?.(); } // The app may have swapped its input.
+        return;
+      }
+      this.prepend(...ahead);
+      this.append(...after);
+      this.mended?.();
+      this.draw?.();
     }
     /** A part the component draws itself. Parts carry data-ui, so an app's own children stay apart. */
     part(tag, name, attrs = {}) {
@@ -59,7 +88,8 @@
       return Number.isFinite(value) ? value : or;
     }
     flag(name, on) { this.toggleAttribute(name, !!on); }
-    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: true, detail })); }
+    /** open and close stay on the element, as with the browser's own dialog; the others bubble. */
+    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: !/^(open|close)$/.test(type), detail })); }
   }
 
   /** Attributes that are also properties, so app code can write el.value = "week". */
@@ -136,8 +166,15 @@
       for (const other of node.parentNode.children) if (other !== node) cover(other);
     }
     const end = step(dismiss, host);
+    let veil = null;
+    if (!host.showPopover && host.getAttribute("role") === "dialog") { // Before Chrome 114 there is no ::backdrop to shade the page.
+      veil = doc.createElement("div");
+      veil.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:rgb(0 0 0/.5)`;
+      doc.body.append(veil);
+    }
     return (byBack) => {
       if (!end(byBack)) return;
+      veil?.remove();
       covered.forEach((el) => { el.inert = false; });
       if (before?.isConnected) before.focus?.({ preventScroll: true });
     };
@@ -161,10 +198,10 @@
     close: '<path d="M7 7l10 10M17 7L7 17"/>',
     down: '<path d="M6 9.5l6 6 6-6"/>',
   };
-  /** A CSS image of an icon, for mask. Unknown names give nothing, so a typo shows no broken box. */
+  /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
   const icon = (name) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
-    : "none";
+    : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name) => name ? el.style.setProperty("--_icon", icon(name)) : el.style.removeProperty("--_icon");
   /* end icons */
   /* over */
@@ -316,6 +353,7 @@ ui-select>select option{color:#171716;background:#fff}
 [data-ui="choices"]:not(#_)>b{padding:16px 14px 6px;color:var(--ui-ink-2);font:600 13px/1.2 var(--ui-font)}`);
 
   class Select extends UI {
+    static needs = "select";
     static observedAttributes = ["label", "hint", "error"];
     get select() { return this.querySelector(":scope>select"); }
     build() {
@@ -326,8 +364,17 @@ ui-select>select option{color:#171716;background:#fff}
       this.help = this.part("div", "help", { "aria-live": "polite" });
       this.prepend(this.box);
       this.append(this.labelText, this.sign, this.help);
-      // The app's own <select> stays and holds the value. Only its list is replaced by a panel.
+      this.wire();
+    }
+    mended() { this.wire(); }
+    /** The app's own <select> stays and holds the value. Only its list is replaced by a panel. */
+    wire() {
       const select = this.select;
+      if (!select || select === this._wired) return;
+      this._wired = select;
+      this.panel?.hide("app");
+      this.sheet?.remove();
+      this.sheet = this.panel = null;
       select.addEventListener("mousedown", (e) => { e.preventDefault(); select.focus(); });
       select.addEventListener("click", () => this.show());
       // iPhones open their own list from the touch itself, so there the touch has to be taken.
@@ -395,6 +442,7 @@ ui-select>select option{color:#171716;background:#fff}
     hide(why) { this.panel?.hide(why); }
     draw() {
       this.labelText.textContent = this.label;
+      if (!this.select) return;
       this.select.setAttribute("aria-label", this.label);
       this.help.textContent = this.error || this.hint;
       this.select.setAttribute("aria-invalid", !!this.error);

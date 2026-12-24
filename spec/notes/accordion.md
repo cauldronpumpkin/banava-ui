@@ -8,7 +8,8 @@ Sections that open and close. It uses ordinary `<details>`.
 </ui-accordion>
 ```
 - `single`: opening one closes the others
-- `change`: `e.detail` is `{ index, open }`
+- `section`: one opened or closed; `e.detail` is `{ index, open }`
 - Add or remove `<details>` at any time
+- It has its own surface, so don't put it in a card
 
 Good for questions, settings and long details. Not for things people need every time.
