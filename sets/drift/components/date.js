@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-date> 1.0.0. How to use it: spec/notes/date.md */
+/* Banava UI, Drift set. <ui-date> 1.1.0. How to use it: spec/notes/date.md */
 (() => {
   "use strict";
   /* core */
@@ -28,13 +28,29 @@
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
 
+  const mender = new MutationObserver((list) => new Set(list.map((change) => change.target)).forEach((el) => el.mend()));
+
   class UI extends HTMLElement {
     connectedCallback() {
       if (this._ready) return;
       const go = () => {
         if (this._ready || !this.isConnected) return;
+        // Without the app's own input there is nothing to show yet. It may be on its way; if not, say what is missing.
+        const { needs } = this.constructor;
+        if (needs && ![...this.children].some((el) => el.matches(needs))) {
+          mender.observe(this, { childList: true });
+          setTimeout(() => { if (!this._ready && this.isConnected) console.error(`<${this.localName}> needs its own <${needs.replace(",", "> or <")}> inside`); });
+          return;
+        }
+        // A property the app set before the browser knew the tag would hide the component's own: set it again.
+        for (const key of Object.keys(this)) if (key in Object.getPrototypeOf(this)) { const value = this[key]; delete this[key]; this[key] = value; }
         this._ready = true;
+        // A copy (cloneNode, innerHTML +=) brings the parts its original drew; this one draws its own.
+        for (const el of [...this.children]) if (el.dataset.ui) { if (el.hasAttribute("data-ui-holds")) el.before(...el.children); el.remove(); }
         this.build?.();
+        const all = [...this.children], mine = (el) => el.dataset.ui, first = all.findIndex((el) => !mine(el));
+        this._parts = [first < 0 ? all : all.slice(0, first), first < 0 ? [] : all.slice(first).filter(mine)];
+        if (all.some(mine)) mender.observe(this, { childList: true });
         this.draw?.();
       };
       // The children may not be parsed yet when the script sits in <head>.
@@ -45,6 +61,19 @@
     }
     attributeChangedCallback(name, was, now) {
       if (this._ready && was !== now) this.draw?.(name);
+    }
+    /** innerHTML throws the component's own parts out with the rest. They come back before the next frame. */
+    mend() {
+      if (!this._ready) return this.connectedCallback();
+      const [ahead, after] = this._parts;
+      if ([...ahead, ...after].every((el) => el.parentNode === this)) {
+        if (this.constructor.needs) { this.mended?.(); this.draw?.(); } // The app may have swapped its input.
+        return;
+      }
+      this.prepend(...ahead);
+      this.append(...after);
+      this.mended?.();
+      this.draw?.();
     }
     /** A part the component draws itself. Parts carry data-ui, so an app's own children stay apart. */
     part(tag, name, attrs = {}) {
@@ -59,7 +88,8 @@
       return Number.isFinite(value) ? value : or;
     }
     flag(name, on) { this.toggleAttribute(name, !!on); }
-    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: true, detail })); }
+    /** open and close stay on the element, as with the browser's own dialog; the others bubble. */
+    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: !/^(open|close)$/.test(type), detail })); }
   }
 
   /** Attributes that are also properties, so app code can write el.value = "week". */
@@ -136,8 +166,15 @@
       for (const other of node.parentNode.children) if (other !== node) cover(other);
     }
     const end = step(dismiss, host);
+    let veil = null;
+    if (!host.showPopover && host.getAttribute("role") === "dialog") { // Before Chrome 114 there is no ::backdrop to shade the page.
+      veil = doc.createElement("div");
+      veil.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:rgb(0 0 0/.5)`;
+      doc.body.append(veil);
+    }
     return (byBack) => {
       if (!end(byBack)) return;
+      veil?.remove();
       covered.forEach((el) => { el.inert = false; });
       if (before?.isConnected) before.focus?.({ preventScroll: true });
     };
@@ -163,10 +200,10 @@
     clock: '<circle cx="12" cy="12" r="8.25"/><path d="M12 7.5V12l3 2"/>',
     left: '<path d="M14.5 6l-6 6 6 6"/>',
   };
-  /** A CSS image of an icon, for mask. Unknown names give nothing, so a typo shows no broken box. */
+  /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
   const icon = (name) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
-    : "none";
+    : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name) => name ? el.style.setProperty("--_icon", icon(name)) : el.style.removeProperty("--_icon");
   /* end icons */
   /* over */
@@ -447,20 +484,30 @@ ui-date>[data-ui="shown"][data-none]{color:var(--ui-ink-2)}
 
   const two = (n) => String(n).padStart(2, "0");
   class DatePick extends UI {
+    static needs = "input";
     static observedAttributes = ["label", "hint", "error"];
     get input() { return this.querySelector(":scope>input"); }
     build() {
-      const input = this.input;
-      this.kind = input.type === "time" ? "time" : /datetime/.test(input.type) ? "both" : "date";
       this.box = this.part("span", "box", { "aria-hidden": "true" });
       this.labelText = this.part("span", "label", { "aria-hidden": "true" });
       this.shown = this.part("span", "shown", { "aria-hidden": "true" });
       this.sign = this.part("span", "sign", { "aria-hidden": "true" });
-      setIcon(this.sign, this.kind === "time" ? "clock" : "today");
       this.help = this.part("div", "help", { "aria-live": "polite" });
       this.prepend(this.box);
       this.append(this.labelText, this.shown, this.sign, this.help);
-      // The app's own <input> stays and holds the value. Read-only keeps the phone's picker away.
+      this.wire();
+    }
+    mended() { this.wire(); }
+    /** The app's own <input> stays and holds the value. Read-only keeps the phone's picker away. */
+    wire() {
+      const input = this.input;
+      if (!input || input === this._wired) return;
+      this._wired = input;
+      this.kind = input.type === "time" ? "time" : /datetime/.test(input.type) ? "both" : "date";
+      setIcon(this.sign, this.kind === "time" ? "clock" : "today");
+      this.panel?.hide("app");
+      this.sheet?.remove();
+      this.sheet = this.panel = this.view = this.spin = null;
       input.readOnly = true;
       input.addEventListener("click", (e) => { e.preventDefault(); this.show(); });
       input.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); this.show(); } });
@@ -472,11 +519,11 @@ ui-date>[data-ui="shown"][data-none]{color:var(--ui-ink-2)}
     show() {
       const input = this.input;
       if (input.disabled || this.panel?.shown) return;
-      const now = new Date();
+      const now = new Date(Math.round(Date.now() / 3e5) * 3e5); // The nearest five minutes.
       const [day, time] = this.kind === "time" ? ["", input.value] : input.value.split("T");
       this.day = day || isoDay(now);
       this.month = this.day.slice(0, 7);
-      this.time = time?.slice(0, 5) || `${two(now.getHours())}:${two(Math.round(now.getMinutes() / 5) * 5 % 60)}`;
+      this.time = time?.slice(0, 5) || `${two(now.getHours())}:${two(now.getMinutes())}`;
       if (!this.sheet) this.make();
       doc.body.append(this.sheet);
       this.panel.name(this.label);
@@ -548,6 +595,7 @@ ui-date>[data-ui="shown"][data-none]{color:var(--ui-ink-2)}
     draw() {
       const input = this.input;
       this.labelText.textContent = this.label;
+      if (!input) return;
       input.setAttribute("aria-label", this.label);
       input.setAttribute("aria-invalid", !!this.error);
       this.help.textContent = this.error || this.hint;

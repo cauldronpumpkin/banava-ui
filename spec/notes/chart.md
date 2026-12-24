@@ -13,4 +13,4 @@ Bars or a line over time, with the chosen one's figure large above them. Tap or 
 - `max`: the top of the scale, if it must stay put
 - `change`: `e.target.selected`
 
-Up to 31 values. Height: `--ui-chart-height` (132px). Bars start at zero; so does a line, unless its numbers are far from it, then take a starting amount off yourself and say so.
+Put it in a `<ui-card>`. Up to 31 values. Height: `--ui-chart-height` (132px). Bars start at zero; so does a line, unless its numbers are far from it, then take a starting amount off yourself and say so.

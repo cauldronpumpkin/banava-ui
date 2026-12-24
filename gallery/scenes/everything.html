@@ -23,14 +23,14 @@
   .quiet { margin: 0; color: var(--ui-ink-2); }
   .tip { min-height: 124px; display: grid; align-content: space-between; }
   .tip b { font-size: 20px; font-weight: 650; letter-spacing: -.025em; line-height: 1.2; }
-  .in { background: var(--ui-fill); border-radius: 22px; }
+  .in { background: var(--ui-fill); border-radius: var(--ui-round, 16px); }
 </style>
 </head>
 <body>
 <ui-screens id="screens" value="basics">
 
   <section data-screen="basics">
-    <ui-header class="top" label="Basics" note="Drift, 36 components" large></ui-header>
+    <ui-header class="top" label="Basics" note="All 36 components, live" large></ui-header>
     <div class="page">
       <h2>Button <code>ui-button</code></h2>
       <div class="line">
@@ -70,7 +70,7 @@
         <ui-menu id="more" label="More"><ui-icon-button icon="more" label="More" kind="quiet"></ui-icon-button>
           <button value="Rename" data-icon="edit">Rename</button><button value="Copy" data-icon="copy">Make a copy</button><button value="Share" data-icon="share">Share</button><hr><button value="Delete" data-icon="trash" data-tone="danger">Delete</button></ui-menu></div>
       <h2>Floating button <code>ui-fab</code></h2>
-      <p class="quiet">The orange one at the bottom right.</p>
+      <p class="quiet">The one at the bottom right.</p>
     </div>
   </section>
 

@@ -1,4 +1,4 @@
-/* Drift theme 1.0.0. Copy it into the app, then change only what the app needs, usually --ui-accent. */
+/* Drift theme 1.1.0. Copy it into the app, then change only what the app needs, usually --ui-accent. */
 :root {
   --ui-bg: #f1f1ef;          /* the page */
   --ui-surface: #ffffff;     /* cards on the page */
@@ -17,6 +17,7 @@
   --ui-font: system-ui, -apple-system, "Segoe UI", sans-serif;
   --ui-text: 16px;           /* body size; the rest follows it */
   --ui-gap: 16px;            /* page edge and space between blocks */
+  --ui-round: 22px;          /* corners of panels the app draws itself */
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {

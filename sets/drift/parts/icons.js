@@ -59,8 +59,8 @@
     pause: '<path stroke-width="3" d="M9 7v10M15 7v10"/>',
     stop: '<rect x="7" y="7" width="10" height="10" rx="2.5" fill="#0"/>',
   };
-  /** A CSS image of an icon, for mask. Unknown names give nothing, so a typo shows no broken box. */
+  /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
   const icon = (name) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
-    : "none";
+    : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name) => name ? el.style.setProperty("--_icon", icon(name)) : el.style.removeProperty("--_icon");

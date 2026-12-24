@@ -7,4 +7,4 @@ Picks a rough amount by dragging. Your own range input holds the value.
 - Read and listen on the input: `volume.valueAsNumber`, `volume.addEventListener("input", …)` while dragging, `change` at the end
 - `label`: also what screen readers say; `unit`: shown after the number
 
-For an exact number, use `ui-stepper`. In a test, set `volume.value` and send `input`.
+Set it with `volume.value = 60`; `valueAsNumber` is only for reading. For an exact number, use `ui-stepper`. In a test, set `volume.value` and send `input`.

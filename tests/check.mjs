@@ -72,7 +72,7 @@ for (const set of readdirSync(join(root, "sets"))) {
     for (const other of own.matchAll(/customElements\.define|querySelector\(["']ui-/g)) bad(where, `reaches outside itself: ${other[0]}`);
     if (/setInterval\s*\(/.test(own)) bad(where, "keeps a timer running");
     if (!/:focus-(visible|within)/.test(drawn) && rule.focus !== false) bad(where, "shows no keyboard focus");
-    for (const [token] of own.matchAll(/--ui-[\w-]+/g)) if (!contract.theme.includes(token) && !contract.published.includes(token)) bad(where, `reads ${token}, which isn't a theme variable`);
+    for (const [token] of own.matchAll(/--ui-[\w-]+/g)) if (!contract.theme.includes(token) && !contract.optional.includes(token) && !contract.published.includes(token)) bad(where, `reads ${token}, which isn't a theme variable`);
 
     const entry = info.components[name];
     if (!entry) { bad(`sets/${set}/set.json`, `doesn't list ${name}`); continue; }
