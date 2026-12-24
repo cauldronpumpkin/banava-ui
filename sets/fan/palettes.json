@@ -1,0 +1,11 @@
+[
+ { "name": "Aubergine and apricot" },
+ { "name": "Pine and clay", "main": "#2f5145", "accent": "#d3a48a" },
+ { "name": "Ink and straw", "main": "#2f4460", "accent": "#d8c08e" },
+ { "name": "Rust and mist", "main": "#7a3a28", "accent": "#a9bfc9" },
+ { "name": "Slate and rose", "main": "#434c58", "accent": "#d6aba8" },
+ { "name": "Olive and sand", "main": "#51552c", "accent": "#d9c3a0" },
+ { "name": "Mulberry and sage", "main": "#6d3049", "accent": "#a9bd9f" },
+ { "name": "Umber and sky", "main": "#5b4333", "accent": "#a4bccf" },
+ { "name": "Petrol and oat", "main": "#1f4f58", "accent": "#d8c3a0" }
+]

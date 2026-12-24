@@ -1,0 +1,225 @@
+{
+  "name": "fan",
+  "version": "1.0.0",
+  "status": "complete",
+  "look": "A hand fan in flat, solid colour: blades and curved bands instead of boxes, bold type, one deep colour for what is chosen",
+  "motion": "Things swing about a far point like the blades of a fan: they unfold, turn to what is chosen, and close again",
+  "components": {
+    "header": {
+      "version": "1.0.0",
+      "line": "A deeper band the page rises into as an arch; the large title goes under it as you scroll",
+      "bytes": 30385,
+      "sha256": "4117cb0697138df3542dbeeb4be85685cb55b5f5e6105423393953f00e3b5780"
+    },
+    "tab-bar": {
+      "version": "1.0.0",
+      "line": "A fan along the bottom, with a light blade that swings to the current tab",
+      "bytes": 32292,
+      "sha256": "4c7ca0b7acbff5e25a4ced7138627c09fd5b690ddb1b532504ae53f7c418c51b"
+    },
+    "side-menu": {
+      "version": "1.0.0",
+      "line": "Swings in from the left with a curved edge; a dark band moves to the place you choose",
+      "bytes": 32900,
+      "sha256": "1957d90459bfc2b05f2a0bc4a33e149be465a3439d34528e0b1d719ec86a9edd"
+    },
+    "screens": {
+      "version": "1.0.0",
+      "line": "Screens turn like the blades of one fan; one on top comes up under an arch",
+      "bytes": 20552,
+      "sha256": "898e9c71c09bb85e83f5a957077e630e9bb126ec800be70b5e8fdf7a110baab5"
+    },
+    "segments": {
+      "version": "1.0.0",
+      "line": "An open fan; the dark blade stands out and swings to your choice",
+      "bytes": 23974,
+      "sha256": "6f0d0c6b12c9862628be7634bc6364876559ffdacdc7041d160338457f69dbd9"
+    },
+    "button": {
+      "version": "1.0.0",
+      "line": "One solid blade that goes down a little when pressed",
+      "bytes": 28190,
+      "sha256": "77f0b5138e6b1ea304f84c56cf68b090ad181a80f4d694ea31095e198d2e936a"
+    },
+    "icon-button": {
+      "version": "1.0.0",
+      "line": "A small blade; one that stays down turns dark",
+      "bytes": 27587,
+      "sha256": "bf8f94398055e7cac1bcd21414257e71c0baa4a228ec717971909efb5dcb4e86"
+    },
+    "fab": {
+      "version": "1.0.0",
+      "line": "A closed fan whose choices swing open as blades",
+      "bytes": 28640,
+      "sha256": "fe11090222377dad390a36dc39d57bb5d9e8e7ef353bf2fe7033118d035af3f0"
+    },
+    "menu": {
+      "version": "1.0.0",
+      "line": "A dark blade that swings out of the corner by its button, cut into bands",
+      "bytes": 31645,
+      "sha256": "c2ce1f8756caa07d88eabe8d37973786266d23fc14d0cc0b4604c3b044aaf281"
+    },
+    "chip": {
+      "version": "1.0.0",
+      "line": "A small blade that turns dark with a tick when chosen",
+      "bytes": 28112,
+      "sha256": "d23a26630a7bad0d1b808fd0b2b3703cad71791abbd0c8c6e23d7d3e33ce1b7e"
+    },
+    "field": {
+      "version": "1.0.0",
+      "line": "A piece of band whose edge grows thick and dark while you write",
+      "bytes": 30356,
+      "sha256": "a9f210ced3234a710bb8dc15ca36c2a991087a58383aa5d30f488373bb3540dc"
+    },
+    "search": {
+      "version": "1.0.0",
+      "line": "A wide blade; the glass leans in and the cross swings in",
+      "bytes": 21267,
+      "sha256": "bdd0fd11a3f6208cb06f3a1d469bad3dd763c02cd33d18bff554f8f381283eb0"
+    },
+    "select": {
+      "version": "1.0.0",
+      "line": "A piece of band; in its list a dark band moves to the chosen line",
+      "bytes": 34512,
+      "sha256": "9d5e42dc81efc2fbc15c7e184f25466b93f3439eb24967f29a6ec4903f02e608"
+    },
+    "date": {
+      "version": "1.0.0",
+      "line": "A month of curved weeks, or time wheels that turn through a dark band",
+      "bytes": 49901,
+      "sha256": "a5c8cdf0b6a5f0f614c8ead8bd10371140824b0d3ac371cffd0a04e159ecdc00"
+    },
+    "checkbox": {
+      "version": "1.0.0",
+      "line": "A single blade that swings into place and draws its tick",
+      "bytes": 18618,
+      "sha256": "0a5fae9078de24fa983528155e4a7d4e77323926837545ab5c1150700892b172"
+    },
+    "radio": {
+      "version": "1.0.0",
+      "line": "Bands of one fan, with a dark band that moves to your choice",
+      "bytes": 20547,
+      "sha256": "8fe17be3b8597912f148c19c4f29bfdf0a479601963496553bfc959baa4a3b10"
+    },
+    "switch": {
+      "version": "1.0.0",
+      "line": "A half disc with a blade that swings from off to on",
+      "bytes": 18332,
+      "sha256": "3f416963e97f4b4630a9c31f39c1a2ff80907ac65d97fa6765084fdb795783a3"
+    },
+    "slider": {
+      "version": "1.0.0",
+      "line": "A blade that travels along a curved band and leans with it",
+      "bytes": 19788,
+      "sha256": "f066f62fd6482e85be22e85ff85f17310b214e0126f19b8fb28bd8e54d1f707a"
+    },
+    "stepper": {
+      "version": "1.0.0",
+      "line": "Two blades with the figure between them; the large one is an open fan",
+      "bytes": 23070,
+      "sha256": "5e199d150feef536e60fc9e680ee20f725c7ee03cd98384a77cf816157ca3226"
+    },
+    "card": {
+      "version": "1.0.0",
+      "line": "A band under a wide arch as wide as the screen; the next one has the other tone",
+      "bytes": 23478,
+      "sha256": "a9680e518dcec1c244976bbdaef90100516a018230f4977de0f4ffdee78d7cef"
+    },
+    "row": {
+      "version": "1.0.0",
+      "line": "A curved band; its actions open from the right edge like blades",
+      "bytes": 34790,
+      "sha256": "5ad46b52ed0a6fdb7b405121679f8d67687305f8c9947d2c38cc22651fd42117"
+    },
+    "avatar": {
+      "version": "1.0.0",
+      "line": "Initials or a picture, cut to the shape of a blade",
+      "bytes": 18883,
+      "sha256": "29c12bfde94039cfb1066e27aa1b4b6bd87901685e4224d711a6b69bbdf020f8"
+    },
+    "badge": {
+      "version": "1.0.0",
+      "line": "A label on a small blade that nods when it changes",
+      "bytes": 17562,
+      "sha256": "5ff965effbd218052b5eec681f552cfc48c88e9fe3b2a1aabb9412eb36493102"
+    },
+    "accordion": {
+      "version": "1.0.0",
+      "line": "Bands with a wedge that swings down as they open",
+      "bytes": 19447,
+      "sha256": "0adb364cc2ebd083542c9ffde6762ec9f917c61b0ece2ac49daeccbdc4476790"
+    },
+    "carousel": {
+      "version": "1.0.0",
+      "line": "Slides that straighten up as they come to the middle, over small blades",
+      "bytes": 21166,
+      "sha256": "4bb2232d3bc9d3ed96227f3254e90f4e03622276c2439950e2b6d117e84a3694"
+    },
+    "sheet": {
+      "version": "1.0.0",
+      "line": "Comes up under a wide arch, and what it holds unfolds",
+      "bytes": 25027,
+      "sha256": "c408d74af27eb2bcb6a35af9f3e7db2c1a8936b5b56b16b407127467a1a6077b"
+    },
+    "dialog": {
+      "version": "1.0.0",
+      "line": "A large blade; its answers close it off as one arch",
+      "bytes": 22149,
+      "sha256": "b8201784c24e173056c36f39fe268cbe94911d89da252cc58332992f27662bc9"
+    },
+    "toast": {
+      "version": "1.0.0",
+      "line": "A dark blade that swings up from behind the tab bar",
+      "bytes": 24313,
+      "sha256": "ddf1b04b8bf6959d76e2e0c80d2ae405a022b067664be5706faeed17c80d03fc"
+    },
+    "loader": {
+      "version": "1.0.0",
+      "line": "A hand fan that opens, stands, and folds away",
+      "bytes": 17477,
+      "sha256": "c89ce22e5abb622e5eb4c0ba0c9418a7f58d47c752fdc9a07dea2bcbe797aab4"
+    },
+    "skeleton": {
+      "version": "1.0.0",
+      "line": "Quiet pieces of band that dim one after the other",
+      "bytes": 17698,
+      "sha256": "714e08888654a8af9f57fcf3059c8a0db61a6c56208569d85b47549fd5272e01"
+    },
+    "progress": {
+      "version": "1.0.0",
+      "line": "A curved band that fills from the left",
+      "bytes": 19319,
+      "sha256": "71d32aa4c8f84f87a33d53c70b582c60ba91f3cdfacd43b8d9ade2a6e61da30c"
+    },
+    "empty": {
+      "version": "1.0.0",
+      "line": "An open fan with the icon at its heart",
+      "bytes": 26508,
+      "sha256": "17e3cb08f3b4bdd5ccc1a1ee28a4057eedd7968b3c46f3e6ccb9348587544456"
+    },
+    "chart": {
+      "version": "1.0.0",
+      "line": "Blades around their figure; the chosen one is dark and pushes out",
+      "bytes": 35611,
+      "sha256": "ee618ca46f95e7ec2e5260406a161cbd8f17cef0520cf059891196392ea1f040"
+    },
+    "ring": {
+      "version": "1.0.0",
+      "line": "A fan of blades that turn dark one after the other",
+      "bytes": 21620,
+      "sha256": "d08094e1c45882aef133d621904fd48c5f5d2c0188b7b24569197ddc08d011f1"
+    },
+    "stat": {
+      "version": "1.0.0",
+      "line": "A figure over a small fan of what came before it",
+      "bytes": 31327,
+      "sha256": "b0740b1e1d717586660d1d121ed6876ef1e0e8896be01c23e5bc80371eaaf52b"
+    },
+    "calendar": {
+      "version": "1.0.0",
+      "line": "Weeks as curved bands, and a dark blade that swings to the chosen day",
+      "bytes": 30531,
+      "sha256": "176c39a4a8d3ed5bc54c5abbe6d367cde04fc1467755ffd12697adff5b31bd6a"
+    }
+  }
+}
