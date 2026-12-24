@@ -14,14 +14,14 @@
     "tab-bar": {
       "version": "1.0.0",
       "line": "A fan along the bottom, with a light blade that swings to the current tab",
-      "bytes": 32292,
-      "sha256": "4c7ca0b7acbff5e25a4ced7138627c09fd5b690ddb1b532504ae53f7c418c51b"
+      "bytes": 32298,
+      "sha256": "ba3219fce51a7bafabe6bb9af60d8eaddc09da38f9f657655259abba191a3ca4"
     },
     "side-menu": {
       "version": "1.0.0",
       "line": "Swings in from the left with a curved edge; a dark band moves to the place you choose",
-      "bytes": 32900,
-      "sha256": "1957d90459bfc2b05f2a0bc4a33e149be465a3439d34528e0b1d719ec86a9edd"
+      "bytes": 32915,
+      "sha256": "16951c66a14507a75aae1d1ebc7ed57332df1b650cf971aaf4dd50ed55ad46f7"
     },
     "screens": {
       "version": "1.0.0",
@@ -80,14 +80,14 @@
     "select": {
       "version": "1.0.0",
       "line": "A piece of band; in its list a dark band moves to the chosen line",
-      "bytes": 34512,
-      "sha256": "9d5e42dc81efc2fbc15c7e184f25466b93f3439eb24967f29a6ec4903f02e608"
+      "bytes": 34542,
+      "sha256": "2710e51b9796c32b239cc9592be32aa18e3c6440fdc7f9304a86f9d663053658"
     },
     "date": {
       "version": "1.0.0",
       "line": "A month of curved weeks, or time wheels that turn through a dark band",
-      "bytes": 49901,
-      "sha256": "a5c8cdf0b6a5f0f614c8ead8bd10371140824b0d3ac371cffd0a04e159ecdc00"
+      "bytes": 49931,
+      "sha256": "e870d037758da920d3ea7e4b0bd03902f8d5488ae688e8e3dea5cb6009fb8363"
     },
     "checkbox": {
       "version": "1.0.0",
@@ -158,8 +158,8 @@
     "sheet": {
       "version": "1.0.0",
       "line": "Comes up under a wide arch, and what it holds unfolds",
-      "bytes": 25027,
-      "sha256": "c408d74af27eb2bcb6a35af9f3e7db2c1a8936b5b56b16b407127467a1a6077b"
+      "bytes": 25057,
+      "sha256": "b5364b4f288e9f0743774118cb318eb20970d3422f1ab7ea9041fe618727fc7a"
     },
     "dialog": {
       "version": "1.0.0",

@@ -374,7 +374,7 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
   // A deeper page that swings in from the left, with a wide curve for its edge. Its places are bands, and the dark band
   // moves to the one you choose before the menu goes.
   style("fan-side-menu", `
-ui-side-menu{display:none;position:fixed;z-index:60;inset:0 auto 0 0;width:min(330px,90vw);height:auto;max-height:none;margin:0;box-sizing:border-box;border:0;padding:calc(var(--safe-top,0px) + 34px) 44px calc(var(--safe-bottom,0px) + 30px) 0;overflow:hidden auto;overscroll-behavior:contain;clip-path:polygon(${ARC.map((t) => `calc(100% - 40px*${bow(t)}) ${(t * 100).toFixed(2)}%`).join(",")},0 100%,0 0);background:var(--fan-sky);color:var(--ui-ink);font:560 calc(var(--ui-text)*1.0625)/1.2 var(--ui-font);outline:0;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+ui-side-menu{display:none;position:fixed;z-index:60;inset:0 auto 0 0;width:min(330px,90vw);height:auto;max-height:none;margin:0;box-sizing:border-box;border:solid transparent;border-width:var(--safe-top,0px) 0 var(--safe-bottom,0px);padding:34px 44px 30px 0;overflow:hidden auto;overscroll-behavior:contain;clip-path:polygon(${ARC.map((t) => `calc(100% - 40px*${bow(t)}) ${(t * 100).toFixed(2)}%`).join(",")},0 100%,0 0);background:var(--fan-sky);color:var(--ui-ink);font:560 calc(var(--ui-text)*1.0625)/1.2 var(--ui-font);outline:0;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 ui-side-menu[data-shown]{display:block}
 ui-side-menu::backdrop{background:var(--fan-veil)}
 ui-side-menu>[data-ui="title"]{margin:0 24px 14px;font:800 32px/1.15 var(--ui-font);letter-spacing:-.022em}
