@@ -9,7 +9,7 @@
   };
   /** Roughly how wide some text is, in px. */
   const wide = (text, size) => [...text].reduce((sum, one) => sum + (/[.,:;' ilI|!]/.test(one) ? .3 : /[mwMW%]/.test(one) ? .88 : .59), 0) * size;
-  /** The size at which a figure that stands `up` above the middle of a circle still fits under its arch. */
+  /** The size at which a figure whose foot is `up` above the middle of a circle still fits under its arch. */
   const fit = (text, r, up) => {
     const half = Math.max(.6, wide(text, 1)) / 2, a = half * half + .53, b = 1.46 * up;
     return (Math.sqrt(b * b + 4 * a * (r * r - up * up)) - b) / (2 * a);

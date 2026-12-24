@@ -256,7 +256,10 @@ ui-screens>[data-screen][hidden]{display:none}
 ui-screens[data-moving]>[data-screen]{min-height:100vh;box-sizing:border-box;background:var(--ui-bg)}
 ui-screens>[data-screen][data-leaving]{position:absolute;top:var(--fan-top-at);left:0;right:0;pointer-events:none}
 ui-screens>[data-screen][data-front]{z-index:35}
-ui-screens[data-moving="over"]>[data-screen][data-front]{clip-path:${blade("", "40px", { flat: "foot" })}}
+ui-screens[data-moving="over"]>[data-screen][data-front]{animation:fan-arch .46s cubic-bezier(.22,.9,.24,1) both}
+ui-screens[data-moving="over"]>[data-screen][data-front][data-leaving]{animation-name:fan-bend}
+@keyframes fan-arch{0%{clip-path:${blade("", "40px", { flat: "foot" })}}100%{clip-path:${blade("", "0px", { flat: "foot" })}}}
+@keyframes fan-bend{0%{clip-path:${blade("", "0px", { flat: "foot" })}}100%{clip-path:${blade("", "40px", { flat: "foot" })}}}
 ui-screens>[data-screen][data-front]:not([data-leaving]){position:relative}`);
 
   class Screens extends UI {

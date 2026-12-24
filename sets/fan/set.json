@@ -26,8 +26,8 @@
     "screens": {
       "version": "1.0.0",
       "line": "Screens turn like the blades of one fan; one on top comes up under an arch",
-      "bytes": 20552,
-      "sha256": "898e9c71c09bb85e83f5a957077e630e9bb126ec800be70b5e8fdf7a110baab5"
+      "bytes": 20909,
+      "sha256": "3b1ac32a2b0fb52a7439b56729e5e08536cbc2fbe9444c2e0ac4de71192b30a8"
     },
     "segments": {
       "version": "1.0.0",
@@ -200,20 +200,20 @@
     "chart": {
       "version": "1.0.0",
       "line": "Blades around their figure; the chosen one is dark and pushes out",
-      "bytes": 35611,
-      "sha256": "ee618ca46f95e7ec2e5260406a161cbd8f17cef0520cf059891196392ea1f040"
+      "bytes": 36696,
+      "sha256": "724afd6f8ec9d7b47a7f027b6331a752133fcdb5205773b8021cc00c64c29bd5"
     },
     "ring": {
       "version": "1.0.0",
       "line": "A fan of blades that turn dark one after the other",
-      "bytes": 21620,
-      "sha256": "d08094e1c45882aef133d621904fd48c5f5d2c0188b7b24569197ddc08d011f1"
+      "bytes": 21622,
+      "sha256": "d953987c665fe516f8aece7a3b5d119a3555306f52fe0e4bcd841d0d7f7e29a8"
     },
     "stat": {
       "version": "1.0.0",
       "line": "A figure over a small fan of what came before it",
-      "bytes": 31327,
-      "sha256": "b0740b1e1d717586660d1d121ed6876ef1e0e8896be01c23e5bc80371eaaf52b"
+      "bytes": 31329,
+      "sha256": "a7635bcf90a3a26077565aebe5c9587ef8e5ad8f791eb4a3ea88c4ced4b9d024"
     },
     "calendar": {
       "version": "1.0.0",

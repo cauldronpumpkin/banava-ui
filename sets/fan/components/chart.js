@@ -268,7 +268,7 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
   };
   /** Roughly how wide some text is, in px. */
   const wide = (text, size) => [...text].reduce((sum, one) => sum + (/[.,:;' ilI|!]/.test(one) ? .3 : /[mwMW%]/.test(one) ? .88 : .59), 0) * size;
-  /** The size at which a figure that stands `up` above the middle of a circle still fits under its arch. */
+  /** The size at which a figure whose foot is `up` above the middle of a circle still fits under its arch. */
   const fit = (text, r, up) => {
     const half = Math.max(.6, wide(text, 1)) / 2, a = half * half + .53, b = 1.46 * up;
     return (Math.sqrt(b * b + 4 * a * (r * r - up * up)) - b) / (2 * a);
@@ -303,7 +303,8 @@ ui-chart[data-fan] [data-part="name"]{font-weight:760}
 ui-chart[data-fan] [data-part="name"][data-on]{fill:var(--fan-on-pick)}
 ui-chart:not([data-fan]) [data-part="name"]{font-size:15px;fill:var(--ui-ink-2)}
 ui-chart:not([data-fan]) [data-part="name"][data-on]{font-weight:800;fill:var(--ui-ink)}
-ui-chart [data-part="goal"]{fill:none;stroke:var(--ui-ink);stroke-width:2.2;stroke-dasharray:.1 6.4;stroke-linecap:round;opacity:.85}
+ui-chart [data-part="goal"]{fill:none;stroke:var(--ui-ink);stroke-width:2.2;stroke-linecap:round}
+ui-chart[data-fan] [data-ui="number"]{line-height:.78}
 ui-chart [data-part="area"]{fill:color-mix(in srgb,var(--fan-mid) 26%,var(--fan-page));transition:d .5s var(--fan-ease)}
 ui-chart [data-part="line"]{fill:none;stroke:var(--fan-pick);stroke-width:3.6;stroke-linejoin:round;transition:d .5s var(--fan-ease)}
 ui-chart [data-part="stem"]{fill:none;stroke:var(--fan-pick);stroke-width:2;transition:d .5s var(--fan-ease)}
@@ -391,13 +392,13 @@ ui-chart [data-part="dot"]{fill:var(--fan-pick);stroke:var(--fan-page);stroke-wi
       const fan = !line && n > 2 && n < 10 && texts.every((text) => text.length < 6) && labels.every((text) => wide(text, 16) < Math.min(40, (hub + 14) * narrow - 2));
       // A handle is as long as its name, which stands upright on blades that lie on their side.
       const knot = Math.max(25, ...labels.map((text) => wide(text, 16) + 6));
-      const g = fan ? this.open(W, share, sizes, hub, step, narrow, room, knot) : this.flat(W, n, line, room, texts, labels);
+      const g = fan ? this.open(W, share, sizes, hub, step, narrow, room, knot, at) : this.flat(W, n, line, room, texts, labels);
       this._shape = g;
       this.toggleAttribute("data-fan", fan);
       if (this.figure.parentNode !== (fan ? this.plot : this.head)) (fan ? this.plot : this.head).prepend(this.figure);
       this.plot.style.height = `${g.high.toFixed(1)}px`;
       this.plot.style.setProperty("--_hub", `${g.hub.toFixed(1)}px`);
-      const main = this.number.textContent, big = fan ? Math.min(g.hub * .72, fit(main, g.hub - 5, this.unitText.textContent ? 23 : 6)) : 60;
+      const main = this.number.textContent, big = fan ? Math.min(g.hub * .68, fit(main, g.hub - 11, this.unitText.textContent ? 25 : 8)) : 60;
       this.figure.style.fontSize = `${big.toFixed(1)}px`;
       this.svg.setAttribute("viewBox", `0 0 ${W} ${g.high.toFixed(1)}`);
       this.paint(g, { values, share, texts, sizes, labels, goal, top, at, line, fresh });
@@ -407,15 +408,17 @@ ui-chart [data-part="dot"]{fill:var(--fan-pick);stroke:var(--fan-page);stroke-wi
       });
       this._fresh = false;
     }
-    open(W, share, sizes, hub, step, narrow, room, knot) {
+    open(W, share, sizes, hub, step, narrow, room, knot, at) {
       const mid = (i) => -90 + step * (i + .5), side = (i) => Math.abs(Math.sin(mid(i) * Math.PI / 180)), up = (i) => Math.cos(mid(i) * Math.PI / 180);
       const base = hub + knot; // Where the values start: before that, each blade has a handle with its name on it.
+      // Upright words reach further along a blade that lies on its side. The chosen blade is longer and its figure larger.
+      const clear = (i, on) => (side(i) * sizes[i] / 2 + up(i) * 6.5) * (on ? 1.13 : 1) + (on ? 13 : 6);
       // A figure stands past the end of its blade, far enough out to be no wider than the blade is there.
-      const past = (i, end) => Math.max(end + 16, (up(i) * sizes[i] + side(i) * 15 + 3) / narrow);
+      const past = (i, on = i === at) => Math.max(base + share[i] * long + clear(i, on), (up(i) * sizes[i] + side(i) * 15 + 3) / narrow);
       let long = room ? Math.max(44, room - base) : Math.min(150, W * .33);
-      for (let i = 0; i < share.length; i++) if (side(i) > .05 && share[i] > .02) long = Math.min(long, ((W / 2 - 2 - sizes[i] / 2) / side(i) - 16 - base) / share[i]);
+      for (let i = 0; i < share.length; i++) if (side(i) > .05 && share[i] > .02) long = Math.min(long, ((W / 2 + 8 - sizes[i] * .56) / side(i) - side(i) * sizes[i] * .56 - up(i) * 7 - 13 - base) / share[i]);
       long = Math.max(34, long);
-      const figure = (i) => past(i, base + share[i] * long), tall = Math.max(base + 24, ...share.map((_, i) => figure(i) * up(i) + 12), base + long * Math.max(...share) + 6);
+      const figure = (i) => past(i), tall = Math.max(base + 24, ...share.map((_, i) => past(i, true) * up(i) + 11), base + long * Math.max(...share) + 6);
       return { fan: true, c: [W / 2, tall], hub, base, long, half: 90, step, mid, figure, high: tall + 2, gap: 3.2, touch: () => base + 6, label: hub + knot / 2 + 1 };
     }
     flat(W, n, line, room, texts, labels) {
@@ -451,10 +454,13 @@ ui-chart [data-part="dot"]{fill:var(--fan-pick);stroke:var(--fan-page);stroke-wi
         art.knots[i]?.setAttribute("d", wedge(g.c, g.hub, g.base + (on ? .6 : 0), g.mid(i) - half, g.mid(i) + half, on ? 1 : g.gap));
       });
       const inside = (i) => g.fan && i === at && share[i] * g.long > 62 && sizes[i] * 1.3 < (end(i) - 18) * (2 * Math.tan(g.step * Math.PI / 360));
+      g.spots = [];
       art.figures.forEach((el, i) => {
         el.toggleAttribute("data-in", inside(i));
-        const push = i === at && g.fan ? 5 : 0, side = Math.abs(Math.sin(g.mid(i) * Math.PI / 180));
-        put(el, inside(i) ? end(i) - 13 : g.fan ? g.figure(i) + push * (1 - side) : g.figure(i, end(i)), g.mid(i), !line && (g.fan || g.few) ? texts[i] : "", i === at, inside(i) ? 7 : 5.5);
+        
+        const out = inside(i) ? end(i) - 13 : g.fan ? g.figure(i) : g.figure(i, end(i));
+        g.spots[i] = onFan(g.c, out, g.mid(i));
+        put(el, out, g.mid(i), !line && (g.fan || g.few) ? texts[i] : "", i === at, inside(i) ? 7 : 5.5);
       });
       // Names that would touch are left out in even steps; the chosen one always stands there.
       const each = g.fan ? 1 : Math.ceil(Math.max(1, ...labels.map((text) => wide(text, 15) + 7)) / g.gapless);
@@ -466,8 +472,19 @@ ui-chart [data-part="dot"]{fill:var(--fan-pick);stroke:var(--fan-page);stroke-wi
         if (show) last = turn + side;
         put(el, g.label, turn, show ? labels[i] || "" : "", i === at, 5.5);
       });
-      const reach = g.base + Math.min(1, goal / top) * g.long;
-      art.goal.setAttribute("d", goal ? `M${onFan(g.c, reach, -g.half).map((v) => v.toFixed(1)).join(" ")}A${reach.toFixed(1)} ${reach.toFixed(1)} 0 0 1 ${onFan(g.c, reach, g.half).map((v) => v.toFixed(1)).join(" ")}` : "");
+      // The goal is a row of dots. It goes behind the chosen blade and stops short of every figure.
+      const reach = g.base + Math.min(1, goal / top) * g.long, by = 6.5 / reach * 180 / Math.PI, runs = [[]];
+      const boxes = art.figures.flatMap((el, i) => el.textContent ? [[...g.spots[i], wide(el.textContent, inside(i) ? 21 : i === at ? 18 : 16) / 2 + 7, 14]] : []);
+      if (line) boxes.push([...onFan(g.c, g.hub + share[at] * g.long, g.mid(at)), 18, 18]);
+      const far = Math.round(g.half / by);
+      if (goal) for (let k = -far; k <= far; k++) {
+        const a = k * g.half / far, [x, y] = onFan(g.c, reach, a);
+        const behind = g.fan && Math.abs(a - g.mid(at)) < g.step / 2 + by * .4 && end(at) + 10 > reach;
+        if (behind || boxes.some(([left, top, w, h]) => Math.abs(x - left) < w && Math.abs(y - top) < h)) runs.push([]);
+        else runs.at(-1).push(`M${x.toFixed(1)} ${y.toFixed(1)}h.01`);
+      }
+      // One or two dots by themselves say nothing.
+      art.goal.setAttribute("d", runs.filter((run) => run.length > 2).flat().join(""));
       if (line) this.line(g, share, at, art);
       if (fresh && !calm.matches && art.goal.animate) {
         const last = g.fan ? -90 - g.step / 2 : 0;
