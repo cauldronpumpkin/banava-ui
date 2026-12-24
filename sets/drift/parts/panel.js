@@ -22,6 +22,7 @@
     const close = make("button", "panel-close");
     close.type = "button";
     close.setAttribute("aria-label", "Close");
+    close.setAttribute("data-ui-exit", "");
     setIcon(close, "close");
     close.addEventListener("click", () => dismiss("button"));
     head.append(title, close);
