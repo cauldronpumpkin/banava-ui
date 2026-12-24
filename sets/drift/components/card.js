@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-card> 0.1.0. How to use it: notes/card.md */
+/* Banava UI, Drift set. <ui-card> 1.0.0. How to use it: spec/notes/card.md */
 (() => {
   "use strict";
   /* core */
@@ -7,12 +7,17 @@
   const root = doc.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-  /** Puts a style sheet on the page once. It goes first in <head>, so the app's own CSS wins a tie. */
+  /**
+   * Puts a style sheet on the page once. It goes first in <head>, so an app can restyle a component's
+   * own tag. What is inside a component gets ":not(#_)", which outweighs an app's rules for every
+   * button or input.
+   */
   const style = (name, text) => {
     if (doc.querySelector(`style[data-ui="${name}"]`)) return;
     const el = doc.createElement("style");
     el.dataset.ui = name;
-    el.textContent = text;
+    const [, tag] = /^\s*(ui-[a-z-]+)[^{]*\{/m.exec(text) || [];
+    el.textContent = (tag ? `${text}\n${tag}[hidden]{display:none!important}` : text).replace(/(^|[\s,{}(])(ui-[a-z-]+(?:\[[^\]]*\]|:[a-z-]+(?:\([^)]*\))?)*)(?=\s*[>+]|\s+[\w:[.*])/g, "$1$2:not(#_)");
     (doc.head || root).prepend(el);
   };
 
@@ -96,20 +101,11 @@
     });
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live]")) top.dismiss("outside");
     });
   }
-  /** Opens a layer over the page. Returns a function that ends it; pass true when Back did it already. */
-  const layer = (host, dismiss) => {
-    const before = doc.activeElement;
-    const covered = [];
-    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
-      for (const other of node.parentNode.children) {
-        if (other === node || other.inert || other.matches("script,style,link,[data-ui-live]")) continue;
-        other.inert = true;
-        covered.push(other);
-      }
-    }
+  /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
+  const step = (dismiss, host = null) => {
     const me = { host, dismiss, since: performance.now(), pushed: false };
     const push = () => {
       if (!stack.open.includes(me)) return;
@@ -119,66 +115,47 @@
     if (stack.backs) stack.waiting.push(push); else push();
     return (byBack) => {
       const at = stack.open.indexOf(me);
-      if (at < 0) return;
+      if (at < 0) return false;
       stack.open.splice(at, 1);
-      covered.forEach((el) => { el.inert = false; });
       if (me.pushed && !byBack) { stack.backs++; history.back(); }
+      return true;
+    };
+  };
+  /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
+  const layer = (host, dismiss) => {
+    const before = doc.activeElement;
+    const covered = [];
+    // Something live inside, such as a toast, keeps its box reachable; only what is around it is shut off.
+    const cover = (el) => {
+      if (el.inert || el.matches("script,style,link,[data-ui-live]")) return;
+      if (el.querySelector("[data-ui-live]")) return [...el.children].forEach(cover);
+      el.inert = true;
+      covered.push(el);
+    };
+    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
+      for (const other of node.parentNode.children) if (other !== node) cover(other);
+    }
+    const end = step(dismiss, host);
+    return (byBack) => {
+      if (!end(byBack)) return;
+      covered.forEach((el) => { el.inert = false; });
       if (before?.isConnected) before.focus?.({ preventScroll: true });
     };
   };
   /* end core */
-  /* set */
-  // Drift's own motion and icon drawings. Edit sets/drift/shared.js, then run `node tests/check.mjs --stamp`.
+  /* motion */
+  // Drift's own motion.
   style("drift", `
 :where(:root){--drift-spring:cubic-bezier(.3,1.4,.5,1);--drift-glide:cubic-bezier(.2,.9,.25,1)}
 @supports (transition-timing-function:linear(0,1)){:where(:root){--drift-spring:linear(0,.083,.269,.486,.689,.852,.968,1.04,1.075,1.084,1.076,1.06,1.042,1.025,1.012,1.002,.996,.994,.993,.994,.995,.997,1);--drift-glide:linear(0,.053,.176,.327,.479,.616,.732,.825,.895,.945,.979,1,1.013,1.018,1.02,1.019,1.016,1.013,1.01,1.008,1.005,1.003,1)}}
 @property --_l{syntax:"<length-percentage>";inherits:false;initial-value:0px}
 @property --_r{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_t{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_b{syntax:"<length-percentage>";inherits:false;initial-value:0px}
 @property --_h{syntax:"<length-percentage>";inherits:true;initial-value:0px}
 @property --_pull{syntax:"<length>";inherits:true;initial-value:0px}`);
-
-  const ICONS = {
-    play: '<path fill="#000" d="M8 6v12c0 .8.9 1.3 1.6.8l8.7-6c.6-.4.6-1.2 0-1.6l-8.7-6C8.9 4.7 8 5.2 8 6z"/>',
-    plus: '<path d="M12 5.5v13M5.5 12h13"/>',
-    minus: '<path d="M5.5 12h13"/>',
-    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-    close: '<path d="M7 7l10 10M17 7L7 17"/>',
-    right: '<path d="M9.5 6l6 6-6 6"/>',
-    today: '<rect x="4" y="5.5" width="16" height="14.5" rx="4"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/>',
-    list: '<path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/>',
-    chart: '<path d="M5.5 19v-6M12 19V5M18.5 19v-9"/>',
-    settings: '<path d="M4 8h8.5M17.5 8H20M4 16h2.5M11.5 16H20"/><circle cx="15" cy="8" r="2.5"/><circle cx="9" cy="16" r="2.5"/>',
-    clock: '<circle cx="12" cy="12" r="8.25"/><path d="M12 7.5V12l3 2"/>',
-    bell: '<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5zM10.5 21h3"/>',
-    trash: '<path d="M5 7h14M10 4h4M7 7l.8 11.2a2 2 0 0 0 2 1.8h4.4a2 2 0 0 0 2-1.8L17 7M10.5 11v5M13.5 11v5"/>',
-    edit: '<path d="M5 19l.8-3.8L15.5 5.5a2.12 2.12 0 0 1 3 3L8.8 18.2z"/>',
-    music: '<path d="M9 17.5V6.5l10-2v11"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>',
-    book: '<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2zM12 6.5v13"/>',
-    beat: '<path d="M9.5 4h5L18 20H6zM7.5 15h9M12 15l5.5-8.5"/>',
-    eye: '<path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/>',
-  };
-  /** A CSS image of an icon, for mask. Unknown names give nothing, so a typo shows no broken box. */
-  const icon = (name) => ICONS[name]
-    ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
-    : "none";
-  const setIcon = (el, name) => name ? el.style.setProperty("--_icon", icon(name)) : el.style.removeProperty("--_icon");
-
-  /** Writes text a character at a time and rolls the ones that changed, up for more and down for less. */
-  const roll = (el, text, up = true) => {
-    text = String(text);
-    const was = el.textContent;
-    if (was === text) return;
-    el.replaceChildren(...[...text].map((char, i) => {
-      const old = was[was.length - text.length + i];
-      const cell = doc.createElement("span");
-      cell.textContent = char;
-      if (!was || old === char || calm.matches || !cell.animate) return cell;
-      cell.style.display = "inline-block";
-      cell.animate([{ transform: `translateY(${up ? 55 : -55}%) scale(.8)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 340, delay: i * 25, fill: "backwards", easing: "cubic-bezier(.2,1.25,.4,1)" });
-      return cell;
-    }));
-  };
-  /* end set */
+  /* end motion */
+  /* component */
 
   style("drift-card", `
 ui-card{position:relative;display:block;box-sizing:border-box;padding:20px;border-radius:28px;corner-shape:superellipse(1.4);background:var(--ui-surface);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:0 0 0 1px rgb(var(--ui-shade)/.04),0 1px 2px rgb(var(--ui-shade)/.05),0 14px 28px -20px rgb(var(--ui-shade)/.28)}

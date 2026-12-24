@@ -1,0 +1,12 @@
+# ui-progress
+Shows how far something is.
+
+```html
+<ui-progress id="done" label="Packing" value="8" max="12"></ui-progress>
+```
+- `done.value = 9`: the bar moves and the percentage rolls
+- `max`: 100 if left out. At the end the bar turns green.
+- Without `value` it shows that something runs, for a length you don't know
+- Without `label` it is only the bar
+
+For a daily goal, `ui-ring` is nicer.

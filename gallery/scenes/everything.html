@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banava components</title>
+<link rel="stylesheet" href="../../sets/drift/theme.css">
+<style>
+  /* Only the page around the components. */
+  body { margin: 0; background: var(--ui-bg); color: var(--ui-ink); font: 400 16px/1.45 var(--ui-font); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  ui-screens, ui-tab-bar { max-width: 520px; margin-inline: auto; }
+  ui-screens { padding-bottom: var(--ui-tab-bar-room, 110px); }
+  .page { padding: 10px var(--ui-gap) 24px; display: grid; gap: 14px; }
+  .page > * { min-width: 0; }
+  h2 { margin: 22px 2px -2px; display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
+  h2:first-child { margin-top: 4px; }
+  h2 code { color: var(--ui-ink-2); font: 500 12.5px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0; }
+  .line { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .stack { display: grid; gap: 14px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .spread { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .faces { display: flex; }
+  .quiet { margin: 0; color: var(--ui-ink-2); }
+  .tip { min-height: 124px; display: grid; align-content: space-between; }
+  .tip b { font-size: 20px; font-weight: 650; letter-spacing: -.025em; line-height: 1.2; }
+  .in { background: var(--ui-fill); border-radius: 22px; }
+</style>
+</head>
+<body>
+<ui-screens id="screens" value="basics">
+
+  <section data-screen="basics">
+    <ui-header class="top" label="Basics" note="Drift, 36 components" large></ui-header>
+    <div class="page">
+      <h2>Button <code>ui-button</code></h2>
+      <div class="line">
+        <ui-button id="save" icon="check">Save</ui-button>
+        <ui-button kind="accent" icon="play">Start</ui-button>
+        <ui-button kind="quiet">Later</ui-button>
+        <ui-button kind="plain">Skip</ui-button>
+        <ui-button kind="danger" icon="trash" size="small">Delete</ui-button>
+      </div>
+      <h2>Icon button <code>ui-icon-button</code></h2>
+      <div class="line">
+        <ui-icon-button icon="bell" label="Alerts" badge="3"></ui-icon-button>
+        <ui-icon-button id="like" icon="heart" label="Favourite" pressed="false" kind="quiet"></ui-icon-button>
+        <ui-icon-button icon="edit" label="Edit" kind="main"></ui-icon-button>
+        <ui-icon-button icon="send" label="Send" kind="accent"></ui-icon-button>
+        <ui-icon-button icon="share" label="Share" kind="quiet" disabled></ui-icon-button>
+      </div>
+      <h2>Segments <code>ui-segments</code></h2>
+      <ui-segments id="span" value="week" label="Span"><button value="day">Day</button><button value="week">Week</button><button value="month">Month</button></ui-segments>
+      <h2>Chip <code>ui-chip</code></h2>
+      <div class="line" id="chips" style="gap:8px">
+        <ui-chip id="chipOpen" selected>Open</ui-chip><ui-chip>Today</ui-chip><ui-chip icon="star">Starred</ui-chip><ui-chip icon="tag" removable>Garden</ui-chip>
+      </div>
+      <h2>Badge <code>ui-badge</code></h2>
+      <div class="line" style="gap:8px">
+        <ui-badge label="Paid" tone="good" dot></ui-badge><ui-badge label="Due soon" tone="warn"></ui-badge><ui-badge label="Late" tone="bad"></ui-badge><ui-badge label="Draft"></ui-badge><ui-badge label="New" tone="accent"></ui-badge><ui-badge id="count" label="12" tone="main"></ui-badge>
+      </div>
+      <h2>Avatar <code>ui-avatar</code></h2>
+      <div class="spread">
+        <div class="line"><ui-avatar label="Maya Chen" size="56" status="online"></ui-avatar><span class="line"><ui-avatar label="Tom Reyes" status="busy"></ui-avatar></span></div>
+        <div class="faces"><ui-avatar label="Ines Duarte"></ui-avatar><ui-avatar label="Bo Lind"></ui-avatar><ui-avatar label="Kofi Mensah"></ui-avatar><ui-avatar label="Ada Park"></ui-avatar></div>
+      </div>
+      <h2>Card <code>ui-card</code></h2>
+      <ui-card id="trip" pressable><div class="spread"><div><b>Lisbon in May</b><p class="quiet">4 days, 2 people</p></div><ui-badge label="Planned" tone="good" dot></ui-badge></div></ui-card>
+      <h2>Menu <code>ui-menu</code></h2>
+      <div class="spread"><p class="quiet" id="picked">Opens from a button, in place.</p>
+        <ui-menu id="more" label="More"><ui-icon-button icon="more" label="More" kind="quiet"></ui-icon-button>
+          <button value="Rename" data-icon="edit">Rename</button><button value="Copy" data-icon="copy">Make a copy</button><button value="Share" data-icon="share">Share</button><hr><button value="Delete" data-icon="trash" data-tone="danger">Delete</button></ui-menu></div>
+      <h2>Floating button <code>ui-fab</code></h2>
+      <p class="quiet">The orange one at the bottom right.</p>
+    </div>
+  </section>
+
+  <section data-screen="forms">
+    <ui-header class="top" label="Forms" note="Your input stays an ordinary input" large></ui-header>
+    <div class="page">
+      <h2>Field <code>ui-field</code></h2>
+      <ui-field id="titleField" label="Title" icon="edit"><input id="title" autocomplete="off"></ui-field>
+      <ui-field id="mailField" label="Email" error="That needs an @"><input id="mail" type="email" value="maya.example.com" autocomplete="off"></ui-field>
+      <ui-field label="Note" hint="Only you can see this"><textarea id="note">Bring the small tent and check the pegs first.</textarea></ui-field>
+      <h2>Search <code>ui-search</code></h2>
+      <ui-search label="Search recipes"><input id="find" type="search"></ui-search>
+      <h2>Select <code>ui-select</code></h2>
+      <ui-select id="listField" label="List"><select id="list"><option value="home">Home</option><option value="work" selected>Work</option><option value="trip">Trip to Lisbon</option><option value="garden">Garden</option></select></ui-select>
+      <h2>Date and time <code>ui-date</code></h2>
+      <div class="two">
+        <ui-date id="dayField" label="Day"><input id="day" type="date" value="2027-01-14"></ui-date>
+        <ui-date id="atField" label="Time"><input id="at" type="time" value="18:30"></ui-date>
+      </div>
+      <h2>Checkbox <code>ui-checkbox</code></h2>
+      <div class="line" style="gap:6px 26px"><ui-checkbox id="milk" label="Milk" checked></ui-checkbox><ui-checkbox id="bread" label="Bread"></ui-checkbox><ui-checkbox label="Some" mixed></ui-checkbox></div>
+      <h2>Radio <code>ui-radio</code></h2>
+      <ui-radio id="plan" label="Plan" value="steady"><button value="easy" data-note="Two sessions a week">Easy</button><button value="steady" data-note="Three sessions a week">Steady</button><button value="hard" data-note="Five sessions a week">Hard</button></ui-radio>
+      <h2>Switch <code>ui-switch</code></h2>
+      <ui-card flush><ui-row icon="bell" label="Reminder" note="Every day at 7 PM"><ui-switch data-end id="remind" checked></ui-switch></ui-row><ui-row icon="moon" label="Quiet at night"><ui-switch data-end id="night"></ui-switch></ui-row></ui-card>
+      <h2>Slider <code>ui-slider</code></h2>
+      <ui-slider id="volumeBox" label="Volume" unit="%"><input id="volume" type="range" min="0" max="100" step="5" value="40"></ui-slider>
+      <h2>Stepper <code>ui-stepper</code></h2>
+      <div class="spread"><span>Guests</span><ui-stepper id="guests" label="guests" value="4" min="1" max="12"></ui-stepper></div>
+    </div>
+  </section>
+
+  <section data-screen="lists">
+    <ui-header class="top" label="Lists" note="Rows, sections and waiting" large></ui-header>
+    <div class="page">
+      <h2>Row <code>ui-row</code></h2>
+      <ui-card flush id="rows">
+        <ui-row icon="music" label="Scales in D minor" note="Pull me to the left" value="10 min"><button data-swipe data-icon="edit">Edit</button><button data-swipe="danger" data-icon="trash">Delete</button></ui-row>
+        <ui-row icon="book" label="Prelude in C" note="Bars 12 to 24" value="25 min"><button data-swipe data-icon="edit">Edit</button><button data-swipe="danger" data-icon="trash">Delete</button></ui-row>
+        <ui-row id="openDetail" icon="right" label="Open a screen on top" note="Then use Back" pressable></ui-row>
+      </ui-card>
+      <h2>Carousel <code>ui-carousel</code></h2>
+      <ui-carousel id="tips" label="Tips" bleed>
+        <ui-card><div class="tip"><b>Start with two minutes</b><p class="quiet">The first step is the hard one.</p></div></ui-card>
+        <ui-card><div class="tip"><b>Same place, same time</b><p class="quiet">Then you never have to decide.</p></div></ui-card>
+        <ui-card><div class="tip"><b>Stop while it's fun</b><p class="quiet">You'll want to come back.</p></div></ui-card>
+      </ui-carousel>
+      <h2>Accordion <code>ui-accordion</code></h2>
+      <ui-accordion id="help" single>
+        <details open><summary>Can I mix sets?</summary><p>Yes. Take the tab bar from one and the cards from another; they share one theme.</p></details>
+        <details><summary>Does it work without internet?</summary><p>Yes. Every component is one file with everything inside.</p></details>
+        <details><summary>What about dark mode?</summary><p>It follows the phone, or the setting in the menu here.</p></details>
+      </ui-accordion>
+      <h2>Empty state <code>ui-empty</code></h2>
+      <ui-card><ui-empty icon="list" label="Nothing to do yet" note="Things you add show up here."><ui-button icon="plus" size="small">Add the first</ui-button></ui-empty></ui-card>
+      <h2>Skeleton <code>ui-skeleton</code></h2>
+      <ui-card><ui-skeleton shape="row" lines="2"></ui-skeleton><ui-skeleton lines="3" style="margin-top:14px"></ui-skeleton></ui-card>
+      <h2>Loader <code>ui-loader</code></h2>
+      <ui-card><div class="line" style="justify-content:center;padding:12px"><ui-loader label="Reading the file"></ui-loader></div></ui-card>
+    </div>
+  </section>
+
+  <section data-screen="popups">
+    <ui-header class="top" label="Pop-ups" note="All of them close with Back" large></ui-header>
+    <div class="page">
+      <h2>Sheet <code>ui-sheet</code></h2>
+      <ui-button id="openSheet" wide kind="quiet" icon="up">Slide up a sheet</ui-button>
+      <h2>Dialog <code>ui-dialog</code></h2>
+      <ui-button id="openDialog" wide kind="quiet" icon="info">Ask a question</ui-button>
+      <h2>Toast <code>ui-toast</code></h2>
+      <div class="two"><ui-button id="openToast" wide kind="quiet">With Undo</ui-button><ui-button id="openToast2" wide kind="quiet">Saved</ui-button></div>
+      <h2>Side menu <code>ui-side-menu</code></h2>
+      <ui-button id="openMenu" wide kind="quiet" icon="menu">Open the side menu</ui-button>
+      <h2>Header, screens and tab bar</h2>
+      <p class="quiet">You're using them: <code>ui-header</code> at the top, <code>ui-tab-bar</code> at the bottom, and <code>ui-screens</code> moving between them.</p>
+    </div>
+  </section>
+
+  <section data-screen="data">
+    <ui-header class="top" label="Data" note="Tap a bar, a point or a day" large></ui-header>
+    <div class="page">
+      <h2>Chart <code>ui-chart</code></h2>
+      <ui-card><ui-chart id="bars" label="of 30 min goal" unit="min" goal="30" selected="3" labels="M,T,W,T,F,S,S" names="Monday,Tuesday,Wednesday,Today,Friday,Saturday,Sunday" values="32,18,45,38,26,51,12"></ui-chart></ui-card>
+      <ui-card><ui-chart id="line" type="line" label="degrees outside" unit="°" labels="6,9,12,15,18,21" names="6 AM,9 AM,Noon,3 PM,6 PM,9 PM" selected="3" values="9,13,18,21,17,12"></ui-chart></ui-card>
+      <h2>Ring <code>ui-ring</code></h2>
+      <ui-card><div class="spread" style="justify-content:space-around"><ui-ring id="water" label="Water" value="5" max="8" unit="cups"></ui-ring><div class="stack" style="justify-items:center"><ui-ring label="Battery" value="72" style="width:92px"></ui-ring><ui-button id="drink" size="small" kind="quiet" icon="plus">Cup</ui-button></div></div></ui-card>
+      <h2>Stat <code>ui-stat</code></h2>
+      <div class="two"><ui-stat id="distance" label="Distance" icon="pin" value="42.5" unit="km" change="+12%" values="3,5,4,8,6,9,11"></ui-stat><ui-stat label="Spent" icon="money" value="318" unit="€" change="+8%" tone="bad" values="9,7,8,5,6,8,10"></ui-stat></div>
+      <h2>Progress <code>ui-progress</code></h2>
+      <ui-card><div class="stack" style="gap:20px"><ui-progress id="packing" label="Packing" value="8" max="12"></ui-progress><ui-progress label="Copying photos"></ui-progress></div></ui-card>
+      <h2>Calendar <code>ui-calendar</code></h2>
+      <ui-card><ui-calendar id="days" value="2026-12-24" marks="2026-12-03,2026-12-08,2026-12-12,2026-12-19,2026-12-24"></ui-calendar></ui-card>
+    </div>
+  </section>
+
+  <section data-screen="detail" data-over>
+    <ui-header id="detailTop" label="On top" back></ui-header>
+    <div class="page"><ui-card><p style="margin:0">This screen opened over the list. Go back with the arrow, or with your phone's own Back.</p></ui-card></div>
+  </section>
+</ui-screens>
+
+<ui-fab id="add" icon="plus" label="New"><button value="Note" data-icon="edit">Note</button><button value="Photo" data-icon="camera">Photo</button><button value="Reminder" data-icon="bell">Reminder</button></ui-fab>
+
+<ui-tab-bar id="tabs" value="basics" label="Kinds">
+  <button value="basics" data-icon="home">Basics</button><button value="forms" data-icon="edit">Forms</button><button value="lists" data-icon="list">Lists</button><button value="popups" data-icon="copy">Pop-ups</button><button value="data" data-icon="chart">Data</button>
+</ui-tab-bar>
+
+<ui-side-menu id="look" label="Light or dark" value="auto"><button value="auto" data-icon="phone">Like my phone</button><button value="light" data-icon="sun">Light</button><button value="dark" data-icon="moon">Dark</button></ui-side-menu>
+<ui-sheet id="sheet" label="New session"><div class="stack" style="gap:18px">
+  <ui-stepper id="length" size="large" label="length" value="25" min="5" max="120" step="5" unit="min"></ui-stepper>
+  <ui-field label="What"><input id="what" autocomplete="off"></ui-field>
+  <div class="in"><ui-row icon="clock" label="Remind me"><ui-switch data-end checked></ui-switch></ui-row></div>
+  <ui-button id="go" wide icon="play">Start</ui-button></div></ui-sheet>
+<ui-dialog id="sure" label="Delete this list?" note="Its 12 items go too."><button value="">Keep it</button><button value="delete" data-tone="danger">Delete</button></ui-dialog>
+<ui-toast id="toast"></ui-toast>
+
+<script src="../../sets/drift/components/header.js"></script>
+<script src="../../sets/drift/components/tab-bar.js"></script>
+<script src="../../sets/drift/components/side-menu.js"></script>
+<script src="../../sets/drift/components/screens.js"></script>
+<script src="../../sets/drift/components/segments.js"></script>
+<script src="../../sets/drift/components/button.js"></script>
+<script src="../../sets/drift/components/icon-button.js"></script>
+<script src="../../sets/drift/components/fab.js"></script>
+<script src="../../sets/drift/components/menu.js"></script>
+<script src="../../sets/drift/components/chip.js"></script>
+<script src="../../sets/drift/components/field.js"></script>
+<script src="../../sets/drift/components/search.js"></script>
+<script src="../../sets/drift/components/select.js"></script>
+<script src="../../sets/drift/components/date.js"></script>
+<script src="../../sets/drift/components/checkbox.js"></script>
+<script src="../../sets/drift/components/radio.js"></script>
+<script src="../../sets/drift/components/switch.js"></script>
+<script src="../../sets/drift/components/slider.js"></script>
+<script src="../../sets/drift/components/stepper.js"></script>
+<script src="../../sets/drift/components/card.js"></script>
+<script src="../../sets/drift/components/row.js"></script>
+<script src="../../sets/drift/components/avatar.js"></script>
+<script src="../../sets/drift/components/badge.js"></script>
+<script src="../../sets/drift/components/accordion.js"></script>
+<script src="../../sets/drift/components/carousel.js"></script>
+<script src="../../sets/drift/components/sheet.js"></script>
+<script src="../../sets/drift/components/dialog.js"></script>
+<script src="../../sets/drift/components/toast.js"></script>
+<script src="../../sets/drift/components/loader.js"></script>
+<script src="../../sets/drift/components/skeleton.js"></script>
+<script src="../../sets/drift/components/progress.js"></script>
+<script src="../../sets/drift/components/empty.js"></script>
+<script src="../../sets/drift/components/chart.js"></script>
+<script src="../../sets/drift/components/ring.js"></script>
+<script src="../../sets/drift/components/stat.js"></script>
+<script src="../../sets/drift/components/calendar.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  document.querySelectorAll(".top").forEach((top) => {
+    const button = document.createElement("ui-icon-button");
+    button.setAttribute("icon", "sun"); button.setAttribute("label", "Light or dark");
+    button.addEventListener("click", () => $("look").show());
+    top.append(button);
+  });
+  $("tabs").addEventListener("change", (e) => { $("screens").go(e.target.value); $("add").hidden = e.target.value !== "basics"; });
+  $("openDetail").addEventListener("click", () => $("screens").go("detail"));
+  $("detailTop").addEventListener("back", () => $("screens").back());
+  const first = document.documentElement.dataset.theme;
+  $("look").addEventListener("change", (e) => {
+    const root = document.documentElement;
+    if (e.target.value === "auto") { if (first) root.dataset.theme = first; else delete root.dataset.theme; } else root.dataset.theme = e.target.value;
+  });
+  $("save").addEventListener("click", () => { $("save").loading = true; setTimeout(() => { $("save").loading = false; $("toast").show("Saved", { tone: "good" }); }, 900); });
+  $("like").addEventListener("click", () => { $("like").pressed = !$("like").pressed; });
+  $("chips").addEventListener("remove", (e) => e.target.remove());
+  $("trip").addEventListener("click", () => { $("count").label = Number($("count").label) + 1; });
+  $("more").addEventListener("change", (e) => { $("picked").textContent = `You chose ${e.detail.value}.`; });
+  $("add").addEventListener("change", (e) => $("toast").show(`${e.detail.value} added`));
+  $("mail").addEventListener("input", () => { $("mailField").error = $("mail").value.includes("@") ? "" : "That needs an @"; });
+  $("rows").addEventListener("click", async (e) => {
+    const action = e.target.closest("[data-swipe]");
+    if (!action) return;
+    const row = action.closest("ui-row");
+    if (action.dataset.swipe !== "danger") return $("toast").show("Edit would open here");
+    const after = row.nextElementSibling;
+    await row.leave();
+    $("toast").addEventListener("close", (c) => { if (c.detail.why === "action") $("rows").insertBefore(row, after?.isConnected ? after : null); }, { once: true });
+    $("toast").show(`${row.label} deleted`, { action: "Undo" });
+  });
+  $("openSheet").addEventListener("click", () => $("sheet").show());
+  $("length").addEventListener("change", (e) => { $("go").textContent = `Start ${e.target.value} min`; });
+  $("go").addEventListener("click", () => { $("sheet").close(); $("toast").show("Session started", { tone: "good" }); });
+  $("openDialog").addEventListener("click", async () => { if (await $("sure").ask() === "delete") $("toast").show("List deleted", { action: "Undo" }); });
+  $("openToast").addEventListener("click", () => $("toast").show("Milk deleted", { action: "Undo" }));
+  $("openToast2").addEventListener("click", () => $("toast").show("Saved", { tone: "good" }));
+  $("openMenu").addEventListener("click", () => $("look").show());
+  $("drink").addEventListener("click", () => { $("water").value = $("water").value >= 8 ? 0 : $("water").value + 1; });
+</script>
+</body>
+</html>

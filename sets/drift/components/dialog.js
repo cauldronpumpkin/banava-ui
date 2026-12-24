@@ -1,0 +1,270 @@
+/* Banava UI, Drift set. <ui-dialog> 1.0.0. How to use it: spec/notes/dialog.md */
+(() => {
+  "use strict";
+  /* core */
+  // Shared by every component of every set. Edit spec/core.js, then run `node tests/check.mjs --stamp`.
+  const doc = document;
+  const root = doc.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /**
+   * Puts a style sheet on the page once. It goes first in <head>, so an app can restyle a component's
+   * own tag. What is inside a component gets ":not(#_)", which outweighs an app's rules for every
+   * button or input.
+   */
+  const style = (name, text) => {
+    if (doc.querySelector(`style[data-ui="${name}"]`)) return;
+    const el = doc.createElement("style");
+    el.dataset.ui = name;
+    const [, tag] = /^\s*(ui-[a-z-]+)[^{]*\{/m.exec(text) || [];
+    el.textContent = (tag ? `${text}\n${tag}[hidden]{display:none!important}` : text).replace(/(^|[\s,{}(])(ui-[a-z-]+(?:\[[^\]]*\]|:[a-z-]+(?:\([^)]*\))?)*)(?=\s*[>+]|\s+[\w:[.*])/g, "$1$2:not(#_)");
+    (doc.head || root).prepend(el);
+  };
+
+  // Theme defaults, at zero weight: anything the app or a set's theme.css says wins.
+  const dark = "--ui-bg:#0e0e0d;--ui-surface:#1a1a19;--ui-raised:#242423;--ui-fill:rgb(255 255 255/.085);--ui-line:rgb(255 255 255/.1);--ui-ink:#f5f5f2;--ui-ink-2:#a3a39d;--ui-ink-3:#6b6b66;--ui-accent:#ff7040;--ui-on-accent:#1c0a03;--ui-good:#4cc38a;--ui-warn:#f0b03f;--ui-bad:#ff6a5e;--ui-shade:0 0 0;color-scheme:dark";
+  style("theme", `
+:where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
+:where(:root[data-theme="dark"]){${dark}}`);
+
+  class UI extends HTMLElement {
+    connectedCallback() {
+      if (this._ready) return;
+      const go = () => {
+        if (this._ready || !this.isConnected) return;
+        this._ready = true;
+        this.build?.();
+        this.draw?.();
+      };
+      // The children may not be parsed yet when the script sits in <head>.
+      let node = this;
+      while (node && !node.nextSibling) node = node.parentNode;
+      if (node || doc.readyState !== "loading") go();
+      else doc.addEventListener("DOMContentLoaded", go, { once: true });
+    }
+    attributeChangedCallback(name, was, now) {
+      if (this._ready && was !== now) this.draw?.(name);
+    }
+    /** A part the component draws itself. Parts carry data-ui, so an app's own children stay apart. */
+    part(tag, name, attrs = {}) {
+      const el = doc.createElement(tag);
+      el.dataset.ui = name;
+      if (tag === "button") el.type = "button";
+      for (const key in attrs) el.setAttribute(key, attrs[key]);
+      return el;
+    }
+    num(name, or) {
+      const value = parseFloat(this.getAttribute(name));
+      return Number.isFinite(value) ? value : or;
+    }
+    flag(name, on) { this.toggleAttribute(name, !!on); }
+    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: true, detail })); }
+  }
+
+  /** Attributes that are also properties, so app code can write el.value = "week". */
+  const reflect = (Class, texts = [], flags = []) => {
+    for (const name of texts) Object.defineProperty(Class.prototype, name, {
+      get() { return this.getAttribute(name) ?? ""; },
+      set(value) { this.setAttribute(name, value); },
+      configurable: true,
+    });
+    for (const name of flags) Object.defineProperty(Class.prototype, name, {
+      get() { return this.hasAttribute(name); },
+      set(value) { this.flag(name, value); },
+      configurable: true,
+    });
+  };
+
+  /** One page, one set per tag: the first file wins, and a second one says so. */
+  const define = (tag, Class) => {
+    if (customElements.get(tag)) console.warn(`<${tag}> is already on this page; load one set's ${tag} only`);
+    else customElements.define(tag, Class);
+  };
+
+  // What opens over the page (sheets, dialogs, menus) shares one stack, whichever set drew it: one
+  // Back entry each, the page behind can't be reached, and focus goes back where it was.
+  const stack = (window.__uiLayers ||= { open: [], backs: 0, waiting: [] });
+  if (!stack.ready) {
+    stack.ready = true;
+    addEventListener("popstate", (e) => {
+      if (stack.backs) {
+        e.stopImmediatePropagation();
+        if (!--stack.backs) stack.waiting.splice(0).forEach((push) => push());
+      } else if (stack.open.length) {
+        e.stopImmediatePropagation();
+        stack.open.at(-1).dismiss("back");
+      }
+    });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && stack.open.length) { e.preventDefault(); stack.open.at(-1).dismiss("escape"); }
+    });
+    addEventListener("click", (e) => {
+      const top = stack.open.at(-1);
+      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live]")) top.dismiss("outside");
+    });
+  }
+  /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
+  const step = (dismiss, host = null) => {
+    const me = { host, dismiss, since: performance.now(), pushed: false };
+    const push = () => {
+      if (!stack.open.includes(me)) return;
+      try { history.pushState({ ...history.state, ui: stack.open.length }, ""); me.pushed = true; } catch { /* no history here */ }
+    };
+    stack.open.push(me);
+    if (stack.backs) stack.waiting.push(push); else push();
+    return (byBack) => {
+      const at = stack.open.indexOf(me);
+      if (at < 0) return false;
+      stack.open.splice(at, 1);
+      if (me.pushed && !byBack) { stack.backs++; history.back(); }
+      return true;
+    };
+  };
+  /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
+  const layer = (host, dismiss) => {
+    const before = doc.activeElement;
+    const covered = [];
+    // Something live inside, such as a toast, keeps its box reachable; only what is around it is shut off.
+    const cover = (el) => {
+      if (el.inert || el.matches("script,style,link,[data-ui-live]")) return;
+      if (el.querySelector("[data-ui-live]")) return [...el.children].forEach(cover);
+      el.inert = true;
+      covered.push(el);
+    };
+    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
+      for (const other of node.parentNode.children) if (other !== node) cover(other);
+    }
+    const end = step(dismiss, host);
+    return (byBack) => {
+      if (!end(byBack)) return;
+      covered.forEach((el) => { el.inert = false; });
+      if (before?.isConnected) before.focus?.({ preventScroll: true });
+    };
+  };
+  /* end core */
+  /* motion */
+  // Drift's own motion.
+  style("drift", `
+:where(:root){--drift-spring:cubic-bezier(.3,1.4,.5,1);--drift-glide:cubic-bezier(.2,.9,.25,1)}
+@supports (transition-timing-function:linear(0,1)){:where(:root){--drift-spring:linear(0,.083,.269,.486,.689,.852,.968,1.04,1.075,1.084,1.076,1.06,1.042,1.025,1.012,1.002,.996,.994,.993,.994,.995,.997,1);--drift-glide:linear(0,.053,.176,.327,.479,.616,.732,.825,.895,.945,.979,1,1.013,1.018,1.02,1.019,1.016,1.013,1.01,1.008,1.005,1.003,1)}}
+@property --_l{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_r{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_t{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_b{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_h{syntax:"<length-percentage>";inherits:true;initial-value:0px}
+@property --_pull{syntax:"<length>";inherits:true;initial-value:0px}`);
+  /* end motion */
+  /* over */
+  // Brings something over the page and takes it away again. pose() is where it waits, as a transform.
+  const curve = (name) => getComputedStyle(root).getPropertyValue(`--drift-${name}`).trim() || "ease-out";
+  const over = (el, { pose, fade = false, time = 560, ease = "glide", dismiss }) => {
+    let end = null, move = null, dim = null, gone = null;
+    if (el.showPopover) el.popover = "manual";
+    el.tabIndex = -1;
+    const go = (frames, options) => { move?.cancel(); move = calm.matches || !el.animate ? null : el.animate(frames, options); return move; };
+    const shade = (from, to) => {
+      dim?.cancel();
+      dim = null;
+      if (calm.matches) return;
+      try { dim = el.animate({ opacity: [from, to] }, { duration: 260, easing: "ease-out", fill: to ? "none" : "forwards", pseudoElement: "::backdrop" }); } catch { /* it just doesn't fade */ }
+    };
+    return {
+      get shown() { return !!end; },
+      show() {
+        if (end) return;
+        gone?.();
+        el.toggleAttribute("data-shown", true);
+        try { el.showPopover?.(); } catch { /* already in front */ }
+        end = layer(el, dismiss);
+        el.scrollTop = 0;
+        go([{ transform: pose(), opacity: fade ? 0 : 1 }, ...(fade ? [{ opacity: 1, offset: .3 }] : []), { transform: "none", opacity: 1 }], { duration: time, easing: curve(ease) });
+        shade(0, 1);
+        el.focus({ preventScroll: true });
+      },
+      hide(why, from = "none") {
+        if (!end) return;
+        end(why === "back");
+        end = null;
+        const done = gone = () => {
+          if (gone !== done) return;
+          gone = null;
+          el.style.transform = "";
+          try { el.hidePopover?.(); } catch { /* already hidden */ }
+          el.toggleAttribute("data-shown", false);
+          dim?.cancel();
+        };
+        const leaving = go([{ transform: from, opacity: 1 }, { transform: pose(), opacity: fade ? 0 : 1 }], { duration: fade ? 180 : 260, easing: "cubic-bezier(.4,0,.9,.6)", fill: "forwards" });
+        shade(1, 0);
+        if (leaving) leaving.onfinish = () => { done(); leaving.cancel(); }; else done();
+      },
+      /** Back to rest from where a finger let go. */
+      settle(from) { go([{ transform: from }, { transform: "none" }], { duration: 480, easing: curve("glide") }); },
+      hold() { move?.cancel(); },
+    };
+  };
+  /* end over */
+  /* component */
+
+  style("drift-dialog", `
+ui-dialog{display:none;position:fixed;z-index:80;inset:0;margin:auto;box-sizing:border-box;width:min(344px,calc(100vw - 40px));height:fit-content;max-height:calc(100vh - 48px);overflow:hidden auto;border:0;padding:26px 20px 20px;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-radius:32px;corner-shape:superellipse(1.4);background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:inset 0 1px 0 rgb(255 255 255/.1),0 30px 70px -20px rgb(0 0 0/.45);outline:0}
+ui-dialog[data-shown]{display:grid}
+ui-dialog::backdrop{background:rgb(10 10 9/.46)}
+ui-dialog>*{grid-column:1/-1}
+ui-dialog>[data-ui="label"]{margin:0 4px;font:660 21px/1.22 var(--ui-font);letter-spacing:-.025em;text-wrap:balance}
+ui-dialog>[data-ui="note"]{margin:-4px 4px 0;color:var(--ui-ink-2)}
+ui-dialog>[data-ui]:empty{display:none}
+ui-dialog>button{all:unset;order:9;margin-top:10px;box-sizing:border-box;min-height:52px;padding:8px 14px;display:grid;place-items:center;border-radius:18px;corner-shape:superellipse(1.4);background:var(--ui-fill);text-align:center;font:600 var(--ui-text)/1.15 var(--ui-font);letter-spacing:-.012em;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .5s var(--drift-spring)}
+ui-dialog:not([data-many])>button{grid-column:auto}
+ui-dialog[data-many]>button~button{margin-top:0}
+ui-dialog>button:last-of-type{background:var(--ui-ink);color:var(--ui-bg)}
+ui-dialog>button[data-tone="danger"]{background:var(--ui-bad);color:var(--ui-surface)}
+ui-dialog>button[data-tone="quiet"]{background:var(--ui-fill);color:var(--ui-ink)}
+ui-dialog>button:active{scale:.965;transition-duration:.14s}
+ui-dialog>button:focus-visible{outline:3px solid var(--ui-accent);outline-offset:2px}
+ui-dialog>button:disabled{opacity:.35;pointer-events:none}
+@media (prefers-reduced-motion:reduce){ui-dialog>button{transition:none}}`);
+
+  class Dialog extends UI {
+    static observedAttributes = ["label", "note", "open"];
+    get buttons() { return [...this.children].filter((el) => el.localName === "button"); }
+    build() {
+      this.setAttribute("role", "alertdialog");
+      this.setAttribute("aria-modal", "true");
+      this.heading = this.part("h2", "label");
+      this.words = this.part("p", "note");
+      this.prepend(this.heading, this.words);
+      this.motion = over(this, { pose: () => "translateY(18px) scale(.9)", fade: true, time: 460, ease: "spring", dismiss: (why) => this.close("", why) });
+      this.addEventListener("click", (e) => {
+        const button = this.buttons.find((el) => el.contains(e.target));
+        if (button) this.close(button.value, "choice");
+      });
+    }
+    show() { this.open = true; }
+    /** Opens it and waits: await dialog.ask() gives the pressed button's value, or "" when dismissed. */
+    ask() { this.show(); return new Promise((done) => { (this._asked ||= []).push(done); }); }
+    close(value = "", why = "app") { this._end = { value, why }; this.open = false; }
+    draw() {
+      this.heading.textContent = this.label;
+      this.words.textContent = this.note;
+      this.setAttribute("aria-label", this.label);
+      this.setAttribute("aria-description", this.note);
+      const all = this.buttons;
+      all.forEach((el) => { el.type = "button"; });
+      this.toggleAttribute("data-many", all.length !== 2 || all.some((el) => el.textContent.trim().length > 16));
+      if (this.open === this.motion.shown) return;
+      if (this.open) {
+        this.motion.show();
+        this.tell("open");
+      } else {
+        const end = this._end || { value: "", why: "app" };
+        this._end = null;
+        this.motion.hide(end.why);
+        this._asked?.splice(0).forEach((done) => done(end.value));
+        this.tell("close", end);
+      }
+    }
+  }
+  reflect(Dialog, ["label", "note"], ["open"]);
+  define("ui-dialog", Dialog);
+})();

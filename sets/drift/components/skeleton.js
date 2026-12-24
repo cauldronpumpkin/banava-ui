@@ -1,0 +1,199 @@
+/* Banava UI, Drift set. <ui-skeleton> 1.0.0. How to use it: spec/notes/skeleton.md */
+(() => {
+  "use strict";
+  /* core */
+  // Shared by every component of every set. Edit spec/core.js, then run `node tests/check.mjs --stamp`.
+  const doc = document;
+  const root = doc.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /**
+   * Puts a style sheet on the page once. It goes first in <head>, so an app can restyle a component's
+   * own tag. What is inside a component gets ":not(#_)", which outweighs an app's rules for every
+   * button or input.
+   */
+  const style = (name, text) => {
+    if (doc.querySelector(`style[data-ui="${name}"]`)) return;
+    const el = doc.createElement("style");
+    el.dataset.ui = name;
+    const [, tag] = /^\s*(ui-[a-z-]+)[^{]*\{/m.exec(text) || [];
+    el.textContent = (tag ? `${text}\n${tag}[hidden]{display:none!important}` : text).replace(/(^|[\s,{}(])(ui-[a-z-]+(?:\[[^\]]*\]|:[a-z-]+(?:\([^)]*\))?)*)(?=\s*[>+]|\s+[\w:[.*])/g, "$1$2:not(#_)");
+    (doc.head || root).prepend(el);
+  };
+
+  // Theme defaults, at zero weight: anything the app or a set's theme.css says wins.
+  const dark = "--ui-bg:#0e0e0d;--ui-surface:#1a1a19;--ui-raised:#242423;--ui-fill:rgb(255 255 255/.085);--ui-line:rgb(255 255 255/.1);--ui-ink:#f5f5f2;--ui-ink-2:#a3a39d;--ui-ink-3:#6b6b66;--ui-accent:#ff7040;--ui-on-accent:#1c0a03;--ui-good:#4cc38a;--ui-warn:#f0b03f;--ui-bad:#ff6a5e;--ui-shade:0 0 0;color-scheme:dark";
+  style("theme", `
+:where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
+:where(:root[data-theme="dark"]){${dark}}`);
+
+  class UI extends HTMLElement {
+    connectedCallback() {
+      if (this._ready) return;
+      const go = () => {
+        if (this._ready || !this.isConnected) return;
+        this._ready = true;
+        this.build?.();
+        this.draw?.();
+      };
+      // The children may not be parsed yet when the script sits in <head>.
+      let node = this;
+      while (node && !node.nextSibling) node = node.parentNode;
+      if (node || doc.readyState !== "loading") go();
+      else doc.addEventListener("DOMContentLoaded", go, { once: true });
+    }
+    attributeChangedCallback(name, was, now) {
+      if (this._ready && was !== now) this.draw?.(name);
+    }
+    /** A part the component draws itself. Parts carry data-ui, so an app's own children stay apart. */
+    part(tag, name, attrs = {}) {
+      const el = doc.createElement(tag);
+      el.dataset.ui = name;
+      if (tag === "button") el.type = "button";
+      for (const key in attrs) el.setAttribute(key, attrs[key]);
+      return el;
+    }
+    num(name, or) {
+      const value = parseFloat(this.getAttribute(name));
+      return Number.isFinite(value) ? value : or;
+    }
+    flag(name, on) { this.toggleAttribute(name, !!on); }
+    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: true, detail })); }
+  }
+
+  /** Attributes that are also properties, so app code can write el.value = "week". */
+  const reflect = (Class, texts = [], flags = []) => {
+    for (const name of texts) Object.defineProperty(Class.prototype, name, {
+      get() { return this.getAttribute(name) ?? ""; },
+      set(value) { this.setAttribute(name, value); },
+      configurable: true,
+    });
+    for (const name of flags) Object.defineProperty(Class.prototype, name, {
+      get() { return this.hasAttribute(name); },
+      set(value) { this.flag(name, value); },
+      configurable: true,
+    });
+  };
+
+  /** One page, one set per tag: the first file wins, and a second one says so. */
+  const define = (tag, Class) => {
+    if (customElements.get(tag)) console.warn(`<${tag}> is already on this page; load one set's ${tag} only`);
+    else customElements.define(tag, Class);
+  };
+
+  // What opens over the page (sheets, dialogs, menus) shares one stack, whichever set drew it: one
+  // Back entry each, the page behind can't be reached, and focus goes back where it was.
+  const stack = (window.__uiLayers ||= { open: [], backs: 0, waiting: [] });
+  if (!stack.ready) {
+    stack.ready = true;
+    addEventListener("popstate", (e) => {
+      if (stack.backs) {
+        e.stopImmediatePropagation();
+        if (!--stack.backs) stack.waiting.splice(0).forEach((push) => push());
+      } else if (stack.open.length) {
+        e.stopImmediatePropagation();
+        stack.open.at(-1).dismiss("back");
+      }
+    });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && stack.open.length) { e.preventDefault(); stack.open.at(-1).dismiss("escape"); }
+    });
+    addEventListener("click", (e) => {
+      const top = stack.open.at(-1);
+      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live]")) top.dismiss("outside");
+    });
+  }
+  /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
+  const step = (dismiss, host = null) => {
+    const me = { host, dismiss, since: performance.now(), pushed: false };
+    const push = () => {
+      if (!stack.open.includes(me)) return;
+      try { history.pushState({ ...history.state, ui: stack.open.length }, ""); me.pushed = true; } catch { /* no history here */ }
+    };
+    stack.open.push(me);
+    if (stack.backs) stack.waiting.push(push); else push();
+    return (byBack) => {
+      const at = stack.open.indexOf(me);
+      if (at < 0) return false;
+      stack.open.splice(at, 1);
+      if (me.pushed && !byBack) { stack.backs++; history.back(); }
+      return true;
+    };
+  };
+  /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
+  const layer = (host, dismiss) => {
+    const before = doc.activeElement;
+    const covered = [];
+    // Something live inside, such as a toast, keeps its box reachable; only what is around it is shut off.
+    const cover = (el) => {
+      if (el.inert || el.matches("script,style,link,[data-ui-live]")) return;
+      if (el.querySelector("[data-ui-live]")) return [...el.children].forEach(cover);
+      el.inert = true;
+      covered.push(el);
+    };
+    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
+      for (const other of node.parentNode.children) if (other !== node) cover(other);
+    }
+    const end = step(dismiss, host);
+    return (byBack) => {
+      if (!end(byBack)) return;
+      covered.forEach((el) => { el.inert = false; });
+      if (before?.isConnected) before.focus?.({ preventScroll: true });
+    };
+  };
+  /* end core */
+  /* motion */
+  // Drift's own motion.
+  style("drift", `
+:where(:root){--drift-spring:cubic-bezier(.3,1.4,.5,1);--drift-glide:cubic-bezier(.2,.9,.25,1)}
+@supports (transition-timing-function:linear(0,1)){:where(:root){--drift-spring:linear(0,.083,.269,.486,.689,.852,.968,1.04,1.075,1.084,1.076,1.06,1.042,1.025,1.012,1.002,.996,.994,.993,.994,.995,.997,1);--drift-glide:linear(0,.053,.176,.327,.479,.616,.732,.825,.895,.945,.979,1,1.013,1.018,1.02,1.019,1.016,1.013,1.01,1.008,1.005,1.003,1)}}
+@property --_l{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_r{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_t{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_b{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_h{syntax:"<length-percentage>";inherits:true;initial-value:0px}
+@property --_pull{syntax:"<length>";inherits:true;initial-value:0px}`);
+  /* end motion */
+  /* component */
+
+  style("drift-skeleton", `
+ui-skeleton{display:grid;gap:12px;pointer-events:none}
+ui-skeleton i{display:block;height:14px;border-radius:7px;background:var(--ui-ink);opacity:.09;animation:drift-wave 1.7s calc(var(--_i)*110ms) ease-in-out infinite}
+@keyframes drift-wave{0%,60%,100%{opacity:.09}28%{opacity:.17}}
+ui-skeleton>[data-ui="row"]{display:grid;grid-template-columns:42px 1fr;gap:8px 14px;align-content:center;height:68px}
+ui-skeleton>[data-ui="row"]>i:first-child{grid-row:1/3;height:42px;border-radius:14px;corner-shape:superellipse(1.4)}
+ui-skeleton>[data-ui="row"]>i:nth-child(2){align-self:end}
+ui-skeleton>[data-ui="row"]>i:nth-child(3){height:11px}
+ui-skeleton[shape="row"]{gap:0}
+ui-skeleton>[data-ui="card"]{height:148px;border-radius:26px;corner-shape:superellipse(1.4)}
+ui-skeleton>[data-ui="circle"]{width:56px;height:56px;border-radius:50%}
+@media (prefers-reduced-motion:reduce){ui-skeleton i{animation:none}}`);
+
+  const WIDTHS = [100, 92, 78, 96, 64];
+
+  class Skeleton extends UI {
+    static observedAttributes = ["lines", "shape"];
+    build() { this.setAttribute("aria-hidden", "true"); }
+    draw() {
+      let i = 0;
+      const bone = (width, name) => {
+        const el = doc.createElement("i");
+        if (name) el.dataset.ui = name;
+        el.style.setProperty("--_i", i++);
+        if (width) el.style.width = `${width}%`;
+        return el;
+      };
+      const shape = this.shape || "text", count = Math.max(1, this.num("lines", shape === "text" ? 3 : 1));
+      this.replaceChildren(...Array.from({ length: count }, (_, n) => {
+        if (shape === "card" || shape === "circle") return bone(0, shape);
+        if (shape !== "row") return bone(count > 1 && n === count - 1 ? 62 : WIDTHS[n % 4]);
+        const row = this.part("div", "row");
+        row.append(bone(), bone([58, 44, 66][n % 3]), bone([36, 52, 28][n % 3]));
+        return row;
+      }));
+    }
+  }
+  reflect(Skeleton, ["lines", "shape"]);
+  define("ui-skeleton", Skeleton);
+})();

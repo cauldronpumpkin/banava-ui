@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-button> 0.1.0. How to use it: notes/button.md */
+/* Banava UI, Drift set. <ui-button> 1.0.0. How to use it: spec/notes/button.md */
 (() => {
   "use strict";
   /* core */
@@ -7,12 +7,17 @@
   const root = doc.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-  /** Puts a style sheet on the page once. It goes first in <head>, so the app's own CSS wins a tie. */
+  /**
+   * Puts a style sheet on the page once. It goes first in <head>, so an app can restyle a component's
+   * own tag. What is inside a component gets ":not(#_)", which outweighs an app's rules for every
+   * button or input.
+   */
   const style = (name, text) => {
     if (doc.querySelector(`style[data-ui="${name}"]`)) return;
     const el = doc.createElement("style");
     el.dataset.ui = name;
-    el.textContent = text;
+    const [, tag] = /^\s*(ui-[a-z-]+)[^{]*\{/m.exec(text) || [];
+    el.textContent = (tag ? `${text}\n${tag}[hidden]{display:none!important}` : text).replace(/(^|[\s,{}(])(ui-[a-z-]+(?:\[[^\]]*\]|:[a-z-]+(?:\([^)]*\))?)*)(?=\s*[>+]|\s+[\w:[.*])/g, "$1$2:not(#_)");
     (doc.head || root).prepend(el);
   };
 
@@ -96,20 +101,11 @@
     });
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live]")) top.dismiss("outside");
     });
   }
-  /** Opens a layer over the page. Returns a function that ends it; pass true when Back did it already. */
-  const layer = (host, dismiss) => {
-    const before = doc.activeElement;
-    const covered = [];
-    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
-      for (const other of node.parentNode.children) {
-        if (other === node || other.inert || other.matches("script,style,link,[data-ui-live]")) continue;
-        other.inert = true;
-        covered.push(other);
-      }
-    }
+  /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
+  const step = (dismiss, host = null) => {
     const me = { host, dismiss, since: performance.now(), pushed: false };
     const push = () => {
       if (!stack.open.includes(me)) return;
@@ -119,24 +115,47 @@
     if (stack.backs) stack.waiting.push(push); else push();
     return (byBack) => {
       const at = stack.open.indexOf(me);
-      if (at < 0) return;
+      if (at < 0) return false;
       stack.open.splice(at, 1);
-      covered.forEach((el) => { el.inert = false; });
       if (me.pushed && !byBack) { stack.backs++; history.back(); }
+      return true;
+    };
+  };
+  /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
+  const layer = (host, dismiss) => {
+    const before = doc.activeElement;
+    const covered = [];
+    // Something live inside, such as a toast, keeps its box reachable; only what is around it is shut off.
+    const cover = (el) => {
+      if (el.inert || el.matches("script,style,link,[data-ui-live]")) return;
+      if (el.querySelector("[data-ui-live]")) return [...el.children].forEach(cover);
+      el.inert = true;
+      covered.push(el);
+    };
+    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
+      for (const other of node.parentNode.children) if (other !== node) cover(other);
+    }
+    const end = step(dismiss, host);
+    return (byBack) => {
+      if (!end(byBack)) return;
+      covered.forEach((el) => { el.inert = false; });
       if (before?.isConnected) before.focus?.({ preventScroll: true });
     };
   };
   /* end core */
-  /* set */
-  // Drift's own motion and icon drawings. Edit sets/drift/shared.js, then run `node tests/check.mjs --stamp`.
+  /* motion */
+  // Drift's own motion.
   style("drift", `
 :where(:root){--drift-spring:cubic-bezier(.3,1.4,.5,1);--drift-glide:cubic-bezier(.2,.9,.25,1)}
 @supports (transition-timing-function:linear(0,1)){:where(:root){--drift-spring:linear(0,.083,.269,.486,.689,.852,.968,1.04,1.075,1.084,1.076,1.06,1.042,1.025,1.012,1.002,.996,.994,.993,.994,.995,.997,1);--drift-glide:linear(0,.053,.176,.327,.479,.616,.732,.825,.895,.945,.979,1,1.013,1.018,1.02,1.019,1.016,1.013,1.01,1.008,1.005,1.003,1)}}
 @property --_l{syntax:"<length-percentage>";inherits:false;initial-value:0px}
 @property --_r{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_t{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_b{syntax:"<length-percentage>";inherits:false;initial-value:0px}
 @property --_h{syntax:"<length-percentage>";inherits:true;initial-value:0px}
 @property --_pull{syntax:"<length>";inherits:true;initial-value:0px}`);
-
+  /* end motion */
+  /* icons */
   const ICONS = {
     play: '<path fill="#000" d="M8 6v12c0 .8.9 1.3 1.6.8l8.7-6c.6-.4.6-1.2 0-1.6l-8.7-6C8.9 4.7 8 5.2 8 6z"/>',
     plus: '<path d="M12 5.5v13M5.5 12h13"/>',
@@ -156,29 +175,55 @@
     book: '<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2zM12 6.5v13"/>',
     beat: '<path d="M9.5 4h5L18 20H6zM7.5 15h9M12 15l5.5-8.5"/>',
     eye: '<path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/>',
+    left: '<path d="M14.5 6l-6 6 6 6"/>',
+    up: '<path d="M6 14.5l6-6 6 6"/>',
+    down: '<path d="M6 9.5l6 6 6-6"/>',
+    more: '<path stroke-width="2.6" d="M6 12h.01M12 12h.01M18 12h.01"/>',
+    menu: '<path d="M4.5 8h15M4.5 16h10"/>',
+    search: '<circle cx="11" cy="11" r="6.25"/><path d="M15.7 15.7L20 20"/>',
+    home: '<path d="M4.5 11.2L12 4.5l7.5 6.7V18a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2zM9.8 20v-5h4.4v5"/>',
+    user: '<circle cx="12" cy="8.5" r="4"/><path d="M4.8 20c.8-3.6 3.6-5.3 7.2-5.3s6.4 1.7 7.2 5.3"/>',
+    people: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 19.5c.7-3.2 3-4.8 6.2-4.8s5.5 1.6 6.2 4.8M15.5 5.3a3.5 3.5 0 0 1 0 6.4M17.5 15c2 .6 3.3 2.1 3.8 4.5"/>',
+    heart: '<path d="M12 19.5S4.2 15 4.2 9.5A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.8 2.2C19.8 15 12 19.5 12 19.5z"/>',
+    star: '<path d="M12 4l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.6-5 2.6.9-5.6-4-4 5.6-.8z"/>',
+    flag: '<path d="M6 20.5V4.5M6 5.5c4-2 7 2 12 0v8.5c-5 2-8-2-12 0"/>',
+    tag: '<path d="M4.5 5.5a1 1 0 0 1 1-1h6l8 8a1.5 1.5 0 0 1 0 2.1l-4.9 4.9a1.5 1.5 0 0 1-2.1 0l-8-8zM8.5 8.5h.01"/>',
+    folder: '<path d="M3.8 7.5a2 2 0 0 1 2-2h3.7l2 2.3h6.7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2z"/>',
+    file: '<path d="M6 5.5a2 2 0 0 1 2-2h5.5L18 8v10.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM13.5 3.5V8H18"/>',
+    image: '<rect x="4" y="5" width="16" height="14" rx="3.5"/><circle cx="9" cy="10" r="1.5"/><path d="M5 17l4.5-4 3 2.5 3-3 4 4"/>',
+    camera: '<path d="M4 9.5a2 2 0 0 1 2-2h2l1.3-2h5.4l1.3 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.2"/>',
+    mic: '<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/>',
+    phone: '<path d="M8.5 4.5l1.7 4-2 1.5a11 11 0 0 0 5.8 5.8l1.5-2 4 1.7V18a2 2 0 0 1-2 2C10.5 20 4 13.5 4 6.5a2 2 0 0 1 2-2z"/>',
+    mail: '<rect x="3.8" y="5.5" width="16.4" height="13" rx="3"/><path d="M4.5 7.5l7.5 6 7.5-6"/>',
+    chat: '<path d="M12 4.5c4.7 0 8.2 3 8.2 7s-3.5 7-8.2 7c-1 0-2-.1-2.9-.4L4.8 19.7l1-3.5A6.5 6.5 0 0 1 3.8 11.5c0-4 3.5-7 8.2-7z"/>',
+    send: '<path d="M20 4L3.8 10.5l6.7 3 3 6.7zM10.5 13.5L20 4"/>',
+    share: '<path d="M12 14.5V4M8 7.5L12 3.5l4 4M5 12.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5.5"/>',
+    download: '<path d="M12 4v10.5M8 11l4 4 4-4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',
+    copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="3"/><path d="M15.5 5.5a2 2 0 0 0-2-1h-6a3 3 0 0 0-3 3v6a2 2 0 0 0 1 2"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+    info: '<circle cx="12" cy="12" r="8.250"/><path d="M12 11.5V16M12 8.2h.01"/>',
+    warn: '<path d="M10.6 5L3.8 17a1.6 1.6 0 0 0 1.4 2.5h13.6a1.6 1.6 0 0 0 1.4-2.5L13.4 5a1.6 1.6 0 0 0-2.8 0zM12 10v3.5M12 16.3h.01"/>',
+    refresh: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15"/>',
+    filter: '<path d="M4.5 7h15M7.5 12h9M10.5 17h3"/>',
+    pin: '<path d="M12 20.5s-6.5-5.5-6.5-10.5a6.5 6.5 0 0 1 13 0c0 5-6.5 10.5-6.5 10.5z"/><circle cx="12" cy="10" r="2.3"/>',
+    cart: '<path d="M3.5 5h2l2 10h10l2-7.5H6.5"/><circle cx="9" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/>',
+    money: '<rect x="3.5" y="6.5" width="17" height="11" rx="3"/><circle cx="12" cy="12" r="2.5"/><path d="M6.8 12h.01M17.2 12h.01"/>',
+    bolt: '<path d="M13 3.5L5.5 13.5H11l-1 7 7.5-10H12z"/>',
+    drop: '<path d="M12 3.5s6 6 6 10.5a6 6 0 0 1-12 0c0-4.5 6-10.5 6-10.5z"/>',
+    fire: '<path d="M12 3.5c.5 3.5 5.5 5.5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2 1-3.5 2-4.5.3 1.5 1 2.3 1.8 2.5C10 9 10.5 6 12 3.5z"/>',
+    moon: '<path d="M19.5 14A7.8 7.8 0 0 1 10 4.5a7.8 7.8 0 1 0 9.5 9.5z"/>',
+    sun: '<circle cx="12" cy="12" r="3.8"/><path d="M12 3.5v1.5M12 19v1.5M3.5 12H5M19 12h1.5M6 6l1 1M17 17l1 1M6 18l1-1M17 7l1-1"/>',
+    pause: '<path stroke-width="3" d="M9 7v10M15 7v10"/>',
+    stop: '<rect x="7" y="7" width="10" height="10" rx="2.5" fill="#0"/>',
   };
   /** A CSS image of an icon, for mask. Unknown names give nothing, so a typo shows no broken box. */
   const icon = (name) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : "none";
   const setIcon = (el, name) => name ? el.style.setProperty("--_icon", icon(name)) : el.style.removeProperty("--_icon");
-
-  /** Writes text a character at a time and rolls the ones that changed, up for more and down for less. */
-  const roll = (el, text, up = true) => {
-    text = String(text);
-    const was = el.textContent;
-    if (was === text) return;
-    el.replaceChildren(...[...text].map((char, i) => {
-      const old = was[was.length - text.length + i];
-      const cell = doc.createElement("span");
-      cell.textContent = char;
-      if (!was || old === char || calm.matches || !cell.animate) return cell;
-      cell.style.display = "inline-block";
-      cell.animate([{ transform: `translateY(${up ? 55 : -55}%) scale(.8)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 340, delay: i * 25, fill: "backwards", easing: "cubic-bezier(.2,1.25,.4,1)" });
-      return cell;
-    }));
-  };
-  /* end set */
+  /* end icons */
+  /* component */
 
   style("drift-button", `
 ui-button{--_face:var(--ui-ink);--_text:var(--ui-bg);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:52px;padding:0 24px;border-radius:18px;corner-shape:superellipse(1.4);background:var(--_face);color:var(--_text);font:600 var(--ui-text)/1 var(--ui-font);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:inset 0 1px 0 rgb(255 255 255/.16),0 1px 2px rgb(var(--ui-shade)/.2),0 10px 20px -12px rgb(var(--ui-shade)/.55);transition:scale .55s var(--drift-spring),opacity .2s,color .15s}

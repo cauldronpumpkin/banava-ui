@@ -1,0 +1,405 @@
+/* Banava UI, Drift set. <ui-select> 1.0.0. How to use it: spec/notes/select.md */
+(() => {
+  "use strict";
+  /* core */
+  // Shared by every component of every set. Edit spec/core.js, then run `node tests/check.mjs --stamp`.
+  const doc = document;
+  const root = doc.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /**
+   * Puts a style sheet on the page once. It goes first in <head>, so an app can restyle a component's
+   * own tag. What is inside a component gets ":not(#_)", which outweighs an app's rules for every
+   * button or input.
+   */
+  const style = (name, text) => {
+    if (doc.querySelector(`style[data-ui="${name}"]`)) return;
+    const el = doc.createElement("style");
+    el.dataset.ui = name;
+    const [, tag] = /^\s*(ui-[a-z-]+)[^{]*\{/m.exec(text) || [];
+    el.textContent = (tag ? `${text}\n${tag}[hidden]{display:none!important}` : text).replace(/(^|[\s,{}(])(ui-[a-z-]+(?:\[[^\]]*\]|:[a-z-]+(?:\([^)]*\))?)*)(?=\s*[>+]|\s+[\w:[.*])/g, "$1$2:not(#_)");
+    (doc.head || root).prepend(el);
+  };
+
+  // Theme defaults, at zero weight: anything the app or a set's theme.css says wins.
+  const dark = "--ui-bg:#0e0e0d;--ui-surface:#1a1a19;--ui-raised:#242423;--ui-fill:rgb(255 255 255/.085);--ui-line:rgb(255 255 255/.1);--ui-ink:#f5f5f2;--ui-ink-2:#a3a39d;--ui-ink-3:#6b6b66;--ui-accent:#ff7040;--ui-on-accent:#1c0a03;--ui-good:#4cc38a;--ui-warn:#f0b03f;--ui-bad:#ff6a5e;--ui-shade:0 0 0;color-scheme:dark";
+  style("theme", `
+:where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
+:where(:root[data-theme="dark"]){${dark}}`);
+
+  class UI extends HTMLElement {
+    connectedCallback() {
+      if (this._ready) return;
+      const go = () => {
+        if (this._ready || !this.isConnected) return;
+        this._ready = true;
+        this.build?.();
+        this.draw?.();
+      };
+      // The children may not be parsed yet when the script sits in <head>.
+      let node = this;
+      while (node && !node.nextSibling) node = node.parentNode;
+      if (node || doc.readyState !== "loading") go();
+      else doc.addEventListener("DOMContentLoaded", go, { once: true });
+    }
+    attributeChangedCallback(name, was, now) {
+      if (this._ready && was !== now) this.draw?.(name);
+    }
+    /** A part the component draws itself. Parts carry data-ui, so an app's own children stay apart. */
+    part(tag, name, attrs = {}) {
+      const el = doc.createElement(tag);
+      el.dataset.ui = name;
+      if (tag === "button") el.type = "button";
+      for (const key in attrs) el.setAttribute(key, attrs[key]);
+      return el;
+    }
+    num(name, or) {
+      const value = parseFloat(this.getAttribute(name));
+      return Number.isFinite(value) ? value : or;
+    }
+    flag(name, on) { this.toggleAttribute(name, !!on); }
+    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: true, detail })); }
+  }
+
+  /** Attributes that are also properties, so app code can write el.value = "week". */
+  const reflect = (Class, texts = [], flags = []) => {
+    for (const name of texts) Object.defineProperty(Class.prototype, name, {
+      get() { return this.getAttribute(name) ?? ""; },
+      set(value) { this.setAttribute(name, value); },
+      configurable: true,
+    });
+    for (const name of flags) Object.defineProperty(Class.prototype, name, {
+      get() { return this.hasAttribute(name); },
+      set(value) { this.flag(name, value); },
+      configurable: true,
+    });
+  };
+
+  /** One page, one set per tag: the first file wins, and a second one says so. */
+  const define = (tag, Class) => {
+    if (customElements.get(tag)) console.warn(`<${tag}> is already on this page; load one set's ${tag} only`);
+    else customElements.define(tag, Class);
+  };
+
+  // What opens over the page (sheets, dialogs, menus) shares one stack, whichever set drew it: one
+  // Back entry each, the page behind can't be reached, and focus goes back where it was.
+  const stack = (window.__uiLayers ||= { open: [], backs: 0, waiting: [] });
+  if (!stack.ready) {
+    stack.ready = true;
+    addEventListener("popstate", (e) => {
+      if (stack.backs) {
+        e.stopImmediatePropagation();
+        if (!--stack.backs) stack.waiting.splice(0).forEach((push) => push());
+      } else if (stack.open.length) {
+        e.stopImmediatePropagation();
+        stack.open.at(-1).dismiss("back");
+      }
+    });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && stack.open.length) { e.preventDefault(); stack.open.at(-1).dismiss("escape"); }
+    });
+    addEventListener("click", (e) => {
+      const top = stack.open.at(-1);
+      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live]")) top.dismiss("outside");
+    });
+  }
+  /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
+  const step = (dismiss, host = null) => {
+    const me = { host, dismiss, since: performance.now(), pushed: false };
+    const push = () => {
+      if (!stack.open.includes(me)) return;
+      try { history.pushState({ ...history.state, ui: stack.open.length }, ""); me.pushed = true; } catch { /* no history here */ }
+    };
+    stack.open.push(me);
+    if (stack.backs) stack.waiting.push(push); else push();
+    return (byBack) => {
+      const at = stack.open.indexOf(me);
+      if (at < 0) return false;
+      stack.open.splice(at, 1);
+      if (me.pushed && !byBack) { stack.backs++; history.back(); }
+      return true;
+    };
+  };
+  /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
+  const layer = (host, dismiss) => {
+    const before = doc.activeElement;
+    const covered = [];
+    // Something live inside, such as a toast, keeps its box reachable; only what is around it is shut off.
+    const cover = (el) => {
+      if (el.inert || el.matches("script,style,link,[data-ui-live]")) return;
+      if (el.querySelector("[data-ui-live]")) return [...el.children].forEach(cover);
+      el.inert = true;
+      covered.push(el);
+    };
+    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
+      for (const other of node.parentNode.children) if (other !== node) cover(other);
+    }
+    const end = step(dismiss, host);
+    return (byBack) => {
+      if (!end(byBack)) return;
+      covered.forEach((el) => { el.inert = false; });
+      if (before?.isConnected) before.focus?.({ preventScroll: true });
+    };
+  };
+  /* end core */
+  /* motion */
+  // Drift's own motion.
+  style("drift", `
+:where(:root){--drift-spring:cubic-bezier(.3,1.4,.5,1);--drift-glide:cubic-bezier(.2,.9,.25,1)}
+@supports (transition-timing-function:linear(0,1)){:where(:root){--drift-spring:linear(0,.083,.269,.486,.689,.852,.968,1.04,1.075,1.084,1.076,1.06,1.042,1.025,1.012,1.002,.996,.994,.993,.994,.995,.997,1);--drift-glide:linear(0,.053,.176,.327,.479,.616,.732,.825,.895,.945,.979,1,1.013,1.018,1.02,1.019,1.016,1.013,1.01,1.008,1.005,1.003,1)}}
+@property --_l{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_r{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_t{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_b{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_h{syntax:"<length-percentage>";inherits:true;initial-value:0px}
+@property --_pull{syntax:"<length>";inherits:true;initial-value:0px}`);
+  /* end motion */
+  /* icons: down check close */
+  const ICONS = {
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    close: '<path d="M7 7l10 10M17 7L7 17"/>',
+    down: '<path d="M6 9.5l6 6 6-6"/>',
+  };
+  /** A CSS image of an icon, for mask. Unknown names give nothing, so a typo shows no broken box. */
+  const icon = (name) => ICONS[name]
+    ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
+    : "none";
+  const setIcon = (el, name) => name ? el.style.setProperty("--_icon", icon(name)) : el.style.removeProperty("--_icon");
+  /* end icons */
+  /* over */
+  // Brings something over the page and takes it away again. pose() is where it waits, as a transform.
+  const curve = (name) => getComputedStyle(root).getPropertyValue(`--drift-${name}`).trim() || "ease-out";
+  const over = (el, { pose, fade = false, time = 560, ease = "glide", dismiss }) => {
+    let end = null, move = null, dim = null, gone = null;
+    if (el.showPopover) el.popover = "manual";
+    el.tabIndex = -1;
+    const go = (frames, options) => { move?.cancel(); move = calm.matches || !el.animate ? null : el.animate(frames, options); return move; };
+    const shade = (from, to) => {
+      dim?.cancel();
+      dim = null;
+      if (calm.matches) return;
+      try { dim = el.animate({ opacity: [from, to] }, { duration: 260, easing: "ease-out", fill: to ? "none" : "forwards", pseudoElement: "::backdrop" }); } catch { /* it just doesn't fade */ }
+    };
+    return {
+      get shown() { return !!end; },
+      show() {
+        if (end) return;
+        gone?.();
+        el.toggleAttribute("data-shown", true);
+        try { el.showPopover?.(); } catch { /* already in front */ }
+        end = layer(el, dismiss);
+        el.scrollTop = 0;
+        go([{ transform: pose(), opacity: fade ? 0 : 1 }, ...(fade ? [{ opacity: 1, offset: .3 }] : []), { transform: "none", opacity: 1 }], { duration: time, easing: curve(ease) });
+        shade(0, 1);
+        el.focus({ preventScroll: true });
+      },
+      hide(why, from = "none") {
+        if (!end) return;
+        end(why === "back");
+        end = null;
+        const done = gone = () => {
+          if (gone !== done) return;
+          gone = null;
+          el.style.transform = "";
+          try { el.hidePopover?.(); } catch { /* already hidden */ }
+          el.toggleAttribute("data-shown", false);
+          dim?.cancel();
+        };
+        const leaving = go([{ transform: from, opacity: 1 }, { transform: pose(), opacity: fade ? 0 : 1 }], { duration: fade ? 180 : 260, easing: "cubic-bezier(.4,0,.9,.6)", fill: "forwards" });
+        shade(1, 0);
+        if (leaving) leaving.onfinish = () => { done(); leaving.cancel(); }; else done();
+      },
+      /** Back to rest from where a finger let go. */
+      settle(from) { go([{ transform: from }, { transform: "none" }], { duration: 480, easing: curve("glide") }); },
+      hold() { move?.cancel(); },
+    };
+  };
+  /* end over */
+  /* panel */
+  // A panel that slides up from the bottom, with a title, a close button and a header to pull.
+  style("drift-panel", `
+[data-ui-panel]{display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - 28px);max-height:calc(100dvh - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:0;padding:0 20px calc(22px + var(--safe-bottom,env(safe-area-inset-bottom,0px)));overflow:hidden auto;overscroll-behavior:contain;border-radius:34px 34px 0 0;corner-shape:superellipse(1.4) superellipse(1.4) round round;background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:inset 0 1px 0 rgb(255 255 255/.1),0 60px 0 var(--ui-raised),0 -20px 60px -10px rgb(0 0 0/.25);outline:0}
+[data-ui-panel][data-shown]{display:block}
+[data-ui-panel]::backdrop{background:rgb(10 10 9/.46)}
+[data-ui="panel-head"]:not(#_){position:sticky;z-index:2;top:0;display:flex;align-items:center;gap:12px;margin:0 -20px 6px;padding:26px 16px 10px 24px;background:var(--ui-raised);touch-action:none;cursor:grab}
+[data-ui="panel-head"]:not(#_)::before{content:"";position:absolute;top:10px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--ui-ink);opacity:.18;transition:scale .4s var(--drift-spring)}
+[data-ui="panel-head"]:not(#_):active::before{scale:1.3 1}
+[data-ui="panel-title"]:not(#_){flex:1;min-width:0;margin:0;font:650 23px/1.2 var(--ui-font);letter-spacing:-.025em;color:var(--ui-ink)}
+[data-ui="panel-close"]:not(#_){all:unset;position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ui-fill);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .5s var(--drift-spring)}
+[data-ui="panel-close"]:not(#_)::before{content:"";width:20px;height:20px;background:var(--ui-ink-2);-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
+[data-ui="panel-close"]:not(#_)::after{content:"";position:absolute;inset:-4px}
+[data-ui="panel-close"]:not(#_):active{scale:.88;transition-duration:.12s}
+[data-ui="panel-close"]:not(#_):focus-visible{outline:3px solid var(--ui-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){[data-ui="panel-head"]:not(#_)::before,[data-ui="panel-close"]:not(#_){transition:none}}`);
+
+  /** Turns an element into such a panel. dismiss(why) is asked to close it; call hide(why) to do so. */
+  const panel = (el, dismiss) => {
+    const make = (tag, name) => { const part = doc.createElement(tag); part.dataset.ui = name; return part; };
+    const head = make("header", "panel-head");
+    const title = make("h2", "panel-title");
+    const close = make("button", "panel-close");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close");
+    setIcon(close, "close");
+    close.addEventListener("click", () => dismiss("button"));
+    head.append(title, close);
+    el.toggleAttribute("data-ui-panel", true);
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.prepend(head);
+    // Whoever fills the panel may swap everything in it; the header comes back.
+    new MutationObserver(() => { if (!head.isConnected) el.prepend(head); }).observe(el, { childList: true });
+    const motion = over(el, { pose: () => `translateY(${el.offsetHeight + 40}px)`, dismiss });
+    let from = null, last = 0, time = 0, speed = 0, pull = 0;
+    head.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button") || e.button) return;
+      from = { y: e.clientY, id: e.pointerId };
+      last = e.clientY; time = e.timeStamp; speed = 0;
+      head.setPointerCapture?.(e.pointerId);
+    });
+    head.addEventListener("pointermove", (e) => {
+      if (!from || e.pointerId !== from.id) return;
+      speed = (e.clientY - last) / Math.max(1, e.timeStamp - time);
+      last = e.clientY; time = e.timeStamp;
+      const y = e.clientY - from.y;
+      pull = y > 0 ? y : y / 8;
+      motion.hold();
+      el.style.transform = `translateY(${pull}px)`;
+    });
+    const up = (e) => {
+      if (!from || e.pointerId !== from.id) return;
+      from = null;
+      el.style.transform = "";
+      if (e.type === "pointerup" && (speed > .5 || pull > el.offsetHeight * .35)) return dismiss("drag");
+      if (pull) motion.settle(`translateY(${pull}px)`);
+      pull = 0;
+    };
+    head.addEventListener("pointerup", up);
+    head.addEventListener("pointercancel", up);
+    return {
+      get shown() { return motion.shown; },
+      name(text) { title.textContent = text; el.setAttribute("aria-label", text || "Panel"); },
+      show() { motion.show(); },
+      hide(why) { const at = pull; pull = 0; motion.hide(why, at ? `translateY(${at}px)` : "none"); },
+    };
+  };
+  /* end panel */
+  /* component */
+
+  style("drift-select", `
+ui-select{position:relative;display:block;color:var(--ui-ink);font:400 var(--ui-text)/1.35 var(--ui-font)}
+ui-select>[data-ui="box"]{position:absolute;top:0;left:0;right:0;height:58px;border-radius:18px;corner-shape:superellipse(1.4);background:var(--ui-fill);pointer-events:none;transition:scale .5s var(--drift-spring),box-shadow .2s}
+ui-select:active>[data-ui="box"]{scale:.985}
+ui-select[error]:not([error=""])>[data-ui="box"]{box-shadow:inset 0 0 0 2px var(--ui-bad)}
+ui-select>[data-ui="label"]{position:absolute;top:9px;left:17px;right:50px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ui-ink-2);font:500 calc(var(--ui-text)*.78)/1.25 var(--ui-font);pointer-events:none}
+ui-select[error]:not([error=""])>[data-ui="label"]{color:var(--ui-bad)}
+ui-select>[data-ui="sign"]{position:absolute;top:18px;right:15px;width:22px;height:22px;background:var(--ui-ink-2);pointer-events:none;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
+ui-select>[data-ui="help"]{margin:7px 17px 0;color:var(--ui-ink-2);font-size:calc(var(--ui-text)*.85)}
+ui-select>[data-ui="help"]:empty{display:none}
+ui-select[error]:not([error=""])>[data-ui="help"]{color:var(--ui-bad);font-weight:500}
+@media (prefers-reduced-motion:reduce){ui-select>[data-ui="box"]{transition:none}}
+
+ui-select>select{all:unset;position:relative;z-index:1;box-sizing:border-box;display:block;width:100%;height:58px;padding:25px 46px 8px 17px;color:var(--ui-ink);font:500 max(16px,var(--ui-text))/1.35 var(--ui-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-select>select:focus-visible{outline:3px solid var(--ui-accent);outline-offset:1px;border-radius:18px}
+ui-select>select:disabled{opacity:.4}
+ui-select>select option{color:#171716;background:#fff}
+[data-ui="choices"]:not(#_){position:relative;display:grid;margin:0 -6px}
+[data-ui="choices"]:not(#_)>button{all:unset;display:flex;align-items:center;gap:12px;box-sizing:border-box;min-height:54px;padding:8px 14px;border-radius:18px;corner-shape:superellipse(1.4);color:var(--ui-ink);font:600 var(--ui-text)/1.25 var(--ui-font);letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .15s}
+[data-ui="choices"]:not(#_)>button>span{flex:1}
+[data-ui="choices"]:not(#_)>button::after{content:"";flex:none;width:22px;height:22px;background:currentColor;opacity:0;scale:.3;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat;transition:scale .45s var(--drift-spring),opacity .15s}
+[data-ui="choices"]:not(#_)>button[aria-selected="true"]{background:var(--ui-ink);color:var(--ui-bg)}
+[data-ui="choices"]:not(#_)>button[aria-selected="true"]::after{opacity:1;scale:1}
+[data-ui="choices"]:not(#_)>button:active:not([aria-selected="true"]){background:var(--ui-fill)}
+[data-ui="choices"]:not(#_)>button:focus-visible{outline:3px solid var(--ui-accent);outline-offset:-3px}
+[data-ui="choices"]:not(#_)>button:disabled{opacity:.35;pointer-events:none}
+[data-ui="choices"]:not(#_)>b{padding:16px 14px 6px;color:var(--ui-ink-2);font:600 13px/1.2 var(--ui-font)}`);
+
+  class Select extends UI {
+    static observedAttributes = ["label", "hint", "error"];
+    get select() { return this.querySelector(":scope>select"); }
+    build() {
+      this.box = this.part("span", "box", { "aria-hidden": "true" });
+      this.labelText = this.part("span", "label", { "aria-hidden": "true" });
+      this.sign = this.part("span", "sign", { "aria-hidden": "true" });
+      setIcon(this.sign, "down");
+      this.help = this.part("div", "help", { "aria-live": "polite" });
+      this.prepend(this.box);
+      this.append(this.labelText, this.sign, this.help);
+      // The app's own <select> stays and holds the value. Only its list is replaced by a panel.
+      const select = this.select;
+      select.addEventListener("mousedown", (e) => { e.preventDefault(); select.focus(); });
+      select.addEventListener("click", () => this.show());
+      // iPhones open their own list from the touch itself, so there the touch has to be taken.
+      let touch = null;
+      select.addEventListener("touchstart", (e) => { touch = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
+      select.addEventListener("touchend", (e) => {
+        const end = e.changedTouches[0];
+        if (!touch || Math.hypot(end.clientX - touch.x, end.clientY - touch.y) > 10) return;
+        e.preventDefault();
+        this.show();
+      });
+      select.addEventListener("keydown", (e) => { if ([" ", "Enter", "ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); this.show(); } });
+    }
+    show() {
+      const select = this.select;
+      if (select.disabled || this.panel?.shown) return;
+      if (!this.sheet) {
+        this.sheet = doc.createElement("div");
+        this.list = this.part("div", "choices", { role: "listbox" });
+        this.sheet.append(this.list);
+        this.panel = panel(this.sheet, (why) => this.hide(why));
+        this.list.addEventListener("click", (e) => {
+          const item = e.target.closest("button");
+          if (!item) return;
+          this.list.querySelectorAll("button").forEach((el) => el.setAttribute("aria-selected", el === item));
+          if (select.selectedIndex !== +item.dataset.at) {
+            select.selectedIndex = +item.dataset.at;
+            for (const type of ["input", "change"]) select.dispatchEvent(new Event(type, { bubbles: true }));
+          }
+          setTimeout(() => this.hide("choice"), calm.matches ? 0 : 190);
+        });
+        this.list.addEventListener("keydown", (e) => {
+          const by = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+          if (!by) return;
+          e.preventDefault();
+          const all = [...this.list.querySelectorAll("button:not(:disabled)")];
+          all[Math.min(all.length - 1, Math.max(0, all.indexOf(doc.activeElement) + by))]?.focus();
+        });
+      }
+      const items = [];
+      let group = null;
+      [...select.options].forEach((option, at) => {
+        if (option.hidden) return;
+        const parent = option.parentElement.localName === "optgroup" ? option.parentElement : null;
+        if (parent && parent !== group) { const b = doc.createElement("b"); b.textContent = parent.label; items.push(b); }
+        group = parent;
+        const item = doc.createElement("button"), text = doc.createElement("span");
+        item.type = "button";
+        item.dataset.at = at;
+        item.disabled = option.disabled;
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-selected", option.selected);
+        setIcon(item, "check");
+        text.textContent = option.label;
+        item.append(text);
+        items.push(item);
+      });
+      this.list.replaceChildren(...items);
+      doc.body.append(this.sheet);
+      this.panel.name(this.label);
+      this.panel.show();
+      const on = this.list.querySelector('[aria-selected="true"]');
+      if (on) this.sheet.scrollTop = on.offsetTop - this.sheet.clientHeight / 2;
+    }
+    hide(why) { this.panel?.hide(why); }
+    draw() {
+      this.labelText.textContent = this.label;
+      this.select.setAttribute("aria-label", this.label);
+      this.help.textContent = this.error || this.hint;
+      this.select.setAttribute("aria-invalid", !!this.error);
+    }
+  }
+  reflect(Select, ["label", "hint", "error"]);
+  define("ui-select", Select);
+})();

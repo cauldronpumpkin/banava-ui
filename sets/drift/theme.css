@@ -1,4 +1,4 @@
-/* Drift theme 0.1.0. Copy it into the app, then change only what the app needs, usually --ui-accent. */
+/* Drift theme 1.0.0. Copy it into the app, then change only what the app needs, usually --ui-accent. */
 :root {
   --ui-bg: #f1f1ef;          /* the page */
   --ui-surface: #ffffff;     /* cards on the page */

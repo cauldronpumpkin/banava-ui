@@ -1,5 +1,5 @@
 {
- "version": "0.1.0",
+ "version": "1.0.0",
  "theme": ["--ui-bg", "--ui-surface", "--ui-raised", "--ui-fill", "--ui-line", "--ui-ink", "--ui-ink-2", "--ui-ink-3", "--ui-accent", "--ui-on-accent", "--ui-good", "--ui-warn", "--ui-bad", "--ui-shade", "--ui-font", "--ui-text", "--ui-gap"],
  "published": ["--ui-tab-bar-room", "--ui-chart-height"],
  "components": {
@@ -13,19 +13,20 @@
    "use": "Moves between the app's 2 to 5 main screens",
    "attributes": ["value", "label"],
    "events": ["change"],
-   "children": "<button value data-icon data-badge>"
+   "children": "<button value data-icon data-badge> with its name"
   },
   "side-menu": {
    "use": "A drawer for more places than a tab bar holds",
    "attributes": ["open", "label", "value"],
    "events": ["open", "close", "change"],
-   "children": "<button value data-icon>"
+   "children": "<button value data-icon data-badge>, <hr>"
   },
   "screens": {
    "use": "Holds the app's screens and moves between them",
    "attributes": ["value"],
    "events": ["change"],
-   "children": "<section data-screen>"
+   "children": "<section data-screen=\"name\">; add data-over to one that opens on top",
+   "focus": false
   },
   "segments": {
    "use": "Picks one of 2 to 5 views or options",
@@ -41,7 +42,7 @@
   },
   "icon-button": {
    "use": "A small action shown as an icon",
-   "attributes": ["icon", "label", "kind", "disabled", "pressed"],
+   "attributes": ["icon", "label", "kind", "badge", "pressed", "disabled"],
    "events": [],
    "children": ""
   },
@@ -59,33 +60,37 @@
   },
   "chip": {
    "use": "A small filter or tag",
-   "attributes": ["label", "icon", "selected", "removable", "disabled"],
+   "attributes": ["icon", "selected", "removable", "disabled"],
    "events": ["change", "remove"],
-   "children": ""
+   "children": "Its text"
   },
   "field": {
    "use": "A text box with label, hint and error",
    "attributes": ["label", "hint", "error", "icon"],
    "events": [],
-   "children": "The app's own <input> or <textarea>"
+   "children": "The app's own <input> or <textarea>; optional control with data-end",
+   "native": true
   },
   "search": {
    "use": "A search box with a clear button",
-   "attributes": ["label", "value"],
-   "events": ["change"],
-   "children": "The app's own <input type=search>"
+   "attributes": ["label"],
+   "events": [],
+   "children": "The app's own <input type=search>",
+   "native": true
   },
   "select": {
    "use": "Picks one from a list in a sheet",
    "attributes": ["label", "hint", "error"],
-   "events": ["change"],
-   "children": "The app's own <select>"
+   "events": [],
+   "children": "The app's own <select>",
+   "native": true
   },
   "date": {
    "use": "Picks a date, a time or both",
-   "attributes": ["label", "value", "type", "min", "max", "error"],
-   "events": ["change"],
-   "children": ""
+   "attributes": ["label", "hint", "error"],
+   "events": [],
+   "children": "The app's own <input type=date|time|datetime-local>",
+   "native": true
   },
   "checkbox": {
    "use": "Ticks one thing",
@@ -107,9 +112,10 @@
   },
   "slider": {
    "use": "Picks a rough amount by dragging",
-   "attributes": ["label", "value", "min", "max", "step", "unit", "disabled"],
-   "events": ["input", "change"],
-   "children": ""
+   "attributes": ["label", "unit"],
+   "events": [],
+   "children": "The app's own <input type=range>",
+   "native": true
   },
   "stepper": {
    "use": "Picks an exact small number",
@@ -151,7 +157,7 @@
   },
   "carousel": {
    "use": "Cards to swipe through sideways",
-   "attributes": ["label", "value"],
+   "attributes": ["label", "value", "bleed"],
    "events": ["change"],
    "children": "One element per slide"
   },
@@ -165,7 +171,7 @@
    "use": "A short question that needs an answer first",
    "attributes": ["label", "note", "open"],
    "events": ["open", "close"],
-   "children": "<button value data-tone>"
+   "children": "<button value data-tone>; optionally a field above them"
   },
   "toast": {
    "use": "A short message that goes away, with Undo",
@@ -203,7 +209,7 @@
   },
   "chart": {
    "use": "Bars or a line over time, with the chosen value large",
-   "attributes": ["label", "values", "labels", "names", "selected", "goal", "max", "unit"],
+   "attributes": ["type", "label", "values", "labels", "names", "selected", "goal", "max", "unit"],
    "events": ["change"],
    "children": ""
   },
@@ -216,7 +222,7 @@
   },
   "stat": {
    "use": "One figure with its change",
-   "attributes": ["label", "value", "unit", "change", "icon"],
+   "attributes": ["label", "value", "unit", "change", "tone", "icon", "values"],
    "events": [],
    "children": "",
    "focus": false

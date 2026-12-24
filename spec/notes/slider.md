@@ -1,0 +1,10 @@
+# ui-slider
+Picks a rough amount by dragging. Your own range input holds the value.
+
+```html
+<ui-slider label="Volume" unit="%"><input id="volume" type="range" min="0" max="100" step="5" value="40"></ui-slider>
+```
+- Read and listen on the input: `volume.valueAsNumber`, `volume.addEventListener("input", …)` while dragging, `change` at the end
+- `label`: also what screen readers say; `unit`: shown after the number
+
+For an exact number, use `ui-stepper`. In a test, set `volume.value` and send `input`.

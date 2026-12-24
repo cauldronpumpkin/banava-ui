@@ -1,46 +1,99 @@
-// Taps through gallery/scenes/practice.html the way Banava's own checks would, and returns a list of results.
-// Run it in the page: open the scene, paste this file into the browser's console, and read what it prints.
-// Reload the page before you run it again, because it deletes a row.
-(async()=>{
- const S=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.querySelector(s),out=[];
- const ok=(c,w)=>out.push((c?"ok   ":"FAIL ")+w);
- const press=el=>{const r=el.getBoundingClientRect(),o={bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2,pointerId:1,isPrimary:true};el.dispatchEvent(new PointerEvent("pointerdown",o));el.dispatchEvent(new PointerEvent("pointerup",o));el.click()};
- const seen=el=>{el.scrollIntoView({block:"center"});const r=el.getBoundingClientRect();const h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return h&&(h===el||el.contains(h)||h.contains(el))};
- const ev=[];for(const t of["change","open","close","swipe"])document.addEventListener(t,e=>ev.push([t,e.target.id||e.target.localName,e.detail]));
- try{
- // segments
- const m=q('#range button[value="month"]');ok(seen(m),"segment can be tapped");press(m);await S(60);ok(q("#range").value==="month"&&ev.at(-1)[0]==="change","segment changes and tells");
- ok(document.querySelectorAll('#minutes [data-ui="bar"]').length===4,"chart redraws with the new range");
- q("#range").dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowLeft",bubbles:true}));await S(60);ok(q("#range").value==="week","segments follow arrow keys");
- // chart
- const b=q('#minutes [data-ui="bar"]');ok(seen(b),"bar can be tapped");press(b);await S(500);ok(q("#minutes").selected===0&&q('#minutes [data-ui="number"]').textContent==="32","bar selects, figure reads "+q('#minutes [data-ui="number"]').textContent);
- // switch
- const n0=ev.length;press(q("#remind"));await S(50);ok(q("#remind").checked===false,"switch turns off by its own tag");ok(ev.length===n0+1,"switch tells once");
- press(q("#remind button"));await S(50);ok(q("#remind").checked===true,"switch turns on by its button");
- press(q("#remind").closest("ui-row"));await S(50);ok(q("#remind").checked===false,"row tap turns its switch");press(q("#remind"));
- // tabs
- const t=q('#tabs button[value="progress"]');ok(seen(t),"tab can be tapped");press(t);await S(50);ok(q("#tabs").value==="progress"&&t.getAttribute("aria-current")==="page","tab changes");press(q('#tabs button[value="today"]'));
- // sheet
- q("#start").focus();press(q("#start"));await S(900);ok(q("#session").open,"sheet opens");
- ok(seen(q("#go")),"button in the sheet can be tapped");ok(q("main").inert===true,"page behind is out of reach");
- const more=q('#length [data-ui="more"]');press(more);await S(450);ok(q("#length").value===30&&q('#length [data-ui="figure"]').textContent==="30","stepper steps to "+q("#length").value);
- ok(q("#go").textContent==="Start 30 min"&&getComputedStyle(q("#go"),"::before").content!=="none","button keeps its icon after new words");
- more.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,pointerId:1}));await S(1100);more.dispatchEvent(new PointerEvent("pointerup",{bubbles:true,pointerId:1}));const held=q("#length").value;more.click();await S(400);ok(held>40&&q("#length").value===held,"holding runs on, to "+held);
- document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));await S(700);ok(!q("#session").open&&getComputedStyle(q("#session")).display==="none","Escape closes the sheet");
- ok(q("main").inert===false,"page is back in reach");ok(ev.at(-1)[2]?.why==="escape","close says why: "+ev.at(-1)[2]?.why);ok(document.activeElement===q("#start"),"focus goes back to the button");
- press(q("#start"));await S(700);history.back();await S(700);ok(!q("#session").open&&ev.at(-1)[2]?.why==="back","Back closes the sheet");
- press(q("#start"));await S(300);q("#session").close();q("#session").show();await S(900);ok(q("#session").open&&getComputedStyle(q("#session")).display==="block","close then open at once stays open");
- document.body.click();await S(700);ok(!q("#session").open,"tap outside closes");
- // button
- q("#start").disabled=true;let hit=0;q("#start").addEventListener("click",()=>hit++);q("#start").click();ok(hit===0&&!q("#session").open,"disabled button does nothing");q("#start").disabled=false;
- // row
- const row=q("#pieces ui-row");row.open=true;await S(700);const del=row.querySelector('[data-swipe="danger"]');ok(seen(del),"delete shows and can be tapped");
- q("#pieces").children[1].open=true;await S(600);ok(!row.open,"opening one row closes the other");q("#pieces").children[1].open=false;row.open=true;await S(600);const c=q("#pieces").children.length;press(del);await S(800);ok(q("#pieces").children.length===c-1,"delete closes the gap");
- const r2=q("#pieces ui-row"),bx=r2.getBoundingClientRect(),pe=(t,x)=>r2.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:1,buttons:1,clientX:x,clientY:bx.top+30}));r2.setPointerCapture=()=>{};
- pe("pointerdown",300);for(let x=290;x>150;x-=20){pe("pointermove",x);await S(16)}pe("pointerup",150);await S(600);ok(r2.open,"dragging a row opens it");r2.open=false;
- // size
- const small=[...document.querySelectorAll("button,[role=button]")].filter(e=>{const r=e.getBoundingClientRect();return r.width&&getComputedStyle(e).visibility!=="hidden"&&(r.height<40)}).map(e=>e.localName+"."+(e.dataset.ui||e.value||e.id)+" "+Math.round(e.getBoundingClientRect().height));ok(true,"under 40 px tall: "+small.join(", "));
- ok(document.documentElement.scrollWidth<=innerWidth,"no sideways scroll");
- await S(600);ok(document.getAnimations().length===0,"nothing moves at rest ("+document.getAnimations().length+")");
- }catch(e){out.push("FAIL threw "+e.stack)}
- return out.join("\n")})().then((text) => { console.log(text); return text; })
+// Taps through gallery/scenes/everything.html the way Banava's own checks would, and prints a list of results.
+// Run it in a browser: bundle the scene (see README), open it, paste this file into the console.
+// Reload the page before you run it again.
+(async () => {
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms)), $ = (id) => document.getElementById(id), out = [];
+  const q = (s, el = document) => el.querySelector(s);
+  const ok = (yes, what) => { if (!yes) bad++; count++; if (!yes) out.push(`FAIL ${what}`); };
+  let bad = 0, count = 0;
+  const said = [];
+  for (const type of ["change", "open", "close", "swipe", "remove", "month", "action", "back"]) document.addEventListener(type, (e) => said.push([type, e.target.id || e.target.localName, e.detail]));
+  /** Taps what is really on top at the middle of el; reports it when something else covers it. */
+  const tap = async (el, ms = 60) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    const box = el.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
+    const top = document.elementFromPoint(x, y);
+    ok(top && (top === el || el.contains(top) || top.contains(el)), `${el.id || el.value || el.dataset.ui || el.localName} is covered by ${top?.localName}.${top?.id || top?.dataset.ui || ""}`);
+    const o = { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 1, isPrimary: true };
+    el.dispatchEvent(new PointerEvent("pointerdown", o)); el.dispatchEvent(new PointerEvent("pointerup", o)); el.click();
+    await wait(ms);
+  };
+  const type = (el, text) => {
+    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), "value").set.call(el, text);
+    for (const name of ["input", "change"]) el.dispatchEvent(new Event(name, { bubbles: true }));
+  };
+  const key = (el, name) => el.dispatchEvent(new KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true }));
+  const go = (tab) => tap(q(`[value="${tab}"]`, $("tabs")), 650);
+  const shown = (el) => getComputedStyle(el).display !== "none" && getComputedStyle(el).visibility !== "hidden";
+  const small = new Set();
+  const measure = () => {
+    for (const el of document.querySelectorAll("button,[role=button],input,select,textarea,summary")) {
+      if (!el.checkVisibility?.({ visibilityProperty: true, opacityProperty: true })) continue;
+      const box = el.getBoundingClientRect(), after = getComputedStyle(el, "::after"), before = getComputedStyle(el, "::before");
+      const more = Math.max(0, ...[after, before].map((s) => s.position === "absolute" && s.content !== "none" ? parseFloat(s.height) || 0 : 0));
+      if (box.width && Math.max(box.height, more) < 43 && !el.closest("ui-checkbox,ui-switch,ui-row")) small.add(`${el.closest("[id]")?.id}/${el.dataset.ui || el.localName} ${Math.round(box.height)}`);
+    }
+    ok(document.documentElement.scrollWidth <= innerWidth, `sideways scroll on ${$("screens").value}: ${document.documentElement.scrollWidth}`);
+  };
+  try {
+    measure();
+    // basics
+    await tap(q('[value="month"]', $("span"))); ok($("span").value === "month", "segment changes");
+    key($("span"), "ArrowLeft"); ok($("span").value === "week", "segments follow the arrow keys");
+    await tap($("chipOpen")); ok(!$("chipOpen").selected, "chip turns off");
+    await tap($("like")); ok($("like").pressed, "icon button stays down");
+    await tap($("save"), 100); ok($("save").loading, "button shows loading"); $("save").click(); await wait(1300); ok(!$("save").loading && $("toast").open, "button finishes, toast shows");
+    await tap(q('[data-ui="main"]', $("add")), 500); ok($("add").open && $("screens").inert, "floating button opens and shuts the page off");
+    await tap(q('[value="Photo"]', $("add")), 400); ok(!$("add").open && $("toast").textContent.includes("Photo added"), "a fanned out choice works");
+    await tap(q("ui-icon-button", $("more")), 500); const menu = q('[data-ui="menu-list"]'); ok(shown(menu), "menu opens");
+    const m = menu.getBoundingClientRect(); ok(m.left >= 8 && m.right <= innerWidth - 8 && m.top >= 8 && m.bottom <= innerHeight - 8, "menu stays on the screen");
+    await tap(q('[value="Copy"]', menu), 400); ok(!shown(menu) && $("picked").textContent.includes("Copy"), "menu choice works");
+    history.length && (await tap(q("ui-icon-button", $("more")), 400), document.body.click(), await wait(400)); ok(!$("more").open, "a tap outside closes the menu");
+    // forms
+    await go("forms"); ok($("screens").value === "forms" && scrollY === 0, "tab moves to its screen, at the top"); ok($("add").offsetWidth === 0, "floating button can be hidden"); measure();
+    for (const id of ["title", "mail", "note", "find", "volume"]) { const el = $(id); el.scrollIntoView({ block: "center" }); const b = el.getBoundingClientRect(); ok(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === el, `${id} is on top`); }
+    type($("title"), "Tent"); await wait(400); ok($("titleField").hasAttribute("data-full"), "label lifts"); $("title").value = ""; ok(!$("titleField").hasAttribute("data-full"), "label comes back when code clears it");
+    type($("mail"), "a@b"); ok(!$("mailField").error, "error clears");
+    type($("find"), "soup"); await wait(300); await tap(q('[data-ui="clear"]', $("find").parentElement)); ok($("find").value === "", "search clears");
+    await tap($("list"), 700); const list = q('[data-ui="choices"]'); ok(shown(list), "select opens"); await tap(list.children[2], 700); ok($("list").value === "trip" && !shown(list.parentElement), "select picks");
+    await tap($("day"), 700); await tap(q('[data-ui="month-days"] [data-day="2027-01-20"]')); await tap(q('[data-ui="done"]'), 600); ok($("day").value === "2027-01-20", `date picks: ${$("day").value}`);
+    await tap($("at"), 900); const wheel = [...document.querySelectorAll('[data-ui="wheel"]')].filter((el) => el.offsetWidth); ok(wheel.length >= 2 && wheel[0].scrollTop > 0, "time wheels stand at the time"); wheel[0].scrollTop += 44; await wait(400); await tap([...document.querySelectorAll('[data-ui="done"]')].find((el) => el.offsetWidth), 600); ok($("at").value === "19:30", `time picks: ${$("at").value}`);
+    await tap($("bread")); ok($("bread").checked, "checkbox ticks"); await tap(q("button", $("bread"))); ok(!$("bread").checked, "checkbox by its box");
+    await tap(q('[value="hard"]', $("plan"))); ok($("plan").value === "hard", "radio picks");
+    await tap($("night")); ok($("night").checked, "switch"); await tap($("night").closest("ui-row")); ok(!$("night").checked, "row turns its switch");
+    type($("volume"), "75"); ok($("volumeBox").textContent.includes("75%"), "slider shows its value");
+    await tap(q('[data-ui="more"]', $("guests")), 400); ok($("guests").value === 5, "stepper steps");
+    // lists
+    await go("lists"); measure();
+    const row = $("rows").children[0]; row.open = true; await wait(700); const many = $("rows").children.length;
+    await tap(q('[data-swipe="danger"]', row), 800); ok($("rows").children.length === many - 1, "row deletes"); await tap(q('[data-ui="action"]', $("toast")), 500); ok($("rows").children[0] === row, "Undo puts it back"); ok(row.offsetHeight > 60, "and at its full height");
+    const drag = $("rows").children[1], b = drag.getBoundingClientRect(), move = (t, x) => drag.dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 1, buttons: 1, clientX: x, clientY: b.top + 30 })); drag.setPointerCapture = () => {};
+    move("pointerdown", 300); for (let x = 290; x > 150; x -= 20) { move("pointermove", x); await wait(16); } move("pointerup", 150); await wait(600); ok(drag.open, "pulling opens a row"); drag.open = false;
+    const parts = $("help").children; await tap(parts[1].firstElementChild, 700); ok(parts[1].open && !parts[0].open && parts[0].offsetHeight < 62, `accordion opens one and closes the other: ${parts[0].offsetHeight}`);
+    $("tips").scrollIntoView({ block: "center" }); $("tips").value = 1; await wait(900); ok($("tips").scrollLeft > 100, "carousel moves"); $("tips").scrollTo({ left: 9999, behavior: "instant" }); await wait(300); ok($("tips").value === 2, `carousel follows a swipe: ${$("tips").value}`);
+    const y = scrollY; await tap($("openDetail"), 650); ok($("screens").value === "detail", "a screen opens on top"); history.back(); await wait(700); ok($("screens").value === "lists" && Math.abs(scrollY - y) < 400, "Back returns");
+    await tap($("openDetail"), 650); await tap(q('[data-ui="back"]', $("detailTop")), 700); ok($("screens").value === "lists", "the arrow returns");
+    // pop-ups
+    await go("popups"); measure();
+    $("openSheet").focus(); await tap($("openSheet"), 800); ok($("sheet").open && $("screens").inert, "sheet opens and shuts the page off"); measure();
+    const more = q('[data-ui="more"]', $("length")); await tap(more, 400); ok($("go").textContent === "Start 30 min", "stepper in a sheet");
+    more.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerId: 1 })); await wait(1100); more.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 1 })); ok($("length").value > 40, "holding runs on");
+    key(document, "Escape"); await wait(600); ok(!shown($("sheet")) && !$("screens").inert, "Escape closes it"); ok(document.activeElement === $("openSheet"), "focus goes back");
+    await tap($("openSheet"), 700); history.back(); await wait(600); ok(!$("sheet").open && said.at(-1)[2]?.why === "back", "Back closes the sheet");
+    await tap($("openSheet"), 300); $("sheet").close(); $("sheet").show(); await wait(800); ok($("sheet").open && shown($("sheet")), "close then open stays open"); document.body.click(); await wait(600); ok(!$("sheet").open, "a tap outside closes it");
+    await tap($("openDialog"), 600); measure(); await tap(q('[value="delete"]', $("sure")), 500); ok($("toast").textContent.includes("List deleted"), "dialog answers");
+    await tap($("openToast"), 600); const t = $("toast").getBoundingClientRect(), bar = $("tabs").getBoundingClientRect(); ok(t.bottom < bar.top && t.left >= 12 && t.right <= innerWidth - 12, "toast sits above the tab bar"); $("toast").close(); await wait(300); ok(!shown($("toast")), "toast goes");
+    await tap($("openMenu"), 700); measure(); await tap(q('[value="light"]', $("look")), 900); ok(document.documentElement.dataset.theme === "light" && !shown($("look")), "side menu picks and closes");
+    // data
+    await go("data"); await wait(900); measure();
+    await tap(q('[data-ui="bar"]', $("bars")), 500); ok($("bars").selected === 0 && q('[data-ui="number"]', $("bars")).textContent === "32", "bar picks");
+    await tap(q('[data-ui="bar"]', $("line")), 500); ok($("line").selected === 0, "point picks");
+    await tap($("drink"), 400); ok($("water").textContent.includes("6"), "ring fills");
+    await tap(q('[data-day="2026-12-12"]', $("days"))); ok($("days").value === "2026-12-12", "day picks"); await tap(q('[data-ui="month-turn"]:last-child', $("days"))); ok($("days").month === "2027-01", "month turns");
+    await go("popups"); await wait(900);
+    const moving = document.getAnimations().filter((a) => a.effect.target.checkVisibility?.()); ok(moving.length === 0, `nothing moves at rest: ${moving.map((a) => a.effect.target.dataset.ui || a.effect.target.localName)}`);
+    ok(window.__uiLayers.open.length === 0, "nothing is left open");
+  } catch (e) { bad++; out.push(`FAIL stopped: ${e.stack}`); }
+  out.push(`${count - bad} of ${count} fine. Small tap areas: ${[...small].join(", ") || "none"}`);
+  return out.join("\n");
+})().then((text) => { console.log(text); return text; });

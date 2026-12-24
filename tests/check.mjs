@@ -1,14 +1,14 @@
 // Checks every set against spec/contract.json without a browser, and stamps the shared code.
 //   node tests/check.mjs           report problems
-//   node tests/check.mjs --stamp   copy spec/core.js and each set's shared.js into its components,
-//                                  and write sizes and hashes into set.json
+//   node tests/check.mjs --stamp   copy spec/core.js and each set's parts/ into its components, and
+//                                  write sizes and hashes into set.json
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import vm from "node:vm";
+import { root, partsOf, fill, split } from "../spec/parts.mjs";
+import { joined } from "../spec/join.mjs";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (...path) => readFileSync(join(root, ...path), "utf8");
 const stamp = process.argv.includes("--stamp");
 const contract = JSON.parse(read("spec", "contract.json"));
@@ -18,9 +18,6 @@ const bad = (where, what) => problems.push(`${where}: ${what}`);
 // The root stays as it is: a new set adds a folder in sets/ and nothing else.
 const ROOT = ["README.md", "AGENTS.md", "docs", "gallery", "sets", "spec", "tests", ".git", ".gitignore"];
 for (const name of readdirSync(root)) if (!ROOT.includes(name)) bad(name, "doesn't belong in the root");
-
-const between = (text, name, body) => text.replace(
-  new RegExp(`( */\\* ${name} \\*/\\n)[\\s\\S]*?( */\\* end ${name} \\*/)`), (_, open, end) => `${open}${body}${end}`);
 
 // What Banava refuses in an app's code (its StaticChecks), after comments are taken out.
 const REFUSED = [
@@ -32,12 +29,22 @@ const REFUSED = [
   [/^\s*(import|export)\b|\bimport\s*\(/m, "needs another file"],
   [/\.(src|href)\s*=\s*["'`]\s*(https?:)?\/\//, "loads something from the web"],
 ];
+
+// One note per component, the same for every set: the tags and attributes don't change between sets.
+for (const name in contract.components) {
+  const note = `spec/notes/${name}.md`;
+  if (!existsSync(join(root, note))) { bad(note, "is missing"); continue; }
+  const text = read(note);
+  if (text.length > 1600) bad(note, "is over 1,600 characters, so it costs the model too much");
+  for (const word of [...contract.components[name].attributes, ...contract.components[name].events]) if (!text.includes(word)) bad(note, `doesn't mention ${word}`);
+}
+
 const bare = (js) => js.replace(/\/\*[\s\S]*?\*\//g, " ").split("\n").filter((line) => !line.trimStart().startsWith("//")).join("\n");
 
 for (const set of readdirSync(join(root, "sets"))) {
   const at = (...path) => join(root, "sets", set, ...path);
   const info = JSON.parse(readFileSync(at("set.json"), "utf8"));
-  const shared = readFileSync(at("shared.js"), "utf8");
+  const parts = partsOf(set);
   const theme = readFileSync(at("theme.css"), "utf8");
   for (const token of contract.theme) if (!theme.includes(`${token}:`)) bad(`sets/${set}/theme.css`, `doesn't set ${token}`);
   const files = readdirSync(at("components")).filter((file) => file.endsWith(".js"));
@@ -48,7 +55,8 @@ for (const set of readdirSync(join(root, "sets"))) {
     const rule = contract.components[name];
     if (!rule) { bad(where, "isn't in spec/contract.json"); continue; }
     let text = readFileSync(at("components", file), "utf8");
-    const whole = between(between(text, "core", read("spec", "core.js")), "set", shared);
+    let whole, own;
+    try { whole = fill(text, parts); own = split(whole).own; } catch (e) { bad(where, e.message); continue; }
     if (whole !== text) {
       if (stamp) writeFileSync(at("components", file), text = whole);
       else bad(where, "has old shared code; run with --stamp");
@@ -57,17 +65,15 @@ for (const set of readdirSync(join(root, "sets"))) {
     const code = bare(text);
     for (const [re, what] of REFUSED) if (re.test(code)) bad(where, what);
     if (!code.includes(`define("ui-${name}"`)) bad(where, `doesn't define <ui-${name}>`);
-    const own = text.slice(text.indexOf("/* end set */"));
     for (const attr of rule.attributes) if (!new RegExp(`["'\\[ .]${attr}\\b`).test(own)) bad(where, `never uses the attribute "${attr}"`);
     for (const event of rule.events) if (!new RegExp(`["']${event}["']`).test(own)) bad(where, `never sends "${event}"`);
-    if (!/prefers-reduced-motion|calm\.matches/.test(own)) bad(where, "doesn't respect reduced motion");
+    const drawn = text.slice(text.indexOf("  /* end core */")); // its own code and the set's shared parts
+    if (!/prefers-reduced-motion|calm\.matches/.test(drawn)) bad(where, "doesn't respect reduced motion");
+    for (const other of own.matchAll(/customElements\.define|querySelector\(["']ui-/g)) bad(where, `reaches outside itself: ${other[0]}`);
     if (/setInterval\s*\(/.test(own)) bad(where, "keeps a timer running");
-    if (!own.includes(":focus-visible") && rule.focus !== false) bad(where, "shows no keyboard focus");
+    if (!/:focus-(visible|within)/.test(drawn) && rule.focus !== false) bad(where, "shows no keyboard focus");
     for (const [token] of own.matchAll(/--ui-[\w-]+/g)) if (!contract.theme.includes(token) && !contract.published.includes(token)) bad(where, `reads ${token}, which isn't a theme variable`);
 
-    const note = `sets/${set}/notes/${name}.md`;
-    if (!existsSync(at("notes", `${name}.md`))) bad(note, "is missing");
-    else if (readFileSync(at("notes", `${name}.md`), "utf8").length > 1600) bad(note, "is over 1,600 characters, so it costs the model too much");
     const entry = info.components[name];
     if (!entry) { bad(`sets/${set}/set.json`, `doesn't list ${name}`); continue; }
     if (!text.includes(`<ui-${name}> ${entry.version}.`)) bad(where, `isn't marked as version ${entry.version}`);
@@ -78,6 +84,7 @@ for (const set of readdirSync(join(root, "sets"))) {
   if (stamp) writeFileSync(at("set.json"), JSON.stringify(info, null, 2) + "\n");
   const missing = Object.keys(contract.components).filter((name) => !files.includes(`${name}.js`));
   if (info.status === "complete") missing.forEach((name) => bad(`sets/${set}`, `has no ${name}`));
+  if (!missing.length) try { new vm.Script(joined(set, files.map((file) => file.slice(0, -3)))); } catch (e) { bad(`sets/${set}`, `doesn't join into one file: ${e.message}`); }
   console.log(`${set}: ${files.length} of ${Object.keys(contract.components).length} components, ${info.status}`);
 }
 problems.forEach((line) => console.log("  ✗ " + line));

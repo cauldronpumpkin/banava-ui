@@ -3,12 +3,17 @@
   const root = doc.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-  /** Puts a style sheet on the page once. It goes first in <head>, so the app's own CSS wins a tie. */
+  /**
+   * Puts a style sheet on the page once. It goes first in <head>, so an app can restyle a component's
+   * own tag. What is inside a component gets ":not(#_)", which outweighs an app's rules for every
+   * button or input.
+   */
   const style = (name, text) => {
     if (doc.querySelector(`style[data-ui="${name}"]`)) return;
     const el = doc.createElement("style");
     el.dataset.ui = name;
-    el.textContent = text;
+    const [, tag] = /^\s*(ui-[a-z-]+)[^{]*\{/m.exec(text) || [];
+    el.textContent = (tag ? `${text}\n${tag}[hidden]{display:none!important}` : text).replace(/(^|[\s,{}(])(ui-[a-z-]+(?:\[[^\]]*\]|:[a-z-]+(?:\([^)]*\))?)*)(?=\s*[>+]|\s+[\w:[.*])/g, "$1$2:not(#_)");
     (doc.head || root).prepend(el);
   };
 
@@ -92,20 +97,11 @@
     });
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live]")) top.dismiss("outside");
     });
   }
-  /** Opens a layer over the page. Returns a function that ends it; pass true when Back did it already. */
-  const layer = (host, dismiss) => {
-    const before = doc.activeElement;
-    const covered = [];
-    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
-      for (const other of node.parentNode.children) {
-        if (other === node || other.inert || other.matches("script,style,link,[data-ui-live]")) continue;
-        other.inert = true;
-        covered.push(other);
-      }
-    }
+  /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
+  const step = (dismiss, host = null) => {
     const me = { host, dismiss, since: performance.now(), pushed: false };
     const push = () => {
       if (!stack.open.includes(me)) return;
@@ -115,10 +111,30 @@
     if (stack.backs) stack.waiting.push(push); else push();
     return (byBack) => {
       const at = stack.open.indexOf(me);
-      if (at < 0) return;
+      if (at < 0) return false;
       stack.open.splice(at, 1);
-      covered.forEach((el) => { el.inert = false; });
       if (me.pushed && !byBack) { stack.backs++; history.back(); }
+      return true;
+    };
+  };
+  /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
+  const layer = (host, dismiss) => {
+    const before = doc.activeElement;
+    const covered = [];
+    // Something live inside, such as a toast, keeps its box reachable; only what is around it is shut off.
+    const cover = (el) => {
+      if (el.inert || el.matches("script,style,link,[data-ui-live]")) return;
+      if (el.querySelector("[data-ui-live]")) return [...el.children].forEach(cover);
+      el.inert = true;
+      covered.push(el);
+    };
+    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
+      for (const other of node.parentNode.children) if (other !== node) cover(other);
+    }
+    const end = step(dismiss, host);
+    return (byBack) => {
+      if (!end(byBack)) return;
+      covered.forEach((el) => { el.inert = false; });
       if (before?.isConnected) before.focus?.({ preventScroll: true });
     };
   };
