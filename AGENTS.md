@@ -9,6 +9,6 @@ Read `spec/README.md` first: it holds the rules. `docs/adding-a-set.md` is the w
 - Run `node tests/check.mjs` before you commit. Then look at the result at phone size, in light and dark.
 - Don't change files in the Banava repo from here.
 
-State on Dec 24, 2026: Drift is complete, 36 components at 1.0.0. The owner approved the look from a sample of 9. Tested in desktop Chrome only: not yet on a phone, in Android WebView, or inside Banava.
+State on Dec 24, 2026: Drift is complete, 36 components at 1.0.0. The owner approved the look from a sample of 9. `tests/behaviour.js` passes 121 of 121 in desktop Chrome: not yet on a phone, in Android WebView, or inside Banava.
 
 A trap: `--_l`, `--_r`, `--_t` and `--_b` are registered and not inherited, so set them on the element that draws, never on its parent for a `::before`.
