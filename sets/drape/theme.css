@@ -1,0 +1,28 @@
+/* Drape theme 1.0.0. Copy it into the app, then change only what the app needs, usually --ui-primary and --ui-accent. */
+:root {
+  --ui-bg: #fcfcfd;   /* the page, the lightest layer */
+  --ui-surface: #eef1f5;   /* the first card; the next ones lie over it, a shade deeper each */
+  --ui-raised: #fcfcfd;   /* what lies over the page: sheets, dialogs, and the piece that marks a choice */
+  --ui-fill: rgb(30 38 48 / .07);   /* panels the app draws */
+  --ui-line: rgb(30 38 48 / .2);   /* lines between things */
+  --ui-ink: #1e2630;   /* text */
+  --ui-ink-2: #3f4956;   /* second text */
+  --ui-ink-3: #576c84;   /* the outline of a control, and bars that aren't chosen */
+  --ui-primary: #425974;   /* the main colour; buttons and what is chosen take a light, calm shade of it with dark text */
+  --ui-on-primary: #ffffff;   /* text on the main colour itself */
+  --ui-accent: #e0c0a2;   /* the one thing to look at */
+  --ui-on-accent: #2b1c0e;   /* text on the accent */
+  --ui-good: #1f5f46;
+  --ui-warn: #70460a;
+  --ui-bad: #962c27;
+  --ui-shade: 27 42 61;   /* the shadow colour, as red green blue */
+  --ui-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-text: 16px;           /* body size; the rest follows it */
+  --ui-gap: 20px;            /* page edge and space between blocks */
+  --ui-round: 20px;          /* corners of panels the app draws itself */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ui-bg: #121417; --ui-surface: #1c2025; --ui-raised: #282e36; --ui-fill: rgb(239 242 246 / .09); --ui-line: rgb(239 242 246 / .2); --ui-ink: #eff2f6; --ui-ink-2: #c0c8d2; --ui-ink-3: #98abc1; --ui-primary: #b9cbe0; --ui-on-primary: #182230; --ui-accent: #e2c4a9; --ui-on-accent: #2b1c0e; --ui-good: #93d6b3; --ui-warn: #ebc583; --ui-bad: #ffaba2; --ui-shade: 0 0 0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ui-bg: #121417; --ui-surface: #1c2025; --ui-raised: #282e36; --ui-fill: rgb(239 242 246 / .09); --ui-line: rgb(239 242 246 / .2); --ui-ink: #eff2f6; --ui-ink-2: #c0c8d2; --ui-ink-3: #98abc1; --ui-primary: #b9cbe0; --ui-on-primary: #182230; --ui-accent: #e2c4a9; --ui-on-accent: #2b1c0e; --ui-good: #93d6b3; --ui-warn: #ebc583; --ui-bad: #ffaba2; --ui-shade: 0 0 0; color-scheme: dark; }

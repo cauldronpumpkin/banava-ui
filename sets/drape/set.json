@@ -1,0 +1,225 @@
+{
+  "name": "drape",
+  "version": "1.0.0",
+  "status": "complete",
+  "look": "Soft full-width layers that lie over each other, one calm tone deeper each time, with light type, mid-tone buttons and a clear edge on whatever can be tapped",
+  "motion": "Things glide to their new place and settle without a bounce, and what a layer carries follows a moment later",
+  "components": {
+    "header": {
+      "version": "1.0.0",
+      "line": "Part of the page until you scroll; then a layer over it, with the title moving up into the bar",
+      "bytes": 29265,
+      "sha256": "c8f3e5bc1fade0de815cd8dba63eda4af32e58f463b61470fafcd7deb2691349"
+    },
+    "tab-bar": {
+      "version": "1.0.0",
+      "line": "The deepest layer, with a light piece that glides to the current tab",
+      "bytes": 28957,
+      "sha256": "0d2c529c2ff23d98860f8615785bf349df2a150d92c77d1ec63246910e21673d"
+    },
+    "side-menu": {
+      "version": "1.0.0",
+      "line": "The deepest layer from the left; its places arrive one by one",
+      "bytes": 32137,
+      "sha256": "6d4c3f7a18e6c0fcca091fd0f17a39ef16254ab67425da7c50fec636421571ee"
+    },
+    "screens": {
+      "version": "1.0.0",
+      "line": "Screens slide over each other; one on top comes up while the page steps back",
+      "bytes": 19926,
+      "sha256": "73b1ae58dbe33e8a1038c0c02db1f91c4bf37516d044c4c2637829023cce39b1"
+    },
+    "segments": {
+      "version": "1.0.0",
+      "line": "A light piece with a tick glides to your choice",
+      "bytes": 21505,
+      "sha256": "3ff7b64927fcc3cd0fab351c3f5d5424f2dd3b09ca189f59add3877eb7a44d42"
+    },
+    "button": {
+      "version": "1.0.0",
+      "line": "A soft mid tone with an edge that settles when pressed",
+      "bytes": 27797,
+      "sha256": "5071192fd8a5806ea022d132298e9d847d0c72e93dfa11bc0d3cee8002eb12e5"
+    },
+    "icon-button": {
+      "version": "1.0.0",
+      "line": "A round icon; one that stays down fills",
+      "bytes": 27185,
+      "sha256": "271087a643b3f61b222b16ec34c2e7a2e25b336081c33b595e559fcf3b75f23e"
+    },
+    "fab": {
+      "version": "1.0.0",
+      "line": "A round button whose choices glide up out of it",
+      "bytes": 28356,
+      "sha256": "faa481c523fd0418cd45435bdf402c57f8a455211743c01e03962815bda4fb7f"
+    },
+    "menu": {
+      "version": "1.0.0",
+      "line": "A light layer that grows out of its button",
+      "bytes": 31071,
+      "sha256": "a3775c3697abcc55700b1b99df55a25177561156c502a1b834286b115c8ad4c0"
+    },
+    "chip": {
+      "version": "1.0.0",
+      "line": "A round tag; a light piece settles over a chosen one",
+      "bytes": 27846,
+      "sha256": "6a24bb1587696fc91c6cba0270fa1d2ee4d433039c0d1d1a0eb2430d3dba202f"
+    },
+    "field": {
+      "version": "1.0.0",
+      "line": "A box whose edge and shadow come up while you write",
+      "bytes": 30161,
+      "sha256": "8d5e537feb61625df59d3b1c36e4d1b1801128aec20dacbcb82ada2db4ed39f7"
+    },
+    "search": {
+      "version": "1.0.0",
+      "line": "A round box; the glass leans in and the clear button glides out",
+      "bytes": 20785,
+      "sha256": "b692369b07420e746b3583486b269edc31c400f432c324f03789f5b8f92cc90d"
+    },
+    "select": {
+      "version": "1.0.0",
+      "line": "The same box; in its list a soft piece glides to the chosen line",
+      "bytes": 33291,
+      "sha256": "1bed16f3dde3cdce9f9e261f3312f1023b5f8a7c1d81fd75ad20de9c6d88b3e9"
+    },
+    "date": {
+      "version": "1.0.0",
+      "line": "A month where one round piece glides from day to day, and time wheels",
+      "bytes": 47156,
+      "sha256": "3ee74cd6401713321e4b467d2ad5822ca2a492ec5a08356d6348f6c15debb155"
+    },
+    "checkbox": {
+      "version": "1.0.0",
+      "line": "A rounded square that fills from its middle and draws its tick",
+      "bytes": 18051,
+      "sha256": "03fe96c8bee7784335595b5722d4644d599a0ebf4172bc4c197a517b29f73258"
+    },
+    "radio": {
+      "version": "1.0.0",
+      "line": "Rings, with one dot that glides between them",
+      "bytes": 18589,
+      "sha256": "b49e5a508de9784ff3bd41f6f13af3e790b1e25899298edd9e22cb48a4fa2bd2"
+    },
+    "switch": {
+      "version": "1.0.0",
+      "line": "A piece that grows as it glides over, and carries a tick when on",
+      "bytes": 19233,
+      "sha256": "23f781b1ee5c8a815c21232935483d3d05ae98912085e3b83759cf0c0b1370e9"
+    },
+    "slider": {
+      "version": "1.0.0",
+      "line": "A light round piece that swells while you hold it",
+      "bytes": 19082,
+      "sha256": "999b994ec026efd0a8816e412e978a83035491a90b0fe344a0fc1484d25c0647"
+    },
+    "stepper": {
+      "version": "1.0.0",
+      "line": "Two round buttons and a figure that glides up or down",
+      "bytes": 21787,
+      "sha256": "c1a73257088177c9bf479f137abb240dab5ce98a1318313a7c2f9e45cde200f7"
+    },
+    "card": {
+      "version": "1.0.0",
+      "line": "A layer as wide as the screen; the next one lies over it, a shade deeper",
+      "bytes": 22637,
+      "sha256": "1f4c6c5777bb0acfff18783e37a0040d0793f8a9469a845f90bed2950f9413f6"
+    },
+    "row": {
+      "version": "1.0.0",
+      "line": "A line with an icon; its actions glide in as pieces of their own",
+      "bytes": 33848,
+      "sha256": "ad7e7ced6d93b6bd3423c4cbd3c8d3da1e91693965a47916a6417205477c41b8"
+    },
+    "avatar": {
+      "version": "1.0.0",
+      "line": "Round initials, or a picture that opens into its circle",
+      "bytes": 18370,
+      "sha256": "aac8ff7fb5e9ff7f6c08c3ca1da71b9381e0076e4bc36192c0d7f1788c5dc724"
+    },
+    "badge": {
+      "version": "1.0.0",
+      "line": "A round label in its tone that swells once when it changes",
+      "bytes": 17012,
+      "sha256": "179b8370b2ff2272cbff77b49ceb50965ca7bebe3d23b27d6e0fcb9a9355fe63"
+    },
+    "accordion": {
+      "version": "1.0.0",
+      "line": "An open one becomes a light layer, and its text glides down into it",
+      "bytes": 18991,
+      "sha256": "247915a64a4e98b643c5eeb663cf8cee3c81276ce2cdfd6922de65c53fcb1d72"
+    },
+    "carousel": {
+      "version": "1.0.0",
+      "line": "Slides whose contents arrive a little later, over dots with a gliding piece",
+      "bytes": 20808,
+      "sha256": "d968fd05a39f6893d98ef327acf41100c7e32892a19cf4ef9d2a3a57111a6738"
+    },
+    "sheet": {
+      "version": "1.0.0",
+      "line": "The lightest layer, up from the bottom, with what it holds just behind",
+      "bytes": 24205,
+      "sha256": "00870aa12765c17dbbbdc27171a474a9b0d38f4f765d689aab7ac640ba1801b1"
+    },
+    "dialog": {
+      "version": "1.0.0",
+      "line": "A short question that comes up from a little below",
+      "bytes": 21472,
+      "sha256": "b36e3aca14c2061588c5e5a9743d38e6316940c07eea14e319b97e3b82d93384"
+    },
+    "toast": {
+      "version": "1.0.0",
+      "line": "A light piece that comes up from under the tab bar",
+      "bytes": 23885,
+      "sha256": "1f5e68806838526805f2637ca21ef26676f665ecac771c98c24867e0312d11f2"
+    },
+    "loader": {
+      "version": "1.0.0",
+      "line": "Round-topped layers that rise through a disc",
+      "bytes": 17083,
+      "sha256": "f3da4598abdd79cab653f60e2b844f9716e4aca16c87fd14f04e7821697077f4"
+    },
+    "skeleton": {
+      "version": "1.0.0",
+      "line": "Quiet blocks with a light that passes over them",
+      "bytes": 17335,
+      "sha256": "7676afc36467758a2417e209bb804f77b3bcef716eeae9ad9e162bceeaba1867"
+    },
+    "progress": {
+      "version": "1.0.0",
+      "line": "A soft piece drawn over its track",
+      "bytes": 18907,
+      "sha256": "201efcc8ed9da02fd5c7e6aafd42b8be874877ff59a58473e839687bb58b01cb"
+    },
+    "empty": {
+      "version": "1.0.0",
+      "line": "Two layers that part around the icon",
+      "bytes": 26105,
+      "sha256": "7adf0e70520fd3ebe03b7168bc8bcd22c9fb81a967fdd103b0e60034fd2fcf02"
+    },
+    "chart": {
+      "version": "1.0.0",
+      "line": "Round-topped bars that rise in turn, and a light piece that glides to the chosen label",
+      "bytes": 27819,
+      "sha256": "fda2a8bab44c5f38acb2088a67c89da91f31990010c1131260b255f8fa709a4c"
+    },
+    "ring": {
+      "version": "1.0.0",
+      "line": "A round line that fills, rounded at its ends",
+      "bytes": 18547,
+      "sha256": "8a3dfacdc5f12575bcfed4247ccdd53f845fff8a0ab8d392290ecc288e6f9394"
+    },
+    "stat": {
+      "version": "1.0.0",
+      "line": "A light figure over a row of small round bars",
+      "bytes": 29310,
+      "sha256": "7ca12e35640921bfa84cd86d922b46687056c1e0be4bf6f3db404c3cb57f45cd"
+    },
+    "calendar": {
+      "version": "1.0.0",
+      "line": "A month where one round piece glides to the chosen day",
+      "bytes": 28464,
+      "sha256": "602227a867d347e7ff6c0f62fefbdca6281e43917ea347de3e99f7a481e5541d"
+    }
+  }
+}

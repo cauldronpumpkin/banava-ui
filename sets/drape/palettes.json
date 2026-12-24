@@ -1,0 +1,11 @@
+[
+ { "name": "Fog and sand" },
+ { "name": "Sage and clay", "main": "#46614f", "accent": "#d3ab95" },
+ { "name": "Heather and oat", "main": "#5e5170", "accent": "#d8c3a0" },
+ { "name": "Rosewood and mist", "main": "#76484a", "accent": "#a9bfc9" },
+ { "name": "Sea grey and apricot", "main": "#33606a", "accent": "#dcb08c" },
+ { "name": "Moss and straw", "main": "#5a5f35", "accent": "#d9c48c" },
+ { "name": "Cocoa and sky", "main": "#6a4f40", "accent": "#a4bccf" },
+ { "name": "Dusk and rose", "main": "#4a5280", "accent": "#d6aba8" },
+ { "name": "Pebble and honey", "main": "#54595f", "accent": "#dcbc85" }
+]
