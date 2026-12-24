@@ -1,0 +1,28 @@
+/* Fan theme 1.0.0. Copy it into the app, then change only what the app needs, usually --ui-primary and --ui-accent. */
+:root {
+  --ui-bg: #f6f2ee;   /* the page */
+  --ui-surface: #ebe4e9;   /* cards and every other band; the header and tab bar are a shade deeper */
+  --ui-raised: #ddd5e0;   /* what comes over the page: sheets and dialogs */
+  --ui-fill: rgb(36 26 41 / .07);   /* panels the app draws */
+  --ui-line: rgb(36 26 41 / .22);   /* lines between things */
+  --ui-ink: #241a29;   /* text */
+  --ui-ink-2: #43364a;   /* second text */
+  --ui-ink-3: #675672;   /* the edge of a control, and blades that aren't chosen */
+  --ui-primary: #432c4e;   /* main buttons and what is chosen */
+  --ui-on-primary: #ffffff;   /* text on it */
+  --ui-accent: #deb48f;   /* the one thing to look at */
+  --ui-on-accent: #2b1a0c;   /* text on the accent */
+  --ui-good: #1f5f46;
+  --ui-warn: #6d440a;
+  --ui-bad: #962c27;
+  --ui-shade: 36 26 41;   /* the shadow colour, as red green blue; Fan itself casts none */
+  --ui-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-text: 16px;           /* body size; the rest follows it */
+  --ui-gap: 20px;            /* page edge and space between blocks */
+  --ui-round: 4px;           /* corners of panels the app draws itself */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ui-bg: #141017; --ui-surface: #211a27; --ui-raised: #2e2536; --ui-fill: rgb(245 239 246 / .09); --ui-line: rgb(245 239 246 / .22); --ui-ink: #f5eff6; --ui-ink-2: #cbbfd0; --ui-ink-3: #a898b1; --ui-primary: #dcc6e4; --ui-on-primary: #241a29; --ui-accent: #e3bd9b; --ui-on-accent: #2b1a0c; --ui-good: #93d6b3; --ui-warn: #ebc583; --ui-bad: #ffaba2; --ui-shade: 0 0 0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ui-bg: #141017; --ui-surface: #211a27; --ui-raised: #2e2536; --ui-fill: rgb(245 239 246 / .09); --ui-line: rgb(245 239 246 / .22); --ui-ink: #f5eff6; --ui-ink-2: #cbbfd0; --ui-ink-3: #a898b1; --ui-primary: #dcc6e4; --ui-on-primary: #241a29; --ui-accent: #e3bd9b; --ui-on-accent: #2b1a0c; --ui-good: #93d6b3; --ui-warn: #ebc583; --ui-bad: #ffaba2; --ui-shade: 0 0 0; color-scheme: dark; }
