@@ -200,8 +200,8 @@
     "chart": {
       "version": "1.0.0",
       "line": "Round-topped bars that rise in turn, and a light piece that glides to the chosen label",
-      "bytes": 27819,
-      "sha256": "fda2a8bab44c5f38acb2088a67c89da91f31990010c1131260b255f8fa709a4c"
+      "bytes": 28329,
+      "sha256": "2d5185bc31a0cb7c1c7a8c185f8bab54d52eada5a17ff026fc09a06a05ed6408"
     },
     "ring": {
       "version": "1.0.0",

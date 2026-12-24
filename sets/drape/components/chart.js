@@ -262,6 +262,8 @@ ui-chart [data-ui="bar"][aria-pressed="true"]::before{background:var(--drape-dee
 ui-chart [data-ui="bar"]:active::before{scale:.94 1;transition-duration:.08s;transition-delay:0s}
 ui-chart[data-few]:not([type="line"]) [data-ui="bar"]::after{content:attr(data-text);text-align:center;color:var(--drape-quiet);translate:0 -23px;inset:var(--_head,0px) -6px 0}
 ui-chart[data-few]:not([type="line"]) [data-ui="bar"][aria-pressed="true"]::after{color:var(--ui-ink);font-weight:700;font-size:16px}
+ui-chart[goal][data-few]:not([type="line"]) [data-ui="bar"]::after{z-index:2;background:linear-gradient(var(--drape-page) 0 0) 50% 0/min(var(--_len,2)*9px + 10px,100% - 6px) 17px no-repeat}
+ui-chart[data-few]:not([type="line"]) [data-ui="bar"][data-long]{overflow:visible clip}
 ui-chart [data-ui="bar"]:focus-visible{outline:3px solid var(--drape-deep);outline-offset:2px;border-radius:12px;z-index:3}
 ui-chart [data-ui="goal"]{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--_goal)*(100% - var(--_head,0px)));height:0;border-top:1.75px dashed var(--ui-ink);opacity:.8;pointer-events:none}
 ui-chart>[data-ui="labels"]{position:relative;isolation:isolate;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--_gap,7px);height:var(--_foot);align-items:end;text-align:center;font-size:15px;line-height:28px;pointer-events:none}
@@ -373,6 +375,8 @@ ui-chart:not([type="line"]) [data-ui="dot"],ui-chart:not([type="line"])>[data-ui
       bars.forEach((bar, i) => {
         bar.style.setProperty("--_tall", Math.max(0, values[i] / top));
         bar.dataset.text = words[i];
+        bar.style.setProperty("--_len", words[i].length); // The goal line leaves a gap as wide as the figure.
+        bar.toggleAttribute("data-long", words[i].length > 3); // A long figure may reach into the space beside its bar.
         bar.toggleAttribute("data-met", goal > 0 && values[i] >= goal);
         bar.setAttribute("aria-pressed", i === at);
         bar.setAttribute("aria-label", `${names[i] || i + 1}, ${values[i].toLocaleString()}${tight} ${unit}`.trim());
