@@ -1,0 +1,27 @@
+/* Fold theme 1.0.0. Copy it into the app, then change only what the app needs, usually --ui-accent. */
+:root {
+  --ui-bg: #dce7e3;   /* the page */
+  --ui-surface: #fafdfb;   /* cards on the page */
+  --ui-raised: #ffffff;   /* what lies over the page: sheets, tab bar, menus */
+  --ui-fill: rgb(8 48 48 / .08);   /* quiet controls and tiles */
+  --ui-line: rgb(8 48 48 / .17);   /* creases and dividers */
+  --ui-ink: #0a3335;   /* text, main buttons, chosen things */
+  --ui-ink-2: #466462;   /* second text */
+  --ui-ink-3: #8aa3a0;   /* placeholders and guide lines, never text people must read */
+  --ui-accent: #f8b51c;   /* the paper's other side: corners, and the one thing to look at */
+  --ui-on-accent: #072728;   /* text on the accent */
+  --ui-good: #17764a;
+  --ui-warn: #a34e06;
+  --ui-bad: #bd2c3a;
+  --ui-shade: 8 48 48;   /* the shadow colour, as red green blue */
+  --ui-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-display: "Avenir Next Condensed", "sans-serif-condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;   /* titles and large figures */
+  --ui-text: 16px;           /* body size; the rest follows it */
+  --ui-gap: 16px;            /* page edge and space between blocks */
+  --ui-round: 3px;           /* corners of panels the app draws itself */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ui-bg: #081e20; --ui-surface: #102f31; --ui-raised: #184043; --ui-fill: rgb(198 240 230 / .1); --ui-line: rgb(198 240 230 / .16); --ui-ink: #eaf5f0; --ui-ink-2: #9cbab4; --ui-ink-3: #5f807c; --ui-accent: #ffc640; --ui-on-accent: #072728; --ui-good: #5bd193; --ui-warn: #ff9f56; --ui-bad: #ff8080; --ui-shade: 0 0 0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ui-bg: #081e20; --ui-surface: #102f31; --ui-raised: #184043; --ui-fill: rgb(198 240 230 / .1); --ui-line: rgb(198 240 230 / .16); --ui-ink: #eaf5f0; --ui-ink-2: #9cbab4; --ui-ink-3: #5f807c; --ui-accent: #ffc640; --ui-on-accent: #072728; --ui-good: #5bd193; --ui-warn: #ff9f56; --ui-bad: #ff8080; --ui-shade: 0 0 0; color-scheme: dark; }

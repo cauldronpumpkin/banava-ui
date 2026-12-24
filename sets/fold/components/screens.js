@@ -1,0 +1,310 @@
+/* Banava UI, Fold set. <ui-screens> 1.0.0. How to use it: spec/notes/screens.md */
+(() => {
+  "use strict";
+  /* core */
+  // Shared by every component of every set. Edit spec/core.js, then run `node tests/check.mjs --stamp`.
+  const doc = document;
+  const root = doc.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /**
+   * Puts a style sheet on the page once. It goes first in <head>, so an app can restyle a component's
+   * own tag. What is inside a component gets ":not(#_)", which outweighs an app's rules for every
+   * button or input.
+   */
+  const style = (name, text) => {
+    if (doc.querySelector(`style[data-ui="${name}"]`)) return;
+    const el = doc.createElement("style");
+    el.dataset.ui = name;
+    const [, tag] = /^\s*(ui-[a-z-]+)[^{]*\{/m.exec(text) || [];
+    el.textContent = (tag ? `${text}\n${tag}[hidden]{display:none!important}` : text).replace(/(^|[\s,{}(])(ui-[a-z-]+(?:\[[^\]]*\]|:[a-z-]+(?:\([^)]*\))?)*)(?=\s*[>+]|\s+[\w:[.*])/g, "$1$2:not(#_)");
+    (doc.head || root).prepend(el);
+  };
+
+  // Theme defaults, at zero weight: anything the app or a set's theme.css says wins.
+  const dark = "--ui-bg:#0e0e0d;--ui-surface:#1a1a19;--ui-raised:#242423;--ui-fill:rgb(255 255 255/.085);--ui-line:rgb(255 255 255/.1);--ui-ink:#f5f5f2;--ui-ink-2:#a3a39d;--ui-ink-3:#6b6b66;--ui-accent:#ff7040;--ui-on-accent:#1c0a03;--ui-good:#4cc38a;--ui-warn:#f0b03f;--ui-bad:#ff6a5e;--ui-shade:0 0 0;color-scheme:dark";
+  style("theme", `
+:where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
+:where(:root[data-theme="dark"]){${dark}}`);
+
+  const mender = new MutationObserver((list) => new Set(list.map((change) => change.target)).forEach((el) => el.mend()));
+
+  class UI extends HTMLElement {
+    connectedCallback() {
+      if (this._ready) return;
+      const go = () => {
+        if (this._ready || !this.isConnected) return;
+        // Without the app's own input there is nothing to show yet. It may be on its way; if not, say what is missing.
+        const { needs } = this.constructor;
+        if (needs && ![...this.children].some((el) => el.matches(needs))) {
+          mender.observe(this, { childList: true });
+          setTimeout(() => { if (!this._ready && this.isConnected) console.error(`<${this.localName}> needs its own <${needs.replace(",", "> or <")}> inside`); });
+          return;
+        }
+        // A property the app set before the browser knew the tag would hide the component's own: set it again.
+        for (const key of Object.keys(this)) if (key in Object.getPrototypeOf(this)) { const value = this[key]; delete this[key]; this[key] = value; }
+        this._ready = true;
+        // A copy (cloneNode, innerHTML +=) brings the parts its original drew; this one draws its own.
+        for (const el of [...this.children]) if (el.dataset.ui) { if (el.hasAttribute("data-ui-holds")) el.before(...el.children); el.remove(); }
+        this.build?.();
+        const all = [...this.children], mine = (el) => el.dataset.ui, first = all.findIndex((el) => !mine(el));
+        this._parts = [first < 0 ? all : all.slice(0, first), first < 0 ? [] : all.slice(first).filter(mine)];
+        if (all.some(mine)) mender.observe(this, { childList: true });
+        this.draw?.();
+      };
+      // The children may not be parsed yet when the script sits in <head>.
+      let node = this;
+      while (node && !node.nextSibling) node = node.parentNode;
+      if (node || doc.readyState !== "loading") go();
+      else doc.addEventListener("DOMContentLoaded", go, { once: true });
+    }
+    attributeChangedCallback(name, was, now) {
+      if (this._ready && was !== now) this.draw?.(name);
+    }
+    /** innerHTML throws the component's own parts out with the rest. They come back before the next frame. */
+    mend() {
+      if (!this._ready) return this.connectedCallback();
+      const [ahead, after] = this._parts;
+      if ([...ahead, ...after].every((el) => el.parentNode === this)) {
+        if (this.constructor.needs) { this.mended?.(); this.draw?.(); } // The app may have swapped its input.
+        return;
+      }
+      this.prepend(...ahead);
+      this.append(...after);
+      this.mended?.();
+      this.draw?.();
+    }
+    /** A part the component draws itself. Parts carry data-ui, so an app's own children stay apart. */
+    part(tag, name, attrs = {}) {
+      const el = doc.createElement(tag);
+      el.dataset.ui = name;
+      if (tag === "button") el.type = "button";
+      for (const key in attrs) el.setAttribute(key, attrs[key]);
+      return el;
+    }
+    num(name, or) {
+      const value = parseFloat(this.getAttribute(name));
+      return Number.isFinite(value) ? value : or;
+    }
+    flag(name, on) { this.toggleAttribute(name, !!on); }
+    /** open and close stay on the element, as with the browser's own dialog; the others bubble. */
+    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: !/^(open|close)$/.test(type), detail })); }
+  }
+
+  /** Attributes that are also properties, so app code can write el.value = "week". */
+  const reflect = (Class, texts = [], flags = []) => {
+    for (const name of texts) Object.defineProperty(Class.prototype, name, {
+      get() { return this.getAttribute(name) ?? ""; },
+      set(value) { this.setAttribute(name, value); },
+      configurable: true,
+    });
+    for (const name of flags) Object.defineProperty(Class.prototype, name, {
+      get() { return this.hasAttribute(name); },
+      set(value) { this.flag(name, value); },
+      configurable: true,
+    });
+  };
+
+  /** One page, one set per tag: the first file wins, and a second one says so. */
+  const define = (tag, Class) => {
+    if (customElements.get(tag)) console.warn(`<${tag}> is already on this page; load one set's ${tag} only`);
+    else customElements.define(tag, Class);
+  };
+
+  // What opens over the page (sheets, dialogs, menus) shares one stack, whichever set drew it: one
+  // Back entry each, the page behind can't be reached, and focus goes back where it was.
+  const stack = (window.__uiLayers ||= { open: [], backs: 0, waiting: [] });
+  if (!stack.ready) {
+    stack.ready = true;
+    addEventListener("popstate", (e) => {
+      if (stack.backs) {
+        e.stopImmediatePropagation();
+        if (!--stack.backs) stack.waiting.splice(0).forEach((push) => push());
+      } else if (stack.open.length) {
+        e.stopImmediatePropagation();
+        stack.open.at(-1).dismiss("back");
+      }
+    });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && stack.open.length) { e.preventDefault(); stack.open.at(-1).dismiss("escape"); }
+    });
+    addEventListener("click", (e) => {
+      const top = stack.open.at(-1);
+      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live]")) top.dismiss("outside");
+    });
+  }
+  /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
+  const step = (dismiss, host = null) => {
+    const me = { host, dismiss, since: performance.now(), pushed: false };
+    const push = () => {
+      if (!stack.open.includes(me)) return;
+      try { history.pushState({ ...history.state, ui: stack.open.length }, ""); me.pushed = true; } catch { /* no history here */ }
+    };
+    stack.open.push(me);
+    if (stack.backs) stack.waiting.push(push); else push();
+    return (byBack) => {
+      const at = stack.open.indexOf(me);
+      if (at < 0) return false;
+      stack.open.splice(at, 1);
+      if (me.pushed && !byBack) { stack.backs++; history.back(); }
+      return true;
+    };
+  };
+  /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
+  const layer = (host, dismiss) => {
+    const before = doc.activeElement;
+    const covered = [];
+    // Something live inside, such as a toast, keeps its box reachable; only what is around it is shut off.
+    const cover = (el) => {
+      if (el.inert || el.matches("script,style,link,[data-ui-live]")) return;
+      if (el.querySelector("[data-ui-live]")) return [...el.children].forEach(cover);
+      el.inert = true;
+      covered.push(el);
+    };
+    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
+      for (const other of node.parentNode.children) if (other !== node) cover(other);
+    }
+    const end = step(dismiss, host);
+    let veil = null;
+    if (!host.showPopover && host.getAttribute("role") === "dialog") { // Before Chrome 114 there is no ::backdrop to shade the page.
+      veil = doc.createElement("div");
+      veil.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:rgb(0 0 0/.5)`;
+      doc.body.append(veil);
+    }
+    return (byBack) => {
+      if (!end(byBack)) return;
+      veil?.remove();
+      covered.forEach((el) => { el.inert = false; });
+      if (before?.isConnected) before.focus?.({ preventScroll: true });
+    };
+  };
+  /* end core */
+  /* motion */
+  // Fold's own motion, and its paper: a sheet with one corner folded over, showing its other side.
+  style("fold", `
+:where(:root){--fold-spring:cubic-bezier(.3,1.5,.5,1);--fold-land:cubic-bezier(.3,.6,.3,1);--fold-out:cubic-bezier(.2,.85,.25,1)}
+@supports (transition-timing-function:linear(0,1)){:where(:root){--fold-spring:linear(0,.21 7%,.53 16%,.83 26%,1.01 36%,1.07 45%,1.065 53%,1.02 65%,.99 76%,.988 84%,1);--fold-land:linear(0,.17 6%,.31 13%,.42 21%,.5 29%,.58 37%,.7 46%,.85 55%,1 64%,.968 71%,.958 77%,.97 84%,1 93%,1)}}
+@property --_f{syntax:"<length>";inherits:true;initial-value:0px}
+@property --_q{syntax:"<number>";inherits:true;initial-value:0}
+@property --_r{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_h{syntax:"<length-percentage>";inherits:true;initial-value:0px}
+@keyframes fold-over{0%{transform:perspective(6em) rotateX(0deg) rotateY(0deg)}50%{transform:perspective(6em) rotateX(-180deg) rotateY(0deg)}100%{transform:perspective(6em) rotateX(-180deg) rotateY(-180deg)}}
+@keyframes fold-breathe{50%{opacity:.3}}`);
+  const curve = (name) => getComputedStyle(root).getPropertyValue(`--fold-${name}`).trim() || "ease-out";
+  /** Backgrounds for a sheet in one colour whose top right corner, --_f big, is folded over to show the other. */
+  const paper = (front, back) => `linear-gradient(to top right,${back},color-mix(in srgb,${back} 78%,#000) calc(50% - .5px),transparent calc(50% + .5px)) 100% 0/var(--_f) var(--_f) no-repeat,linear-gradient(225deg,transparent calc(var(--_f)*.7071 - .5px),${front} calc(var(--_f)*.7071 + .5px))`;
+  /** Large type and figures: the theme's display font if it has one. */
+  const big = "var(--ui-display,var(--ui-font))";
+  /** Remembers where a press lands, from -1 to 1 each way, so the sheet can dip there. */
+  const dips = (el) => el.addEventListener("pointerdown", (e) => {
+    const box = el.getBoundingClientRect();
+    el.style.setProperty("--_px", ((e.clientX - box.left) / box.width * 2 - 1).toFixed(2));
+    el.style.setProperty("--_py", ((e.clientY - box.top) / box.height * 2 - 1).toFixed(2));
+  });
+  /** Turns something over in place, onto the look it has now. */
+  const flip = (el, axis = "X", from = -100, time = 440) => {
+    if (calm.matches || !el.animate) return;
+    el.animate([{ transform: `perspective(520px) rotate${axis}(${from}deg)` }, { transform: `perspective(520px) rotate${axis}(0deg)` }], { duration: time, easing: curve("spring") });
+  };
+  /** How far, in degrees, a leaf of this size has to lean back to look that much shorter. */
+  const lean = (size, less, far = 1200) => {
+    let low = 0, high = 90;
+    for (let i = 0; i < 12; i++) {
+      const mid = (low + high) / 2, a = mid * Math.PI / 180;
+      if (size * Math.cos(a) * far / (far + size * Math.sin(a)) > size - less) low = mid; else high = mid;
+    }
+    return low;
+  };
+  /* end motion */
+  /* component */
+  // Two screens side by side are two pages of one folded sheet: the crease between them travels across.
+  style("fold-screens", `
+ui-screens{position:relative;display:block;overflow-x:clip}
+ui-screens>[data-screen]{display:block;outline:0}
+ui-screens>[data-screen][hidden]{display:none}`);
+
+  class Screens extends UI {
+    static observedAttributes = ["value"];
+    get list() { return [...this.children].filter((el) => el.dataset.screen); }
+    build() {
+      this._places = new Map();
+      this._steps = [];
+    }
+    /** Shows a screen. A screen with data-over adds a step for Back, which returns to the one before. */
+    go(name) { this.value = name; }
+    back() { this._steps.at(-1)?.leave(); }
+    draw() {
+      const list = this.list;
+      if (!list.length) return;
+      let next = list.find((el) => el.dataset.screen === this.value);
+      if (!next) { next = list[0]; if (this.value !== next.dataset.screen) { this.setAttribute("value", next.dataset.screen); return; } }
+      const now = this._now;
+      list.forEach((el) => { if (el !== next) el.hidden = true; });
+      next.hidden = false;
+      if (now === next) return;
+      this._now = next;
+      if (!now) return;
+      if (next.hasAttribute("data-over") && !this._going) {
+        const from = now.dataset.screen;
+        const leave = (byBack) => {
+          const at = this._steps.indexOf(me);
+          if (at < 0) return;
+          this._steps.splice(at);
+          end(byBack === "back");
+          this._going = true;
+          this.value = from;
+          this._going = false;
+          this.tell("screen", { value: from });
+        };
+        const end = step(leave);
+        const me = { leave, end };
+        this._steps.push(me);
+      } else if (!this._going && this._steps.length) this._steps.splice(0).forEach((one) => one.end());
+      this.move(now, next);
+    }
+    move(now, next) {
+      const y = scrollY;
+      this._places.set(now, y);
+      const to = next.hasAttribute("data-over") ? 0 : this._places.get(next) || 0;
+      const list = this.list;
+      const way = next.hasAttribute("data-over") ? 1 : now.hasAttribute("data-over") ? -1 : list.indexOf(next) > list.indexOf(now) ? 1 : -1;
+      this._stop?.();
+      if (!calm.matches && next.animate) {
+        // What the app wrote in these styles itself goes back afterwards.
+        const kept = [now, next].flatMap((el) => ["position", "left", "right", "top", "pointer-events", "transform-origin", "z-index", "min-height", "background"].map((name) => [el, name, el.style.getPropertyValue(name), el.style.getPropertyPriority(name)]));
+        now.hidden = false;
+        now.inert = true;
+        now.style.cssText += `;position:absolute;left:0;right:0;top:${to - y}px;pointer-events:none`;
+        const opens = next.hasAttribute("data-over"), shuts = now.hasAttribute("data-over");
+        const above = opens ? next : shuts ? now : null; // One that opens on top is a page laid over the other.
+        if (above) above.style.cssText += `;z-index:1;min-height:100vh;background:var(--ui-bg)${opens ? ";position:relative" : ""}`;
+        const base = this.getBoundingClientRect().top + y;
+        const turn = (el, scroll, hinge, from, end, fade) => {
+          // Seen from the middle of the screen, however long the page is.
+          el.style.transformOrigin = `${hinge} ${Math.max(0, scroll - base) + innerHeight / 2}px`;
+          const at = ([x, deg]) => `perspective(1300px) translateX(${x}%) rotateY(${deg}deg)`;
+          return el.animate([{ transform: at(from), opacity: fade[0] }, { transform: at(end), opacity: fade[1] }], { duration: 440, easing: curve("out") });
+        };
+        const flat = [0, 0], near = way > 0 ? "0%" : "100%", far = way > 0 ? "100%" : "0%";
+        const out = opens ? turn(now, y, far, flat, [-26, 0], [1, .35]) : shuts ? turn(now, y, "0%", flat, [100, 42], [1, 1]) : turn(now, y, far, flat, [-way * 100, -way * 52], [1, .4]);
+        const come = opens ? turn(next, to, "0%", [100, 42], flat, [1, 1]) : shuts ? turn(next, to, "0%", [-26, 0], flat, [.35, 1]) : turn(next, to, near, [way * 100, way * 52], flat, [.4, 1]);
+        const done = this._stop = () => {
+          if (this._stop !== done) return;
+          this._stop = null;
+          out.cancel();
+          come.cancel();
+          now.inert = false;
+          for (const [el, name, value, priority] of kept) el.style.setProperty(name, value, priority);
+          if (this._now !== now) now.hidden = true;
+        };
+        come.onfinish = done;
+      }
+      scrollTo(0, to);
+      next.tabIndex = -1;
+      next.focus({ preventScroll: true });
+    }
+  }
+  reflect(Screens, ["value"]);
+  define("ui-screens", Screens);
+})();
