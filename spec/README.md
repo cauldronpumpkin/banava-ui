@@ -31,6 +31,8 @@ Four of them give an app its colour:
 
 Inlay draws its header, tab bar and other pieces of its frame in the primary colour too, made darker when white text would be hard to read on it. On a dark page the frame is a deep shade of the same colour.
 
+Drape shows the primary colour as a light, calm shade of it with dark text, on buttons and switches, so a strong colour gets quieter there. Its layers come from `--ui-surface`: a `ui-card` that fills the width of a page becomes a layer from edge to edge, and each one after it is a tone deeper. The page needs no extra markup for that. A card beside another one, or in a box with a colour of its own, stays an ordinary card.
+
 Set all four together, light and dark. Whatever sits on the primary colour takes `--ui-on-primary`, never the page's colour.
 
 ## Palettes
