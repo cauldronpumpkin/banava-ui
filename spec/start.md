@@ -2,19 +2,14 @@
 
 What an AI model reads once per app, ahead of the notes for the components it uses.
 
-- **Load the component file in `<head>`, before the app's own scripts.** Then `sheet.show()` and every property work from the app's first line.
-
-```html
-<link rel="stylesheet" href="theme.css">
-<script src="components.js"></script>
-```
-
-- Write the tags as the notes show them. Don't copy, restyle or rebuild what is inside: the colours come from the theme, and `--ui-accent` with `--ui-on-accent` changes the app's own colour.
-- For the app's own parts: `--ui-bg`, `--ui-surface`, `--ui-fill`, `--ui-ink`, `--ui-ink-2`, `--ui-accent`, and `border-radius: var(--ui-round, 16px)`, which gives a panel the set's corners. Text: `--ui-font`, and `--ui-display` for a large title where the set has one: `font-family: var(--ui-display, var(--ui-font))`. Light and dark follow the phone.
-- Attributes are properties too: `el.label = "Tea"`. A change by the person sends an event, a change by code sends none.
+- **Load `kit/ui.js` once, in `<head>` and before the app's own scripts:** `<script src="kit/ui.js"></script>`. It holds the components and the theme. Then `sheet.show()` and every property work from the app's first line. Don't read, change or copy that file.
+- Write the tags as the notes show them, each with its closing tag. Don't copy, restyle or rebuild what is inside.
+- Every attribute is a property too: `Object.assign(document.createElement("ui-row"), { label: "Tea", icon: "drop", pressable: true })`. A change by the person sends an event, a change by code sends none.
+- The page's background, text colour and font are set already. To change the app's look, set `--ui-accent` and `--ui-on-accent` on `:root` in the app's own CSS; both hold in light and dark. If you change a background or text colour, give its dark value too, in `@media (prefers-color-scheme: dark)`.
+- For the app's own parts: `--ui-bg`, `--ui-surface`, `--ui-raised`, `--ui-fill`, `--ui-line`, `--ui-ink`, `--ui-ink-2`, `--ui-accent`, `--ui-on-accent`, `--ui-good`, `--ui-warn`, `--ui-bad`, `--ui-gap`, and `border-radius: var(--ui-round, 16px)`, which gives a panel the set's corners. Text: `--ui-text`, `--ui-font`, and `--ui-display` for a large title where the set has one: `font-family: var(--ui-display, var(--ui-font))`. Space at the end of a page with a tab bar: `var(--ui-tab-bar-room, 20px)`.
 - `ui-field`, `ui-search`, `ui-select`, `ui-slider` and `ui-date` need your own `<input>` or `<select>` directly inside. If it is missing, the console says so.
 - Lists can be written again with `innerHTML` or filled from a `<template>`; components draw themselves.
-- One file per tag: a page can hold one set's `ui-card`, not two.
+- Write your own HTML and CSS for what no component does, under your own names.
 
 Names for `icon` and `data-icon`, the same in every set (another name draws nothing and writes a console error):
 

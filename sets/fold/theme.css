@@ -1,4 +1,4 @@
-/* Fold theme 1.0.0. Copy it into the app, then change only what the app needs, usually --ui-accent. */
+/* Fold theme 1.1.0. Copy it into the app, then change only what the app needs, usually --ui-accent. */
 :root {
   --ui-bg: #dce7e3;   /* the page */
   --ui-surface: #fafdfb;   /* cards on the page */

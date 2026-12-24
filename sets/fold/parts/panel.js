@@ -17,6 +17,7 @@
     const head = make("header", "leaf-head"), title = make("h2", "leaf-title"), close = make("button", "leaf-close");
     close.type = "button";
     close.setAttribute("aria-label", "Close");
+    close.setAttribute("data-ui-exit", "");
     setIcon(close, "close");
     close.addEventListener("click", () => dismiss("button"));
     head.append(title, close);

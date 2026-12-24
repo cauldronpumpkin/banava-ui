@@ -1,13 +1,13 @@
 // Checks every set against spec/contract.json without a browser, and stamps the shared code.
 //   node tests/check.mjs           report problems
 //   node tests/check.mjs --stamp   copy spec/core.js and each set's parts/ into its components, and
-//                                  write sizes and hashes into set.json
+//                                  write sizes and hashes into set.json, the packs and spec/agent.json
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import vm from "node:vm";
 import { root, partsOf, fill, split } from "../spec/parts.mjs";
-import { joined } from "../spec/join.mjs";
+import { kit, kitHeader, packFile, agentFile } from "../spec/pack.mjs";
 
 const read = (...path) => readFileSync(join(root, ...path), "utf8");
 const stamp = process.argv.includes("--stamp");
@@ -39,6 +39,26 @@ for (const name in contract.components) {
   for (const word of [...contract.components[name].attributes, ...contract.components[name].events]) if (!text.includes(word)) bad(note, `doesn't mention ${word}`);
 }
 
+// The icon names stand in two places, for people and for the model.
+const icons = (path) => /^`(play [a-z ]+)`$/m.exec(read(path))?.[1];
+if (!icons("spec/start.md") || icons("spec/start.md") !== icons("spec/README.md")) bad("spec/start.md", "lists other icons than spec/README.md");
+
+/** Every attribute in the contract is a property too: otherwise el.wide = true does nothing and nobody hears why. */
+const properties = (text) => {
+  let Made;
+  const world = { document: { documentElement: {}, querySelector: () => true }, matchMedia: () => ({}), HTMLElement: class {}, MutationObserver: class {}, addEventListener() {},
+    customElements: { get() {}, define: (tag, Class) => { Made = Class; } } };
+  world.window = world;
+  vm.runInNewContext(text, world);
+  return (name) => name.replace(/-./g, (at) => at[1].toUpperCase()) in Made.prototype;
+};
+
+/** Writes a made file with --stamp, and otherwise says when it is behind its sources. */
+const made = (path, text) => {
+  if (stamp) return writeFileSync(join(root, path), text);
+  if (!existsSync(join(root, path)) || read(path) !== text) bad(path, "is behind its sources; run with --stamp");
+};
+
 const bare = (js) => js.replace(/\/\*[\s\S]*?\*\//g, " ").split("\n").filter((line) => !line.trimStart().startsWith("//")).join("\n");
 
 for (const set of readdirSync(join(root, "sets"))) {
@@ -66,6 +86,8 @@ for (const set of readdirSync(join(root, "sets"))) {
     for (const [re, what] of REFUSED) if (re.test(code)) bad(where, what);
     if (!code.includes(`define("ui-${name}"`)) bad(where, `doesn't define <ui-${name}>`);
     for (const attr of rule.attributes) if (!new RegExp(`["'\\[ .]${attr}\\b`).test(own)) bad(where, `never uses the attribute "${attr}"`);
+    try { const has = properties(text); for (const attr of rule.attributes) if (!has(attr)) bad(where, `has no property for the attribute "${attr}"; add it to reflect()`); } catch (e) { bad(where, `doesn't start: ${e.message}`); }
+    if (["header", "sheet", "select", "date"].includes(name) && !text.includes('"data-ui-exit"')) bad(where, "doesn't mark its Close or Back with data-ui-exit");
     for (const event of rule.events) if (!new RegExp(`["']${event}["']`).test(own)) bad(where, `never sends "${event}"`);
     const drawn = text.slice(text.indexOf("  /* end core */")); // its own code and the set's shared parts
     if (!/prefers-reduced-motion|calm\.matches/.test(drawn)) bad(where, "doesn't respect reduced motion");
@@ -84,9 +106,19 @@ for (const set of readdirSync(join(root, "sets"))) {
   if (stamp) writeFileSync(at("set.json"), JSON.stringify(info, null, 2) + "\n");
   const missing = Object.keys(contract.components).filter((name) => !files.includes(`${name}.js`));
   if (info.status === "complete") missing.forEach((name) => bad(`sets/${set}`, `has no ${name}`));
-  if (!missing.length) try { new vm.Script(joined(set, files.map((file) => file.slice(0, -3)))); } catch (e) { bad(`sets/${set}`, `doesn't join into one file: ${e.message}`); }
+  // The files Banava takes. They are made last, from what is stamped above.
+  if (!problems.length) {
+    const file = packFile(set), pack = JSON.parse(file), names = Object.keys(pack.components);
+    made(`sets/${set}/pack.json`, file);
+    try {
+      for (const some of [names, ["sheet", "button"], ...names.map((name) => [name])]) new vm.Script(kit(pack, some.filter((name) => names.includes(name))));
+      if (kit(pack, names) !== kit(pack, [...names].reverse())) bad(`sets/${set}`, "the same components in another order give another kit");
+      if (kitHeader(kit(pack, names))?.names.join() !== names.join()) bad(`sets/${set}`, "a kit's first line can't be read back");
+    } catch (e) { bad(`sets/${set}`, `doesn't make a kit: ${e.message}`); }
+  }
   console.log(`${set}: ${files.length} of ${Object.keys(contract.components).length} components, ${info.status}`);
 }
+if (!problems.length) made("spec/agent.json", agentFile());
 problems.forEach((line) => console.log("  ✗ " + line));
 console.log(problems.length ? `${problems.length} problems` : "No problems");
 process.exit(problems.length ? 1 : 0);
