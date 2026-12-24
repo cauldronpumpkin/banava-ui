@@ -557,7 +557,7 @@ ui-date>[data-ui="shown"][data-none]{color:var(--ui-ink-2)}
         const [day, time] = this.kind === "time" ? ["2000-01-01", text] : text.split("T");
         const at = readDay(day);
         if (time) at.setHours(...time.split(":").map(Number));
-        const year = at.getFullYear() === new Date().getFullYear() ? undefined : "numeric";
+        const year = Math.abs(at - Date.now()) < 300 * 864e5 ? undefined : "numeric"; // Only when it could be mistaken.
         words = new Intl.DateTimeFormat(undefined, { ...(this.kind !== "time" && { weekday: "short", day: "numeric", month: "short", year }), ...(this.kind !== "date" && { hour: "numeric", minute: "2-digit" }) }).format(at);
       }
       this.shown.textContent = words;

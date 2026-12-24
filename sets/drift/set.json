@@ -8,8 +8,8 @@
     "header": {
       "version": "1.0.0",
       "line": "Title that starts large and tucks into the bar as you scroll",
-      "bytes": 18704,
-      "sha256": "6e841514546f7437ab845e6e6bc882f5c0bd46be46d149b5c93ead19490fd4fc"
+      "bytes": 18702,
+      "sha256": "44ad756d341282296f6bb5b399d0fcfa7143970119d0b04eb2ca2fd7f0344b41"
     },
     "tab-bar": {
       "version": "1.0.0",
@@ -27,7 +27,7 @@
       "version": "1.0.0",
       "line": "Screens slide and fade; Back returns from one opened on top",
       "bytes": 11324,
-      "sha256": "23cedec25680c9dfee6c6e6c60a481d03cc1ed4693e0b7292fd18503da96403f"
+      "sha256": "c78b180187aca6dc6af22eb4344c7c980d7d5bfdb742c7dc608f5105c5a7ded0"
     },
     "segments": {
       "version": "1.0.0",
@@ -86,8 +86,8 @@
     "date": {
       "version": "1.0.0",
       "line": "A month to tap and wheels for the time",
-      "bytes": 36820,
-      "sha256": "77e6d5e1f59deef463a6c117b4c985dd41752fb0a28aaae281b82a115a26d460"
+      "bytes": 36849,
+      "sha256": "847dd018d4bcd73a1b1b5d0a98ab7320a724ac2f87a9765beeb477559ed1175b"
     },
     "checkbox": {
       "version": "1.0.0",
@@ -135,7 +135,7 @@
       "version": "1.0.0",
       "line": "Initials in a steady shade of ink, or a photo",
       "bytes": 10926,
-      "sha256": "da0346bf5b9400efde595bc0bcb2038416ec70b09f0b2872fa8e6d7375b8b9f0"
+      "sha256": "e4655687387b0769907d23dcaa6d75f6a575ed8654a149fc960e7a4be9742ae4"
     },
     "badge": {
       "version": "1.0.0",
@@ -146,8 +146,8 @@
     "accordion": {
       "version": "1.0.0",
       "line": "Sections that open with a plus turning into a minus",
-      "bytes": 11520,
-      "sha256": "854f65aab454345fc9cd2ae5b74d8521c07cfb060498a7ac04ba884c53f6daf8"
+      "bytes": 11517,
+      "sha256": "498aee678bcd9ee052725e55b726662dd7fe381a06db6dade1b770ef1fa39f50"
     },
     "carousel": {
       "version": "1.0.0",
@@ -188,20 +188,20 @@
     "progress": {
       "version": "1.0.0",
       "line": "A thick bar and a rolling percentage",
-      "bytes": 11639,
-      "sha256": "e47b816e24fcb4ab4e8236b8deb03726e9cbb154bcd8fb5cf165a868db9a29b7"
+      "bytes": 11684,
+      "sha256": "5d83f4257b2f9443caed86eb41d610996e52c9b724ba01809413b39f01ec020e"
     },
     "empty": {
       "version": "1.0.0",
       "line": "A stack of tiles with an icon, that fans out once",
-      "bytes": 16350,
-      "sha256": "c6e2647b240651fb110fc0bbcba87fa102243e118062bcccfdc2573b171186ab"
+      "bytes": 16351,
+      "sha256": "55ed672a904af58ddc2c5d5395864706f49f544ee93ac3f47e265cfe3553e6e9"
     },
     "chart": {
       "version": "1.0.0",
       "line": "Bars or a smooth line, with the chosen value large and in the accent",
-      "bytes": 17836,
-      "sha256": "6f5bf68329d32f224251568a64b95245a7b3fab57fc38d15805f6676c0176319"
+      "bytes": 17920,
+      "sha256": "a1a8fe42780a379e53f9643cf21d636d45fb5c4421e6dfe9e9130c3b68cad6e9"
     },
     "ring": {
       "version": "1.0.0",

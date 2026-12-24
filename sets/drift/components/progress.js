@@ -179,13 +179,13 @@ ui-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:ba
 ui-progress>[data-ui="value"]{grid-column:2;color:var(--ui-ink-2);font-variant-numeric:tabular-nums}
 ui-progress>[data-ui="track"]{grid-area:2/1/3/3;position:relative;height:14px;border-radius:7px;background:var(--ui-fill);overflow:hidden}
 ui-progress:not([label])>[data-ui="label"],ui-progress:not([label])>[data-ui="value"]{display:none}
-ui-progress>[data-ui="track"]::before{content:"";position:absolute;inset:0;background:var(--ui-ink);clip-path:inset(0 var(--_r) 0 0 round 7px);transition:--_r .7s var(--drift-glide)}
-ui-progress[data-done]>[data-ui="track"]::before{background:var(--ui-good)}
+ui-progress [data-ui="fill"]{position:absolute;inset:0;background:var(--ui-ink);clip-path:inset(0 var(--_r) 0 0 round 7px);transition:--_r .7s var(--drift-glide)}
+ui-progress[data-done] [data-ui="fill"]{background:var(--ui-good)}
 ui-progress:not([value])>[data-ui="value"]{visibility:hidden}
-ui-progress:not([value])>[data-ui="track"]::before{animation:drift-run 1.5s cubic-bezier(.5,0,.3,1) infinite}
+ui-progress:not([value]) [data-ui="fill"]{animation:drift-run 1.5s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes drift-run{0%{clip-path:inset(0 100% 0 -14px round 7px)}45%{clip-path:inset(0 25% 0 12% round 7px)}100%{clip-path:inset(0 -14px 0 100% round 7px)}}
 @keyframes drift-breathe{50%{opacity:.3}}
-@media (prefers-reduced-motion:reduce){ui-progress>[data-ui="track"]::before{transition:none}ui-progress:not([value])>[data-ui="track"]::before{clip-path:none;animation:drift-breathe 2s ease-in-out infinite}}`);
+@media (prefers-reduced-motion:reduce){ui-progress [data-ui="fill"]{transition:none}ui-progress:not([value]) [data-ui="fill"]{clip-path:none;animation:drift-breathe 2s ease-in-out infinite}}`);
 
   class Progress extends UI {
     static observedAttributes = ["label", "value", "max"];
@@ -193,10 +193,12 @@ ui-progress:not([value])>[data-ui="track"]::before{animation:drift-run 1.5s cubi
       this.setAttribute("role", "progressbar");
       this.labelText = this.part("span", "label", { "aria-hidden": "true" });
       this.figure = this.part("span", "value", { "aria-hidden": "true" });
-      this.track = this.part("span", "track");
-      this.track.style.setProperty("--_r", "100%");
-      this.append(this.labelText, this.figure, this.track);
-      this.track.getBoundingClientRect();
+      const track = this.part("span", "track");
+      this.fill = this.part("span", "fill");
+      this.fill.style.setProperty("--_r", "100%");
+      track.append(this.fill);
+      this.append(this.labelText, this.figure, track);
+      this.fill.getBoundingClientRect(); // It starts empty, then fills.
     }
     /** 0 to max (100 unless you say). Without a value it shows that something runs. */
     get value() { return this.num("value", 0); }
@@ -206,7 +208,7 @@ ui-progress:not([value])>[data-ui="track"]::before{animation:drift-run 1.5s cubi
       const known = this.hasAttribute("value");
       this.labelText.textContent = this.label;
       this.setAttribute("aria-label", this.label || "Progress");
-      this.track.style.setProperty("--_r", `${(1 - part) * 100}%`);
+      this.fill.style.setProperty("--_r", `${(1 - part) * 100}%`);
       this.toggleAttribute("data-done", known && part === 1);
       if (known) this.setAttribute("aria-valuenow", Math.round(part * 100)); else this.removeAttribute("aria-valuenow");
       if (known) roll(this.figure, `${Math.round(part * 100)}%`, part >= (this._was ?? 0));

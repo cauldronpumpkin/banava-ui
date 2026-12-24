@@ -162,7 +162,7 @@ ui-accordion{display:grid;gap:8px;color:var(--ui-ink);font:400 var(--ui-text)/1.
 ui-accordion>details{box-sizing:border-box;margin:0;padding:0 18px;border:0;border-radius:20px;corner-shape:superellipse(1.4);background:var(--ui-fill);overflow:hidden}
 ui-accordion>details>summary{position:relative;display:flex;align-items:center;list-style:none;box-sizing:border-box;min-height:58px;margin:0 -18px;padding:12px 54px 12px 18px;font-weight:600;line-height:1.3;letter-spacing:-.012em;cursor:pointer;outline:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-accordion>details>summary::-webkit-details-marker{display:none}
-ui-accordion>details>summary::before,ui-accordion>details>summary::after{content:"";position:absolute;right:20px;top:calc(50% - 1px);width:15px;height:2.25px;border-radius:2px;background:var(--ui-ink);transition:rotate .5s var(--drift-spring),scale .3s}
+ui-accordion>details>summary::before,ui-accordion>details>summary::after{content:"";position:absolute;right:20px;top:calc(50% - 1px);width:15px;height:2px;border-radius:2px;background:var(--ui-ink);transition:rotate .5s var(--drift-spring),scale .3s}
 ui-accordion>details>summary::after{rotate:90deg}
 ui-accordion>details[data-open]>summary::before{rotate:180deg}
 ui-accordion>details[data-open]>summary::after{rotate:180deg;scale:0 1}

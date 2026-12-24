@@ -166,7 +166,7 @@ ui-avatar>[data-ui="status"]{position:absolute;right:-2px;bottom:-2px;width:calc
 ui-avatar[status="busy"]>[data-ui="status"]{background:var(--ui-bad)}
 ui-avatar[status="away"]>[data-ui="status"]{background:var(--ui-warn)}
 ui-avatar:not([status])>[data-ui="status"]{display:none}
-ui-avatar+ui-avatar{margin-left:calc(var(--_size)*-.24);box-shadow:0 0 0 2.5px var(--ui-surface)}
+ui-avatar+ui-avatar{margin-left:calc(var(--_size)*-.14);box-shadow:0 0 0 2.5px var(--ui-surface)}
 @media (prefers-reduced-motion:reduce){ui-avatar>img[data-ui]{transition:none}}`);
 
   const SHADES = [10, 18, 28, 78, 100];

@@ -213,8 +213,8 @@ ui-screens>[data-screen][hidden]{display:none}`);
         now.inert = true;
         now.style.cssText += `;position:absolute;left:0;right:0;top:${to - y}px;pointer-events:none`;
         const far = over ? 56 : 28;
-        const out = now.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${-way * far * .6}px)`, opacity: 0 }], { duration: 150, easing: "ease-in", fill: "forwards" });
-        next.animate([{ transform: `translateX(${way * far}px)`, opacity: 0 }, { opacity: 1, offset: .45 }, { transform: "none", opacity: 1 }], { duration: 420, delay: 40, fill: "backwards", easing: "cubic-bezier(.16,.9,.25,1)" });
+        const out = now.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${-way * far * .6}px)`, opacity: 0 }], { duration: 110, easing: "ease-in", fill: "forwards" });
+        next.animate([{ transform: `translateX(${way * far}px)`, opacity: 0 }, { opacity: 1, offset: .45 }, { transform: "none", opacity: 1 }], { duration: 400, delay: 90, fill: "backwards", easing: "cubic-bezier(.16,.9,.25,1)" });
         const done = this._stop = () => {
           if (this._stop !== done) return;
           this._stop = null;

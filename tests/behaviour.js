@@ -66,7 +66,7 @@
     // lists
     await go("lists"); measure();
     const row = $("rows").children[0]; row.open = true; await wait(700); const many = $("rows").children.length;
-    await tap(q('[data-swipe="danger"]', row), 800); ok($("rows").children.length === many - 1, "row deletes"); await tap(q('[data-ui="action"]', $("toast")), 500); ok($("rows").children[0] === row, "Undo puts it back"); ok(row.offsetHeight > 60, "and at its full height");
+    await tap(q('[data-swipe="danger"]', row), 1200); ok($("rows").children.length === many - 1, "row deletes"); await tap(q('[data-ui="action"]', $("toast")), 500); ok($("rows").children[0] === row, "Undo puts it back"); ok(row.offsetHeight > 60, "and at its full height");
     const drag = $("rows").children[1], b = drag.getBoundingClientRect(), move = (t, x) => drag.dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 1, buttons: 1, clientX: x, clientY: b.top + 30 })); drag.setPointerCapture = () => {};
     move("pointerdown", 300); for (let x = 290; x > 150; x -= 20) { move("pointermove", x); await wait(16); } move("pointerup", 150); await wait(600); ok(drag.open, "pulling opens a row"); drag.open = false;
     const parts = $("help").children; await tap(parts[1].firstElementChild, 700); ok(parts[1].open && !parts[0].open && parts[0].offsetHeight < 62, `accordion opens one and closes the other: ${parts[0].offsetHeight}`);
@@ -88,6 +88,7 @@
     await go("data"); await wait(900); measure();
     await tap(q('[data-ui="bar"]', $("bars")), 500); ok($("bars").selected === 0 && q('[data-ui="number"]', $("bars")).textContent === "32", "bar picks");
     await tap(q('[data-ui="bar"]', $("line")), 500); ok($("line").selected === 0, "point picks");
+    const full = getComputedStyle(q('[data-ui="fill"]', $("packing"))).getPropertyValue("--_r"); ok(parseFloat(full) > 32 && parseFloat(full) < 34, `progress stands at two thirds: ${full}`);
     await tap($("drink"), 400); ok($("water").textContent.includes("6"), "ring fills");
     await tap(q('[data-day="2026-12-12"]', $("days"))); ok($("days").value === "2026-12-12", "day picks"); await tap(q('[data-ui="month-turn"]:last-child', $("days"))); ok($("days").month === "2027-01", "month turns");
     await go("popups"); await wait(900);

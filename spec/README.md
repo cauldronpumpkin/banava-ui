@@ -3,7 +3,7 @@
 ## Names
 
 - A component's tag is `ui-` and its name in `contract.json`: `card` is `<ui-card>`. The list of 36, with attributes, events and what goes inside, is there.
-- The tag is the same in every set. A component from a certain set is named `<set>/<name>`, with a version when it matters: `drift/card`, `drift/card@0.1.0`. That is the name for a list, a server or an agent. It never appears in an app's HTML.
+- The tag is the same in every set. A component from a certain set is named `<set>/<name>`, with a version when it matters: `drift/card`, `drift/card@1.0.0`. That is the name for a list, a server or an agent. It never appears in an app's HTML.
 - `value`, `checked`, `open`, `disabled` and `selected` are attributes and properties. A change by the person sends `change`; a change by code sends nothing.
 - `label` is always the main words, `note` the second line, `icon` a name from the icon list below.
 
@@ -27,10 +27,12 @@ Light and dark follow the phone. `data-theme="light"` or `"dark"` on `<html>` fi
 
 ## The files
 
-- `components/<name>.js`: one plain script, no dependencies, no build step for whoever uses it.
-- `notes/<name>.md`: how to use it, under 1,600 characters. This is all an AI model gets to read.
-- `set.json`: name, look, and each component's version, one-line description, size and SHA-256.
-- `theme.css` and `shared.js`: the set's colours, and the motion and icons its components share.
+- `spec/notes/<name>.md`: how to use a component, under 1,600 characters. This is all an AI model gets to read, and it is written once for all sets.
+- `sets/<set>/components/<name>.js`: one plain script, no dependencies, no build step for whoever uses it.
+- `sets/<set>/parts/<name>.js`: code that several components of the set share, such as motion, icons and the panel. It is copied into each file that names it in a `/* name */` mark.
+- `sets/<set>/set.json`: name, look, and each component's version, one-line description, size and SHA-256.
+- `sets/<set>/theme.css`: the set's colours.
+- `spec/join.mjs`: puts the components an app uses into one file, with the shared code in it once.
 
 A released version never changes. A fix gets a new number.
 
@@ -40,7 +42,9 @@ These come from what Banava accepts and tests (read in its code on Dec 24, 2026)
 
 - **No shadow root.** Banava's test taps find things with `document.querySelector`, and it can't see inside one.
 - **Everything you can tap is a real button, or has `role="button"`**, with a tap area of at least 44 px. The drawing can be smaller: extend it with a pseudo-element.
-- **The app's own elements stay where the app put them.** A component adds its own parts, marked `data-ui`, and never moves or wraps the app's children, so ids and listeners keep working.
+- **The app's own elements stay where the app put them.** A component adds its own parts, marked `data-ui`, and never moves or wraps the app's children, so ids and listeners keep working. One exception: `ui-menu` moves its buttons into a list, once, when it starts.
+- **Whatever is typed or picked stays in an ordinary input.** `field`, `search`, `select`, `date` and `slider` hold the app's own `<input>` or `<select>`, reachable and on top, so forms, listeners and Banava's typing work as usual. A value set by code shows at once.
+- **An app's own CSS can't break the inside.** `style()` in `core.js` gives rules for the inside more weight than an app's `button { … }`. The tag itself is easy to restyle on purpose.
 - **No internet, browser storage, `alert`, or leaving the page.** Banava refuses apps that do these.
 - **Whatever opens over the page uses `layer()` in `core.js`.** It adds one history entry, so Android's Back closes it, keeps the page behind out of reach, and puts focus back.
 - **Clear of the phone's bars:** use `--safe-top` and `--safe-bottom`, which Banava sets, with a fallback.
@@ -50,4 +54,8 @@ These come from what Banava accepts and tests (read in its code on Dec 24, 2026)
 
 ## Icons
 
-All sets answer to the same names. A set draws them its own way. So far: `play plus minus check close right today list chart settings clock bell trash edit music book beat eye`. The full set needs about 60; add names here first.
+All sets answer to the same names. A set draws them its own way. The 59 of today:
+
+`play plus minus check close right today list chart settings clock bell trash edit music book beat eye left up down more menu search home user people heart star flag tag folder file image camera mic phone mail chat send share download link copy lock info warn refresh filter pin cart money bolt drop fire moon sun pause stop`
+
+To add one, add its name here and its drawing to every set's `parts/icons.js`.

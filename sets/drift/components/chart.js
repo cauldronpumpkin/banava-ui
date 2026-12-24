@@ -262,7 +262,7 @@ ui-chart:not([type="line"]) [data-ui="dot"],ui-chart:not([type="line"])>[data-ui
       const labels = list(this.getAttribute("labels"));
       const names = this.hasAttribute("names") ? list(this.getAttribute("names")) : labels;
       const goal = this.num("goal", 0);
-      const unit = this.getAttribute("unit") || "";
+      const word = this.getAttribute("unit") || "", tight = /^[°%]$/.test(word) ? word : "", unit = tight ? "" : word;
       const top = this.num("max", Math.max(goal, ...values, 0) * 1.04) || 1;
       const at = this.selected;
       let bars = this.bars();
@@ -278,14 +278,14 @@ ui-chart:not([type="line"]) [data-ui="dot"],ui-chart:not([type="line"])>[data-ui
         bar.style.setProperty("--_h", values[i] > 0 ? `${Math.max(3, values[i] / top * 100)}%` : "3px");
         bar.toggleAttribute("data-met", goal > 0 && values[i] >= goal);
         bar.setAttribute("aria-pressed", i === at);
-        bar.setAttribute("aria-label", `${names[i] || i + 1}, ${values[i].toLocaleString()} ${unit}`.trim());
+        bar.setAttribute("aria-label", `${names[i] || i + 1}, ${values[i].toLocaleString()}${tight} ${unit}`.trim());
       });
       if (this.type === "line" && values.length) this.line(values, top, at, fresh || name === "type");
       this.goalLine.hidden = !goal;
       this.goalLine.style.setProperty("--_goal", `${goal / top * 100}%`);
       this.foot.replaceChildren(...values.map((_, i) => { const el = doc.createElement("span"); el.textContent = labels[i] || ""; el.toggleAttribute("data-on", i === at); return el; }));
       const value = values[at] ?? 0;
-      roll(this.number, value.toLocaleString(), value >= (this._was ?? value));
+      roll(this.number, value.toLocaleString() + tight, value >= (this._was ?? value));
       this._was = value;
       this.unitText.textContent = unit;
       const day = doc.createElement("b");
