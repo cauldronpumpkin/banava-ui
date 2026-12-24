@@ -16,9 +16,10 @@ A **set** is a complete family of the same 36 components in one design. Every se
 ```
 spec/      what every set has to follow: rules, the list of 36, usage notes, shared code
 sets/      one folder per design; a new set adds a folder here and nothing else
-gallery/   example screens to try a set on a phone
+gallery/   example screens to try a set on a phone, and the website made from them
 tests/     the same checks for every set
 docs/      how to add a set, and how to plug the sets into Banava
+.github/   publishes the website on every merge
 ```
 
 The root stays like this. `tests/check.mjs` complains about anything new in it.
@@ -52,6 +53,16 @@ Each file in `sets/<set>/components/` also works alone, with `theme.css` beside 
 ```
 node gallery/bundle.mjs gallery/scenes/everything.html out.html
 ```
+
+### The gallery website
+
+`gallery/site.mjs` makes a small website: a first page with a live preview of every set, and a page per set with all 36 components and a strip on top to change sets. The strip keeps the tab and the light or dark choice you had open. It reads `sets/`, so a new set appears by itself once its `set.json` says `"complete"`.
+
+```
+node gallery/site.mjs out-folder
+```
+
+`.github/workflows/gallery.yml` runs the check, makes the website and publishes it on GitHub Pages after every merge to `main`. On a pull request it only checks that the website can be made. It needs one setting, once: **Settings > Pages > Source: GitHub Actions**. Whatever the repo's own visibility, the published website is open to anyone with its address.
 
 ## Check it
 
