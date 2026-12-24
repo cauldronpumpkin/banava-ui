@@ -1,0 +1,319 @@
+/* Banava UI, Etch set. <ui-dialog> 1.0.0. How to use it: spec/notes/dialog.md */
+(() => {
+  "use strict";
+  /* core */
+  // Shared by every component of every set. Edit spec/core.js, then run `node tests/check.mjs --stamp`.
+  const doc = document;
+  const root = doc.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /**
+   * Puts a style sheet on the page once. It goes first in <head>, so an app can restyle a component's
+   * own tag. What is inside a component gets ":not(#_)", which outweighs an app's rules for every
+   * button or input.
+   */
+  const style = (name, text) => {
+    if (doc.querySelector(`style[data-ui="${name}"]`)) return;
+    const el = doc.createElement("style");
+    el.dataset.ui = name;
+    const [, tag] = /^\s*(ui-[a-z-]+)[^{]*\{/m.exec(text) || [];
+    el.textContent = (tag ? `${text}\n${tag}[hidden]{display:none!important}` : text).replace(/(^|[\s,{}(])(ui-[a-z-]+(?:\[[^\]]*\]|:[a-z-]+(?:\([^)]*\))?)*)(?=\s*[>+]|\s+[\w:[.*])/g, "$1$2:not(#_)");
+    (doc.head || root).prepend(el);
+  };
+
+  // Theme defaults, at zero weight: anything the app or a set's theme.css says wins. A kit brings its
+  // set's own as KIT_THEME (spec/pack.mjs).
+  const dark = "--ui-bg:#0e0e0d;--ui-surface:#1a1a19;--ui-raised:#242423;--ui-fill:rgb(255 255 255/.085);--ui-line:rgb(255 255 255/.1);--ui-ink:#f5f5f2;--ui-ink-2:#a3a39d;--ui-ink-3:#6b6b66;--ui-accent:#ff7040;--ui-on-accent:#1c0a03;--ui-good:#4cc38a;--ui-warn:#f0b03f;--ui-bad:#ff6a5e;--ui-shade:0 0 0;color-scheme:dark";
+  style("theme", typeof KIT_THEME === "string" ? KIT_THEME : `
+:where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
+:where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
+  // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
+  style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
+
+  const mender = new MutationObserver((list) => new Set(list.map((change) => change.target)).forEach((el) => el.mend()));
+
+  class UI extends HTMLElement {
+    connectedCallback() {
+      if (this._ready) return;
+      const go = () => {
+        if (this._ready || !this.isConnected) return;
+        // Without the app's own input there is nothing to show yet. It may be on its way; if not, say what is missing.
+        const { needs } = this.constructor;
+        if (needs && ![...this.children].some((el) => el.matches(needs))) {
+          mender.observe(this, { childList: true });
+          setTimeout(() => { if (!this._ready && this.isConnected) console.error(`<${this.localName}> needs its own <${needs.replace(",", "> or <")}> inside`); });
+          return;
+        }
+        // A property the app set before the browser knew the tag would hide the component's own: set it again.
+        for (const key of Object.keys(this)) if (key in Object.getPrototypeOf(this)) { const value = this[key]; delete this[key]; this[key] = value; }
+        this._ready = true;
+        // A copy (cloneNode, innerHTML +=) brings the parts its original drew; this one draws its own.
+        for (const el of [...this.children]) if (el.dataset.ui) { if (el.hasAttribute("data-ui-holds")) el.before(...el.children); el.remove(); }
+        this.build?.();
+        const all = [...this.children], mine = (el) => el.dataset.ui, first = all.findIndex((el) => !mine(el));
+        this._parts = [first < 0 ? all : all.slice(0, first), first < 0 ? [] : all.slice(first).filter(mine)];
+        if (all.some(mine)) mender.observe(this, { childList: true });
+        this.draw?.();
+      };
+      // The children may not be parsed yet when the script sits in <head>.
+      let node = this;
+      while (node && !node.nextSibling) node = node.parentNode;
+      if (node || doc.readyState !== "loading") go();
+      else doc.addEventListener("DOMContentLoaded", go, { once: true });
+    }
+    attributeChangedCallback(name, was, now) {
+      if (this._ready && was !== now) this.draw?.(name);
+    }
+    /** innerHTML throws the component's own parts out with the rest. They come back before the next frame. */
+    mend() {
+      if (!this._ready) return this.connectedCallback();
+      const [ahead, after] = this._parts;
+      if ([...ahead, ...after].every((el) => el.parentNode === this)) {
+        if (this.constructor.needs) { this.mended?.(); this.draw?.(); } // The app may have swapped its input.
+        return;
+      }
+      this.prepend(...ahead);
+      this.append(...after);
+      this.mended?.();
+      this.draw?.();
+    }
+    /** A part the component draws itself. Parts carry data-ui, so an app's own children stay apart. */
+    part(tag, name, attrs = {}) {
+      const el = doc.createElement(tag);
+      el.dataset.ui = name;
+      if (tag === "button") el.type = "button";
+      for (const key in attrs) el.setAttribute(key, attrs[key]);
+      return el;
+    }
+    num(name, or) {
+      const value = parseFloat(this.getAttribute(name));
+      return Number.isFinite(value) ? value : or;
+    }
+    flag(name, on) { this.toggleAttribute(name, !!on); }
+    /** open and close stay on the element, as with the browser's own dialog; the others bubble. */
+    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: !/^(open|close)$/.test(type), detail })); }
+  }
+
+  /** Attributes that are also properties, so app code can write el.value = "week". */
+  const reflect = (Class, texts = [], flags = []) => {
+    for (const name of texts) Object.defineProperty(Class.prototype, name, {
+      get() { return this.getAttribute(name) ?? ""; },
+      set(value) { this.setAttribute(name, value); },
+      configurable: true,
+    });
+    for (const name of flags) Object.defineProperty(Class.prototype, name, {
+      get() { return this.hasAttribute(name); },
+      set(value) { this.flag(name, value); },
+      configurable: true,
+    });
+  };
+
+  /** One page, one set per tag: the first file wins, and a second one says so. */
+  const define = (tag, Class) => {
+    if (customElements.get(tag)) console.warn(`<${tag}> is already on this page; load one set's ${tag} only`);
+    else customElements.define(tag, Class);
+  };
+
+  // What opens over the page (sheets, dialogs, menus) shares one stack, whichever set drew it: one
+  // Back entry each, the page behind can't be reached, and focus goes back where it was.
+  const stack = (window.__uiLayers ||= { open: [], backs: 0, waiting: [] });
+  if (!stack.ready) {
+    stack.ready = true;
+    addEventListener("popstate", (e) => {
+      if (stack.backs) {
+        e.stopImmediatePropagation();
+        if (!--stack.backs) stack.waiting.splice(0).forEach((push) => push());
+      } else if (stack.open.length) {
+        e.stopImmediatePropagation();
+        stack.open.at(-1).dismiss("back");
+      }
+    });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && stack.open.length) { e.preventDefault(); stack.open.at(-1).dismiss("escape"); }
+    });
+    // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
+    addEventListener("click", (e) => {
+      const top = stack.open.at(-1);
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+    });
+  }
+  /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
+  const step = (dismiss, host = null) => {
+    const me = { host, dismiss, since: performance.now(), pushed: false };
+    const push = () => {
+      if (!stack.open.includes(me)) return;
+      try { history.pushState({ ...history.state, ui: stack.open.length }, ""); me.pushed = true; } catch { /* no history here */ }
+    };
+    stack.open.push(me);
+    if (stack.backs) stack.waiting.push(push); else push();
+    return (byBack) => {
+      const at = stack.open.indexOf(me);
+      if (at < 0) return false;
+      stack.open.splice(at, 1);
+      if (me.pushed && !byBack) { stack.backs++; history.back(); }
+      return true;
+    };
+  };
+  /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
+  const layer = (host, dismiss) => {
+    const before = doc.activeElement;
+    const covered = [];
+    // Something live inside, such as a toast, keeps its box reachable; only what is around it is shut off.
+    const cover = (el) => {
+      if (el.inert || el.matches("script,style,link,[data-ui-live]")) return;
+      if (el.querySelector("[data-ui-live]")) return [...el.children].forEach(cover);
+      el.inert = true;
+      covered.push(el);
+    };
+    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
+      for (const other of node.parentNode.children) if (other !== node) cover(other);
+    }
+    const end = step(dismiss, host);
+    let veil = null;
+    if (!host.showPopover && host.getAttribute("role") === "dialog") { // Before Chrome 114 there is no ::backdrop to shade the page.
+      veil = doc.createElement("div");
+      veil.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:rgb(0 0 0/.5)`;
+      doc.body.append(veil);
+    }
+    return (byBack) => {
+      if (!end(byBack)) return;
+      veil?.remove();
+      covered.forEach((el) => { el.inert = false; });
+      if (before?.isConnected) before.focus?.({ preventScroll: true });
+    };
+  };
+  /* end core */
+  /* motion */
+  // Etch's own motion and lines. --etch-ac is the app's accent as a line, a tick or a word on the page:
+  // the same colour, made darker on a light page or lighter on a dark one when it would be hard to read.
+  const clear = (limit) => `--etch-ac:oklch(from var(--ui-accent) ${limit} c h)`;
+  const nights = (text) => `@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${text}}}:where(:root[data-theme="dark"]){${text}}`;
+  style("etch", `
+:where(:root){--etch-ease:cubic-bezier(.2,.75,.2,1);--etch-ac:var(--ui-accent)}
+@supports (color:oklch(from red l c h)){:where(:root){${clear("min(l,.46)")}}${nights(clear("max(l,.78)"))}}
+@property --_l{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_r{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_t{syntax:"<length-percentage>";inherits:false;initial-value:0px}
+@property --_pull{syntax:"<length>";inherits:true;initial-value:0px}
+@property --_tall{syntax:"<number>";inherits:true;initial-value:0}
+@property --_dot{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes etch-turn{to{rotate:1turn}}
+@keyframes etch-breathe{50%{opacity:.35}}`);
+  const EASE = "cubic-bezier(.2,.75,.2,1)";
+  /** Titles and large figures: the theme's display font if it has one. */
+  const big = "var(--ui-display,var(--ui-font))";
+  /* end motion */
+  /* over */
+  // Brings something over the page and takes it away again. away() is how it looks while it waits, as a keyframe.
+  const over = (el, { away, rest = { transform: "none" }, time = 300, dismiss }) => {
+    let end = null, move = null, dim = null, gone = null;
+    if (el.showPopover) el.popover = "manual";
+    el.tabIndex = -1;
+    const go = (frames, options) => { move?.cancel(); move = calm.matches || !el.animate ? null : el.animate(frames, options); return move; };
+    const shade = (from, to) => {
+      dim?.cancel();
+      dim = null;
+      if (calm.matches) return;
+      try { dim = el.animate({ opacity: [from, to] }, { duration: 200, easing: "ease-out", fill: to ? "none" : "forwards", pseudoElement: "::backdrop" }); } catch { /* it just doesn't fade */ }
+    };
+    return {
+      get shown() { return !!end; },
+      show() {
+        if (end) return;
+        gone?.();
+        el.toggleAttribute("data-shown", true);
+        try { el.showPopover?.(); } catch { /* already in front */ }
+        end = layer(el, dismiss);
+        el.scrollTop = 0;
+        go([away(), rest], { duration: time, easing: EASE });
+        shade(0, 1);
+        el.focus({ preventScroll: true });
+      },
+      hide(why, from) {
+        if (!end) return;
+        end(why === "back");
+        end = null;
+        const done = gone = () => {
+          if (gone !== done) return;
+          gone = null;
+          el.style.transform = "";
+          try { el.hidePopover?.(); } catch { /* already hidden */ }
+          el.toggleAttribute("data-shown", false);
+          dim?.cancel();
+        };
+        const leaving = go([from ? { transform: from } : rest, away()], { duration: 180, easing: "cubic-bezier(.4,0,.9,.6)", fill: "forwards" });
+        shade(1, 0);
+        if (leaving) leaving.onfinish = () => { done(); leaving.cancel(); }; else done();
+      },
+      /** Back to rest from where a finger let go. */
+      settle(from) { go([{ transform: from }, { transform: "none" }], { duration: 240, easing: EASE }); },
+      hold() { move?.cancel(); },
+    };
+  };
+  /* end over */
+  /* component */
+
+  style("etch-dialog", `
+ui-dialog{display:none;position:fixed;z-index:80;inset:0;margin:auto;box-sizing:border-box;width:min(352px,calc(100vw - 40px));height:fit-content;max-height:calc(100vh - 48px);overflow:hidden auto;border:1.5px solid var(--ui-ink-3);border-radius:20px;padding:26px 22px 22px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--ui-raised);color:var(--ui-ink);font:400 calc(var(--ui-text)*1.0625)/1.45 var(--ui-font);outline:0}
+ui-dialog[data-shown]{display:grid}
+ui-dialog::backdrop{background:rgb(20 17 18/.6)}
+ui-dialog>*{grid-column:1/-1}
+ui-dialog>[data-ui="label"]{margin:0;font:450 25px/1.25 ${big};letter-spacing:-.012em;text-wrap:balance}
+ui-dialog>[data-ui="note"]{margin:-4px 0 0;color:var(--ui-ink-2)}
+ui-dialog>[data-ui]:empty{display:none}
+ui-dialog>button{all:unset;order:9;margin-top:12px;box-sizing:border-box;min-height:52px;padding:8px 14px;display:grid;place-items:center;border-radius:26px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);text-align:center;font:600 calc(var(--ui-text)*1.0625)/1.15 var(--ui-font);-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-dialog:not([data-many])>button{grid-column:auto}
+ui-dialog[data-many]>button~button{margin-top:0}
+ui-dialog>button:last-of-type{background:var(--ui-primary);color:var(--ui-on-primary);box-shadow:none}
+ui-dialog>button[data-tone="danger"]{background:var(--ui-bad);color:var(--ui-surface);box-shadow:none}
+ui-dialog>button[data-tone="quiet"]{background:none;color:var(--ui-ink);box-shadow:inset 0 0 0 1.5px var(--ui-ink-3)}
+ui-dialog>button:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
+ui-dialog>button:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}
+ui-dialog>button:disabled{opacity:.42;pointer-events:none}`);
+
+  class Dialog extends UI {
+    static observedAttributes = ["label", "note", "open"];
+    get buttons() { return [...this.children].filter((el) => el.localName === "button"); }
+    build() {
+      this.setAttribute("role", "alertdialog");
+      this.setAttribute("aria-modal", "true");
+      this.heading = this.part("h2", "label");
+      this.words = this.part("p", "note");
+      this.prepend(this.heading, this.words);
+      this.motion = over(this, { away: () => ({ transform: "translateY(14px)", opacity: 0 }), rest: { transform: "none", opacity: 1 }, time: 220, dismiss: (why) => this.close("", why) });
+      this.addEventListener("click", (e) => {
+        const button = this.buttons.find((el) => el.contains(e.target));
+        if (button) this.close(button.value, "choice");
+      });
+    }
+    show() { this.open = true; }
+    /** Opens it and waits: await dialog.ask() gives the pressed button's value, or "" when dismissed. */
+    ask() { this.show(); return new Promise((done) => { (this._asked ||= []).push(done); }); }
+    close(value = "", why = "app") { this._end = { value, why }; this.open = false; }
+    draw() {
+      this.heading.textContent = this.label;
+      this.words.textContent = this.note;
+      this.setAttribute("aria-label", this.label);
+      this.setAttribute("aria-description", this.note);
+      const all = this.buttons;
+      all.forEach((el) => { el.type = "button"; });
+      this.toggleAttribute("data-many", all.length !== 2 || all.some((el) => el.textContent.trim().length > 16));
+      if (this.open === this.motion.shown) return;
+      if (this.open) {
+        this.motion.show();
+        this.tell("open");
+      } else {
+        const end = this._end || { value: "", why: "app" };
+        this._end = null;
+        this.motion.hide(end.why);
+        this._asked?.splice(0).forEach((done) => done(end.value));
+        this.tell("close", end);
+      }
+    }
+  }
+  reflect(Dialog, ["label", "note"], ["open"]);
+  define("ui-dialog", Dialog);
+})();

@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { root } from "../spec/parts.mjs";
-import { setNames } from "../spec/pack.mjs";
+import { makePack, setNames } from "../spec/pack.mjs";
 import { bundled } from "./bundle.mjs";
 
 const to = process.argv[2];
@@ -31,7 +31,7 @@ const made = (() => {
 // The address is for whoever has the link, so search engines are asked to leave it out.
 const quiet = `<meta name="robots" content="noindex">`;
 
-/* A set's page: the scene, with a strip on top to change sets. The strip takes the place of a phone's
+/* A set's page: the scene, with a strip on top to change sets and colours. The strip takes the place of a phone's
    status bar: components already keep clear of --safe-top, so nothing in them has to know about it. */
 const stripStyle = `<style>
   :root:not([data-preview]) { --safe-top: 44px; }
@@ -44,14 +44,59 @@ const stripStyle = `<style>
   .sets > a { border-right: 1px solid #333; }
   .sets div { flex: 1; min-width: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
   .sets div::-webkit-scrollbar { display: none; }
+  .sets button { all: unset; flex: none; display: flex; align-items: center; gap: 8px; height: 43px; padding: 0 14px 0 13px; border-left: 1px solid #333; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .sets button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+  .dots { flex: none; display: flex; }
+  .dots i { width: 20px; height: 20px; box-sizing: border-box; border: 1.5px solid #fff; border-radius: 50%; }
+  .dots i + i { margin-left: -7px; }
+  /* The colours, over the page without covering all of it, so a choice shows at once. */
+  .colours { all: unset; position: fixed; z-index: 49; inset: 44px 0 auto auto; width: min(100%, 390px); max-height: min(56dvh, 460px); box-sizing: border-box; overflow-y: auto; padding: 14px 12px 16px; background: #111; color: #fff; border: 1px solid #333; border-width: 0 0 1px; font: 500 15px/1.3 system-ui, -apple-system, sans-serif; box-shadow: 0 12px 30px rgb(0 0 0 / .3); }
+  .colours:not(:popover-open) { display: none; }
+  .colours [role=group] { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .colours button, .colours label { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 5px 10px; border: 1.5px solid #444; border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .colours button[aria-pressed=true], .colours [data-own] label { border-color: #fff; }
+  .colours button[aria-pressed=true]::after { content: "✓"; margin-left: auto; font-weight: 700; }
+  .colours button:focus-visible, .colours label:focus-within { outline: 2px solid #fff; outline-offset: 2px; }
+  .colours p { margin: 14px 2px 8px; }
+  .colours p + div + p { margin: 10px 2px 0; color: #c4c4c4; font-size: 14px; font-weight: 400; }
+  .colours input { all: unset; flex: none; width: 28px; height: 28px; border: 1.5px solid #fff; border-radius: 50%; overflow: hidden; }
+  .colours input::-webkit-color-swatch-wrapper { padding: 0; }
+  .colours input::-webkit-color-swatch { border: 0; }
+  .colours input::-moz-color-swatch { border: 0; }
+  @media (min-width: 700px) { .colours { border-left-width: 1px; border-radius: 0 0 0 16px; } }
 </style>
 `;
-const strip = (now) => `<nav class="sets" aria-label="Component sets"><a href="index.html"><span>All</span></a><div>${sets.map((set) => `<a href="${set.name}.html"${set === now ? ` aria-current="page"` : ""}><span>${title(set)}</span></a>`).join("")}</div></nav>
+const strip = (now) => `<nav class="sets" aria-label="Component sets"><a href="index.html"><span>All</span></a><div>${sets.map((set) => `<a href="${set.name}.html"${set === now ? ` aria-current="page"` : ""}><span>${title(set)}</span></a>`).join("")}</div><button type="button" popovertarget="colours" aria-label="Colours"><span class="dots"><i style="background:var(--ui-primary)"></i><i style="background:var(--ui-accent)"></i></span>Colours</button></nav>
+<div class="colours" id="colours" popover aria-label="Colours"><div role="group" aria-label="Palettes"></div><p>Or your own</p><div role="group" id="own"><label><input type="color" id="own-main">Main</label><label><input type="color" id="own-accent">Accent</label></div><p>Yours is made a little darker or lighter where text on it would be hard to read.</p></div>
 `;
-// Before the components start: open on the tab that was open in the other set, without a transition.
+/** What the colour picker in a page works with: the set's palettes, and the function that makes more. */
+const colours = (set) => {
+  const { colours: own, palettes } = makePack(set.name);
+  const code = readFileSync(join(root, "spec", "colour.mjs"), "utf8").replace(/^\/\/.*\n/gm, "").replaceAll("export const", "const");
+  return `<style id="chosen"></style>
+<script>
+  const colours = (() => {
+${code}
+    return { own: ${JSON.stringify(own)}, palettes: ${JSON.stringify(palettes)}, coloursFrom, cssFor };
+  })();
+</script>
+`;
+};
+// Before the components start: open in the colours and on the tab that were open in the other set, without a transition.
 const before = `<script>
   const asked = new URLSearchParams(location.hash.slice(1));
   document.documentElement.toggleAttribute("data-preview", asked.has("preview"));
+  /* Either a palette's name, or one or two colours of your own. The first palette is the set's own. */
+  let picked = { palette: asked.get("palette"), main: asked.get("main"), accent: asked.get("accent") };
+  const pick = (next) => {
+    const hex = (text) => (/^#[0-9a-f]{6}$/i.test(text) ? text : undefined);
+    const palette = colours.palettes.find((one) => one.name === next.palette);
+    picked = palette ? { palette: palette.name } : hex(next.main) ? { main: next.main, accent: hex(next.accent) } : { palette: colours.palettes[0].name };
+    const now = palette || (picked.main ? colours.coloursFrom(colours.own, picked.main, picked.accent) : colours.palettes[0]);
+    document.getElementById("chosen").textContent = colours.cssFor(now);
+    return now;
+  };
+  pick(picked);
   if ([...document.querySelectorAll("#tabs > button")].some((tab) => tab.value === asked.get("tab"))) {
     for (const id of ["tabs", "screens"]) document.getElementById(id).setAttribute("value", asked.get("tab"));
     document.getElementById("add").hidden = asked.get("tab") !== "basics";
@@ -64,11 +109,33 @@ const after = `<script>
     document.documentElement.dataset.theme = asked.get("theme");
     document.getElementById("look").setAttribute("value", asked.get("theme"));
   }
+  const palettes = document.querySelector("#colours [role=group]"), mine = document.getElementById("own"), [ownMain, ownAccent] = mine.querySelectorAll("input");
+  const showPicked = (now) => {
+    for (const button of palettes.children) button.setAttribute("aria-pressed", button.value === picked.palette);
+    mine.toggleAttribute("data-own", !!picked.main);
+    /* The colour as it was chosen; what the page makes of it shows in the strip. */
+    ownMain.value = picked.main || now.light["--ui-primary"];
+    ownAccent.value = picked.accent || picked.main || now.light["--ui-accent"];
+  };
+  for (const one of colours.palettes) {
+    const button = document.createElement("button");
+    button.type = "button"; button.value = one.name;
+    button.innerHTML = '<span class="dots"><i></i><i></i></span>';
+    ["--ui-primary", "--ui-accent"].forEach((key, i) => { button.querySelectorAll("i")[i].style.background = one.light[key]; });
+    button.append(one.name);
+    button.addEventListener("click", () => showPicked(pick({ palette: one.name })));
+    palettes.append(button);
+  }
+  let accentToo = !!picked.accent; /* Until an accent is chosen, it follows the main colour. */
+  ownMain.addEventListener("input", () => showPicked(pick({ main: ownMain.value, accent: accentToo ? ownAccent.value : undefined })));
+  ownAccent.addEventListener("input", () => { accentToo = true; showPicked(pick({ main: ownMain.value, accent: ownAccent.value })); });
+  showPicked(pick(picked));
   const list = document.querySelector(".sets div"), current = list.querySelector("[aria-current]");
   list.scrollLeft = current.offsetLeft - list.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
   list.addEventListener("click", (e) => {
     const link = e.target.closest("a");
-    if (link) link.hash = new URLSearchParams({ tab: document.getElementById("tabs").value, theme: document.getElementById("look").value });
+    /* A colour of your own goes along to the next set. A palette belongs to its set. */
+    if (link) link.hash = new URLSearchParams({ tab: document.getElementById("tabs").value, theme: document.getElementById("look").value, ...(picked.main && { main: picked.main, ...(picked.accent && { accent: picked.accent }) }) });
   });
 </script>
 `;
@@ -86,6 +153,7 @@ const setPage = (set) => {
   page = put(page, "</head>", stripStyle);
   page = put(page, "<body>\n", strip(set), "after");
   page = put(page, `<script>\n/* Banava UI kit: ${set.name} `, before);
+  page = put(page, `<script>\n  const asked`, colours(set));
   return put(page, "</body>", after, "last");
 };
 

@@ -1,225 +1,225 @@
 {
   "name": "fold",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "complete",
   "look": "Folded paper: crisp sheets, tall condensed titles and figures, and a turned-up corner in the accent on whatever can be tapped or is chosen",
   "motion": "Things turn over, unfold and stand up on their creases",
   "components": {
     "header": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A tall title that folds back behind the bar as you scroll",
-      "bytes": 25774,
-      "sha256": "8ddc0a9a2f03a9eacb82f9925cfa41c239ac0d757624666a8d1314a51a3e5074"
+      "bytes": 25971,
+      "sha256": "a6345f90bc68f28a82733447632396ab5091cb3c659ad925d2482400fb81ae07"
     },
     "tab-bar": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A folded strip along the edge; the current tab is a flap that turns over",
-      "bytes": 27976,
-      "sha256": "5ff3b35429ce4743e99e1f80beea4df656bcccba60470a4a8e68e5e16a47d668"
+      "bytes": 28185,
+      "sha256": "655d3aef5e25d46432122edf4b65100433e72ff488431452b5f67f18c59bc5ba"
     },
     "side-menu": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A cover on a hinge that swings open from the left",
-      "bytes": 32595,
-      "sha256": "d47b42efa8071a2d1c199b2e922201b991652362586f3090e7bbaebbd71441ca"
+      "bytes": 32804,
+      "sha256": "b356f9e5321e1085e3b8d7a8a8f28a5b4f42275ce05f9222eec4c708c878bcf0"
     },
     "screens": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "Two pages of one folded sheet, with the crease travelling across",
-      "bytes": 17434,
-      "sha256": "a16b1dd2ebb11799b007c4a406599873dc2f9c1976adc01589c7262ae99d40cd"
+      "bytes": 17631,
+      "sha256": "f9a7560426845748663a7051289941c8d3638ac39c9355c4d6bf9fa7a724848a"
     },
     "segments": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A creased strip and a flap that turns over between options",
-      "bytes": 20411,
-      "sha256": "c6fbf2ce4e9aaddbf60f5e43aee9e77a822149fed3c5b28d1da6d78419610743"
+      "bytes": 20620,
+      "sha256": "e97f7d73cebcd7edf0d832f9679ba536b692780b6b7edc6e896cf087c578546c"
     },
     "button": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "Paper with a folded corner that folds further when pressed",
-      "bytes": 23553,
-      "sha256": "37ecdade3b1f35d7443423b2dbe25ecea6b0aa533b6eb576ab708eabfdfa4271"
+      "bytes": 23762,
+      "sha256": "d1ab977e2047ca6ad9d7a7d538220aadb61587ff6f6fbadbe409c5ef979bbcd1"
     },
     "icon-button": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A small sheet that dips where you touch and turns over when it stays down",
-      "bytes": 23196,
-      "sha256": "ef9fbd6f1fc4c9bef6af721967dcc22614b66fd3f4779d2c75755fad3da65d97"
+      "bytes": 23417,
+      "sha256": "a0146053fe6fd6a56308e37e29fe56591b9de63cbc44e6e205927f895f1e6c01"
     },
     "fab": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A folded square whose choices stand up like a map",
-      "bytes": 26830,
-      "sha256": "2cb1ee938799eef7ef759c1a5f8adff3c42ec0525733406a3f8499d4e938b875"
+      "bytes": 27039,
+      "sha256": "2825f283a67440a93fde0a68034ea69bc98bf82e2b631a75f46f3ac5098b5db4"
     },
     "menu": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "Opens panel by panel, like a concertina",
-      "bytes": 29915,
-      "sha256": "420a8441f3ec421be652ddbafb1ec85459958b8c614797c28a0ff42af22c3ebb"
+      "bytes": 30112,
+      "sha256": "7cdf13abd5d55358ec03e2b8513b5970e16a8b23919ab4b4b8615e296d2e126c"
     },
     "chip": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "Turns over to its dark side when chosen",
-      "bytes": 23733,
-      "sha256": "3cc4eeba748e55bbc1f0126e3c02b6680836fa6076f0e5c814627cf87b58c06e"
+      "bytes": 23942,
+      "sha256": "6ba8341b684d211603385541a3de23b0454d3c618108c85c2824055e7eccf68e"
     },
     "field": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "An index tab that stands up while you write",
-      "bytes": 25654,
-      "sha256": "3dcb22d22aeef2878f213623fdd6e603c8e983443da564b3162354c860e429ad"
+      "bytes": 25851,
+      "sha256": "120b829ce9e2146047be6b939e4d1d678649fd3fd74e29592a02a7b9311317ed"
     },
     "search": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A dark panel with the glass, that tips when you search",
-      "bytes": 17842,
-      "sha256": "6594a58bcae7c32424e810ad241636c841be7a54cd1a3caa199ef8dc631fa89c"
+      "bytes": 18039,
+      "sha256": "a9e76545757febb7401a02c1c8eeac0446608eebf0e0d3028ae17ae7dfe27cb0"
     },
     "select": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A creased end panel; the choices stand up from the bottom",
-      "bytes": 29296,
-      "sha256": "8d3fb2db7ff26bc7e3975f50d75963627c132b294119ae57749749a2885ae062"
+      "bytes": 29505,
+      "sha256": "a5dd3f7c36f360c28dc224214705ea5b8f3177bd03e526085f7bb707dd5cfdc7"
     },
     "date": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A tear-off month and station-clock wheels",
-      "bytes": 47377,
-      "sha256": "d038853c342403fb23e07b99344e31fe2e4c9fc5999cb5a2cfc704105cf58672"
+      "bytes": 47598,
+      "sha256": "7de2d711376f5641003b7504e5e49c67fee898f57305fefe3ed03ac56bef245a"
     },
     "checkbox": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A square that turns over with its tick",
-      "bytes": 15771,
-      "sha256": "0e6cd731525d35788ccc56e496846cd8d2b86000b1d3737f4753ffc40cef2a57"
+      "bytes": 15980,
+      "sha256": "eeaf7781bd271a0e7e0e594fffb98e5f73e85687469e58d9fa11665e47c52880"
     },
     "radio": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A leaflet of options with one large flap on yours",
-      "bytes": 21758,
-      "sha256": "a0d76c5ed1522eb93fb7f366b7529728ad72716de697ca6b9928b0d5c2617c3f"
+      "bytes": 21967,
+      "sha256": "91fe8e018a3c651ec8fb0d89b557d892f63daeee4109366df6bb1094506890ba"
     },
     "switch": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A flap that turns over a crease and shows the accent behind",
-      "bytes": 15592,
-      "sha256": "820d75a950f286c24f34bb11d7065c345176316b53d68f74505760c587cdadf3"
+      "bytes": 15793,
+      "sha256": "0eb88738d3c2498239bc22fc5764d25957c95390e5334cf17de084802353056b"
     },
     "slider": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A pleated strip whose end leans into the pull",
-      "bytes": 17278,
-      "sha256": "c429e34c34d14c819b2a7c7ec498ed334a99db6830f09dc371620b9c24ab6b0e"
+      "bytes": 17491,
+      "sha256": "3a80ee688a7015d289519739a4f8869fdd888875092979b01aca3520750b7876"
     },
     "stepper": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A three-panel strip with a figure that flips",
-      "bytes": 20139,
-      "sha256": "1f3ee12a8057a286fe7cbd5574f9cc7b85c3eac9b3ce78961977fa81aebb51f6"
+      "bytes": 20336,
+      "sha256": "23649dc189d52a57eb3aa70eb86f3c3f483219d313373fcea395042e49262a7f"
     },
     "card": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A sheet on a sheet; its corner is turned up if it can be tapped",
-      "bytes": 14513,
-      "sha256": "95097a60ac7a7677e3dde9b6b9fb445c80746acd74af9b355670046a39752390"
+      "bytes": 14710,
+      "sha256": "b6650f98a501a73860edb336d3d2f3d8a97dd42c077714befe7cfd4187f55a56"
     },
     "row": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A pleat whose actions unfold behind your finger",
-      "bytes": 30424,
-      "sha256": "58d8e7fd7f0ddd3239592a7efa914471c26a69fc5d9e802fd7150f7ef2295f6c"
+      "bytes": 30621,
+      "sha256": "eee88482ea180b542978effc226fc827f3b9edbcf877ed9486ae1940013c52ed"
     },
     "avatar": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A two-tone folded square with initials in tall letters",
-      "bytes": 16178,
-      "sha256": "f609b6e2893fae74346de0f62d875c7d60c8f684bf9875b7878500b19dab91bb"
+      "bytes": 16375,
+      "sha256": "2ee91174ed537f15e3033d4156ea69fecb38b1a73924cd5852764aa160adefd2"
     },
     "badge": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A small label with a folded corner, that turns over when it changes",
-      "bytes": 14245,
-      "sha256": "38b558075aba56c051f5ac217ffdaa8afd84450e83e0a3bf6826e627eab9eb94"
+      "bytes": 14454,
+      "sha256": "f98577542b03f8b784291f0b256f6fbe94ec1898f01dc88ca34965a7ffe2bdd2"
     },
     "accordion": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "One creased sheet; sections fold down out of it",
-      "bytes": 17228,
-      "sha256": "65eb12c3ae91c3aa0dcf2cf29bc26ab1764178715fe4d99da0581171703401cf"
+      "bytes": 17425,
+      "sha256": "5e2eec9bda3cc63920b5de17d8c98e12f0fbe2a5d4c388ba5be65eb91cd72f7f"
     },
     "carousel": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A leaflet that opens flat as you pull the next page in",
-      "bytes": 18726,
-      "sha256": "414f1156427db87adc4c21b092848609d6e5fca50242a95e6b12d536bf62b80e"
+      "bytes": 18927,
+      "sha256": "eca915c58d6b6e667d161ed5ee0bfba0eb3a562abb9783eb65d6f63c76e1114e"
     },
     "sheet": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A leaf that stands up from the bottom; its big folded corner closes it",
-      "bytes": 21601,
-      "sha256": "28c047c247d318569d5de43cc67e74a13516b604c41474d084845acf5aa4b4a0"
+      "bytes": 21798,
+      "sha256": "2d17c4e44be4776a04b2d562bf7c0182e3ad37dc6b379c85fc8723682f59fb39"
     },
     "dialog": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A card that swings down, with its answers along the bottom edge",
-      "bytes": 19662,
-      "sha256": "6adbf2d874bf798006631763e9a9285a954c52f4e0bb3d53ba255c99c255b375"
+      "bytes": 19871,
+      "sha256": "0218b356852adf2c347f476c21a06a916816c0632fc594081e6301f4c3a38df3"
     },
     "toast": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A strip that stands up on the tab bar and lies down again",
-      "bytes": 20893,
-      "sha256": "b6b014cc7b495c81a96c920bac7a63e02acf67620c79932bbbe5ba58f8eb506b"
+      "bytes": 21090,
+      "sha256": "24cffe22247feb6612dd6a6f25a2195af467333e4c858e068c31423c878320ef"
     },
     "loader": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A square that keeps folding over, round and round",
-      "bytes": 14961,
-      "sha256": "ef01e13f47cbff51afaab303529d830ec40f732a017f4c579586617c609d5703"
+      "bytes": 15158,
+      "sha256": "d1464352ec6ebeb8eb1de7e36bef68d99df3bb9012578bd6c899d5d80438631c"
     },
     "skeleton": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "Two-tone strips that lift one after another",
-      "bytes": 15160,
-      "sha256": "7080402d4d61386819d0a18e74476e558ec6587b6e567ead20fb0224045e5434"
+      "bytes": 15357,
+      "sha256": "ee365cd8a18bcf2b7284e0eff671e9ca8d62b444f03b8d258cc042324c048a8a"
     },
     "progress": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A pleated ribbon with a slanted end",
-      "bytes": 17584,
-      "sha256": "afb67cec0c30ff87135cb0d5e627fe24bdee076dc8b1d4a5be38640d456fb5ee"
+      "bytes": 17785,
+      "sha256": "e379b855f6777086426a97179c783c5d92fb46f496ea165df69044f106c26734"
     },
     "empty": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A letter that opens its four flaps around the icon",
-      "bytes": 22651,
-      "sha256": "c9a5fd0bcf527c2d5e4ef5a554cf74114b486b1a2c62d388b5e6b1af444ec0c4"
+      "bytes": 22872,
+      "sha256": "8b4ada6a16e8d5b69dd93be03808e73c533014354075ab3d62c7446d0d263c5e"
     },
     "chart": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "Strips folded down the middle, or a ridge of folded paper",
-      "bytes": 24175,
-      "sha256": "5b8906bb65121f1262b99376b78e9852d4fbb434334297fcb66f9d2d1c416f41"
+      "bytes": 24384,
+      "sha256": "c3ad81eba65522a933e9987a372f735ea425ee7047e5eb40adb56a90a9b65ea7"
     },
     "ring": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A twelve-sided folded band",
-      "bytes": 17698,
-      "sha256": "8400f137a5b8434227d51ab2b7d3dc0739659f134d0c7dce2b7025994566697b"
+      "bytes": 17899,
+      "sha256": "798ec565fccad352b62431423e28ee572a9951279edb7420ebb3ce54cfde6b3c"
     },
     "stat": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A tall figure, and a corner turned up green or red",
-      "bytes": 26647,
-      "sha256": "a77090767433e61c564d2e2b0f64a158d5ca31088f11447b34b11c7145c50bea"
+      "bytes": 26844,
+      "sha256": "bd1e4e3984dd033f72fc39cfb3cc6764ba1e5d1e47d0ea38db91682591144a80"
     },
     "calendar": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "line": "A tear-off month with a flap on the chosen day",
-      "bytes": 28942,
-      "sha256": "09cf45e5de0e420af66173cfcd0481f6b92d9aabc92cfeb0db2ace077162f9a3"
+      "bytes": 29151,
+      "sha256": "4042a057be6366daa60285295d4fee4049ce1d09221199dbfee1796ccd4e03ee"
     }
   }
 }

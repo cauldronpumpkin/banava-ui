@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-radio> 1.2.0. How to use it: spec/notes/radio.md */
+/* Banava UI, Drift set. <ui-radio> 1.3.0. How to use it: spec/notes/radio.md */
 (() => {
   "use strict";
   /* core */
@@ -28,6 +28,8 @@
 :where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
 
@@ -135,7 +137,7 @@
     // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
     });
   }
   /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
@@ -202,11 +204,11 @@
 ui-radio{position:relative;display:grid;color:var(--ui-ink);font:600 var(--ui-text)/1.3 var(--ui-font);letter-spacing:-.01em;-webkit-user-select:none;user-select:none}
 ui-radio>button{all:unset;position:relative;display:grid;align-content:center;box-sizing:border-box;min-height:52px;padding:7px 4px 7px 42px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-radio>button::before{content:"";position:absolute;left:0;top:calc(50% - 14px);width:28px;height:28px;box-sizing:border-box;border:2px solid var(--ui-ink-3);border-radius:50%;transition:border-color .2s,scale .5s var(--drift-spring)}
-ui-radio>button[aria-checked="true"]::before{border-color:var(--ui-ink)}
+ui-radio>button[aria-checked="true"]::before{border-color:var(--ui-primary)}
 ui-radio>button:active::before{scale:.86;transition-duration:.12s}
 ui-radio>button[data-note]::after{content:attr(data-note);margin-top:2px;color:var(--ui-ink-2);font-weight:400;font-size:calc(var(--ui-text)*.875)}
 ui-radio>button:focus-visible{outline:3px solid var(--ui-accent);outline-offset:-1px;border-radius:16px}
-ui-radio>[data-ui="dot"]{position:absolute;left:7px;top:0;bottom:0;width:14px;background:var(--ui-ink);pointer-events:none;clip-path:inset(var(--_t) 0 var(--_b) 0 round 7px);transition:--_t .26s var(--drift-glide),--_b .46s var(--drift-glide)}
+ui-radio>[data-ui="dot"]{position:absolute;left:7px;top:0;bottom:0;width:14px;background:var(--ui-primary);pointer-events:none;clip-path:inset(var(--_t) 0 var(--_b) 0 round 7px);transition:--_t .26s var(--drift-glide),--_b .46s var(--drift-glide)}
 ui-radio>[data-ui="dot"][data-to="down"]{transition-duration:.46s,.26s}
 ui-radio[disabled]{opacity:.38;pointer-events:none}
 @media (prefers-reduced-motion:reduce){ui-radio>button::before,ui-radio>[data-ui="dot"]{transition:none!important}}`);

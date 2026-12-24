@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-select> 1.2.0. How to use it: spec/notes/select.md */
+/* Banava UI, Drift set. <ui-select> 1.3.0. How to use it: spec/notes/select.md */
 (() => {
   "use strict";
   /* core */
@@ -28,6 +28,8 @@
 :where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
 
@@ -135,7 +137,7 @@
     // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
     });
   }
   /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
@@ -350,7 +352,7 @@ ui-select>select option{color:#171716;background:#fff}
 [data-ui="choices"]:not(#_)>button{all:unset;display:flex;align-items:center;gap:12px;box-sizing:border-box;min-height:54px;padding:8px 14px;border-radius:18px;corner-shape:superellipse(1.4);color:var(--ui-ink);font:600 var(--ui-text)/1.25 var(--ui-font);letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .15s}
 [data-ui="choices"]:not(#_)>button>span{flex:1}
 [data-ui="choices"]:not(#_)>button::after{content:"";flex:none;width:22px;height:22px;background:currentColor;opacity:0;scale:.3;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat;transition:scale .45s var(--drift-spring),opacity .15s}
-[data-ui="choices"]:not(#_)>button[aria-selected="true"]{background:var(--ui-ink);color:var(--ui-bg)}
+[data-ui="choices"]:not(#_)>button[aria-selected="true"]{background:var(--ui-primary);color:var(--ui-on-primary)}
 [data-ui="choices"]:not(#_)>button[aria-selected="true"]::after{opacity:1;scale:1}
 [data-ui="choices"]:not(#_)>button:active:not([aria-selected="true"]){background:var(--ui-fill)}
 [data-ui="choices"]:not(#_)>button:focus-visible{outline:3px solid var(--ui-accent);outline-offset:-3px}

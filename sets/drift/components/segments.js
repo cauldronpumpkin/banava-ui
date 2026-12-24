@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-segments> 1.2.0. How to use it: spec/notes/segments.md */
+/* Banava UI, Drift set. <ui-segments> 1.3.0. How to use it: spec/notes/segments.md */
 (() => {
   "use strict";
   /* core */
@@ -28,6 +28,8 @@
 :where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
 
@@ -135,7 +137,7 @@
     // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
     });
   }
   /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
@@ -205,7 +207,7 @@ ui-segments{position:relative;display:grid;grid-auto-flow:column;grid-auto-colum
 ui-segments>button{all:unset;box-sizing:border-box;min-height:40px;padding:0 6px;text-align:center;color:var(--ui-ink-2);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;-webkit-tap-highlight-color:transparent}
 ui-segments>button::after{content:"";position:absolute;inset:-4px 0}
 ui-segments>button:focus-visible{outline:3px solid var(--ui-accent);outline-offset:1px;border-radius:13px}
-ui-segments>[data-ui="pill"]{position:absolute;inset:4px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--ui-ink);color:var(--ui-bg);pointer-events:none;clip-path:inset(0 var(--_r) 0 var(--_l) round 13px);transition:--_l .3s var(--drift-glide),--_r .52s var(--drift-glide)}
+ui-segments>[data-ui="pill"]{position:absolute;inset:4px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--ui-primary);color:var(--ui-on-primary);pointer-events:none;clip-path:inset(0 var(--_r) 0 var(--_l) round 13px);transition:--_l .3s var(--drift-glide),--_r .52s var(--drift-glide)}
 ui-segments>[data-ui="pill"][data-to="right"]{transition-duration:.52s,.3s}
 ui-segments>[data-ui="pill"]>i{display:grid;place-items:center;font-style:normal;padding:0 6px;overflow:hidden;white-space:nowrap}
 ui-segments>[data-ui="pill"]>i::before{content:attr(data-text)}

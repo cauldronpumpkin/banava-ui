@@ -1,4 +1,4 @@
-/* Banava UI, Fold set. <ui-dialog> 1.1.0. How to use it: spec/notes/dialog.md */
+/* Banava UI, Fold set. <ui-dialog> 1.2.0. How to use it: spec/notes/dialog.md */
 (() => {
   "use strict";
   /* core */
@@ -28,6 +28,8 @@
 :where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
 
@@ -135,7 +137,7 @@
     // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
     });
   }
   /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
@@ -292,7 +294,7 @@ ui-dialog>[data-ui]:empty{display:none}
 ui-dialog>button{all:unset;order:9;--_dip:-14deg;box-sizing:border-box;min-height:60px;padding:8px 14px;display:grid;place-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--ui-ink) 7%,var(--ui-raised)),color-mix(in srgb,var(--ui-ink) 17%,var(--ui-raised)));text-align:center;font:650 var(--ui-text)/1.15 var(--ui-font);cursor:pointer;transform-origin:50% 0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .42s var(--fold-spring)}
 ui-dialog:not([data-many])>button{grid-column:auto}
 ui-dialog[data-many]>button~button{box-shadow:inset 0 1px 0 var(--ui-line)}
-ui-dialog>button:last-of-type{background:var(--ui-ink);color:var(--ui-bg)}
+ui-dialog>button:last-of-type{background:var(--ui-primary);color:var(--ui-on-primary)}
 ui-dialog>button[data-tone="danger"]{background:var(--ui-bad);color:var(--ui-surface)}
 ui-dialog>button[data-tone="quiet"]{background:color-mix(in srgb,var(--ui-ink) 10%,var(--ui-raised));color:var(--ui-ink)}
 ui-dialog>button:active{transform:perspective(320px) rotateX(var(--_dip));transition-duration:.1s}

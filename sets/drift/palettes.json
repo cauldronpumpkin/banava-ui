@@ -1,0 +1,11 @@
+[
+ { "name": "Ink and orange" },
+ { "name": "Harbour", "main": "#2d496d", "accent": "#c59361" },
+ { "name": "Forest", "main": "#2c513c", "accent": "#cbad6d" },
+ { "name": "Plum", "main": "#5c324b", "accent": "#ce8d6f" },
+ { "name": "Olive", "main": "#4c5030", "accent": "#c78669" },
+ { "name": "Steel", "main": "#404f5d", "accent": "#73a6c4" },
+ { "name": "Clay", "main": "#6b4130", "accent": "#8ab091" },
+ { "name": "Lagoon", "main": "#1c565d", "accent": "#d0a16b" },
+ { "name": "Fig", "main": "#4c395d", "accent": "#cfb473" }
+]

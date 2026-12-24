@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-switch> 1.2.0. How to use it: spec/notes/switch.md */
+/* Banava UI, Drift set. <ui-switch> 1.3.0. How to use it: spec/notes/switch.md */
 (() => {
   "use strict";
   /* core */
@@ -28,6 +28,8 @@
 :where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
 
@@ -135,7 +137,7 @@
     // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
     });
   }
   /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
@@ -205,8 +207,8 @@ ui-switch::before{content:"";position:absolute;inset:-6px}
 ui-switch>button{all:unset;position:absolute;inset:0;border-radius:16px;background:color-mix(in srgb,var(--ui-ink) 17%,transparent);transition:background .3s;cursor:pointer}
 ui-switch>button::before{content:"";position:absolute;inset:0;background:#fff;clip-path:inset(3px var(--_r) 3px var(--_l) round 13px);--_l:3px;--_r:25px;transition:--_l .24s var(--drift-glide),--_r .5s var(--drift-glide),background .3s}
 ui-switch>button:active::before{--_r:19px;transition-duration:.2s}
-ui-switch>button[aria-checked="true"]{background:var(--ui-ink)}
-ui-switch>button[aria-checked="true"]::before{background:var(--ui-bg);--_l:25px;--_r:3px;transition-duration:.5s,.24s,.3s}
+ui-switch>button[aria-checked="true"]{background:var(--ui-primary)}
+ui-switch>button[aria-checked="true"]::before{background:var(--ui-on-primary);--_l:25px;--_r:3px;transition-duration:.5s,.24s,.3s}
 ui-switch>button[aria-checked="true"]:active::before{--_l:19px;transition-duration:.2s}
 ui-switch>button:focus-visible{outline:3px solid var(--ui-accent);outline-offset:2px}
 ui-switch[disabled]{opacity:.38;pointer-events:none}

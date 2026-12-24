@@ -1,225 +1,225 @@
 {
   "name": "drift",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "status": "complete",
   "look": "Clean and neutral: near-black controls on soft grey and white, one warm accent, rounded shapes",
   "motion": "Shapes stretch in the direction they move, then settle",
   "components": {
     "header": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "Title that starts large and tucks into the bar as you scroll",
-      "bytes": 21697,
-      "sha256": "0f5594caba260d92b544e935b59051bda46f79401c4dfdf03813c1d4f9511496"
+      "bytes": 21894,
+      "sha256": "5b3e8d0f936c3737272523336384a71dcbb4aba1cd0c05902fab39d64a2542c5"
     },
     "tab-bar": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A floating bar with a pill that stretches between tabs",
-      "bytes": 21954,
-      "sha256": "f446b22706523df1653df3925a0e80822e9ee6324890bc6649e2a141e1dd1fd0"
+      "bytes": 22163,
+      "sha256": "af142d3e5297ab8aaf9350485ee6fc097bf6b33e815c4c1ecbdfc850c4e1e7de"
     },
     "side-menu": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A drawer you can push away, with the same moving pill",
-      "bytes": 25726,
-      "sha256": "1dfecde3448346225f5de9cc97aabbd75d7af82d59f1fcaa5fbb0f90e8b8d03c"
+      "bytes": 25935,
+      "sha256": "1ca453daccac5cc7a42c83f66bce0f1d6740d3d0ab18c4c778efe60e11196dcb"
     },
     "screens": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "Screens slide and fade; Back returns from one opened on top",
-      "bytes": 14224,
-      "sha256": "ff1d6edb43aa73293d0f3cb64a6b08e79c4ccc7fa3e26752507afd3f519f7097"
+      "bytes": 14421,
+      "sha256": "3186d6ada28a4533b80bfba74230f95e56c5000debeef4ca30b93ee41cc1fad6"
     },
     "segments": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A dark pill that stretches as it moves between options",
-      "bytes": 15364,
-      "sha256": "1782ad823bf2f5065785da75696347fc2d55810af86911c8eabd7ccbcbf124bd"
+      "bytes": 15573,
+      "sha256": "3d5d1d939272a3fddb612a0f15917251edaea276019dcb35b0e810a742334030"
     },
     "button": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "The main actions, with icon, loading and four looks",
-      "bytes": 20905,
-      "sha256": "b3a74b34f9a8e4c1ee8cf161c0a69888cbfb625f0a647cd9ff689723423c78e2"
+      "bytes": 21114,
+      "sha256": "93579644adf19ead1fde205108ef047ee67af74dc326ffeaff7866e99f1f567e"
     },
     "icon-button": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A quiet square that dips when pressed, with an optional count",
-      "bytes": 19978,
-      "sha256": "598e5e508470bfe8a3ef215e452d0608b889752e0a39086ec43ea005d24777e5"
+      "bytes": 20199,
+      "sha256": "670683361200f6a8914d8c20677b65c6801180a6966237fb31259ab7193457e8"
     },
     "fab": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "An accent button that opens its choices above it",
-      "bytes": 21676,
-      "sha256": "7f03c33e416e9bc9d56e60e4cf98ded238f00dfd48d15f11d2ce21593f77635e"
+      "bytes": 21885,
+      "sha256": "c71d1c7f0f3dd9b8f7cf102d77e32308d473d15608c0afca4b29e8f6d7de14af"
     },
     "menu": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "Grows out of the corner by the button that opened it",
-      "bytes": 24285,
-      "sha256": "c64a78db7a113700d765851d95a8c7d4afb7f5e5032e6413fb84b9b6e6678053"
+      "bytes": 24482,
+      "sha256": "bd2350e16d615329509f766b0bc0c64109a839f35e38011645f7b3ed8012567f"
     },
     "chip": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "Fills dark and grows a tick when chosen",
-      "bytes": 20616,
-      "sha256": "c306dc350ada821586bc142adb747d02d5ef80401bc3e20a32d1cd2b1ce2d86b"
+      "bytes": 20825,
+      "sha256": "dd236e75c9c53ea3e20278c5eaaec117c9bd4e5458921e58e128717eb123921d"
     },
     "field": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A filled box whose label lifts out of the way",
-      "bytes": 22377,
-      "sha256": "1ca1d96e634d97356bc046c2ae9217fa8508df4d5aa3b6e49c545292889d7d9c"
+      "bytes": 22574,
+      "sha256": "9a85f57b9d79ebbbb035983fb2f81620dcfc4b40cc8816d2c8afefd6eda9d106"
     },
     "search": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A search box whose clear button pops in",
-      "bytes": 15338,
-      "sha256": "b77bfa5a2486c40fb6f034348543b6b9b5ae779016ac38f58dbf0e2ed4a4c0fe"
+      "bytes": 15535,
+      "sha256": "ded714c60eb2ad8f083894a3744278b71be22870e604afef44e661a6e570305b"
     },
     "select": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "The choices slide up in a panel",
-      "bytes": 26698,
-      "sha256": "1548e8e2257c22fd63d2b661ccd48938e0a9113308df0cd25c9b5929c7fb1943"
+      "bytes": 26907,
+      "sha256": "60da7763609e9efc82d30781ecec475bf4290903f6d7f9bd4cc265aeda66041b"
     },
     "date": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A month to tap and wheels for the time",
-      "bytes": 40210,
-      "sha256": "d22ca644026aa70fff5363d514466f48324ede99cb94d4fdb9cae7aa04372a0f"
+      "bytes": 40431,
+      "sha256": "1c0442a60efa6f4ec6dcc348f06ca28c81fc0185b9f8f08409dbcf4be0393454"
     },
     "checkbox": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "Fills from the middle, then draws its tick",
-      "bytes": 13812,
-      "sha256": "6bf573170af52c8a73372b984d7d774be802534d89279d8ebb2cc3cf1fff1b83"
+      "bytes": 14021,
+      "sha256": "02da1a7f3ddefd8cae9c347a38d17a50ee812db004bec00820d7c87456d7192f"
     },
     "radio": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "One dot that travels from option to option",
-      "bytes": 14696,
-      "sha256": "af72fa865eb40bc7979483079475825ce8eae29338564405da52edf5e1f3fbf3"
+      "bytes": 14901,
+      "sha256": "afa0a9e7327c776d85241dde1873c027556b1b40eb013205609d9c3bd77faea0"
     },
     "switch": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A thumb that stretches across",
-      "bytes": 12943,
-      "sha256": "f3d779c8fea5d90d9eebfd9d4f0318bcacef85d2aedf9e81dcd739bcfe1779af"
+      "bytes": 13152,
+      "sha256": "99941120038bfbdb7b4c25903eb994e5bd018073659a9537e135d0aefb8ba946"
     },
     "slider": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A thick bar you can grab anywhere",
-      "bytes": 14613,
-      "sha256": "ef99066680ae59f5572dcac5af26a780dc173da9d87c17ec0c7bc631c8a57484"
+      "bytes": 14822,
+      "sha256": "ce1a9b2f2a8cb8c9ff0d0b9efcb5d5f8dd6d922527db1d49fc5e8f0b2d7af56a"
     },
     "stepper": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "Round buttons and digits that roll; a large size for one main number",
-      "bytes": 16970,
-      "sha256": "70d0335d00240552964daaff1c7475e0b3ea269ddadecb75e825c51ccd624775"
+      "bytes": 17167,
+      "sha256": "05a779a7bc164126be70c5890ba7d556dcf50d77b41ce4dc4e5253baf034934a"
     },
     "card": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A soft white surface",
-      "bytes": 12473,
-      "sha256": "9901ce61979f7174a4a78eae3df3a1a60fadcc7a65d383271a54ca5d25a522c5"
+      "bytes": 12670,
+      "sha256": "34fc1063b9b07a48e1a153562b1524d9f1a339a2bf820b4a2e144cba81402356"
     },
     "row": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A list line whose actions grow out from the right as you pull",
-      "bytes": 26328,
-      "sha256": "8c29eaeb8af31363b16ec897f718b283555aa1f7aa7d8705c1fa6f62577554c3"
+      "bytes": 26525,
+      "sha256": "c9b6c069f85123cbd1b80fb4a10b0363f68dec3168611f0107a7745f3d0fc747"
     },
     "avatar": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "Initials in a steady shade of ink, or a photo",
-      "bytes": 13826,
-      "sha256": "82739e50a38189dc32d51fd43ea9603b40c01576bb179f2c38cff86121039bba"
+      "bytes": 14023,
+      "sha256": "5dd1186221b14c6ec690379d64229d3371133abed9ba2e3cacdca8c2d3cd2d3a"
     },
     "badge": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A tinted label that hops when it changes",
-      "bytes": 12455,
-      "sha256": "4059adc484ca5e3ada6dd2618f0118ea74b5eb7a2ecaa82ef50864e9d361177a"
+      "bytes": 12664,
+      "sha256": "429262961d348a17628fe833d41f89afd88c1de3c4cfb167fc6f131bc5a2f696"
     },
     "accordion": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "Sections that open with a plus turning into a minus",
-      "bytes": 14467,
-      "sha256": "18b9b974c484fec63a6d9b69b9848c897fa6a29efc8d90cc293f1858256a5602"
+      "bytes": 14664,
+      "sha256": "e493e24f4e74c361f67ccd891be85e321d00ae23bcb6132fe749ec4fbb3614d0"
     },
     "carousel": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "Slides with dots that stretch along with your finger",
-      "bytes": 16013,
-      "sha256": "d6325b8a3d3dca3231abb9eed268a5bf4672efa1d5c4a1e1cfa3ef4437a67fff"
+      "bytes": 16214,
+      "sha256": "8665cdc7bc1115c452b90e479467c839778159bffe80074e0d2559f36ab27a7f"
     },
     "sheet": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A panel that follows the finger and closes with Back",
-      "bytes": 19465,
-      "sha256": "dd625da8f8083120d2d610eb5492659af36252ad1ada61bad8ac1356caab4c2d"
+      "bytes": 19662,
+      "sha256": "c7890c410b85fe5d3fcc487b984739c859bc9016e1561851b28792da7c2d81e0"
     },
     "dialog": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A small card that springs up, with one clear answer",
-      "bytes": 17137,
-      "sha256": "2622009cc77356bec597d63d4098117b8718cca609a120ab0f06938e9488985d"
+      "bytes": 17346,
+      "sha256": "8480396d974f96bca1549719be016492607883cc9134a1ee77c8e419cc619d37"
     },
     "toast": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A dark pill that widens as it rises; swipe it away",
-      "bytes": 18665,
-      "sha256": "ff055ef08029466d9eaba23156dbdd504572c05e92cd0f9750df2f7d47d6ae8e"
+      "bytes": 18862,
+      "sha256": "7222da972680a040754e3bbca1abe2bcfd19a12e37f168d016360669b16c8c71"
     },
     "loader": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A short bar that stretches from side to side",
-      "bytes": 12533,
-      "sha256": "e88817aff92f09dbfa036d741018d059a5791c6a23906c1479b1cef356fb5899"
+      "bytes": 12730,
+      "sha256": "c95112d0c0fbaf27aafa87cc061d324e047957e7b6ff26d46dc9536e7f08e3be"
     },
     "skeleton": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "Grey shapes with a slow wave of light",
-      "bytes": 12819,
-      "sha256": "515a051af78db968b84d04c077f352800a0652eb998f654ed919e792c8fe3284"
+      "bytes": 13016,
+      "sha256": "4eafd4b71de20e4e36389e75e91276ef35a14104448bbf0f31643bcd00000506"
     },
     "progress": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A thick bar and a rolling percentage",
-      "bytes": 14584,
-      "sha256": "d925c8e17ec564c5507019fd82cf7c606dd7e13a2ac984984c8b00ea648a55d5"
+      "bytes": 14785,
+      "sha256": "a20b0913b5a44922a501ee5b6487b508bbceada8f714120d8d798b69e0d0c365"
     },
     "empty": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A stack of tiles with an icon, that fans out once",
-      "bytes": 19307,
-      "sha256": "3009d67fe2918ee87fa2ece957d89346bf31c8221abfd8e7f2cf3bdc7f073707"
+      "bytes": 19520,
+      "sha256": "2971d85f1a53881501b57d3a05af6d599b8ec6c66fadee2453213b36609c7750"
     },
     "chart": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "Bars or a smooth line, with the chosen value large and in the accent",
-      "bytes": 20854,
-      "sha256": "585e0cec2b68f38ba3dfe697ed98930fad7c59e435a07a465e98fa15259d72dc"
+      "bytes": 21063,
+      "sha256": "313a4b7821db33551d2c9175a9dc99ce2e516008cef3f78585a50d84daefd47d"
     },
     "ring": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A thick ring that fills and turns to the accent when done",
-      "bytes": 14523,
-      "sha256": "d3b460808cadaa526027efd17e1d6f563b293cc1e2cff3629c36aad3414987b4"
+      "bytes": 14724,
+      "sha256": "309f0f505bb6f6a05525d7b4a19d0a77f039a77d176271d4b58261a8486686df"
     },
     "stat": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "One large figure with its change and a small line",
-      "bytes": 22547,
-      "sha256": "b05927ee485fd2584eb1f412c25abeaf9e5f15bb7850129fbbab0d252bde189e"
+      "bytes": 22744,
+      "sha256": "15af9ad057ae65a00a76e0a6021de34346c6e3a1b8687493e9bdb801d0115c81"
     },
     "calendar": {
-      "version": "1.2.0",
+      "version": "1.3.0",
       "line": "A month where the dark pill travels to the day you tap",
-      "bytes": 22692,
-      "sha256": "ae538ff6b3c4c0bd4f8acafb9cddd97f077f52bb9472c819d95ff62da65c5393"
+      "bytes": 22901,
+      "sha256": "fda55c1188024de6f75663351c5c180354b3b1abee11a10e66e03ab450bf447e"
     }
   }
 }

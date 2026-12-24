@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-calendar> 1.2.0. How to use it: spec/notes/calendar.md */
+/* Banava UI, Drift set. <ui-calendar> 1.3.0. How to use it: spec/notes/calendar.md */
 (() => {
   "use strict";
   /* core */
@@ -28,6 +28,8 @@
 :where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
 
@@ -135,7 +137,7 @@
     // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
     });
   }
   /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
@@ -228,7 +230,7 @@
 [data-ui="month-days"]:not(#_)>button[aria-current]::before{content:"";position:absolute;inset:4px calc(50% - 18px);border:1.5px solid var(--ui-ink-3);border-radius:13px}
 [data-ui="month-days"]:not(#_)>button:focus-visible{outline:3px solid var(--ui-accent);outline-offset:-1px;border-radius:14px}
 [data-ui="month-days"]:not(#_)>button[data-mark]::after,[data-ui="month-pill"]:not(#_)>i[data-mark]::after{content:"";position:absolute;bottom:7px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ui-accent)}
-[data-ui="month-pill"]:not(#_){position:absolute;inset:0;grid-auto-rows:44px;background:var(--ui-ink);color:var(--ui-bg);font-weight:650;pointer-events:none;clip-path:inset(var(--_t) var(--_r) var(--_b) var(--_l) round 14px);transition:--_l .34s var(--drift-glide),--_r .34s var(--drift-glide),--_t .34s var(--drift-glide),--_b .34s var(--drift-glide),opacity .2s}
+[data-ui="month-pill"]:not(#_){position:absolute;inset:0;grid-auto-rows:44px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:650;pointer-events:none;clip-path:inset(var(--_t) var(--_r) var(--_b) var(--_l) round 14px);transition:--_l .34s var(--drift-glide),--_r .34s var(--drift-glide),--_t .34s var(--drift-glide),--_b .34s var(--drift-glide),opacity .2s}
 [data-ui="month-pill"]:not(#_)[data-x="right"]{transition-duration:.52s,.3s,.34s,.34s,.2s}
 [data-ui="month-pill"]:not(#_)[data-x="left"]{transition-duration:.3s,.52s,.34s,.34s,.2s}
 [data-ui="month-pill"]:not(#_)>i{position:relative;display:grid;place-items:center;font-style:normal}

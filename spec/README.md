@@ -22,7 +22,22 @@ For an agent: start from one set, and swap in at most two or three pieces from o
 
 ## Theme variables
 
-`theme` in `contract.json` lists them, and each set's `theme.css` says what each one is for. Every component has defaults for all of them, so it also works without a theme file. A kit brings its set's theme at no weight, so an app's own `:root` rule wins, in dark too. An app usually changes `--ui-accent` and `--ui-on-accent` only.
+`theme` in `contract.json` lists them, and each set's `theme.css` says what each one is for. Every component has defaults for all of them, so it also works without a theme file. A kit brings its set's theme at no weight, so an app's own `:root` rule wins, in dark too.
+
+Four of them give an app its colour:
+
+- `--ui-primary` and `--ui-on-primary`: main buttons and what is chosen, and the text on them. Drift and Fold use their text colour until an app sets another.
+- `--ui-accent` and `--ui-on-accent`: the one thing to look at. Etch also writes what is chosen in the accent, and keeps the primary colour for its main button. It makes an accent that would be hard to read darker on a light page and lighter on a dark one.
+
+Set all four together, light and dark. Whatever sits on the primary colour takes `--ui-on-primary`, never the page's colour.
+
+## Palettes
+
+Every set comes with 8 or more palettes. `sets/<set>/palettes.json` names them and gives each a main colour and, if it isn't the same, an accent. The first is the set's own look and has no colours there. `spec/colour.mjs` works out the rest: the text on each colour, the dark versions, and in a set with tinted paper such as Fold the paper and text too. The pack holds the finished values.
+
+`coloursFrom(pack.colours, main, accent)` does the same for any colour a person picks. It keeps the hue and changes the lightness until text on it can be read: 7 to 1 on the main colour, and at least 4.5 to 1 on the accent. The check measures every palette the same way, light and dark.
+
+Palettes are calm: one deep colour and one soft one, never two loud ones.
 
 `--ui-display` is optional: a font for titles and large figures. A set that doesn't use it needs no change, and a component that does falls back to `--ui-font`. `--ui-round` is optional too: the corner radius for panels the app draws itself, so they match the set. Components don't read it.
 
@@ -36,7 +51,8 @@ Light and dark follow the phone. `data-theme="light"` or `"dark"` on `<html>` fi
 - `sets/<set>/parts/<name>.js`: code that several components of the set share, such as motion, icons and the panel. It is copied into each file that names it in a `/* name */` mark.
 - `sets/<set>/set.json`: name, look, and each component's version, one-line description, size and SHA-256.
 - `sets/<set>/theme.css`: the set's colours.
-- `sets/<set>/pack.json`: the whole set in one file, for Banava: the shared code once, each component's own code, and the theme. Made by the check.
+- `sets/<set>/palettes.json`: other colours that suit the set, by name. `spec/colour.mjs` makes them whole.
+- `sets/<set>/pack.json`: the whole set in one file, for Banava: the shared code once, each component's own code, the theme and the palettes. Made by the check.
 - `spec/agent.json`: `start.md`, the notes and the list in one file, for the model. Made by the check.
 - `spec/pack.mjs`, `spec/join.mjs`: make packs and kits. A kit is the one file an app loads. The same set version and names always give the same bytes.
 

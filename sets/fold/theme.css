@@ -1,4 +1,4 @@
-/* Fold theme 1.1.0. Copy it into the app, then change only what the app needs, usually --ui-accent. */
+/* Fold theme 1.2.0. Copy it into the app, then change only what the app needs, usually --ui-accent. */
 :root {
   --ui-bg: #dce7e3;   /* the page */
   --ui-surface: #fafdfb;   /* cards on the page */
@@ -8,6 +8,8 @@
   --ui-ink: #0a3335;   /* text, main buttons, chosen things */
   --ui-ink-2: #466462;   /* second text */
   --ui-ink-3: #8aa3a0;   /* placeholders and guide lines, never text people must read */
+  --ui-primary: var(--ui-ink);   /* main buttons and what is chosen; the text colour unless you change it */
+  --ui-on-primary: var(--ui-bg);   /* text on the primary colour */
   --ui-accent: #f8b51c;   /* the paper's other side: corners, and the one thing to look at */
   --ui-on-accent: #072728;   /* text on the accent */
   --ui-good: #17764a;
