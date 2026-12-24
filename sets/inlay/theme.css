@@ -1,0 +1,28 @@
+/* Inlay theme 1.0.0. Copy it into the app, then change only what the app needs, usually --ui-primary and --ui-accent. */
+:root {
+  --ui-bg: #f6f3ec;   /* the page, let into the frame */
+  --ui-surface: #ebe7dc;   /* cards: a shade deeper than the page */
+  --ui-raised: #fbf9f4;   /* what lies over the page: sheets, dialogs, menus */
+  --ui-fill: rgb(28 30 34 / .08);   /* panels the app draws */
+  --ui-line: #d3cdbf;   /* lines between things */
+  --ui-ink: #1c1e22;   /* text */
+  --ui-ink-2: #454a54;   /* second text */
+  --ui-ink-3: #697184;   /* the outline of a control, and bars that aren't chosen */
+  --ui-primary: #1f2d47;   /* the frame, main buttons and what is chosen; the frame takes a deeper shade of it on a dark page */
+  --ui-on-primary: #ffffff;   /* text on the primary colour */
+  --ui-accent: #94482a;   /* the tick beside what is chosen, and the one thing to look at */
+  --ui-on-accent: #ffffff;   /* text on the accent */
+  --ui-good: #1c6343;
+  --ui-warn: #7c4a00;
+  --ui-bad: #a82a20;
+  --ui-shade: 28 30 34;   /* the shadow colour, as red green blue */
+  --ui-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-text: 16px;           /* body size; the rest follows it */
+  --ui-gap: 20px;            /* page edge and space between blocks */
+  --ui-round: 12px;          /* corners of panels the app draws itself */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ui-bg: #111419; --ui-surface: #1d222b; --ui-raised: #171b22; --ui-fill: rgb(243 241 234 / .09); --ui-line: #363d49; --ui-ink: #f3f1ea; --ui-ink-2: #bfc3cb; --ui-ink-3: #8b94a4; --ui-primary: #e1e7f1; --ui-on-primary: #17202f; --ui-accent: #e2a98d; --ui-on-accent: #2a1207; --ui-good: #86d1a8; --ui-warn: #e8bd74; --ui-bad: #ff9f94; --ui-shade: 0 0 0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ui-bg: #111419; --ui-surface: #1d222b; --ui-raised: #171b22; --ui-fill: rgb(243 241 234 / .09); --ui-line: #363d49; --ui-ink: #f3f1ea; --ui-ink-2: #bfc3cb; --ui-ink-3: #8b94a4; --ui-primary: #e1e7f1; --ui-on-primary: #17202f; --ui-accent: #e2a98d; --ui-on-accent: #2a1207; --ui-good: #86d1a8; --ui-warn: #e8bd74; --ui-bad: #ff9f94; --ui-shade: 0 0 0; color-scheme: dark; }
