@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practice</title>
+<link rel="stylesheet" href="../../sets/drift/theme.css">
+<style>
+  /* What an app writes itself: only the page around the components. */
+  body { margin: 0; background: var(--ui-bg); color: var(--ui-ink); font: 400 16px/1.45 var(--ui-font); -webkit-font-smoothing: antialiased; }
+  main { max-width: 480px; margin: 0 auto; padding: calc(var(--safe-top, 0px) + 14px) 16px var(--ui-tab-bar-room, 110px); display: grid; gap: 14px; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 2px; }
+  h1 { margin: 0; font-size: 33px; font-weight: 680; letter-spacing: -.035em; line-height: 1.05; }
+  .top p { margin: 5px 0 0; color: var(--ui-ink-2); font-size: 15px; line-height: 1.2; }
+  h2 { margin: 8px 4px -4px; font-size: 18px; font-weight: 650; letter-spacing: -.02em; display: flex; justify-content: space-between; align-items: baseline; }
+  h2 span { color: var(--ui-ink-2); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+  .new { display: grid; gap: 18px; }
+  .new > ui-stepper { padding: 14px 0 6px; }
+  .list { margin: 0 -4px; border-radius: 22px; background: var(--ui-fill); }
+  .pair { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div><h1>Practice</h1><p>Thursday, 24 December</p></div>
+    <ui-button id="start" icon="play" size="small">Start</ui-button>
+  </div>
+
+  <ui-segments id="range" value="week" label="Range">
+    <button value="week">Week</button>
+    <button value="month">Month</button>
+    <button value="year">Year</button>
+  </ui-segments>
+
+  <ui-card>
+    <ui-chart id="minutes" label="of 30 min goal" unit="min" goal="30" selected="3"
+      labels="M,T,W,T,F,S,S" names="Monday,Tuesday,Wednesday,Today,Friday,Saturday,Sunday"
+      values="32,18,45,38,0,0,0"></ui-chart>
+  </ui-card>
+
+  <h2>Up next <span id="planned">35 min planned</span></h2>
+  <ui-card flush id="pieces">
+    <ui-row icon="music" label="Scales in D minor" note="Slow, hands together" value="10 min">
+      <button data-swipe data-icon="edit">Edit</button>
+      <button data-swipe="danger" data-icon="trash">Delete</button>
+    </ui-row>
+    <ui-row icon="book" label="Prelude in C" note="Bars 12 to 24" value="25 min">
+      <button data-swipe data-icon="edit">Edit</button>
+      <button data-swipe="danger" data-icon="trash">Delete</button>
+    </ui-row>
+    <ui-row icon="bell" label="Evening reminder" note="Every day at 7 PM">
+      <ui-switch data-end id="remind" checked></ui-switch>
+    </ui-row>
+  </ui-card>
+</main>
+
+<ui-tab-bar id="tabs" value="today" label="Main">
+  <button value="today" data-icon="today">Today</button>
+  <button value="pieces" data-icon="list">Pieces</button>
+  <button value="progress" data-icon="chart">Progress</button>
+  <button value="settings" data-icon="settings">Settings</button>
+</ui-tab-bar>
+
+<ui-sheet id="session" label="New session">
+  <div class="new">
+    <ui-stepper id="length" size="large" label="length" unit="min" value="25" min="5" max="120" step="5"></ui-stepper>
+    <ui-segments id="focus" value="piece" label="Focus">
+      <button value="scales">Scales</button>
+      <button value="piece">Piece</button>
+      <button value="sight">Sight-read</button>
+    </ui-segments>
+    <div class="list">
+      <ui-row icon="beat" label="Metronome" note="Beats a minute"><ui-stepper data-end id="tempo" label="tempo" value="72" min="40" max="208" step="4"></ui-stepper></ui-row>
+      <ui-row icon="eye" label="Keep the screen on"><ui-switch data-end id="awake" checked></ui-switch></ui-row>
+    </div>
+    <div class="pair">
+      <ui-button id="later" kind="quiet" wide>Later</ui-button>
+      <ui-button id="go" kind="accent" icon="play" wide>Start 25 min</ui-button>
+    </div>
+  </div>
+</ui-sheet>
+
+<script src="../../sets/drift/components/button.js"></script>
+<script src="../../sets/drift/components/card.js"></script>
+<script src="../../sets/drift/components/segments.js"></script>
+<script src="../../sets/drift/components/tab-bar.js"></script>
+<script src="../../sets/drift/components/switch.js"></script>
+<script src="../../sets/drift/components/stepper.js"></script>
+<script src="../../sets/drift/components/row.js"></script>
+<script src="../../sets/drift/components/chart.js"></script>
+<script src="../../sets/drift/components/sheet.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const week = "MTWTFSS".split("").join(",");
+  const ranges = {
+    week: { values: "32,18,45,38,0,0,0", labels: week, names: "Monday,Tuesday,Wednesday,Today,Friday,Saturday,Sunday", selected: 3, goal: 30, label: "of 30 min goal" },
+    month: { values: "95,140,168,133", labels: "1,8,15,22", names: "From the 1st,From the 8th,From the 15th,This week", selected: 3, goal: 150, label: "of 150 min goal" },
+    year: { values: "310,280,420,390,450,380,120,240,510,560,490,536", labels: "J,F,M,A,M,J,J,A,S,O,N,D", names: "January,February,March,April,May,June,July,August,September,October,November,December", selected: 11, goal: 450, label: "of 450 min goal" },
+  };
+  $("range").addEventListener("change", (e) => {
+    for (const [name, value] of Object.entries(ranges[e.target.value])) $("minutes").setAttribute(name, value);
+  });
+  $("start").addEventListener("click", () => $("session").show());
+  $("length").addEventListener("change", (e) => { $("go").textContent = `Start ${e.target.value} min`; });
+  $("later").addEventListener("click", () => $("session").close());
+  $("go").addEventListener("click", (e) => {
+    e.target.loading = true;
+    setTimeout(() => {
+      e.target.loading = false;
+      $("session").close();
+      const values = $("minutes").values;
+      if ($("range").value === "week") { values[3] += $("length").value; $("minutes").values = values; $("minutes").selected = 3; }
+    }, 700);
+  });
+  $("pieces").addEventListener("click", (e) => {
+    if (e.target.dataset.swipe === "danger") e.target.closest("ui-row").leave();
+  });
+</script>
+</body>
+</html>

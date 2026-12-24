@@ -1,0 +1,48 @@
+# banava-ui
+
+Ready-made interface components for the small web apps that Banava builds. The aim is faster builds and better-looking apps: Banava's agent writes one tag, and the finished component comes with it.
+
+A **set** is a complete family of the same 36 components in one design. Every set has the same tags, options and events, so changing the set changes an app's look and nothing else.
+
+| Set | Look | State |
+| --- | --- | --- |
+| [Drift](sets/drift) | Clean and neutral, one warm accent, shapes that stretch as they move | Sample: 9 of 36 |
+
+## Where things are
+
+```
+spec/      what every set has to follow: rules, the list of 36, shared code
+sets/      one folder per design; a new set adds a folder here and nothing else
+gallery/   example screens to try a set on a phone
+tests/     the same checks for every set
+docs/      how to add a set
+```
+
+The root stays like this. `tests/check.mjs` complains about anything new in it.
+
+## Use a component
+
+```html
+<link rel="stylesheet" href="theme.css">
+<ui-switch id="remind" label="Reminder" checked></ui-switch>
+<script src="switch.js"></script>
+```
+
+Each file in `sets/<set>/components/` is complete: its HTML and CSS are inside, and it needs no other file. `sets/<set>/notes/` says how to use each one, in few enough words to hand to an AI model.
+
+## Try it
+
+Open `gallery/scenes/practice.html` in a browser, or make it one file for a phone:
+
+```
+node gallery/bundle.mjs gallery/scenes/practice.html practice.html
+```
+
+## Check it
+
+```
+node tests/check.mjs            # rules, without a browser
+node tests/check.mjs --stamp    # after a change to shared code: copies it in, updates sizes and hashes
+```
+
+`tests/behaviour.js` taps through the example screen in a browser. Its first lines say how to run it.

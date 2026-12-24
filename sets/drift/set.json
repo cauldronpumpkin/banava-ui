@@ -1,0 +1,63 @@
+{
+  "name": "drift",
+  "version": "0.1.0",
+  "status": "sample",
+  "look": "Clean and neutral: near-black controls on soft grey and white, one warm accent, rounded shapes",
+  "motion": "Shapes stretch in the direction they move, then settle",
+  "components": {
+    "button": {
+      "version": "0.1.0",
+      "line": "The main actions, with icon, loading and four looks",
+      "bytes": 13660,
+      "sha256": "35865dcbab9898cdce1c20a744ba95fde7f111030cf64d516101118e51d520ba"
+    },
+    "card": {
+      "version": "0.1.0",
+      "line": "A soft white surface",
+      "bytes": 11376,
+      "sha256": "3909a18d096c304d56d9b6a9ac6d14fe2c6e49d101f7b2cde88b0a056b624555"
+    },
+    "segments": {
+      "version": "0.1.0",
+      "line": "A dark pill that stretches as it moves between options",
+      "bytes": 14276,
+      "sha256": "779660402b607107c04dbd5a814eeb7a9086ca814ca703642937e6690cf3b655"
+    },
+    "tab-bar": {
+      "version": "0.1.0",
+      "line": "A floating bar with the same moving pill",
+      "bytes": 14631,
+      "sha256": "58858e2b35a61bea1050e794205ac52838c1d49277554a7d7fe380644bcc8deb"
+    },
+    "switch": {
+      "version": "0.1.0",
+      "line": "A thumb that stretches across",
+      "bytes": 11855,
+      "sha256": "b671d5f829936ac9763581413dce058d533dc7c2c797cfd7f04e1d670df17231"
+    },
+    "stepper": {
+      "version": "0.1.0",
+      "line": "Round buttons and digits that roll; a large size for one main number",
+      "bytes": 14277,
+      "sha256": "adb99ade85b2b46d88fa6c2c7ddf15604991de7860290e29da6558bf873bdf74"
+    },
+    "row": {
+      "version": "0.1.0",
+      "line": "A list line whose actions grow out from the right as you pull",
+      "bytes": 19094,
+      "sha256": "70247c70f2140a013f3adc6bc24ca97e483e4cca0b2acfc04ee88cffcce52c18"
+    },
+    "chart": {
+      "version": "0.1.0",
+      "line": "Bars that grow in, with the chosen day large and in the accent",
+      "bytes": 16022,
+      "sha256": "b798c4a57372a9769b4d36823d464f8caee3b896da0cc0a3500ec07ad455e86e"
+    },
+    "sheet": {
+      "version": "0.1.0",
+      "line": "A panel that follows the finger and closes with Back",
+      "bytes": 16207,
+      "sha256": "40ce5ed3925e28b89ee666431ebca6300fab6e7b71c1e5b1fe34073eb4b1f761"
+    }
+  }
+}

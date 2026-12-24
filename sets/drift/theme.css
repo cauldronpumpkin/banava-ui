@@ -1,0 +1,39 @@
+/* Drift theme 0.1.0. Copy it into the app, then change only what the app needs, usually --ui-accent. */
+:root {
+  --ui-bg: #f1f1ef;          /* the page */
+  --ui-surface: #ffffff;     /* cards on the page */
+  --ui-raised: #ffffff;      /* what floats over the page: sheets, tab bar, menus */
+  --ui-fill: rgb(23 23 22 / .06);   /* quiet controls and tiles */
+  --ui-line: rgb(23 23 22 / .1);    /* dividers */
+  --ui-ink: #171716;         /* text, main buttons, chosen things */
+  --ui-ink-2: #686864;       /* second text */
+  --ui-ink-3: #a2a29d;       /* placeholders and guide lines, never text people must read */
+  --ui-accent: #ff5b2e;      /* the one thing to look at */
+  --ui-on-accent: #1c0a03;   /* text on the accent */
+  --ui-good: #1b8556;
+  --ui-warn: #a96a00;
+  --ui-bad: #d0342b;
+  --ui-shade: 23 23 22;      /* the shadow colour, as red green blue */
+  --ui-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-text: 16px;           /* body size; the rest follows it */
+  --ui-gap: 16px;            /* page edge and space between blocks */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ui-bg: #0e0e0d; --ui-surface: #1a1a19; --ui-raised: #242423;
+    --ui-fill: rgb(255 255 255 / .085); --ui-line: rgb(255 255 255 / .1);
+    --ui-ink: #f5f5f2; --ui-ink-2: #a3a39d; --ui-ink-3: #6b6b66;
+    --ui-accent: #ff7040; --ui-on-accent: #1c0a03;
+    --ui-good: #4cc38a; --ui-warn: #f0b03f; --ui-bad: #ff6a5e; --ui-shade: 0 0 0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ui-bg: #0e0e0d; --ui-surface: #1a1a19; --ui-raised: #242423;
+  --ui-fill: rgb(255 255 255 / .085); --ui-line: rgb(255 255 255 / .1);
+  --ui-ink: #f5f5f2; --ui-ink-2: #a3a39d; --ui-ink-3: #6b6b66;
+  --ui-accent: #ff7040; --ui-on-accent: #1c0a03;
+  --ui-good: #4cc38a; --ui-warn: #f0b03f; --ui-bad: #ff6a5e; --ui-shade: 0 0 0;
+  color-scheme: dark;
+}

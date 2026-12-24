@@ -1,0 +1,15 @@
+# ui-chart
+Bars over time, with the chosen one's figure large above them. Tap a bar or slide across.
+
+```html
+<ui-chart id="week" label="of 30 min goal" unit="min" goal="30" selected="3"
+  values="32,18,45,38" labels="M,T,W,T" names="Monday,Tuesday,Wednesday,Today"></ui-chart>
+```
+- `values`: numbers with commas, or set the property to an array: `week.values = [32, 18]`
+- `labels` under the bars; `names` in full, for the heading and screen readers
+- `goal`: a dashed line; bars that reach it are darker
+- `selected`: which bar, from 0; the last one if left out
+- `max`: the top of the scale, if it must stay put
+- `change`: `e.target.selected`
+
+Up to 31 bars. Height: `--ui-chart-height`. Lines come in a later version.

@@ -1,0 +1,231 @@
+{
+ "version": "0.1.0",
+ "theme": ["--ui-bg", "--ui-surface", "--ui-raised", "--ui-fill", "--ui-line", "--ui-ink", "--ui-ink-2", "--ui-ink-3", "--ui-accent", "--ui-on-accent", "--ui-good", "--ui-warn", "--ui-bad", "--ui-shade", "--ui-font", "--ui-text", "--ui-gap"],
+ "published": ["--ui-tab-bar-room", "--ui-chart-height"],
+ "components": {
+  "header": {
+   "use": "The top of a screen: title, optional back button and actions; stays clear of the status bar",
+   "attributes": ["label", "note", "back", "large"],
+   "events": ["back"],
+   "children": "Buttons with data-icon, shown at the end"
+  },
+  "tab-bar": {
+   "use": "Moves between the app's 2 to 5 main screens",
+   "attributes": ["value", "label"],
+   "events": ["change"],
+   "children": "<button value data-icon data-badge>"
+  },
+  "side-menu": {
+   "use": "A drawer for more places than a tab bar holds",
+   "attributes": ["open", "label", "value"],
+   "events": ["open", "close", "change"],
+   "children": "<button value data-icon>"
+  },
+  "screens": {
+   "use": "Holds the app's screens and moves between them",
+   "attributes": ["value"],
+   "events": ["change"],
+   "children": "<section data-screen>"
+  },
+  "segments": {
+   "use": "Picks one of 2 to 5 views or options",
+   "attributes": ["value", "label"],
+   "events": ["change"],
+   "children": "<button value>"
+  },
+  "button": {
+   "use": "The main actions",
+   "attributes": ["kind", "size", "wide", "icon", "type", "disabled", "loading"],
+   "events": [],
+   "children": "Its text"
+  },
+  "icon-button": {
+   "use": "A small action shown as an icon",
+   "attributes": ["icon", "label", "kind", "disabled", "pressed"],
+   "events": [],
+   "children": ""
+  },
+  "fab": {
+   "use": "The one main action of a screen, floating above it",
+   "attributes": ["icon", "label", "open"],
+   "events": ["change"],
+   "children": "Optional <button value data-icon> to fan out"
+  },
+  "menu": {
+   "use": "A short list of actions that opens from a button",
+   "attributes": ["label", "open"],
+   "events": ["open", "close", "change"],
+   "children": "The opening button, then <button value data-icon data-tone>"
+  },
+  "chip": {
+   "use": "A small filter or tag",
+   "attributes": ["label", "icon", "selected", "removable", "disabled"],
+   "events": ["change", "remove"],
+   "children": ""
+  },
+  "field": {
+   "use": "A text box with label, hint and error",
+   "attributes": ["label", "hint", "error", "icon"],
+   "events": [],
+   "children": "The app's own <input> or <textarea>"
+  },
+  "search": {
+   "use": "A search box with a clear button",
+   "attributes": ["label", "value"],
+   "events": ["change"],
+   "children": "The app's own <input type=search>"
+  },
+  "select": {
+   "use": "Picks one from a list in a sheet",
+   "attributes": ["label", "hint", "error"],
+   "events": ["change"],
+   "children": "The app's own <select>"
+  },
+  "date": {
+   "use": "Picks a date, a time or both",
+   "attributes": ["label", "value", "type", "min", "max", "error"],
+   "events": ["change"],
+   "children": ""
+  },
+  "checkbox": {
+   "use": "Ticks one thing",
+   "attributes": ["label", "checked", "disabled", "mixed"],
+   "events": ["change"],
+   "children": ""
+  },
+  "radio": {
+   "use": "Picks one of a few, all visible",
+   "attributes": ["label", "value", "disabled"],
+   "events": ["change"],
+   "children": "<button value data-note>"
+  },
+  "switch": {
+   "use": "Turns one thing on or off at once",
+   "attributes": ["label", "checked", "disabled"],
+   "events": ["change"],
+   "children": ""
+  },
+  "slider": {
+   "use": "Picks a rough amount by dragging",
+   "attributes": ["label", "value", "min", "max", "step", "unit", "disabled"],
+   "events": ["input", "change"],
+   "children": ""
+  },
+  "stepper": {
+   "use": "Picks an exact small number",
+   "attributes": ["label", "value", "min", "max", "step", "unit", "size", "disabled"],
+   "events": ["change"],
+   "children": ""
+  },
+  "card": {
+   "use": "A surface that groups things",
+   "attributes": ["flush", "pressable"],
+   "events": [],
+   "children": "Anything"
+  },
+  "row": {
+   "use": "One line of a list, with swipe actions",
+   "attributes": ["label", "note", "icon", "value", "pressable", "open"],
+   "events": ["swipe"],
+   "children": "One control with data-end; <button data-swipe data-icon>"
+  },
+  "avatar": {
+   "use": "A person or thing as a picture or initials",
+   "attributes": ["label", "src", "size", "status"],
+   "events": [],
+   "children": "",
+   "focus": false
+  },
+  "badge": {
+   "use": "A count or a short status",
+   "attributes": ["label", "tone", "dot"],
+   "events": [],
+   "children": "",
+   "focus": false
+  },
+  "accordion": {
+   "use": "Sections that open and close",
+   "attributes": ["single"],
+   "events": ["change"],
+   "children": "The app's own <details><summary>"
+  },
+  "carousel": {
+   "use": "Cards to swipe through sideways",
+   "attributes": ["label", "value"],
+   "events": ["change"],
+   "children": "One element per slide"
+  },
+  "sheet": {
+   "use": "A panel that slides up for a task or details",
+   "attributes": ["label", "open"],
+   "events": ["open", "close"],
+   "children": "Anything"
+  },
+  "dialog": {
+   "use": "A short question that needs an answer first",
+   "attributes": ["label", "note", "open"],
+   "events": ["open", "close"],
+   "children": "<button value data-tone>"
+  },
+  "toast": {
+   "use": "A short message that goes away, with Undo",
+   "attributes": ["label", "action", "open", "tone"],
+   "events": ["action", "close"],
+   "children": ""
+  },
+  "loader": {
+   "use": "Shows that something of unknown length runs",
+   "attributes": ["label", "size"],
+   "events": [],
+   "children": "",
+   "focus": false
+  },
+  "skeleton": {
+   "use": "Holds the shape of content on its way",
+   "attributes": ["lines", "shape"],
+   "events": [],
+   "children": "",
+   "focus": false
+  },
+  "progress": {
+   "use": "Shows how far something is",
+   "attributes": ["label", "value", "max"],
+   "events": [],
+   "children": "",
+   "focus": false
+  },
+  "empty": {
+   "use": "What a list shows before it has anything",
+   "attributes": ["icon", "label", "note"],
+   "events": [],
+   "children": "Optional <ui-button>",
+   "focus": false
+  },
+  "chart": {
+   "use": "Bars or a line over time, with the chosen value large",
+   "attributes": ["label", "values", "labels", "names", "selected", "goal", "max", "unit"],
+   "events": ["change"],
+   "children": ""
+  },
+  "ring": {
+   "use": "Progress to one goal as a circle",
+   "attributes": ["label", "value", "max", "unit"],
+   "events": [],
+   "children": "",
+   "focus": false
+  },
+  "stat": {
+   "use": "One figure with its change",
+   "attributes": ["label", "value", "unit", "change", "icon"],
+   "events": [],
+   "children": "",
+   "focus": false
+  },
+  "calendar": {
+   "use": "A month with marked days",
+   "attributes": ["value", "month", "marks", "min", "max"],
+   "events": ["change", "month"],
+   "children": ""
+  }
+ }
+}
