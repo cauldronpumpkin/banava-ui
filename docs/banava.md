@@ -28,7 +28,7 @@ The rule behind it, in the owner's words: components "are not to be used as refe
 
 | File | What it is | Size |
 | --- | --- | --- |
-| `sets/<set>/pack.json` | One set in one file: shared code once, each component's own code, the theme, 9 palettes | drift 201 KB, 44 KB compressed; etch 194 KB, 43 KB compressed; fold 230 KB, 52 KB compressed |
+| `sets/<set>/pack.json` | One set in one file: shared code once, each component's own code, the theme, 9 palettes | drift 201 KB, 44 KB compressed; etch 194 KB, 43 KB compressed; fold 231 KB, 53 KB compressed; inlay 208 KB, 46 KB compressed |
 | `spec/agent.json` | What the model reads: `list` for the first message, `rules` and `notes` for the tool's answer | 27 KB, 9 KB compressed |
 | `spec/colour.mjs` | For the picker in step 7 only: makes colours from one the user picks | 7 KB |
 
@@ -405,6 +405,7 @@ For an app over 12,000 characters the agent gets a list of controls and what eac
 
   The components mark every Close and Back with `data-ui-exit`. In the sample app the test then reached 13 controls in place of 10, the form and Save among them.
 - **Changes screen:** `data/LineDiff.kt` would show the whole kit as added lines. For a locked kit, show one line that says which components were added.
+- **The clock over a dark header:** Inlay's header is dark on a light page too. If the phone's clock and battery are drawn dark in light mode, they can't be seen on it. Give an app a light status bar when its header is this set's (`--inlay-bar` is set on it). How Banava colours the status bar wasn't looked at here.
 - **`assets/agent/instructions.md`:** leave it alone at first. It is the cached start of every request, and the list in the first message already says to use components first.
 
 ### 7. Choosing a set and its colours, later

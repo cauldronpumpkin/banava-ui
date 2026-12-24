@@ -1,0 +1,225 @@
+{
+  "name": "inlay",
+  "version": "1.0.0",
+  "status": "complete",
+  "look": "Two solid tones: a deep frame with a warm page let into it, bold plain type, and what is chosen opens into the page",
+  "motion": "Openings and tiles slide along their grooves and stop flush, without a bounce",
+  "components": {
+    "header": {
+      "version": "1.0.0",
+      "line": "The top of the frame; its large title goes up behind the bar as you scroll",
+      "bytes": 26735,
+      "sha256": "06d0f756425af4b829d95fd32b5a1529f10186bd40c47fed067e8043a0b1aa43"
+    },
+    "tab-bar": {
+      "version": "1.0.0",
+      "line": "The lower edge of the frame, with the page reaching into it at the current tab",
+      "bytes": 26304,
+      "sha256": "d35e2d7cad15b35d1e32a2b13b69e7cab2179b7ce9634246e42e81f5fb8cc500"
+    },
+    "side-menu": {
+      "version": "1.0.0",
+      "line": "A side of the frame, open to the page at the current place",
+      "bytes": 28516,
+      "sha256": "6584e2505ccc7063cb4b1559e06b5e26f3b92c199d5fbfaf9c2cb1fe752fb128"
+    },
+    "screens": {
+      "version": "1.0.0",
+      "line": "Screens side by side that slide past behind the frame",
+      "bytes": 16400,
+      "sha256": "6f3dab436adf2da52dbd14c8f264289d588cb5b17ddb3d9f2345afa68d2ba5a4"
+    },
+    "segments": {
+      "version": "1.0.0",
+      "line": "A strip of the frame with one opening that slides to your choice; under the header it becomes part of it",
+      "bytes": 20397,
+      "sha256": "83108cc5121596da61bb495890ba4eb8911aee84174441de8708fb0098431213"
+    },
+    "button": {
+      "version": "1.0.0",
+      "line": "A solid block that sinks when pressed",
+      "bytes": 24563,
+      "sha256": "d8b15814b1a47d39ccae4c0e84d1539dd87b14a779c9d221175d51ee2ae12a39"
+    },
+    "icon-button": {
+      "version": "1.0.0",
+      "line": "A solid icon on a small tile",
+      "bytes": 23862,
+      "sha256": "72355f51c37ab022d72a9798024b5c9ac6cccbd5f6a890a53bf3504dc6cc498a"
+    },
+    "fab": {
+      "version": "1.0.0",
+      "line": "A tile whose choices slide up from behind it",
+      "bytes": 25373,
+      "sha256": "b580d6173c70c10525b2d8d74c59016c349389b25605a1432cba4d6fc6fb28cb"
+    },
+    "menu": {
+      "version": "1.0.0",
+      "line": "A piece of the frame that slides out from its button",
+      "bytes": 28176,
+      "sha256": "f0c87e190c0195ea96e05792749527510e84c4136f9859dfe4349688775328ca"
+    },
+    "chip": {
+      "version": "1.0.0",
+      "line": "A small tile that turns solid, with a tick, when chosen",
+      "bytes": 24631,
+      "sha256": "024ecf17a26376cdcdd11610a3da7e89ed0464b0ae06b31002dc84a4e87459f2"
+    },
+    "field": {
+      "version": "1.0.0",
+      "line": "The label on a strip of its own, which takes the frame's colour while you write",
+      "bytes": 26742,
+      "sha256": "63d1993485e3e71dba913c9255861f9e09f79707f351a118a211321e693d757a"
+    },
+    "search": {
+      "version": "1.0.0",
+      "line": "An outlined box with a glass and a clear button",
+      "bytes": 17608,
+      "sha256": "4cb710328de30b594cbbe25eaee8e79375f71d83703c1c05ec36c8d5b7ba6fec"
+    },
+    "select": {
+      "version": "1.0.0",
+      "line": "The same labelled box; the chosen line in the list is solid",
+      "bytes": 29228,
+      "sha256": "42f0bd81822cb707818a1b4c32409e5b9d7c2c8b1364d654a5fceaedbb743511"
+    },
+    "date": {
+      "version": "1.0.0",
+      "line": "A month with a solid tile on the day, and time wheels behind a window",
+      "bytes": 42635,
+      "sha256": "ad50556eb398520baafd23492f7ac592f87eced65913cbcc237b5eab00137a2b"
+    },
+    "checkbox": {
+      "version": "1.0.0",
+      "line": "A square that fills, then draws its tick",
+      "bytes": 15039,
+      "sha256": "a7c8b676fd72744a6053a640204dac6dc393c663be2e317f8ad4b55f7b8b1104"
+    },
+    "radio": {
+      "version": "1.0.0",
+      "line": "Rings, one of them closed in to a small opening",
+      "bytes": 15010,
+      "sha256": "36302475fbe54425d82c0d5cf8a48f04a61b8829a6a3213d0480b9e5790e7f7b"
+    },
+    "switch": {
+      "version": "1.0.0",
+      "line": "A ticked tile in a solid track when on, a grey one in an outline when off",
+      "bytes": 16243,
+      "sha256": "1cc74f5a29daa2667b4e6e234d093e0d1533cca6b72b57e6885ac5a3e193c0e0"
+    },
+    "slider": {
+      "version": "1.0.0",
+      "line": "A tile that runs in a track and leaves it solid behind",
+      "bytes": 16175,
+      "sha256": "8a4edd20e755ea3644a06c1c7abcb54b677c7de285f561454e92f7f32dc13509"
+    },
+    "stepper": {
+      "version": "1.0.0",
+      "line": "Two tiles around a figure; the large one is a tray",
+      "bytes": 18966,
+      "sha256": "c1afc730c92afa4626fdc4be2a1313a41f9b6eb46106e134dce786aeaeb58675"
+    },
+    "card": {
+      "version": "1.0.0",
+      "line": "A flat panel a shade deeper than the page",
+      "bytes": 14104,
+      "sha256": "feea82e3c26beed3ebc7ee1df062fa306ae3bc13e4aabe148221bcb55aee0c10"
+    },
+    "row": {
+      "version": "1.0.0",
+      "line": "A line with an icon; its actions come in from the right on the frame",
+      "bytes": 30198,
+      "sha256": "caffad4c78475756c429cf57a74543e92913efddca4c7457d151c3ce1c5a4473"
+    },
+    "avatar": {
+      "version": "1.0.0",
+      "line": "Initials on a rounded square",
+      "bytes": 15321,
+      "sha256": "6b05b7f9ae54a36ec1d3ef970bd9b416eaeea1cc1ccb9e94a25df974711829a1"
+    },
+    "badge": {
+      "version": "1.0.0",
+      "line": "A tinted label in its tone",
+      "bytes": 14057,
+      "sha256": "8f39d54e0f56ce9e400510ed46cb407b270c0d9d44de2d26baa0d58640b2793f"
+    },
+    "accordion": {
+      "version": "1.0.0",
+      "line": "Grooves in the page; an open one has a solid heading",
+      "bytes": 16013,
+      "sha256": "cb4da48be7e2beee6f3844bb89d055f1fe156b19c3505f795ea27ee8de3d2c84"
+    },
+    "carousel": {
+      "version": "1.0.0",
+      "line": "Slides over a groove with a tile that follows your finger",
+      "bytes": 17421,
+      "sha256": "cf84f56107542460799dfc4f30488092a6b41dded058701e4f39f332439a807c"
+    },
+    "sheet": {
+      "version": "1.0.0",
+      "line": "A page let into a frame that carries the title",
+      "bytes": 21174,
+      "sha256": "7cb759a57e358056f1e38e42541af358ae2093c07410165b1ee897cb40e632d8"
+    },
+    "dialog": {
+      "version": "1.0.0",
+      "line": "A short question on the frame, its answers on the page",
+      "bytes": 18281,
+      "sha256": "2dbd66bdebba558414a3b576b540ab091b22977f5799142f1614c91458cdcc58"
+    },
+    "toast": {
+      "version": "1.0.0",
+      "line": "A strip of the frame that comes up out of a groove",
+      "bytes": 20658,
+      "sha256": "99ed2a99b11d38cd7f7c2c78cb8db9fa76dcf6e00c6f16da60bbc4d416fe4948"
+    },
+    "loader": {
+      "version": "1.0.0",
+      "line": "One tile that goes round the corners of its tray",
+      "bytes": 14000,
+      "sha256": "682ec1cfb5ad56de4efd2c23b5e3f2bb65218b92912cdb45404eec26b8fe8d59"
+    },
+    "skeleton": {
+      "version": "1.0.0",
+      "line": "Quiet blocks that breathe",
+      "bytes": 14212,
+      "sha256": "36044589e59c3e7bd0556a84e5d802dbd040bd45e53a594d84f8208020d072ae"
+    },
+    "progress": {
+      "version": "1.0.0",
+      "line": "A groove that fills",
+      "bytes": 15806,
+      "sha256": "ca305ccb2462f5c9bbd7374e50d27fe70a0c2ea3b78f8053dc3786ac1dbd4143"
+    },
+    "empty": {
+      "version": "1.0.0",
+      "line": "The icon on a solid tile, which it slides into",
+      "bytes": 22689,
+      "sha256": "66f9b50357ba4982c065c70f6cd3ceb6996becc4566b6535a8690b65bde0bdc0"
+    },
+    "chart": {
+      "version": "1.0.0",
+      "line": "A groove for every bar, the chosen one solid; or a line through one wide groove",
+      "bytes": 24506,
+      "sha256": "06ee4beee8f269788f3ae968c92983ddb9428bf573f15fe3afe5570092a855f3"
+    },
+    "ring": {
+      "version": "1.0.0",
+      "line": "A rounded square that fills clockwise",
+      "bytes": 15927,
+      "sha256": "7b0b0fa348a1f26506e075b4077d31f9d2e9e7f45486fa2cc308fc4302598a17"
+    },
+    "stat": {
+      "version": "1.0.0",
+      "line": "A bold figure over a row of small bars",
+      "bytes": 26471,
+      "sha256": "1c3e4d745afce30ef25a25b46cad566b593dc7264bded58230e37c1e33233160"
+    },
+    "calendar": {
+      "version": "1.0.0",
+      "line": "A month with a solid tile on the chosen day",
+      "bytes": 24708,
+      "sha256": "3874e5668a2a20103079edcce5a325fc8a910c75cb3634acda03742653ebf025"
+    }
+  }
+}

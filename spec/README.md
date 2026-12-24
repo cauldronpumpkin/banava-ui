@@ -29,6 +29,8 @@ Four of them give an app its colour:
 - `--ui-primary` and `--ui-on-primary`: main buttons and what is chosen, and the text on them. Drift and Fold use their text colour until an app sets another.
 - `--ui-accent` and `--ui-on-accent`: the one thing to look at. Etch also writes what is chosen in the accent, and keeps the primary colour for its main button. It makes an accent that would be hard to read darker on a light page and lighter on a dark one.
 
+Inlay draws its header, tab bar and other pieces of its frame in the primary colour too, made darker when white text would be hard to read on it. On a dark page the frame is a deep shade of the same colour.
+
 Set all four together, light and dark. Whatever sits on the primary colour takes `--ui-on-primary`, never the page's colour.
 
 ## Palettes
