@@ -1,4 +1,4 @@
-/* Banava UI, Fold set. <ui-select> 1.2.0. How to use it: spec/notes/select.md */
+/* Banava UI, Fold set. <ui-select> 1.2.1. How to use it: spec/notes/select.md */
 (() => {
   "use strict";
   /* core */
@@ -32,6 +32,17 @@
   style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
+
+  // Android draws its clock, battery and gesture line over the app: dark in light mode, light in dark mode. So
+  // the page keeps a strip of its own colour behind each, and whatever scrolls goes under it. --safe-top and
+  // --safe-bottom are Banava's; without them there is nothing to cover.
+  style("bars", `:where(:root)::before,:where(:root)::after{content:"";position:fixed;z-index:29;inset:0 0 auto;height:var(--safe-top,0px);background:var(--ui-bg);pointer-events:none}
+:where(:root)::after{inset:auto 0 0;height:var(--safe-bottom,env(safe-area-inset-bottom,0px))}`);
+  /** What lies over the page behind a sheet or a dialog. In light mode it is a light one, or the phone's dark clock would be lost on it. (Written out: ::backdrop reads no variables before Chrome 122.) */
+  const LIGHT_VEIL = "rgb(204 205 207/.86)";
+  const veil = (what, dark) => `${what}::backdrop{background:${LIGHT_VEIL}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ${what}::backdrop{background:${dark}}}:root[data-theme="dark"] ${what}::backdrop{background:${dark}}`;
+  /** How much of the screen the phone's bars take, in pixels: what a menu placed by code keeps clear of. */
+  const bar = (side) => parseFloat(getComputedStyle(root).getPropertyValue(`--safe-${side}`)) || 0;
 
   const mender = new MutationObserver((list) => new Set(list.map((change) => change.target)).forEach((el) => el.mend()));
 
@@ -172,15 +183,15 @@
       for (const other of node.parentNode.children) if (other !== node) cover(other);
     }
     const end = step(dismiss, host);
-    let veil = null;
-    if (!host.showPopover && host.getAttribute("role") === "dialog") { // Before Chrome 114 there is no ::backdrop to shade the page.
-      veil = doc.createElement("div");
-      veil.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:rgb(0 0 0/.5)`;
-      doc.body.append(veil);
+    let shade = null;
+    if (!host.showPopover && /dialog$/.test(host.getAttribute("role"))) { // Before Chrome 114 there is no ::backdrop to shade the page.
+      shade = doc.createElement("div");
+      shade.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:${/dark/.test(getComputedStyle(root).colorScheme) ? "rgb(0 0 0/.5)" : LIGHT_VEIL}`;
+      doc.body.append(shade);
     }
     return (byBack) => {
       if (!end(byBack)) return;
-      veil?.remove();
+      shade?.remove();
       covered.forEach((el) => { el.inert = false; });
       if (before?.isConnected) before.focus?.({ preventScroll: true });
     };
@@ -297,10 +308,10 @@
   /* panel */
   // A leaf that stands up from the bottom edge. Its folded corner closes it; pull its head and it lies down.
   style("fold-panel", `
-[data-fold-panel]:not(#_){--_f:50px;display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - 28px);max-height:calc(100dvh - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:0;border-radius:0;padding:0 20px calc(22px + var(--safe-bottom,env(safe-area-inset-bottom,0px)));overflow:hidden auto;overscroll-behavior:contain;background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);clip-path:polygon(0 0,calc(100% - var(--_f)) 0,100% var(--_f),100% 100%,0 100%);transform-origin:50% 100%;outline:0;transition:--_f .4s var(--fold-spring)}
+[data-fold-panel]:not(#_){--_f:50px;display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - 28px);max-height:calc(100dvh - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:0 solid transparent;border-bottom-width:var(--safe-bottom,env(safe-area-inset-bottom,0px));border-radius:0;padding:0 20px 22px;overflow:hidden auto;overscroll-behavior:contain;background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);clip-path:polygon(0 0,calc(100% - var(--_f)) 0,100% var(--_f),100% 100%,0 100%);transform-origin:50% 100%;outline:0;transition:--_f .4s var(--fold-spring)}
 [data-fold-panel]:not(#_)[data-shown]{display:block}
 [data-fold-panel]:not(#_):has([data-ui="leaf-close"]:active){--_f:64px;transition-duration:.12s}
-[data-fold-panel]:not(#_)::backdrop{background:rgb(3 18 18/.56)}
+${veil("[data-fold-panel]:not(#_)","rgb(3 18 18/.56)")}
 [data-ui="leaf-head"]:not(#_){position:sticky;z-index:4;top:0;display:block;margin:0 -20px 14px;padding:26px 72px 14px 20px;background:linear-gradient(color-mix(in srgb,var(--ui-ink) 9%,transparent),transparent 12px),var(--ui-raised);box-shadow:0 1px 0 var(--ui-line);touch-action:none;cursor:grab}
 [data-ui="leaf-title"]:not(#_){margin:0;font:700 30px/1.05 ${big};letter-spacing:-.005em;color:var(--ui-ink);overflow-wrap:break-word}
 [data-ui="leaf-close"]:not(#_){all:unset;position:absolute;top:0;right:0;width:var(--_f);height:var(--_f);background:linear-gradient(to top right,var(--ui-accent),color-mix(in srgb,var(--ui-accent) 78%,#000) calc(50% - .5px),transparent calc(50% + .5px));cursor:pointer;-webkit-tap-highlight-color:transparent}

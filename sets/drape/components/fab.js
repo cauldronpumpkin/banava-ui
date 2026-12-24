@@ -1,4 +1,4 @@
-/* Banava UI, Drape set. <ui-fab> 1.0.0. How to use it: spec/notes/fab.md */
+/* Banava UI, Drape set. <ui-fab> 1.0.1. How to use it: spec/notes/fab.md */
 (() => {
   "use strict";
   /* core */
@@ -32,6 +32,17 @@
   style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
+
+  // Android draws its clock, battery and gesture line over the app: dark in light mode, light in dark mode. So
+  // the page keeps a strip of its own colour behind each, and whatever scrolls goes under it. --safe-top and
+  // --safe-bottom are Banava's; without them there is nothing to cover.
+  style("bars", `:where(:root)::before,:where(:root)::after{content:"";position:fixed;z-index:29;inset:0 0 auto;height:var(--safe-top,0px);background:var(--ui-bg);pointer-events:none}
+:where(:root)::after{inset:auto 0 0;height:var(--safe-bottom,env(safe-area-inset-bottom,0px))}`);
+  /** What lies over the page behind a sheet or a dialog. In light mode it is a light one, or the phone's dark clock would be lost on it. (Written out: ::backdrop reads no variables before Chrome 122.) */
+  const LIGHT_VEIL = "rgb(204 205 207/.86)";
+  const veil = (what, dark) => `${what}::backdrop{background:${LIGHT_VEIL}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ${what}::backdrop{background:${dark}}}:root[data-theme="dark"] ${what}::backdrop{background:${dark}}`;
+  /** How much of the screen the phone's bars take, in pixels: what a menu placed by code keeps clear of. */
+  const bar = (side) => parseFloat(getComputedStyle(root).getPropertyValue(`--safe-${side}`)) || 0;
 
   const mender = new MutationObserver((list) => new Set(list.map((change) => change.target)).forEach((el) => el.mend()));
 
@@ -172,15 +183,15 @@
       for (const other of node.parentNode.children) if (other !== node) cover(other);
     }
     const end = step(dismiss, host);
-    let veil = null;
-    if (!host.showPopover && host.getAttribute("role") === "dialog") { // Before Chrome 114 there is no ::backdrop to shade the page.
-      veil = doc.createElement("div");
-      veil.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:rgb(0 0 0/.5)`;
-      doc.body.append(veil);
+    let shade = null;
+    if (!host.showPopover && /dialog$/.test(host.getAttribute("role"))) { // Before Chrome 114 there is no ::backdrop to shade the page.
+      shade = doc.createElement("div");
+      shade.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:${/dark/.test(getComputedStyle(root).colorScheme) ? "rgb(0 0 0/.5)" : LIGHT_VEIL}`;
+      doc.body.append(shade);
     }
     return (byBack) => {
       if (!end(byBack)) return;
-      veil?.remove();
+      shade?.remove();
       covered.forEach((el) => { el.inert = false; });
       if (before?.isConnected) before.focus?.({ preventScroll: true });
     };
@@ -317,8 +328,8 @@ ui-fab>[data-ui="main"]::before{content:"";width:28px;height:28px;background:cur
 ui-fab>[data-ui="main"]:active{scale:.92;transition-duration:.08s}
 ui-fab>[data-ui="main"]:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px}
 ui-fab[open]>[data-ui="main"]::before{rotate:135deg}
-ui-fab>[data-ui="veil"]{position:fixed;z-index:0;inset:0;background:rgb(12 18 27/.55);opacity:0;pointer-events:none;transition:opacity .26s}
-ui-fab[open]>[data-ui="veil"]{opacity:1}
+ui-fab>[data-ui="veil"]{position:fixed;z-index:0;inset:0;background:var(--ui-bg);opacity:0;pointer-events:none;transition:opacity .26s}
+ui-fab[open]>[data-ui="veil"]{opacity:.92}
 ui-fab>button:not([data-ui]){all:unset;position:absolute;z-index:1;right:0;bottom:calc(74px + var(--_i)*60px);display:flex;align-items:center;gap:11px;box-sizing:border-box;height:52px;padding:0 22px 0 17px;border-radius:26px;background:var(--drape-top);color:var(--ui-ink);box-shadow:inset 0 0 0 1.75px var(--drape-edge);white-space:nowrap;visibility:hidden;translate:0 calc(66px + var(--_i)*60px);scale:.9;transform-origin:100% 50%;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:translate .2s ease-in,scale .2s ease-in,opacity .14s .05s,visibility 0s .2s}
 ui-fab[open]>button:not([data-ui]){visibility:visible;translate:none;scale:1;opacity:1;transition:translate .42s var(--drape-ease),scale .42s var(--drape-ease),opacity .16s,visibility 0s;transition-delay:calc(var(--_i)*24ms),calc(var(--_i)*24ms),calc(var(--_i)*24ms),0s}
 ui-fab[open]>button:not([data-ui]):active{scale:.95;transition-duration:.08s;transition-delay:0s}

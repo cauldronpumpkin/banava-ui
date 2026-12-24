@@ -31,10 +31,23 @@ const made = (() => {
 // The address is for whoever has the link, so search engines are asked to leave it out.
 const quiet = `<meta name="robots" content="noindex">`;
 
-/* A set's page: the scene, with a strip on top to change sets and colours. The strip takes the place of a phone's
-   status bar: components already keep clear of --safe-top, so nothing in them has to know about it. */
+/* A set's page: the scene, with a strip on top to change sets and colours. Under it, and at the
+   end of the page, are a phone's clock and gesture line. Components already keep clear of --safe-top and
+   --safe-bottom, so nothing in them has to know about it. */
 const stripStyle = `<style>
-  :root:not([data-preview]) { --safe-top: 44px; }
+  :root { --safe-top: 72px; --safe-bottom: 24px; }
+  :root[data-preview] { --safe-top: 32px; }
+  /* The phone's clock, battery and gesture line, as Android draws them over an app: black at 60% in light mode,
+     white in dark mode. They follow the page's light and dark. Components keep clear of them as in a real app. */
+  .bars { all: unset; position: fixed; z-index: 49; inset: 44px 0 0; pointer-events: none; color: rgb(0 0 0 / .6); font: 500 15px/28px Roboto, system-ui, sans-serif; }
+  [data-preview] .bars { top: 2px; }
+  .bars:not(:popover-open) { display: none; }
+  :root[data-theme="dark"] .bars { color: #fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bars { color: #fff; } }
+  .bars div { display: flex; justify-content: space-between; align-items: center; height: 28px; padding: 0 22px 0 26px; }
+  .bars svg { width: 26px; height: 13px; fill: currentColor; }
+  .bars p { position: absolute; inset: auto 0 var(--under, 0px); height: 24px; margin: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .bars p::before { content: ""; position: absolute; top: 11px; left: calc(50% - 66px); width: 132px; height: 5px; border-radius: 3px; background: currentColor; }
   [data-preview] .sets { display: none; }
   .sets { position: fixed; z-index: 50; inset: 0 0 auto; height: 44px; box-sizing: border-box; display: flex; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); background: #111; border-bottom: 1px solid #333; font: 500 14px/1 system-ui, -apple-system, sans-serif; }
   .sets a { flex: none; display: grid; place-items: center; height: 43px; padding: 0 5px; color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent; }
@@ -49,8 +62,8 @@ const stripStyle = `<style>
   .dots { flex: none; display: flex; }
   .dots i { width: 20px; height: 20px; box-sizing: border-box; border: 1.5px solid #fff; border-radius: 50%; }
   .dots i + i { margin-left: -7px; }
-  /* The colours, in a strip along the bottom, so all of the set shows while they change. The strip takes
-     the place of the phone's home bar: components keep clear of --safe-bottom, so nothing covers anything. */
+  /* The colours, in a strip along the bottom, so all of the set shows while they change. Components
+     keep clear of --safe-bottom, so nothing covers anything. */
   .colours { all: unset; position: fixed; z-index: 50; inset: auto 0 0; box-sizing: border-box; padding: 5px max(6px, env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left)); background: #111; border-top: 1px solid #333; color: #fff; font: 500 15px/1 system-ui, -apple-system, sans-serif; }
   .colours:not(:popover-open), .colours [hidden] { display: none; }
   .colours > div { display: flex; align-items: center; gap: 6px; max-width: 1300px; margin: 0 auto; }
@@ -77,6 +90,7 @@ const strip = (now) => `<nav class="sets" aria-label="Component sets"><a href="i
 <div id="ready"><div role="group" aria-label="Palettes"></div><button type="button" id="to-own" aria-label="Your own colours" title="Your own colours">${sign("M13 7l4 4M4 20l1-4L15.5 5.5a2.1 2.1 0 0 1 3 3L8 19z")}</button><button type="button" class="bare" data-close aria-label="Close the colours">${sign("M6 6l12 12M18 6L6 18")}</button></div>
 <div id="own" hidden><button type="button" class="bare" id="to-ready" aria-label="Back to the palettes">${sign("M15 5l-7 7 7 7")}</button><div role="group" aria-label="Your own colours"><label><input type="color" id="own-main">Main</label><label><input type="color" id="own-accent">Accent</label></div><button type="button" class="bare" data-close aria-label="Close the colours">${sign("M6 6l12 12M18 6L6 18")}</button></div>
 </div>
+<div class="bars" id="bars" popover="manual" aria-hidden="true" data-ui-live><div><span>9:41</span><svg viewBox="0 0 26 13"><rect width="23" height="13" rx="4"/><rect x="24" y="4" width="2" height="5" rx="1"/></svg></div><p></p></div>
 `;
 /** What the colour picker in a page works with: the set's palettes, and the function that makes more. */
 const colours = (set) => {
@@ -122,7 +136,14 @@ const after = `<script>
   const ready = document.getElementById("ready"), palettes = ready.querySelector("[role=group]"), mine = document.getElementById("own"), [ownMain, ownAccent] = mine.querySelectorAll("input");
   /* The chosen palette in the middle of its row, as far as the row goes. */
   const inView = () => { const now = palettes.querySelector("[aria-pressed=true]"); if (now) palettes.scrollLeft = now.offsetLeft - palettes.offsetLeft - (palettes.clientWidth - now.offsetWidth) / 2; };
-  const room = () => document.documentElement.style.setProperty("--safe-bottom", panel.offsetHeight + "px");
+  const bars = document.getElementById("bars"), line = bars.querySelector("p");
+  /* The gesture line stands above the strip of colours, and the components above both. */
+  const room = () => {
+    const under = panel.matches(":popover-open") ? panel.offsetHeight : 0;
+    line.style.paddingBottom = under ? "0" : ""; /* the strip already keeps clear of the real one */
+    document.documentElement.style.setProperty("--under", under + "px");
+    document.documentElement.style.setProperty("--safe-bottom", under + line.offsetHeight + "px");
+  };
   const explain = () => {
     const made = picked.main && colours.coloursFrom(colours.own, picked.main, picked.accent).light;
     document.getElementById("changed").hidden = mine.hidden || !made || (made["--ui-primary"] === picked.main && made["--ui-accent"] === (picked.accent || picked.main));
@@ -132,7 +153,8 @@ const after = `<script>
     if (yes === panel.matches(":popover-open")) return;
     panel.togglePopover(yes);
     opener.setAttribute("aria-expanded", yes);
-    if (yes) { showOwn(!!picked.main); room(); } else document.documentElement.style.removeProperty("--safe-bottom");
+    if (yes) showOwn(!!picked.main);
+    room();
   };
   opener.addEventListener("click", () => {
     const yes = !panel.matches(":popover-open");
@@ -142,9 +164,15 @@ const after = `<script>
   panel.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) { showColours(false); opener.focus(); } });
   document.getElementById("to-own").addEventListener("click", () => { showOwn(true); document.getElementById("to-ready").focus({ preventScroll: true }); });
   document.getElementById("to-ready").addEventListener("click", () => { showOwn(false); document.getElementById("to-own").focus({ preventScroll: true }); });
-  new ResizeObserver(() => { if (panel.matches(":popover-open")) room(); }).observe(panel, { box: "border-box" });
-  /* A sheet or menu that opens would lie over the strip. Put the strip on top again: it stays usable there. */
-  document.addEventListener("toggle", (e) => { if (e.target !== panel && e.newState === "open" && panel.matches(":popover-open")) { panel.hidePopover(); panel.showPopover(); inView(); } }, true);
+  const sizes = new ResizeObserver(room);
+  for (const el of [panel, line]) sizes.observe(el, { box: "border-box" });
+  /* A sheet or menu that opens would lie over the strip and the clock. Put them on top again: the strip stays usable there. */
+  bars.showPopover();
+  document.addEventListener("toggle", (e) => {
+    if (e.target === panel || e.target === bars || e.newState !== "open") return;
+    bars.hidePopover(); bars.showPopover();
+    if (panel.matches(":popover-open")) { panel.hidePopover(); panel.showPopover(); inView(); }
+  }, true);
   const showPicked = (now) => {
     for (const button of palettes.children) button.setAttribute("aria-pressed", button.value === picked.palette);
     mine.toggleAttribute("data-own", !!picked.main);

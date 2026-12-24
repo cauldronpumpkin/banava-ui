@@ -1,4 +1,4 @@
-/* Banava UI, Inlay set. <ui-header> 1.0.0. How to use it: spec/notes/header.md */
+/* Banava UI, Inlay set. <ui-header> 1.1.0. How to use it: spec/notes/header.md */
 (() => {
   "use strict";
   /* core */
@@ -32,6 +32,17 @@
   style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
+
+  // Android draws its clock, battery and gesture line over the app: dark in light mode, light in dark mode. So
+  // the page keeps a strip of its own colour behind each, and whatever scrolls goes under it. --safe-top and
+  // --safe-bottom are Banava's; without them there is nothing to cover.
+  style("bars", `:where(:root)::before,:where(:root)::after{content:"";position:fixed;z-index:29;inset:0 0 auto;height:var(--safe-top,0px);background:var(--ui-bg);pointer-events:none}
+:where(:root)::after{inset:auto 0 0;height:var(--safe-bottom,env(safe-area-inset-bottom,0px))}`);
+  /** What lies over the page behind a sheet or a dialog. In light mode it is a light one, or the phone's dark clock would be lost on it. (Written out: ::backdrop reads no variables before Chrome 122.) */
+  const LIGHT_VEIL = "rgb(204 205 207/.86)";
+  const veil = (what, dark) => `${what}::backdrop{background:${LIGHT_VEIL}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ${what}::backdrop{background:${dark}}}:root[data-theme="dark"] ${what}::backdrop{background:${dark}}`;
+  /** How much of the screen the phone's bars take, in pixels: what a menu placed by code keeps clear of. */
+  const bar = (side) => parseFloat(getComputedStyle(root).getPropertyValue(`--safe-${side}`)) || 0;
 
   const mender = new MutationObserver((list) => new Set(list.map((change) => change.target)).forEach((el) => el.mend()));
 
@@ -172,15 +183,15 @@
       for (const other of node.parentNode.children) if (other !== node) cover(other);
     }
     const end = step(dismiss, host);
-    let veil = null;
-    if (!host.showPopover && host.getAttribute("role") === "dialog") { // Before Chrome 114 there is no ::backdrop to shade the page.
-      veil = doc.createElement("div");
-      veil.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:rgb(0 0 0/.5)`;
-      doc.body.append(veil);
+    let shade = null;
+    if (!host.showPopover && /dialog$/.test(host.getAttribute("role"))) { // Before Chrome 114 there is no ::backdrop to shade the page.
+      shade = doc.createElement("div");
+      shade.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:${/dark/.test(getComputedStyle(root).colorScheme) ? "rgb(0 0 0/.5)" : LIGHT_VEIL}`;
+      doc.body.append(shade);
     }
     return (byBack) => {
       if (!end(byBack)) return;
-      veil?.remove();
+      shade?.remove();
       covered.forEach((el) => { el.inert = false; });
       if (before?.isConnected) before.focus?.({ preventScroll: true });
     };
@@ -189,6 +200,7 @@
   /* motion */
   // Inlay's own colours and motion. --inlay-frame is the frame: the primary colour, never lighter than white
   // text can stand on, and a deeper shade of it on a dark page. --inlay-on is what is written on the frame.
+  // --inlay-out is the page around the frame, also inside the header, which turns the other colours round.
   // --inlay-page is what lies behind a component, so an opening can join it; --inlay-slot is a groove in that.
   // --inlay-ac is the accent as a tick on the page, dark or light enough to be seen there.
   // (Mixed in OKLab: in OKLCH a nearly grey colour has no hue, and would turn red.)
@@ -196,7 +208,7 @@
   const lab = (from, l, by = "1") => `oklab(from var(${from}) ${l} calc(a*${by}) calc(b*${by}))`;
   const strong = "min(3.4,.052/max(hypot(a,b),.0001))"; // The pale primary colour of a dark page, back at full strength.
   style("inlay", `
-:where(:root){--inlay-ease:cubic-bezier(.25,.8,.25,1);--inlay-dip:-.062;--inlay-frame:var(--ui-primary);--inlay-on:var(--ui-on-primary);--inlay-ac:var(--ui-accent);--inlay-page:var(--ui-bg)}
+:where(:root){--inlay-ease:cubic-bezier(.25,.8,.25,1);--inlay-out:var(--ui-bg);--inlay-dip:-.062;--inlay-frame:var(--ui-primary);--inlay-on:var(--ui-on-primary);--inlay-ac:var(--ui-accent);--inlay-page:var(--ui-bg)}
 ${nights("--inlay-dip:.075")}
 :where(ui-card){--inlay-page:var(--ui-surface)}
 :where(ui-sheet,ui-dialog,[data-inlay-panel]){--inlay-page:var(--ui-raised)}
@@ -296,7 +308,8 @@ ui-header{--inlay-bar:1;--_s:0;--ui-ink:var(--inlay-on);--ui-ink-2:color-mix(in 
 ui-header[back]{padding-left:10px}
 ui-header[large]{margin-bottom:60px}
 ui-header[large][note]{margin-bottom:86px}
-ui-header::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--inlay-frame)}
+ui-header::before{content:"";position:absolute;z-index:-1;inset:var(--safe-top,0px) 0 0;border-radius:18px 18px 0 0;background:var(--inlay-frame)}
+ui-header::after{content:"";position:absolute;z-index:-2;inset:0 0 auto;height:calc(var(--safe-top,0px) + 18px);background:var(--inlay-out)}
 ui-header>[data-ui="back"]{all:unset;flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:4px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-header>[data-ui="back"]::before{content:"";width:25px;height:25px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-header>[data-ui="back"]:active{background:var(--inlay-slot)}

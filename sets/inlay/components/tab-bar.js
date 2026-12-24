@@ -1,4 +1,4 @@
-/* Banava UI, Inlay set. <ui-tab-bar> 1.0.0. How to use it: spec/notes/tab-bar.md */
+/* Banava UI, Inlay set. <ui-tab-bar> 1.1.0. How to use it: spec/notes/tab-bar.md */
 (() => {
   "use strict";
   /* core */
@@ -32,6 +32,17 @@
   style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
+
+  // Android draws its clock, battery and gesture line over the app: dark in light mode, light in dark mode. So
+  // the page keeps a strip of its own colour behind each, and whatever scrolls goes under it. --safe-top and
+  // --safe-bottom are Banava's; without them there is nothing to cover.
+  style("bars", `:where(:root)::before,:where(:root)::after{content:"";position:fixed;z-index:29;inset:0 0 auto;height:var(--safe-top,0px);background:var(--ui-bg);pointer-events:none}
+:where(:root)::after{inset:auto 0 0;height:var(--safe-bottom,env(safe-area-inset-bottom,0px))}`);
+  /** What lies over the page behind a sheet or a dialog. In light mode it is a light one, or the phone's dark clock would be lost on it. (Written out: ::backdrop reads no variables before Chrome 122.) */
+  const LIGHT_VEIL = "rgb(204 205 207/.86)";
+  const veil = (what, dark) => `${what}::backdrop{background:${LIGHT_VEIL}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ${what}::backdrop{background:${dark}}}:root[data-theme="dark"] ${what}::backdrop{background:${dark}}`;
+  /** How much of the screen the phone's bars take, in pixels: what a menu placed by code keeps clear of. */
+  const bar = (side) => parseFloat(getComputedStyle(root).getPropertyValue(`--safe-${side}`)) || 0;
 
   const mender = new MutationObserver((list) => new Set(list.map((change) => change.target)).forEach((el) => el.mend()));
 
@@ -172,15 +183,15 @@
       for (const other of node.parentNode.children) if (other !== node) cover(other);
     }
     const end = step(dismiss, host);
-    let veil = null;
-    if (!host.showPopover && host.getAttribute("role") === "dialog") { // Before Chrome 114 there is no ::backdrop to shade the page.
-      veil = doc.createElement("div");
-      veil.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:rgb(0 0 0/.5)`;
-      doc.body.append(veil);
+    let shade = null;
+    if (!host.showPopover && /dialog$/.test(host.getAttribute("role"))) { // Before Chrome 114 there is no ::backdrop to shade the page.
+      shade = doc.createElement("div");
+      shade.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:${/dark/.test(getComputedStyle(root).colorScheme) ? "rgb(0 0 0/.5)" : LIGHT_VEIL}`;
+      doc.body.append(shade);
     }
     return (byBack) => {
       if (!end(byBack)) return;
-      veil?.remove();
+      shade?.remove();
       covered.forEach((el) => { el.inert = false; });
       if (before?.isConnected) before.focus?.({ preventScroll: true });
     };
@@ -189,6 +200,7 @@
   /* motion */
   // Inlay's own colours and motion. --inlay-frame is the frame: the primary colour, never lighter than white
   // text can stand on, and a deeper shade of it on a dark page. --inlay-on is what is written on the frame.
+  // --inlay-out is the page around the frame, also inside the header, which turns the other colours round.
   // --inlay-page is what lies behind a component, so an opening can join it; --inlay-slot is a groove in that.
   // --inlay-ac is the accent as a tick on the page, dark or light enough to be seen there.
   // (Mixed in OKLab: in OKLCH a nearly grey colour has no hue, and would turn red.)
@@ -196,7 +208,7 @@
   const lab = (from, l, by = "1") => `oklab(from var(${from}) ${l} calc(a*${by}) calc(b*${by}))`;
   const strong = "min(3.4,.052/max(hypot(a,b),.0001))"; // The pale primary colour of a dark page, back at full strength.
   style("inlay", `
-:where(:root){--inlay-ease:cubic-bezier(.25,.8,.25,1);--inlay-dip:-.062;--inlay-frame:var(--ui-primary);--inlay-on:var(--ui-on-primary);--inlay-ac:var(--ui-accent);--inlay-page:var(--ui-bg)}
+:where(:root){--inlay-ease:cubic-bezier(.25,.8,.25,1);--inlay-out:var(--ui-bg);--inlay-dip:-.062;--inlay-frame:var(--ui-primary);--inlay-on:var(--ui-on-primary);--inlay-ac:var(--ui-accent);--inlay-page:var(--ui-bg)}
 ${nights("--inlay-dip:.075")}
 :where(ui-card){--inlay-page:var(--ui-surface)}
 :where(ui-sheet,ui-dialog,[data-inlay-panel]){--inlay-page:var(--ui-raised)}
@@ -292,9 +304,9 @@ ${nights("--inlay-dip:.075")}
   // The lower edge of the frame. The page reaches down into it at the current tab. A strip of page above the
   // bar keeps that join clean while a list scrolls by.
   style("inlay-tab-bar", `
-ui-tab-bar{--_end:var(--safe-bottom,env(safe-area-inset-bottom,0px));position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);box-sizing:border-box;height:calc(74px + var(--_end));padding:0 max(18px,var(--safe-right,0px)) calc(12px + var(--_end)) max(18px,var(--safe-left,0px));background:var(--inlay-frame);color:var(--inlay-on);font:500 15px/1 var(--ui-font);isolation:isolate;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+ui-tab-bar{--_end:var(--safe-bottom,env(safe-area-inset-bottom,0px));position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);box-sizing:border-box;height:calc(74px + var(--_end));padding:0 max(18px,var(--safe-right,0px)) calc(12px + var(--_end)) max(18px,var(--safe-left,0px));background:var(--ui-bg);color:var(--inlay-on);font:500 15px/1 var(--ui-font);isolation:isolate;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 ui-tab-bar[data-many]{padding-inline:max(14px,var(--safe-left,0px)) max(14px,var(--safe-right,0px));font-size:14px}
-ui-tab-bar::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-6px;height:6px;background:var(--ui-bg)}
+ui-tab-bar::before{content:"";position:absolute;z-index:-1;inset:0 0 var(--_end);border-radius:0 0 18px 18px;background:var(--inlay-frame);box-shadow:0 -6px 0 var(--ui-bg)}
 ui-tab-bar>button{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:62px;padding-top:8px;color:var(--inlay-on);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-tab-bar>button::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-tab-bar>button:not([data-icon])::before{display:none}

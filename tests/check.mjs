@@ -81,6 +81,11 @@ for (const set of readdirSync(join(root, "sets"))) {
     need(7, "ink", "bg", "surface", "raised"); need(4.5, "ink-2", "bg", "surface", "raised");
     need(7, "on-primary", "primary"); need(4.5, "primary", "bg", "surface", "raised"); need(4.5, "on-accent", "accent");
     if (drawn) need(7, "accent", "bg", "surface", "raised");
+    // Android draws its clock and gesture line on these: black at 60% in light mode, white in dark mode. tests/clock.mjs measures every screen.
+    for (const paper of ["bg", "raised"]) {
+      const on = look[`--ui-${paper}`], mark = mode === "dark" ? "#ffffff" : "#" + [1, 3, 5].map((at) => Math.round(parseInt(on.slice(at, at + 2), 16) * .4).toString(16).padStart(2, "0")).join("");
+      if (contrast(mark, on) < 4.5) bad(`sets/${set}/palettes.json`, `${one.name}, ${mode}: the phone's clock can't be read on ${paper}`);
+    }
   }
   const files = readdirSync(at("components")).filter((file) => file.endsWith(".js"));
 

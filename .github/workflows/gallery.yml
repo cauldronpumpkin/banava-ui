@@ -17,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: node tests/check.mjs
+      # The phone's clock and gesture line, on every screen of every complete set, in the runner's own Chrome.
+      - run: node tests/clock.mjs
       - run: node gallery/site.mjs "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main'

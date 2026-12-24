@@ -1,5 +1,6 @@
   // Inlay's own colours and motion. --inlay-frame is the frame: the primary colour, never lighter than white
   // text can stand on, and a deeper shade of it on a dark page. --inlay-on is what is written on the frame.
+  // --inlay-out is the page around the frame, also inside the header, which turns the other colours round.
   // --inlay-page is what lies behind a component, so an opening can join it; --inlay-slot is a groove in that.
   // --inlay-ac is the accent as a tick on the page, dark or light enough to be seen there.
   // (Mixed in OKLab: in OKLCH a nearly grey colour has no hue, and would turn red.)
@@ -7,7 +8,7 @@
   const lab = (from, l, by = "1") => `oklab(from var(${from}) ${l} calc(a*${by}) calc(b*${by}))`;
   const strong = "min(3.4,.052/max(hypot(a,b),.0001))"; // The pale primary colour of a dark page, back at full strength.
   style("inlay", `
-:where(:root){--inlay-ease:cubic-bezier(.25,.8,.25,1);--inlay-dip:-.062;--inlay-frame:var(--ui-primary);--inlay-on:var(--ui-on-primary);--inlay-ac:var(--ui-accent);--inlay-page:var(--ui-bg)}
+:where(:root){--inlay-ease:cubic-bezier(.25,.8,.25,1);--inlay-out:var(--ui-bg);--inlay-dip:-.062;--inlay-frame:var(--ui-primary);--inlay-on:var(--ui-on-primary);--inlay-ac:var(--ui-accent);--inlay-page:var(--ui-bg)}
 ${nights("--inlay-dip:.075")}
 :where(ui-card){--inlay-page:var(--ui-surface)}
 :where(ui-sheet,ui-dialog,[data-inlay-panel]){--inlay-page:var(--ui-raised)}
