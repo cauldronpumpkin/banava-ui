@@ -1,4 +1,4 @@
-/* Banava UI, Fold set. <ui-slider> 1.1.0. How to use it: spec/notes/slider.md */
+/* Banava UI, Fold set. <ui-slider> 1.2.0. How to use it: spec/notes/slider.md */
 (() => {
   "use strict";
   /* core */
@@ -28,6 +28,8 @@
 :where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
 
@@ -135,7 +137,7 @@
     // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
     });
   }
   /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
@@ -228,9 +230,9 @@ ui-slider{position:relative;display:grid;grid-template-columns:minmax(0,1fr) aut
 ui-slider>[data-ui="label"]:empty{display:none}
 ui-slider>[data-ui="value"]{grid-column:2;font:700 28px/1 ${big};font-variant-numeric:tabular-nums}
 ui-slider>[data-ui="track"]{grid-area:2/1/3/3;position:relative;height:48px;pointer-events:none}
-ui-slider>[data-ui="track"]::before{content:"";position:absolute;inset:10px 0;background:linear-gradient(var(--ui-ink),var(--ui-ink)) 0 0/calc(var(--_at)*(100% - 26px) + 13px) 100% no-repeat,color-mix(in srgb,var(--ui-ink) 15%,transparent)}
+ui-slider>[data-ui="track"]::before{content:"";position:absolute;inset:10px 0;background:linear-gradient(var(--ui-primary),var(--ui-primary)) 0 0/calc(var(--_at)*(100% - 26px) + 13px) 100% no-repeat,color-mix(in srgb,var(--ui-primary) 15%,transparent)}
 ui-slider>[data-ui="track"] i{position:absolute;inset:10px 0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ui-bg) 24%,transparent) 0 10px,transparent 10px 20px)}
-ui-slider>[data-ui="track"]::after{content:"";--_f:12px;position:absolute;top:0;bottom:0;left:calc(var(--_at)*(100% - 26px));width:26px;border-radius:2px;background:${paper("var(--ui-ink)", "var(--ui-accent)")};box-shadow:0 0 0 2px var(--ui-bg);transform:perspective(160px) rotateY(calc(var(--_lean,0)*1deg)) skewY(calc(var(--_lean,0)*-.12deg));transition:transform .4s var(--fold-spring),--_f .4s var(--fold-spring)}
+ui-slider>[data-ui="track"]::after{content:"";--_f:12px;position:absolute;top:0;bottom:0;left:calc(var(--_at)*(100% - 26px));width:26px;border-radius:2px;background:${paper("var(--ui-primary)", "var(--ui-accent)")};box-shadow:0 0 0 2px var(--ui-bg);transform:perspective(160px) rotateY(calc(var(--_lean,0)*1deg)) skewY(calc(var(--_lean,0)*-.12deg));transition:transform .4s var(--fold-spring),--_f .4s var(--fold-spring)}
 ui-slider:active>[data-ui="track"]::after{--_f:20px}
 ui-slider>input{all:unset;grid-area:2/1/3/3;z-index:1;box-sizing:border-box;width:100%;height:48px;margin:0;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 ui-slider>input::-webkit-slider-runnable-track{height:48px;background:transparent}

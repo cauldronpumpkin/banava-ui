@@ -28,15 +28,16 @@ The rule behind it, in the owner's words: components "are not to be used as refe
 
 | File | What it is | Size |
 | --- | --- | --- |
-| `sets/<set>/pack.json` | One set in one file: shared code once, each component's own code, the theme | drift 196 KB, 44 KB compressed, fold 221 KB, 51 KB compressed |
-| `spec/agent.json` | What the model reads: `list` for the first message, `rules` and `notes` for the tool's answer | 26 KB, 9 KB compressed |
+| `sets/<set>/pack.json` | One set in one file: shared code once, each component's own code, the theme, 9 palettes | drift 201 KB, 44 KB compressed; etch 194 KB, 43 KB compressed; fold 230 KB, 52 KB compressed |
+| `spec/agent.json` | What the model reads: `list` for the first message, `rules` and `notes` for the tool's answer | 27 KB, 9 KB compressed |
+| `spec/colour.mjs` | For the picker in step 7 only: makes colours from one the user picks | 7 KB |
 
-Take nothing else. Both are made by `node tests/check.mjs --stamp`, which also proves they are current. Don't edit them by hand.
+Take nothing else. The first two are made by `node tests/check.mjs --stamp`, which also proves they are current. Don't edit them by hand.
 
 A kit is made by joining text, with nothing to parse:
 
 ```
-first line    /* Banava UI kit: drift 1.2.0: header button card */
+first line    /* Banava UI kit: drift 1.3.0: header button card */
 + pack.open
 + the code of each pack.parts entry that any chosen component lists in its uses, in pack order
 + the code of each chosen component, in pack order
@@ -390,7 +391,7 @@ For an app over 12,000 characters the agent gets a list of controls and what eac
 
 ### 5. Numbers to compare
 
-- `DiagnosticsRecord` in `agent/RequestMetrics.kt`: one more field, `components`: empty with the switch off, `none` when the agent was offered them and used none, or the set and version, such as `drift 1.2.0`. The Firestore rules take new fields up to 60 without a deploy.
+- `DiagnosticsRecord` in `agent/RequestMetrics.kt`: one more field, `components`: empty with the switch off, `none` when the agent was offered them and used none, or the set and version, such as `drift 1.3.0`. The Firestore rules take new fields up to 60 without a deploy.
 - `firebase/hosting/admin/admin.js`: show it in a run's details and in the line under each run. That page needs a hosting deploy, which the owner decides. Until then the field is in the record in Firestore.
 
 ### 6. Small ones, worth doing
@@ -406,18 +407,81 @@ For an app over 12,000 characters the agent gets a list of controls and what eac
 - **Changes screen:** `data/LineDiff.kt` would show the whole kit as added lines. For a locked kit, show one line that says which components were added.
 - **`assets/agent/instructions.md`:** leave it alone at first. It is the cached start of every request, and the list in the first message already says to use components first.
 
-### 7. The private server, later
+### 7. Choosing a set and its colours, later
 
-Swap `BundledUi` for a source that downloads, and keep the bundled copy as the fallback:
+The owner wants people to choose the look of a new app before it is built: see each set, change its colours, and watch the sample change. The library has what that needs. The first six steps don't depend on it.
 
-- `GET /v1/index.json`: the address of `agent.json`, and for each set its newest version, the pack's address and its SHA-256.
-- `GET /v1/packs/<set>-<version>.json`: never changes, so the phone keeps it for good.
-- Ask for the index at most once a day and when a build starts, and don't hold up a build for it: use what the phone has. Check the SHA-256 before using a pack.
-- Keep it private by checking the Firebase sign-in token. The AI proxy Worker in `cloudflare/ai-proxy/` already does that.
-- When an app's kit names a version the phone doesn't have, fetch that pack before the run starts. Every version ever released has to stay on the server.
+**The screen.** After the user has described a new app, offer "Choose a look", with a way to skip it. It has one card per set with a live sample, the palettes of the set in view as a row of swatches with names, and "Your own colour". Light and dark follow the phone, with a switch to see the other.
+
+**The sample** is a WebView with a page Banava makes: a kit of about ten components from the pack, and a short body such as the one in `gallery/scenes/practice.html`. Give each set the same body, so only the look differs. Keep one WebView and load the set in view, because several at once are slow on small phones.
+
+**Recolouring** needs no new page. Put an empty `<style id="chosen">` in the sample and fill it:
+
+```js
+// a palette from the pack
+document.getElementById("chosen").textContent = cssFor(pack.palettes[2]);
+// a colour of the user's own, and an accent if they picked one
+document.getElementById("chosen").textContent = cssFor(coloursFrom(pack.colours, "#1f4fd8", "#d08a3e"));
+```
+
+Both functions are in `spec/colour.mjs`. It is plain JavaScript that needs nothing else, so run it in that WebView, without its `export` words, and don't rewrite it in Kotlin. It changes a colour that would be hard to read, so show the user the result and not the colour they tapped. `gallery/site.mjs` does all of this for the gallery and is a working example.
+
+**What is saved.** The set's name and the text `cssFor` returned. When the build starts:
+
+- Banava writes that text into the new app as `kit/colours.css`. It comes after the kit, `<link rel="stylesheet" href="kit/colours.css">`, and wins because the kit's own theme has no weight.
+- The first message lists only the chosen set and says: "The user chose this set and the colours in kit/colours.css. Load that file after kit/ui.js, use its variables, and set colours nowhere else." `spec/start.md` says the same, for later changes.
+- `ui_components` uses the chosen set and refuses another one until the user asks for it.
+- The file isn't locked like the kit: when the user says "make it green", the agent changes it. Let `problems()` report an app that has it and doesn't load it.
+- With no choice made, there is no such file and everything works as in steps 1 to 6.
+
+To change the look of an app that exists, open the same screen, make the kit again from the other set's pack with the names the app has, and write the new `kit/colours.css`. Tags and options are the same in every set, so the app's own code stays as it is.
+
+**Test:** each palette of each set in light and dark, very light, very dark and very strong colours of the user's own, and an app built with a chosen look, whose `kit/colours.css` is still the same afterwards.
+
+### 8. The private server, later
+
+This repo is public for now, so its owner can look at the gallery. It goes private again once the library has grown. Until then nothing here is needed: Banava uses the packs bundled in step 1.
+
+**Going private closes two doors.** Nobody can download from the repo any more without a GitHub sign-in, and GitHub takes the gallery website down: on GitHub Free, a published Pages site is unpublished when its repo becomes private ([GitHub's page on it](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility)). So the server has to run before the switch, not after it. What was public stays known: copies and forks made until then remain.
+
+**What it is.** Two small Cloudflare Workers, both made from this repo:
+
+| Worker | Serves | Who gets in |
+| --- | --- | --- |
+| `banava-ui-packs` | the index and the packs, for the app | anyone signed in to Banava: it checks the Firebase token, as the AI proxy Worker in Banava's `cloudflare/ai-proxy/` does |
+| `banava-ui-gallery` | the folder `gallery/site.mjs` makes | the owner and people they invite, by a [Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) sign-in; it needs no code of its own |
+
+They are two because the sign-ins differ: a phone sends a token, a person types an email address. Both keep their files as [static assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), so there is no database.
+
+**What the packs Worker answers:**
+
+- `GET /v1/index.json`: the address of `agent.json`, and for each set its newest version, its look in one line, the pack's address and its SHA-256.
+- `GET /v1/agent-<version>.json`: `spec/agent.json`.
+- `GET /v1/packs/<set>-<version>.json`: never changes, so the phone keeps it for good. Every version ever released stays there, because apps built with it need it.
+- Anything without a valid token gets 401. Set `run_worker_first`, or Cloudflare hands out the files without asking the Worker.
+
+**What it costs.** On Cloudflare's free plan a Worker answers [100,000 requests a day](https://developers.cloudflare.com/workers/platform/limits/), across the whole account, so the AI proxy counts too. Past that, requests fail until midnight UTC, and the phone goes on with what it has. A phone asks for the index at most once a day and for a pack once per version, so this lasts a long time. Each request may use 10 ms of computing: check the token, then pass the file on without reading it. A file may be 25 MB, and there may be 20,000. (Read on Dec 24, 2026. Look again before you build.)
+
+**In Banava**, swap `BundledUi` for a source that downloads, and keep the bundled copy as the fallback:
+
+- Ask for the index at most once a day and when a build starts, and don't hold up a build for it: use what the phone has.
+- Check a pack's SHA-256 before you use it.
+- When an app's kit names a version the phone doesn't have, fetch that pack before the run starts.
 - With many sets, let the server choose which few to list for a request. One set costs about 45 tokens in the list.
 
 A pack is code that runs in people's apps. Publish packs only from this repo's `main`, and never load one from an address that an app or a message gives.
+
+**Publishing.** After a merge: run the check, collect the packs, make the gallery, deploy both Workers. Don't build this on GitHub Actions, whose free minutes are limited once a repo is private. Cloudflare can build from a private GitHub repo itself, with [3,000 minutes a month](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/) on the free plan, or the owner runs one command on their computer. Older packs are only in this repo's git history, so collect them from there: for each set and version, the last `pack.json` on `main` that carries it. Compare each with what the server already has, and stop if a released version differs. The code goes in one new root folder, `server/`; add it to `ROOT` in `tests/check.mjs` and to the README.
+
+**The order at the switch:**
+
+1. The owner makes or picks the Cloudflare account and turns on Access.
+2. Deploy both Workers while the repo is still public. Compare every pack with the repo's, and open the gallery on a phone.
+3. Try the packs Worker without a token, with an expired one and with another project's. All three must get 401.
+4. Release a Banava version that reads from the server, and wait until the people who matter have it. Older versions go on with their bundled packs.
+5. Change `.github/workflows/gallery.yml`: take out publishing to Pages, or the job fails on every merge.
+6. The owner makes the repo private.
+7. Open the gallery and build an app once more, and replace the old gallery address wherever it is written down.
 
 ## What must not break
 
@@ -446,7 +510,7 @@ These all passed on the copy (`2b2dde3`, answers from a script in place of a rea
 
 ## Then try it for real
 
-No phone, no emulator and no real model has used this yet, and the newest changes to the components haven't been looked at in a browser. Run `tests/behaviour.js` first, as its first lines say. Build each of these twice on the same model, once with the switch off and once on, and delete the app in between:
+No phone, no emulator and no real model has used this yet. `tests/behaviour.js` passes in desktop Chrome for every set; run it once in the phone's WebView first, as its first lines say. Build each of these twice on the same model, once with the switch off and once on, and delete the app in between:
 
 1. "Make me a habit tracker with streaks, stats and a daily reminder"
 2. "A shopping list with sections I can reorder and items I can tick off"
@@ -462,7 +526,7 @@ On `/admin`, compare output tokens, total time, model time, fix rounds and probe
 | | Before | Now |
 | --- | --- | --- |
 | Files to fetch for one set (Drift) | 36 components, a theme and 36 notes | 1, plus 1 shared by all sets |
-| Download for one set, compressed | 249 KB | 44 KB |
+| Download for one set, compressed | 249 KB | 45 KB |
 | Files in an app | 2 | 1 |
 | Attributes that quietly did nothing when set from a script, in each set | 15 of 128 | 0 |
 | Controls Banava's tap test reaches in the sample app | 9 | 10, and 13 with step 6 |

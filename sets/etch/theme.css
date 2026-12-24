@@ -1,0 +1,29 @@
+/* Etch theme 1.0.0. Copy it into the app, then change only what the app needs, usually --ui-accent. */
+:root {
+  --ui-bg: #ffffff;   /* the page */
+  --ui-surface: #ffffff;   /* cards on the page: the same, only lines set them apart */
+  --ui-raised: #ffffff;   /* what lies over the page: sheets, dialogs, menus */
+  --ui-fill: rgb(29 27 28 / .06);   /* under a finger, and panels the app draws */
+  --ui-line: #d6d2d3;   /* thin lines between things */
+  --ui-ink: #1d1b1c;   /* text */
+  --ui-ink-2: #575254;   /* second text */
+  --ui-ink-3: #7b7577;   /* the outline of a control, and bars that aren't chosen */
+  --ui-primary: var(--ui-accent);   /* the main button; near-white on a dark page */
+  --ui-on-primary: var(--ui-on-accent);   /* text on the main button */
+  --ui-accent: #7a2540;   /* what is chosen: rings, ticks and heavy lines */
+  --ui-on-accent: #ffffff;   /* text on the accent */
+  --ui-good: #1c6b46;
+  --ui-warn: #875000;
+  --ui-bad: #b0261e;
+  --ui-shade: 29 27 28;   /* the shadow colour, as red green blue */
+  --ui-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-display: "Noto Serif", ui-serif, "New York", Georgia, serif;   /* titles and large figures */
+  --ui-text: 16px;           /* body size; the rest follows it */
+  --ui-gap: 20px;            /* page edge and space between blocks */
+  --ui-round: 14px;          /* corners of panels the app draws itself */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ui-bg: #151314; --ui-surface: #151314; --ui-raised: #1f1c1d; --ui-fill: rgb(243 240 241 / .09); --ui-line: #3f3a3c; --ui-ink: #f3f0f1; --ui-ink-2: #c0b9bb; --ui-ink-3: #958d90; --ui-primary: var(--ui-ink); --ui-on-primary: var(--ui-bg); --ui-accent: #dfb1bb; --ui-on-accent: #241016; --ui-good: #7fcfa4; --ui-warn: #e5b567; --ui-bad: #ff9d93; --ui-shade: 0 0 0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ui-bg: #151314; --ui-surface: #151314; --ui-raised: #1f1c1d; --ui-fill: rgb(243 240 241 / .09); --ui-line: #3f3a3c; --ui-ink: #f3f0f1; --ui-ink-2: #c0b9bb; --ui-ink-3: #958d90; --ui-primary: var(--ui-ink); --ui-on-primary: var(--ui-bg); --ui-accent: #dfb1bb; --ui-on-accent: #241016; --ui-good: #7fcfa4; --ui-warn: #e5b567; --ui-bad: #ff9d93; --ui-shade: 0 0 0; color-scheme: dark; }

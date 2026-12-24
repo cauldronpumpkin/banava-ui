@@ -11,7 +11,9 @@ Read `spec/README.md` first: it holds the rules. `docs/adding-a-set.md` is the w
 - `pack.json` and `spec/agent.json` are made by `--stamp`. Change their sources, never them.
 - Don't change files in the Banava repo from here. `docs/banava.md` holds the changes it needs; keep it true when a pack, a kit or the notes change shape.
 
-State on Dec 24, 2026: Drift 1.2.0 and Fold 1.1.0 are complete, 36 components each. `tests/behaviour.js` passed in desktop Chrome for both sets and for two mixes, before the fixes that came out of Fold's review. Those fixes, and the ones for plugging into Banava, ran only in jsdom, so run it once more on both sets. Nothing has been tried on a phone, in Android WebView, or inside Banava.
+State on Dec 24, 2026: Drift 1.3.0, Fold 1.2.0 and Etch 1.0.0 are complete, 36 components and 9 palettes each. `tests/behaviour.js` passes in desktop Chrome (145 of 145, light and dark) for all three, and for Etch mixed half and half with each of the others. Nothing has been tried on a phone, in Android WebView, or inside Banava.
+
+The owner wants looks that are calm and easy to read, never very colourful or cartoony, and wants to see a new one as a picture before it is built.
 
 A trap: `--_l`, `--_r`, `--_t` and `--_b` are registered and not inherited, so set them on the element that draws, never on its parent for a `::before`.
 

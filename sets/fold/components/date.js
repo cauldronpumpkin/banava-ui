@@ -1,4 +1,4 @@
-/* Banava UI, Fold set. <ui-date> 1.1.0. How to use it: spec/notes/date.md */
+/* Banava UI, Fold set. <ui-date> 1.2.0. How to use it: spec/notes/date.md */
 (() => {
   "use strict";
   /* core */
@@ -28,6 +28,8 @@
 :where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
 
@@ -135,7 +137,7 @@
     // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
     });
   }
   /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
@@ -242,7 +244,7 @@
   style("fold-turn", `
 [data-fold-flaps]:not(#_){position:absolute;inset:0;z-index:2;display:block;pointer-events:none}
 [data-fold-flaps]:not(#_)>span{position:absolute;display:block;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
-[data-fold-flaps]:not(#_)>span>i{--_f:12px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:3px;background:${paper("var(--ui-ink)", "var(--ui-accent)")};color:var(--ui-bg);font-style:normal;white-space:nowrap;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+[data-fold-flaps]:not(#_)>span>i{--_f:12px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:3px;background:${paper("var(--ui-primary)", "var(--ui-accent)")};color:var(--ui-on-primary);font-style:normal;white-space:nowrap;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 [data-fold-flaps]:not(#_)>span>i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--ui-accent);opacity:0}
 [data-fold-flaps]:not(#_)>span>i>*{position:relative}`);
 
@@ -563,7 +565,7 @@ ui-date>[data-ui="shown"][data-none]{color:var(--ui-ink-2)}
 [data-ui="wheel"]:not(#_):focus-visible{outline:3px solid var(--ui-ink);outline-offset:-3px}
 [data-ui="date-foot"]:not(#_){display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:20px}
 [data-ui="date-foot"]:not(#_)>button{all:unset;--_f:11px;--_face:color-mix(in srgb,var(--ui-ink) 10%,transparent);--_back:color-mix(in srgb,var(--ui-ink) 30%,var(--ui-bg));box-sizing:border-box;height:52px;border-radius:3px;background:${paper("var(--_face)", "var(--_back)")};text-align:center;font:650 var(--ui-text)/1 var(--ui-font);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}
-[data-ui="date-foot"]:not(#_)>button:last-child{--_f:14px;--_face:var(--ui-ink);--_back:var(--ui-accent);color:var(--ui-bg)}
+[data-ui="date-foot"]:not(#_)>button:last-child{--_f:14px;--_face:var(--ui-primary);--_back:var(--ui-accent);color:var(--ui-on-primary)}
 [data-ui="date-foot"]:not(#_)>button:active{--_f:27px;transform:perspective(520px) rotateX(-9deg);transition-duration:.12s}
 [data-ui="date-foot"]:not(#_)>button:focus-visible{outline:3px solid var(--ui-ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){ui-date>[data-ui="sign"],[data-ui="date-foot"]:not(#_)>button{transition:none;transform:none!important}}`);

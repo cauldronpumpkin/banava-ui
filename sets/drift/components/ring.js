@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-ring> 1.2.0. How to use it: spec/notes/ring.md */
+/* Banava UI, Drift set. <ui-ring> 1.3.0. How to use it: spec/notes/ring.md */
 (() => {
   "use strict";
   /* core */
@@ -28,6 +28,8 @@
 :where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
 
@@ -135,7 +137,7 @@
     // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
     });
   }
   /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
@@ -218,7 +220,7 @@
   style("drift-ring", `
 ui-ring{position:relative;display:inline-grid;place-items:center;width:156px;aspect-ratio:1;color:var(--ui-ink);font:500 13px/1.2 var(--ui-font);text-align:center;container-type:inline-size}
 ui-ring>svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg;overflow:visible}
-ui-ring circle{fill:none;stroke-width:11;stroke:var(--ui-ink);stroke-linecap:round}
+ui-ring circle{fill:none;stroke-width:11;stroke:var(--ui-primary);stroke-linecap:round}
 ui-ring circle:first-child{opacity:.09}
 ui-ring circle:last-child{stroke-dasharray:100 200;stroke-dashoffset:var(--_off,100);transition:stroke-dashoffset 1s var(--drift-glide),stroke .4s,opacity .1s}
 ui-ring[data-none] circle:last-child{opacity:0}

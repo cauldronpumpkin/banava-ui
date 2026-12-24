@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { root, partsOf, split } from "./parts.mjs";
+import { palettesOf, themeOf } from "./colour.mjs";
 
 const read = (...path) => readFileSync(join(root, ...path), "utf8");
 const json = (value) => JSON.stringify(value, null, 1) + "\n";
@@ -27,6 +28,7 @@ const inOrder = (lists) => {
 export const makePack = (set) => {
   const info = JSON.parse(read("sets", set, "set.json"));
   const parts = partsOf(set);
+  const css = read("sets", set, "theme.css"), colours = themeOf(css);
   const components = {};
   for (const name of Object.keys(info.components)) {
     const one = split(read("sets", set, "components", `${name}.js`));
@@ -34,8 +36,10 @@ export const makePack = (set) => {
   }
   return {
     format: 1, set, version: info.version, look: info.look, motion: info.motion,
+    // For a colour picker: the set's own colours, light and dark, and palettes to choose from. The kit itself needs neither.
+    colours, palettes: palettesOf(colours, JSON.parse(read("sets", set, "palettes.json"))),
     // A kit is its first line, then open, the parts it uses, its components and close, as they stand here.
-    open: `(() => {\n"use strict";\nconst KIT_THEME = ${JSON.stringify(theme(read("sets", set, "theme.css")))};\n`,
+    open: `(() => {\n"use strict";\nconst KIT_THEME = ${JSON.stringify(theme(css))};\n`,
     close: "})();\n",
     parts: inOrder(Object.values(components).map((one) => one.uses)).map((name) => ({ name, code: parts[name].replace(/\n*$/, "\n") })),
     components,

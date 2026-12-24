@@ -1,0 +1,11 @@
+[
+ { "name": "Green and amber" },
+ { "name": "Navy and straw", "main": "#263b5a", "accent": "#d9bb66" },
+ { "name": "Aubergine and blush", "main": "#49304a", "accent": "#e9a29c" },
+ { "name": "Umber and sand", "main": "#503726", "accent": "#dcb77f" },
+ { "name": "Graphite and amber", "main": "#383b3e", "accent": "#e7af5c" },
+ { "name": "Petrol and apricot", "main": "#144451", "accent": "#e8ac7c" },
+ { "name": "Moss and honey", "main": "#364626", "accent": "#dbba66" },
+ { "name": "Burgundy and ochre", "main": "#592a31", "accent": "#dcaa6a" },
+ { "name": "Indigo and mist", "main": "#363861", "accent": "#95c1dc" }
+]

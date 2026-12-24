@@ -1,0 +1,11 @@
+[
+ { "name": "Wine" },
+ { "name": "Ink blue", "main": "#274777" },
+ { "name": "Pine", "main": "#1f533a" },
+ { "name": "Plum", "main": "#603562" },
+ { "name": "Umber", "main": "#6a4225" },
+ { "name": "Petrol", "main": "#0d5665" },
+ { "name": "Moss", "main": "#475325" },
+ { "name": "Indigo", "main": "#403f7b" },
+ { "name": "Graphite", "main": "#3f4347" }
+]

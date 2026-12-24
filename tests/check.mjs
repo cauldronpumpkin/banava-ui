@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import vm from "node:vm";
 import { root, partsOf, fill, split } from "../spec/parts.mjs";
+import { contrast, palettesOf, themeOf } from "../spec/colour.mjs";
 import { kit, kitHeader, packFile, agentFile } from "../spec/pack.mjs";
 
 const read = (...path) => readFileSync(join(root, ...path), "utf8");
@@ -67,6 +68,20 @@ for (const set of readdirSync(join(root, "sets"))) {
   const parts = partsOf(set);
   const theme = readFileSync(at("theme.css"), "utf8");
   for (const token of contract.theme) if (!theme.includes(`${token}:`)) bad(`sets/${set}/theme.css`, `doesn't set ${token}`);
+  // Every palette has to be as easy to read as the set's own colours, light and dark.
+  const colours = themeOf(theme), palettes = palettesOf(colours, JSON.parse(readFileSync(at("palettes.json"), "utf8")));
+  if (palettes.length < 8 || new Set(palettes.map((one) => one.name)).size < palettes.length) bad(`sets/${set}/palettes.json`, "needs at least 8 palettes, each with its own name");
+  const drawn = colours.light["--ui-accent"] === colours.light["--ui-primary"]; // the set writes words in its accent
+  for (const one of palettes) for (const mode of ["light", "dark"]) {
+    const look = { ...colours[mode], ...one[mode] };
+    const need = (least, on, ...papers) => { for (const paper of papers) {
+      const has = contrast(look[`--ui-${on}`], look[`--ui-${paper}`]);
+      if (has < least) bad(`sets/${set}/palettes.json`, `${one.name}, ${mode}: ${on} on ${paper} is ${has.toFixed(1)}, under ${least}`);
+    } };
+    need(7, "ink", "bg", "surface", "raised"); need(4.5, "ink-2", "bg", "surface", "raised");
+    need(7, "on-primary", "primary"); need(4.5, "primary", "bg", "surface", "raised"); need(4.5, "on-accent", "accent");
+    if (drawn) need(7, "accent", "bg", "surface", "raised");
+  }
   const files = readdirSync(at("components")).filter((file) => file.endsWith(".js"));
 
   for (const file of files) {

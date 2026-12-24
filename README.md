@@ -6,10 +6,15 @@ A **set** is a complete family of the same 36 components in one design. Every se
 
 | Set | Look | State |
 | --- | --- | --- |
-| [Drift](sets/drift) | Clean and neutral, one warm accent, shapes that stretch as they move | Complete, 1.2.0 |
-| [Fold](sets/fold) | Folded paper: crisp sheets with a turned-up corner, and choices that turn over | Complete, 1.1.0 |
+| [Drift](sets/drift) | Clean and neutral, one warm accent, shapes that stretch as they move | Complete, 1.3.0 |
+| [Fold](sets/fold) | Folded paper: crisp sheets with a turned-up corner, and choices that turn over | Complete, 1.2.0 |
+| [Etch](sets/etch) | Fine lines on a plain page, serif titles, one deep colour for what is chosen | Complete, 1.0.0 |
 
 ![Fold in light and dark: a practice app, charts, a sheet and the basics](gallery/fold.png)
+
+![Etch in light and dark: the basics, a date picker, lists and charts](gallery/etch.png)
+
+Every set can be recoloured: it comes with 9 palettes, and `spec/colour.mjs` makes one from any colour, light and dark, with text that stays readable.
 
 ## Where things are
 
@@ -56,7 +61,7 @@ node gallery/bundle.mjs gallery/scenes/everything.html out.html
 
 ### The gallery website
 
-`gallery/site.mjs` makes a small website: a first page with a live preview of every set, and a page per set with all 36 components and a strip on top to change sets. The strip keeps the tab and the light or dark choice you had open. It reads `sets/`, so a new set appears by itself once its `set.json` says `"complete"`.
+`gallery/site.mjs` makes a small website: a first page with a live preview of every set, and a page per set with all 36 components and a strip on top to change sets and colours. **Colours** opens the set's palettes and takes a colour of your own; the page changes at once. The strip keeps the tab, the light or dark choice and your own colour when you change sets. It reads `sets/`, so a new set appears by itself once its `set.json` says `"complete"`.
 
 ```
 node gallery/site.mjs out-folder

@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-chart> 1.2.0. How to use it: spec/notes/chart.md */
+/* Banava UI, Drift set. <ui-chart> 1.3.0. How to use it: spec/notes/chart.md */
 (() => {
   "use strict";
   /* core */
@@ -28,6 +28,8 @@
 :where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
 :where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
 
@@ -135,7 +137,7 @@
     // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top?.host && e.timeStamp > top.since && !top.host.contains(e.target) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
     });
   }
   /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
@@ -225,7 +227,7 @@ ui-chart [data-ui="about"] b{color:var(--ui-ink);font-weight:600}
 ui-chart>[data-ui="plot"]{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--_gap,9px);height:var(--ui-chart-height,132px);isolation:isolate;touch-action:pan-y}
 ui-chart [data-ui="bar"]{all:unset;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 ui-chart [data-ui="bar"]::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--ui-ink) 15%,var(--ui-surface));clip-path:inset(calc(100% - var(--_h)) 0 0 0 round var(--_round,11px));transition:--_h .7s var(--drift-glide),background .25s;transition-delay:calc(var(--_i)*28ms),0s}
-ui-chart [data-ui="bar"][data-met]::before{background:var(--ui-ink)}
+ui-chart [data-ui="bar"][data-met]::before{background:var(--ui-primary)}
 ui-chart [data-ui="bar"][aria-pressed="true"]::before{background:var(--ui-accent)}
 ui-chart [data-ui="bar"]:focus-visible{outline:3px solid var(--ui-accent);outline-offset:2px;border-radius:12px}
 ui-chart [data-ui="goal"]{position:absolute;left:0;right:0;bottom:var(--_goal);height:0;border-top:1.5px dashed var(--ui-ink-3);pointer-events:none;z-index:-1}
@@ -233,8 +235,8 @@ ui-chart>[data-ui="labels"]{display:grid;grid-auto-flow:column;grid-auto-columns
 ui-chart>[data-ui="labels"]>[data-on]{color:var(--ui-ink);font-weight:700}
 ui-chart[type="line"] [data-ui="bar"]::before{background:none;transition:none}
 ui-chart>[data-ui="plot"]>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-ui-chart path{stroke:var(--ui-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none;vector-effect:non-scaling-stroke}
-ui-chart path:first-child{stroke:none;fill:var(--ui-ink);opacity:.07}
+ui-chart path{stroke:var(--ui-primary);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none;vector-effect:non-scaling-stroke}
+ui-chart path:first-child{stroke:none;fill:var(--ui-primary);opacity:.07}
 ui-chart [data-ui="dot"]{position:absolute;z-index:1;left:var(--_l);top:var(--_t);bottom:0;width:0;pointer-events:none;transition:--_l .34s var(--drift-glide),--_t .34s var(--drift-glide)}
 ui-chart [data-ui="dot"]::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;border-radius:1px;background:var(--ui-accent);opacity:.35}
 ui-chart [data-ui="dot"]::after{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;background:var(--ui-accent);border:3.5px solid var(--ui-surface)}
