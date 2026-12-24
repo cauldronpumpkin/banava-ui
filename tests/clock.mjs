@@ -34,22 +34,28 @@ if (!chrome) { console.error("No Chrome found. Set CHROME to its path."); proces
 
 /* Chrome, spoken to over a pipe: no package to install. */
 const home = mkdtempSync(join(tmpdir(), "clock-"));
-const browser = spawn(chrome, ["--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-color-profile=srgb", "--remote-debugging-pipe", `--user-data-dir=${home}`, "about:blank"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
+const browser = spawn(chrome, ["--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--disable-dev-shm-usage",
+  // Eight windows work at once, and all of them have to paint, not only the one in front.
+  "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--disable-background-timer-throttling",
+  "--force-color-profile=srgb", "--remote-debugging-pipe", `--user-data-dir=${home}`, "about:blank"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
 const waiting = new Map();
+const lost = (why) => { for (const [, no] of waiting.values()) no(new Error(why)); waiting.clear(); };
+browser.on("error", (e) => lost(e.message)).on("exit", () => lost("Chrome stopped"));
 let last = 0, rest = Buffer.alloc(0);
 browser.stdio[4].on("data", (data) => {
   rest = Buffer.concat([rest, data]);
   for (let end; (end = rest.indexOf(0)) >= 0; rest = rest.subarray(end + 1)) {
     const { id, result, error } = JSON.parse(rest.subarray(0, end));
-    if (!id) continue;
+    if (!waiting.has(id)) continue;
     const [yes, no] = waiting.get(id);
     waiting.delete(id);
     if (error) no(new Error(error.message)); else yes(result);
   }
 });
 const send = (method, params = {}, sessionId) => new Promise((yes, no) => {
-  waiting.set(++last, [yes, no]);
-  browser.stdio[3].write(JSON.stringify({ id: last, method, params, sessionId }) + "\0");
+  const id = ++last, late = setTimeout(() => { waiting.delete(id); no(new Error(`Chrome gave no answer to ${method} in 30 seconds`)); }, 30000);
+  waiting.set(id, [(result) => { clearTimeout(late); yes(result); }, (e) => { clearTimeout(late); no(e); }]);
+  browser.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + "\0");
 });
 
 /** A PNG as { width, height, rows of red green blue (alpha) bytes }. Chrome writes 8 bits, not interlaced. */
@@ -83,18 +89,24 @@ const worst = (png, mode) => {
     }
     return seen.get(key);
   };
-  const columns = Array.from({ length: WIDE }, (_, x) => {
-    let least = 99, from = 0, few = 0;
-    for (let y = 0; y < tall; y++) { const i = (y * WIDE + x) * step, one = has(i); if (one < ENOUGH) few++; if (one < least) { least = one; from = i; } }
-    return { least, few, on: "#" + (out[from] << 16 | out[from + 1] << 8 | out[from + 2]).toString(16).padStart(6, "0") };
-  });
-  // The side of a panel may run through as a line of 1 or 2 pixels (Etch): a clock can be read across that.
-  const line = (x) => { const [from, to] = columns[x - 1]?.few ? [x - 1, x] : columns[x + 1]?.few ? [x, x + 1] : [x, x]; return !columns[from - 1]?.few && !columns[to + 1]?.few && Math.max(columns[from].few, columns[to].few) >= tall / 2; };
-  // The phone draws nothing on the outermost 2 pixels, where a sheet has its outline.
-  const edge = (x) => x < 2 || x > WIDE - 3;
   let least = [99, ""];
-  columns.forEach((one, x) => { if (!edge(x) && one.least < least[0] && !(one.few && line(x))) least = [one.least, one.on]; });
-  return least;
+  for (let y = 0; y < tall; y++) {
+    const at = (x) => (y * WIDE + x) * step;
+    // A single thin line across the strip (the side of a panel in Etch, a blade of Fan) doesn't hide a clock:
+    // up to 3 pixels, with 12 clear ones on both sides. Words and pictures are never that thin. The phone draws
+    // nothing on the outermost 2 pixels, where a sheet has its outline.
+    const lost = [];
+    for (let x = 2; x < WIDE - 2; x++) {
+      if (has(at(x)) < ENOUGH) { if (lost.at(-1)?.[1] === x - 1) lost.at(-1)[1] = x; else lost.push([x, x]); }
+      else if (has(at(x)) < least[0]) least = [has(at(x)), at(x)];
+    }
+    lost.forEach(([from, to], i) => {
+      if (to - from < 3 && !(from - lost[i - 1]?.[1] <= 12) && !(lost[i + 1]?.[0] - to <= 12)) return;
+      for (let x = from; x <= to; x++) if (has(at(x)) < least[0]) least = [has(at(x)), at(x)];
+    });
+  }
+  const i = least[1];
+  return [least[0], "#" + (out[i] << 16 | out[i + 1] << 8 | out[i + 2]).toString(16).padStart(6, "0")];
 };
 
 /* Runs in the page. Each state is what somebody can reach by tapping; what goes under the bars differs in each. */
@@ -152,11 +164,12 @@ const test = async (set) => {
     ...own.map(([name, hex]) => [`--ui-primary ${name}`, `:root:root{--ui-primary:${hex};--ui-accent:${hex}}`])];
   const least = { light: [99], dark: [99] }, fails = new Map();
   const open = async () => {
-    const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+    const { targetId } = await send("Target.createTarget", { url: "about:blank", newWindow: true });
     const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
     const say = (method, params) => send(method, params, sessionId);
     const run = async (expression) => { const r = await say("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(`${set}: ${r.exceptionDetails.exception?.description || expression}`); return r.result.value; };
     await say("Page.enable");
+    await say("Emulation.setFocusEmulationEnabled", { enabled: true });
     await say("Emulation.setDeviceMetricsOverride", { width: WIDE, height: TALL, deviceScaleFactor: 1, mobile: true });
     await say("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
     const load = async () => { await say("Page.navigate", { url: pathToFileURL(file).href }); for (;;) { await new Promise((done) => setTimeout(done, 40)); if (await run("!!window.clock && document.readyState === 'complete'").catch(() => false)) return; } };
