@@ -411,7 +411,7 @@ For an app over 12,000 characters the agent gets a list of controls and what eac
 
 The owner wants people to choose the look of a new app before it is built: see each set, change its colours, and watch the sample change. The library has what that needs. The first six steps don't depend on it.
 
-**The screen.** After the user has described a new app, offer "Choose a look", with a way to skip it. It has one card per set with a live sample, the palettes of the set in view as a row of swatches with names, and "Your own colour". Light and dark follow the phone, with a switch to see the other.
+**The screen.** After the user has described a new app, offer "Choose a look", with a way to skip it. It has one live sample per set, side by side to swipe through, and it fills the screen. The colours go in one slim strip along the bottom: the palettes of the set in view in a row that scrolls, each with its two colours and its name, then "Your own colour". The owner asked for a strip in the gallery, because a panel hid the very things that changed. Give the sample's page the strip's height as `--safe-bottom`, and its tab bar, floating button and sheets keep clear of it. Light and dark follow the phone, with a switch to see the other.
 
 **The sample** is a WebView with a page Banava makes: a kit of about ten components from the pack, and a short body such as the one in `gallery/scenes/practice.html`. Give each set the same body, so only the look differs. Keep one WebView and load the set in view, because several at once are slow on small phones.
 

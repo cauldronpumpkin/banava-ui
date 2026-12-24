@@ -61,7 +61,7 @@ node gallery/bundle.mjs gallery/scenes/everything.html out.html
 
 ### The gallery website
 
-`gallery/site.mjs` makes a small website: a first page with a live preview of every set, and a page per set with all 36 components and a strip on top to change sets and colours. **Colours** opens the set's palettes and takes a colour of your own; the page changes at once. The strip keeps the tab, the light or dark choice and your own colour when you change sets. It reads `sets/`, so a new set appears by itself once its `set.json` says `"complete"`.
+`gallery/site.mjs` makes a small website: a first page with a live preview of every set, and a page per set with all 36 components and a strip on top to change sets and colours. **Colours** opens a second strip along the bottom, with the set's palettes in a row and a pencil for a colour of your own. The page changes at once, and all of it stays in view, also with a sheet or a menu open. The tab, the light or dark choice, the open strip and your own colour stay when you change sets. It reads `sets/`, so a new set appears by itself once its `set.json` says `"complete"`.
 
 ```
 node gallery/site.mjs out-folder
