@@ -1,0 +1,6 @@
+# Every checkout gets the same bytes, on Windows too: a released file is compared by its hash.
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.jpg binary
+*.gif binary
