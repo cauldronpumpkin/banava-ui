@@ -2,6 +2,14 @@
  "format": 1,
  "guides": [
   {
+   "version": "1.3.0",
+   "file": {
+    "path": "guide-1.3.0.json",
+    "sha256": "c562a5a76d0dd52a27f8199e246039447c9b724db0a012006335cbabff610819",
+    "bytes": 50564
+   }
+  },
+  {
    "version": "1.2.1",
    "file": {
     "path": "guide-1.2.1.json",
@@ -19,6 +27,80 @@
   }
  ],
  "styles": [
+  {
+   "name": "drape",
+   "title": "Drape",
+   "look": "Soft layers, one tone deeper each time: full-width sheets that lie over each other, with light type, mid-tone buttons and a clear edge on whatever can be tapped",
+   "version": "1.1.0",
+   "guide": "1.3.0",
+   "palettes": [
+    {
+     "name": "Fog and sand",
+     "primary": "#425974",
+     "accent": "#e0c0a2"
+    },
+    {
+     "name": "Sage and clay",
+     "primary": "#435e4c",
+     "accent": "#d3ab95"
+    },
+    {
+     "name": "Heather and oat",
+     "primary": "#5e5170",
+     "accent": "#d0bb98"
+    },
+    {
+     "name": "Rosewood and mist",
+     "primary": "#76484a",
+     "accent": "#a9bfc9"
+    },
+    {
+     "name": "Sea grey and apricot",
+     "primary": "#305d67",
+     "accent": "#dcb08c"
+    },
+    {
+     "name": "Moss and straw",
+     "primary": "#575c32",
+     "accent": "#d1bc84"
+    },
+    {
+     "name": "Cocoa and sky",
+     "primary": "#6a4f40",
+     "accent": "#a4bccf"
+    },
+    {
+     "name": "Dusk and rose",
+     "primary": "#4a5280",
+     "accent": "#d6aba8"
+    },
+    {
+     "name": "Pebble and honey",
+     "primary": "#54595f",
+     "accent": "#d9b982"
+    }
+   ],
+   "pack": {
+    "path": "drape-1.1.0.json",
+    "sha256": "b99540d5538683ff1a5c1229c376a4ae8160b7904e0a332ed78b97768001f39b",
+    "bytes": 447171
+   },
+   "page": {
+    "path": "drape-1.1.0-page.txt",
+    "sha256": "b6d28df675367199d43c2b0827cd01ceb7f883e701e8d39eef125ef62165346e",
+    "bytes": 469848
+   },
+   "picture": {
+    "path": "drape-1.1.0-light.webp",
+    "sha256": "f378e528d4d64a318d6a318e8d38b08155a8fa076cbfbd64bb0730ecba7257d4",
+    "bytes": 43142
+   },
+   "pictureDark": {
+    "path": "drape-1.1.0-dark.webp",
+    "sha256": "86b6907d2a807ec27f18dc12f882696beb1d55d37898201796ece9be09e7fb68",
+    "bytes": 42882
+   }
+  },
   {
    "name": "drape",
    "title": "Drape",
@@ -245,6 +327,80 @@
    "name": "etch",
    "title": "Etch",
    "look": "Fine lines on a plain page: serif titles and figures, no boxes or shadows, and one deep wine colour kept for what is chosen",
+   "version": "1.1.0",
+   "guide": "1.3.0",
+   "palettes": [
+    {
+     "name": "Wine",
+     "primary": "#7a2540",
+     "accent": "#7a2540"
+    },
+    {
+     "name": "Ink blue",
+     "primary": "#274777",
+     "accent": "#274777"
+    },
+    {
+     "name": "Pine",
+     "primary": "#1f533a",
+     "accent": "#1f533a"
+    },
+    {
+     "name": "Plum",
+     "primary": "#603562",
+     "accent": "#603562"
+    },
+    {
+     "name": "Umber",
+     "primary": "#6a4225",
+     "accent": "#6a4225"
+    },
+    {
+     "name": "Petrol",
+     "primary": "#0d5665",
+     "accent": "#0d5665"
+    },
+    {
+     "name": "Moss",
+     "primary": "#475325",
+     "accent": "#475325"
+    },
+    {
+     "name": "Indigo",
+     "primary": "#403f7b",
+     "accent": "#403f7b"
+    },
+    {
+     "name": "Graphite",
+     "primary": "#3f4347",
+     "accent": "#3f4347"
+    }
+   ],
+   "pack": {
+    "path": "etch-1.1.0.json",
+    "sha256": "048e2f43c777192890d54b4d2877006dbc5d0616aee3f4291c8465649df67480",
+    "bytes": 410358
+   },
+   "page": {
+    "path": "etch-1.1.0-page.txt",
+    "sha256": "b2f6843eed762f0e19676e53a99b5cc128b1f494dbe85f5ecc52fc75857240a4",
+    "bytes": 433914
+   },
+   "picture": {
+    "path": "etch-1.1.0-light.webp",
+    "sha256": "65d8af22992ad116660b5889818bc22b0dfb6c8881f82658211edddfbce23c3e",
+    "bytes": 41582
+   },
+   "pictureDark": {
+    "path": "etch-1.1.0-dark.webp",
+    "sha256": "d2a137fdce6b64c8fb84dd466717c3bc91bca537d3d21794779cdc2d4772a993",
+    "bytes": 40622
+   }
+  },
+  {
+   "name": "etch",
+   "title": "Etch",
+   "look": "Fine lines on a plain page: serif titles and figures, no boxes or shadows, and one deep wine colour kept for what is chosen",
    "version": "1.0.1",
    "guide": "1.2.1",
    "palettes": [
@@ -393,6 +549,80 @@
    "name": "fan",
    "title": "Fan",
    "look": "A hand fan in flat, solid colour: blades and curved bands instead of boxes, bold type, one deep colour for what is chosen",
+   "version": "1.1.0",
+   "guide": "1.3.0",
+   "palettes": [
+    {
+     "name": "Aubergine and apricot",
+     "primary": "#432c4e",
+     "accent": "#deb48f"
+    },
+    {
+     "name": "Pine and clay",
+     "primary": "#2f5145",
+     "accent": "#d3a48a"
+    },
+    {
+     "name": "Ink and straw",
+     "primary": "#2f4460",
+     "accent": "#d3bb89"
+    },
+    {
+     "name": "Rust and mist",
+     "primary": "#7a3a28",
+     "accent": "#a9bfc9"
+    },
+    {
+     "name": "Slate and rose",
+     "primary": "#434c58",
+     "accent": "#d6aba8"
+    },
+    {
+     "name": "Olive and sand",
+     "primary": "#51552c",
+     "accent": "#d0ba98"
+    },
+    {
+     "name": "Mulberry and sage",
+     "primary": "#6d3049",
+     "accent": "#a9bd9f"
+    },
+    {
+     "name": "Umber and sky",
+     "primary": "#5b4333",
+     "accent": "#a4bccf"
+    },
+    {
+     "name": "Petrol and oat",
+     "primary": "#1f4f58",
+     "accent": "#d0bb98"
+    }
+   ],
+   "pack": {
+    "path": "fan-1.1.0.json",
+    "sha256": "3ee5b1e78cca0ae08f3eece48d7370ac0c8b2fdd755cb8583d007e75e0589780",
+    "bytes": 480013
+   },
+   "page": {
+    "path": "fan-1.1.0-page.txt",
+    "sha256": "3278189cecfeff68270957ba34b9754f914fd535b700c1c8009dc0feab2b625e",
+    "bytes": 501466
+   },
+   "picture": {
+    "path": "fan-1.1.0-light.webp",
+    "sha256": "a017a33740a7069baabfe324294f555e43b5663787bd30a38f96bc5ca8385ca6",
+    "bytes": 51504
+   },
+   "pictureDark": {
+    "path": "fan-1.1.0-dark.webp",
+    "sha256": "55ef1e40eb78f77c584430db100968380fda54254dc7e0635bd176e5914a7827",
+    "bytes": 51676
+   }
+  },
+  {
+   "name": "fan",
+   "title": "Fan",
+   "look": "A hand fan in flat, solid colour: blades and curved bands instead of boxes, bold type, one deep colour for what is chosen",
    "version": "1.0.1",
    "guide": "1.2.1",
    "palettes": [
@@ -461,6 +691,80 @@
     "path": "fan-1.0.1-dark.webp",
     "sha256": "55ef1e40eb78f77c584430db100968380fda54254dc7e0635bd176e5914a7827",
     "bytes": 51676
+   }
+  },
+  {
+   "name": "fold",
+   "title": "Fold",
+   "look": "Folded paper: crisp sheets, tall condensed titles and figures, and a turned-up corner in the accent on whatever can be tapped or is chosen",
+   "version": "1.3.0",
+   "guide": "1.3.0",
+   "palettes": [
+    {
+     "name": "Green and amber",
+     "primary": "#0a3335",
+     "accent": "#f8b51c"
+    },
+    {
+     "name": "Navy and straw",
+     "primary": "#263b5a",
+     "accent": "#d9bb66"
+    },
+    {
+     "name": "Aubergine and blush",
+     "primary": "#49304a",
+     "accent": "#e9a29c"
+    },
+    {
+     "name": "Umber and sand",
+     "primary": "#503726",
+     "accent": "#dcb77f"
+    },
+    {
+     "name": "Graphite and amber",
+     "primary": "#383b3e",
+     "accent": "#e7af5c"
+    },
+    {
+     "name": "Petrol and apricot",
+     "primary": "#144451",
+     "accent": "#e8ac7c"
+    },
+    {
+     "name": "Moss and honey",
+     "primary": "#364626",
+     "accent": "#dbba66"
+    },
+    {
+     "name": "Burgundy and ochre",
+     "primary": "#592a31",
+     "accent": "#dcaa6a"
+    },
+    {
+     "name": "Indigo and mist",
+     "primary": "#363861",
+     "accent": "#95c1dc"
+    }
+   ],
+   "pack": {
+    "path": "fold-1.3.0.json",
+    "sha256": "d7d3bc78cf777ebebede23c81bb57c2c9c7ef0577b26e581560406b7e02a8f73",
+    "bytes": 447267
+   },
+   "page": {
+    "path": "fold-1.3.0-page.txt",
+    "sha256": "e71e25d2e8dfbf12ddb1f58e8be12675a582eb680dcff0edf12f23136cba9e8e",
+    "bytes": 470068
+   },
+   "picture": {
+    "path": "fold-1.3.0-light.webp",
+    "sha256": "d99a629b07dd43bdacb910e313030d077977f0e593b53721ccc89d25ba16a070",
+    "bytes": 36742
+   },
+   "pictureDark": {
+    "path": "fold-1.3.0-dark.webp",
+    "sha256": "f791126109f9ff8197dbdfeeaa5c21dc232ecd1758a27fb2f8730f51e6ffc47e",
+    "bytes": 35118
    }
   },
   {
@@ -609,6 +913,80 @@
     "path": "fold-1.2.0-dark.webp",
     "sha256": "2b64244028237a2dfddc391969f170ffe239c839d3a8d05db5db9d30b2f3447d",
     "bytes": 36216
+   }
+  },
+  {
+   "name": "inlay",
+   "title": "Inlay",
+   "look": "Two solid tones: a deep frame with a warm page let into it and around its ends, bold plain type, and what is chosen opens into the page",
+   "version": "1.2.0",
+   "guide": "1.3.0",
+   "palettes": [
+    {
+     "name": "Ink and clay",
+     "primary": "#1f2d47",
+     "accent": "#94482a"
+    },
+    {
+     "name": "Pine and sand",
+     "primary": "#1f4a3a",
+     "accent": "#c9a56a"
+    },
+    {
+     "name": "Wine and rose",
+     "primary": "#64243a",
+     "accent": "#d09a98"
+    },
+    {
+     "name": "Plum and sage",
+     "primary": "#4a3057",
+     "accent": "#9fb08e"
+    },
+    {
+     "name": "Umber and sky",
+     "primary": "#573a28",
+     "accent": "#92aec0"
+    },
+    {
+     "name": "Petrol and apricot",
+     "primary": "#104b58",
+     "accent": "#d8a37e"
+    },
+    {
+     "name": "Olive and brick",
+     "primary": "#434a25",
+     "accent": "#c48a70"
+    },
+    {
+     "name": "Indigo and stone",
+     "primary": "#36376a",
+     "accent": "#bfae97"
+    },
+    {
+     "name": "Graphite and straw",
+     "primary": "#33373c",
+     "accent": "#cdb980"
+    }
+   ],
+   "pack": {
+    "path": "inlay-1.2.0.json",
+    "sha256": "32bd72a673910227138477e58cebdcba290782b3491d23e4e2b94aefda430b14",
+    "bytes": 423162
+   },
+   "page": {
+    "path": "inlay-1.2.0-page.txt",
+    "sha256": "af08b394c0e32562ad0a57f825d389e5de19644bcd9ef8f77de5527b4c825d7c",
+    "bytes": 446251
+   },
+   "picture": {
+    "path": "inlay-1.2.0-light.webp",
+    "sha256": "543477d65b7ba89c68af4151eda63796053de102e3999d9fbd9c4d44938ab362",
+    "bytes": 42444
+   },
+   "pictureDark": {
+    "path": "inlay-1.2.0-dark.webp",
+    "sha256": "d7983d5da8c1d85a056223917e1fa9a3cc3c04dc3c73e5df838af64d0fea01f3",
+    "bytes": 41424
    }
   },
   {
