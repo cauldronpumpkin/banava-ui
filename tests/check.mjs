@@ -20,6 +20,9 @@ const bad = (where, what) => problems.push(`${where}: ${what}`);
 const ROOT = ["README.md", "AGENTS.md", ".github", "docs", "gallery", "publish", "sets", "spec", "tests", ".git", ".gitattributes", ".gitignore"];
 for (const name of readdirSync(root)) if (!ROOT.includes(name)) bad(name, "doesn't belong in the root");
 
+// A retired set keeps its released files on the website, so its name is never used again.
+for (const name of JSON.parse(read("publish", "retired.json"))) if (existsSync(join(root, "sets", name))) bad(`sets/${name}`, "is retired in publish/retired.json; a new set needs a name of its own");
+
 // What Banava refuses in an app's code (its StaticChecks), after comments are taken out.
 const REFUSED = [
   [/(?<![.\w$])fetch\s*\(|\bXMLHttpRequest\b|\bnew\s+(WebSocket|EventSource)\b|\bsendBeacon\s*\(/, "uses the internet"],

@@ -1,7 +1,7 @@
 // Puts the components an app uses into one file, with the shared code in it once.
-//   node spec/join.mjs drift out.js header tab-bar row
-//   node spec/join.mjs drift out.js --all
-//   node spec/join.mjs drift out.js header other-set/ring     ring from another set
+//   node spec/join.mjs etch out.js header tab-bar row
+//   node spec/join.mjs etch out.js --all
+//   node spec/join.mjs etch out.js header other-set/ring     ring from another set
 import { writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { makePack, kit } from "./pack.mjs";

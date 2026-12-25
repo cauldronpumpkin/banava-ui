@@ -3,7 +3,7 @@
 ## Names
 
 - A component's tag is `ui-` and its name in `contract.json`: `card` is `<ui-card>`. The list of 36, with attributes, events and what goes inside, is there.
-- The tag is the same in every set. A component from a certain set is named `<set>/<name>`, with a version when it matters: `drift/card`, `drift/card@1.0.0`. That is the name for a list, a server or an agent. It never appears in an app's HTML.
+- The tag is the same in every set. A component from a certain set is named `<set>/<name>`, with a version when it matters: `etch/card`, `etch/card@1.0.0`. That is the name for a list, a server or an agent. It never appears in an app's HTML.
 - `value`, `checked`, `open`, `disabled` and `selected` are attributes and properties, and so is every other attribute in the contract. A change by the person sends `change`; a change by code sends nothing.
 - `change` bubbles, so one listener on a list hears all of its switches. What holds other components has an event of its own instead: `screen`, `slide` and `section`. `open` and `close` never bubble.
 - `label` is always the main words, `note` the second line, `icon` a name from the icon list below.
@@ -26,7 +26,7 @@ For an agent: start from one set, and swap in at most two or three pieces from o
 
 Four of them give an app its colour:
 
-- `--ui-primary` and `--ui-on-primary`: main buttons and what is chosen, and the text on them. Drift and Fold use their text colour until an app sets another.
+- `--ui-primary` and `--ui-on-primary`: main buttons and what is chosen, and the text on them. Fold uses its text colour until an app sets another.
 - `--ui-accent` and `--ui-on-accent`: the one thing to look at. Etch also writes what is chosen in the accent, and keeps the primary colour for its main button. It makes an accent that would be hard to read darker on a light page and lighter on a dark one.
 
 Inlay draws its header, tab bar and other pieces of its frame in the primary colour too, made darker when white text would be hard to read on it. On a dark page the frame is a deep shade of the same colour.

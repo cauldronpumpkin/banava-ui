@@ -43,22 +43,25 @@ A merge alone changes nothing for users. Banava's admin page reads the catalog, 
   "format": 1,
   "guides": [ { "version": "1.2.1", "file": FILE } ],
   "styles": [ {
-    "name": "drift", "title": "Drift", "look": "...", "version": "1.3.1",
+    "name": "etch", "title": "Etch", "look": "...", "version": "1.0.1",
     "guide": "1.2.1",
-    "palettes": [ { "name": "Ink and orange", "primary": "#171716", "accent": "#ff5b2e" } ],
+    "palettes": [ { "name": "Wine", "primary": "#7a2540", "accent": "#7a2540" } ],
     "pack": FILE, "page": FILE, "picture": FILE, "pictureDark": FILE
-  } ]
+  } ],
+  "retired": [ "drift" ]
 }
 ```
 
-`FILE` is `{ "path": "drift-1.3.1.json", "sha256": "<hex>", "bytes": 123 }`, where `path` is the name inside `styles/`. `guide` is the guide version made together with that style. Entries are added and never change. Styles are in name order, and within a set the newest version comes first.
+`FILE` is `{ "path": "etch-1.0.1.json", "sha256": "<hex>", "bytes": 123 }`, where `path` is the name inside `styles/`. `guide` is the guide version made together with that style. Entries are added and never change. Styles are in name order, and within a set the newest version comes first.
+
+`retired` names the sets nobody should choose any more; `publish/retired.json` is its source. Their entries and files stay in the catalog, for two reasons: apps built with such a set need its pack, and the admin page looks every version up there, so without the entries it could publish and unpublish nothing at all. The page doesn't read `retired` yet: [Hiding a retired set](#hiding-a-retired-set) has the change.
 
 `spec/colour.mjs` is only needed for the picker in step 7; each try-out page has it inside, as `window.look.pick`.
 
 A kit is made by joining text, with nothing to parse:
 
 ```
-first line    /* Banava UI kit: drift 1.3.1: header button card */
+first line    /* Banava UI kit: etch 1.0.1: header button card */
 + pack.open
 + the code of each pack.parts entry that any chosen component lists in its uses, in pack order
 + the code of each chosen component, in pack order
@@ -405,7 +408,7 @@ For an app over 12,000 characters the agent gets a list of controls and what eac
 
 ### 5. Numbers to compare
 
-- `DiagnosticsRecord` in `agent/RequestMetrics.kt`: one more field, `components`: empty with the switch off, `none` when the agent was offered them and used none, or the set and version, such as `drift 1.3.1`. The Firestore rules take new fields up to 60 without a deploy.
+- `DiagnosticsRecord` in `agent/RequestMetrics.kt`: one more field, `components`: empty with the switch off, `none` when the agent was offered them and used none, or the set and version, such as `etch 1.0.1`. The Firestore rules take new fields up to 60 without a deploy.
 - `firebase/hosting/admin/admin.js`: show it in a run's details and in the line under each run. That page needs a hosting deploy, which the owner decides. Until then the field is in the record in Firestore.
 
 ### 6. Small ones, worth doing
@@ -463,6 +466,24 @@ On GitHub Free, a repo's website goes offline when the repo becomes private, and
 
 A pack is code that runs in people's apps, so read a contributor's code before merging it. Never load a pack from an address that an app or a message gives.
 
+## Hiding a retired set
+
+Drift was taken out of this library on Dec 25, 2026. The admin page lists every set in the catalog, so it still shows Drift. Two things take it away from people:
+
+1. **Unpublish Drift on `/admin` > Styles**, if it is published. From then on nobody can choose it for a new app. Apps built with it keep working, because `unpublish` keeps its versions in `older`.
+2. **Leave retired sets out of the page's list** unless they are still published. In `firebase/hosting/admin/styles.js` (read at commit `69735f5`):
+
+```diff
+ /** One row per set: its newest version, and the version users have now, or null. */
+ export function styleRows(catalog, list) {
+-  return [...new Set(catalog.styles.map((s) => s.name))].map((name) => {
++  // A retired set only shows while users still have it, so it can be unpublished.
++  const wanted = (name) => !catalog.retired?.includes(name) || list.styles.some((s) => s.name === name);
++  return [...new Set(catalog.styles.map((s) => s.name))].filter(wanted).map((name) => {
+```
+
+It needs a hosting deploy. `scripts/get-styles.mjs` uses the same function, so the tests then leave Drift out too, and still get `drift-1.3.0.json`, which `UiKitTest` reads.
+
 ## What must not break
 
 - With the switch off, and no kit in the app, a request is byte for byte what it was: no tool, no list. That keeps the prompt cache and makes the comparison fair.
@@ -505,7 +526,7 @@ On `/admin`, compare output tokens, total time, model time, fix rounds and probe
 
 | | Before | Now |
 | --- | --- | --- |
-| Files to fetch for one set (Drift) | 36 components, a theme and 36 notes | 1, plus 1 shared by all sets |
+| Files to fetch for one set | 36 components, a theme and 36 notes | 1, plus 1 shared by all sets |
 | Download for one set, compressed | 249 KB | 45 KB |
 | Files in an app | 2 | 1 |
 | Attributes that quietly did nothing when set from a script, in each set | 15 of 128 | 0 |
