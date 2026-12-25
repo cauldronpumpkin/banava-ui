@@ -17,7 +17,7 @@ const problems = [];
 const bad = (where, what) => problems.push(`${where}: ${what}`);
 
 // The root stays as it is: a new set adds a folder in sets/ and nothing else.
-const ROOT = ["README.md", "AGENTS.md", ".github", "docs", "gallery", "sets", "spec", "tests", ".git", ".gitignore"];
+const ROOT = ["README.md", "AGENTS.md", ".github", "docs", "gallery", "publish", "sets", "spec", "tests", ".git", ".gitattributes", ".gitignore"];
 for (const name of readdirSync(root)) if (!ROOT.includes(name)) bad(name, "doesn't belong in the root");
 
 // What Banava refuses in an app's code (its StaticChecks), after comments are taken out.
@@ -65,6 +65,9 @@ const bare = (js) => js.replace(/\/\*[\s\S]*?\*\//g, " ").split("\n").filter((li
 for (const set of readdirSync(join(root, "sets"))) {
   const at = (...path) => join(root, "sets", set, ...path);
   const info = JSON.parse(readFileSync(at("set.json"), "utf8"));
+  // Banava's gallery shows only what stands before the first colon, on a small card.
+  const colon = info.look.indexOf(":");
+  if (colon < 1 || colon > 45) bad(`sets/${set}/set.json`, "look needs a few words, at most 45 characters, then a colon and the rest");
   const parts = partsOf(set);
   const theme = readFileSync(at("theme.css"), "utf8");
   for (const token of contract.theme) if (!theme.includes(`${token}:`)) bad(`sets/${set}/theme.css`, `doesn't set ${token}`);

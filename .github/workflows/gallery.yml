@@ -1,4 +1,5 @@
-# Checks the library, makes the gallery website and, on main, publishes it on GitHub Pages.
+# Checks the library, makes the gallery website and, on main, publishes it on GitHub Pages and sends the
+# finished styles to the storage Banava reads.
 # Pages has to be on for this repo: Settings > Pages > Source: GitHub Actions.
 name: Gallery
 
@@ -17,6 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: node tests/check.mjs
+      # publish/upload.mjs against a fake storage server on the runner; it reaches nothing outside.
+      - run: node tests/upload.mjs
       # The phone's clock and gesture line, on every screen of every complete set, in the runner's own Chrome.
       - run: node tests/clock.mjs
         timeout-minutes: 12
@@ -43,3 +46,37 @@ jobs:
     steps:
       - id: pages
         uses: actions/deploy-pages@v5
+
+  # Sends the finished styles to the storage Banava reads (publish/, docs/banava.md). It needs two
+  # repository variables and a Google Cloud identity trusted for this repo's main branch only. Without
+  # the variables it is skipped. It can write to the owner's cloud, so its actions are pinned to a commit.
+  styles:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.GCP_PROVIDER != '' && vars.GCP_SERVICE_ACCOUNT != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    # One at a time, and never cut off in the middle.
+    concurrency:
+      group: styles
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: node publish/build.mjs "$RUNNER_TEMP/styles"
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/devstorage.read_write
+          access_token_lifetime: 900s
+          create_credentials_file: false
+          export_environment_variables: false
+      - run: node publish/upload.mjs "$RUNNER_TEMP/styles"
+        env:
+          STYLES_TOKEN: ${{ steps.auth.outputs.access_token }}
