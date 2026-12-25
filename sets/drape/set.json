@@ -1,15 +1,15 @@
 {
   "name": "drape",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "status": "complete",
   "look": "Soft layers, one tone deeper each time: full-width sheets that lie over each other, with light type, mid-tone buttons and a clear edge on whatever can be tapped",
   "motion": "Things glide to their new place and settle without a bounce, and what a layer carries follows a moment later",
   "components": {
     "header": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "line": "Part of the page until you scroll; then a layer over it, with the title moving up into the bar",
-      "bytes": 30696,
-      "sha256": "ae03a8ac9b6114768ed650733d803db67232bb65ba97af2c5f17dcc509a97617"
+      "bytes": 30756,
+      "sha256": "f58ed576569152b9756ba2d982035a8fe4ebfc7f2962ddbbd1a9ea103c1a73fc"
     },
     "tab-bar": {
       "version": "1.0.1",
