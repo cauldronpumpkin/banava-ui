@@ -1,7 +1,8 @@
-// Makes the files Banava's apps and admin page read, one set of them for every complete set in sets/:
+// Adds what is new in sets/ to a folder with every version released so far:
 //   node publish/build.mjs publish/out
-// files/ gets each set's pack, the page to try it on, two pictures, and the guide for the AI. new.json
-// lists them in the shape of the catalog (docs/banava.md). publish/upload.mjs sends them to storage.
+// A complete set gets its pack, the page to try it on and two pictures; the AI's guide gets one file.
+// catalog.json lists them all (docs/banava.md). What is already there never changes. The workflow keeps
+// the folder in the `styles` branch and puts it on the website, where Banava reads it.
 // The pictures need a Chrome on this computer (CHROME=/path says where) and Node 22 or newer.
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -14,13 +15,13 @@ import { makePack, makeAgent, setNames } from "../spec/pack.mjs";
 import { bundled } from "../gallery/bundle.mjs";
 
 if (!process.argv[2]) { console.error("Give a folder to write in, such as publish/out"); process.exit(1); }
-const out = resolve(process.argv[2]), files = join(out, "files");
-mkdirSync(files, { recursive: true });
+const out = resolve(process.argv[2]), list = join(out, "catalog.json");
+mkdirSync(out, { recursive: true });
 
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 /** Writes one file and says how it can be checked. */
 const put = (path, data) => {
-  writeFileSync(join(files, path), data);
+  writeFileSync(join(out, path), data);
   return { path, sha256: sha(data), bytes: Buffer.byteLength(data) };
 };
 
@@ -102,27 +103,50 @@ const camera = async () => {
   };
 };
 
-const sets = setNames().sort().filter((name) => JSON.parse(readFileSync(join(root, "sets", name, "set.json"), "utf8")).status === "complete");
-const guide = makeAgent();
-const guides = [{ version: guide.version, file: put(`guide-${guide.version}.json`, JSON.stringify(guide)) }];
-const lens = await camera();
-const styles = [];
-try {
-  for (const name of sets) {
-    const pack = makePack(name), at = `${name}-${pack.version}`;
-    const scene = bundled(join(root, "gallery/scenes/practice.html"), name).page;
-    styles.push({
-      name, title: name[0].toUpperCase() + name.slice(1), look: pack.look, version: pack.version, guide: guide.version,
-      palettes: pack.palettes.map((one) => ({ name: one.name, primary: one.light["--ui-primary"], accent: one.light["--ui-accent"] })),
-      pack: put(`${at}.json`, JSON.stringify(pack)),
-      // Not .html: nobody should open it from storage as a page.
-      page: put(`${at}-page.txt`, page(name, pack)),
-      picture: put(`${at}-light.webp`, await lens.take(scene, "light")),
-      pictureDark: put(`${at}-dark.webp`, await lens.take(scene, "dark")),
-    });
-  }
-} finally {
-  await lens.close();
+const catalog = existsSync(list) ? JSON.parse(readFileSync(list, "utf8")) : { format: 1, guides: [], styles: [] };
+/** Stops when a released file would now be made differently; false when it was never released. */
+const released = (file, text) => {
+  if (file && file.sha256 !== sha(text)) throw new Error(`${file.path} was released with other code; give it a new version`);
+  return !!file;
+};
+/** Versions as numbers, newest first. */
+const newer = (a, b) => {
+  const [one, two] = [a, b].map((version) => version.split(".").map(Number));
+  return two[0] - one[0] || two[1] - one[1] || two[2] - one[2];
+};
+
+const guide = makeAgent(), guideText = JSON.stringify(guide);
+const added = [];
+if (!released(catalog.guides.find((one) => one.version === guide.version)?.file, guideText)) {
+  catalog.guides.push({ version: guide.version, file: put(`guide-${guide.version}.json`, guideText) });
+  added.push(`guide ${guide.version}`);
 }
-writeFileSync(join(out, "new.json"), JSON.stringify({ format: 1, guides, styles }, null, 1) + "\n");
-for (const one of styles) console.log(`${one.title} ${one.version}: pack ${Math.round(one.pack.bytes / 1024)} KB, page ${Math.round(one.page.bytes / 1024)} KB, pictures ${Math.round((one.picture.bytes + one.pictureDark.bytes) / 1024)} KB`);
+const sets = setNames().filter((name) => JSON.parse(readFileSync(join(root, "sets", name, "set.json"), "utf8")).status === "complete");
+const fresh = sets.map(makePack).filter((pack) => !released(catalog.styles.find((one) => one.name === pack.set && one.version === pack.version)?.pack, JSON.stringify(pack)));
+if (fresh.length) {
+  const lens = await camera();
+  try {
+    for (const pack of fresh) {
+      const name = pack.set, at = `${name}-${pack.version}`;
+      const scene = bundled(join(root, "gallery/scenes/practice.html"), name).page;
+      catalog.styles.push({
+        name, title: name[0].toUpperCase() + name.slice(1), look: pack.look, version: pack.version, guide: guide.version,
+        palettes: pack.palettes.map((one) => ({ name: one.name, primary: one.light["--ui-primary"], accent: one.light["--ui-accent"] })),
+        pack: put(`${at}.json`, JSON.stringify(pack)),
+        // Not .html: nobody should open it from the website as a page.
+        page: put(`${at}-page.txt`, page(name, pack)),
+        picture: put(`${at}-light.webp`, await lens.take(scene, "light")),
+        pictureDark: put(`${at}-dark.webp`, await lens.take(scene, "dark")),
+      });
+      added.push(at);
+    }
+  } finally {
+    await lens.close();
+  }
+}
+if (added.length) {
+  catalog.guides.sort((a, b) => newer(a.version, b.version));
+  catalog.styles.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : newer(a.version, b.version)));
+  writeFileSync(list, JSON.stringify(catalog, null, 1) + "\n");
+}
+console.log(added.length ? `Added ${added.join(", ")}` : "Nothing new");

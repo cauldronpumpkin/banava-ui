@@ -26,15 +26,17 @@ The rule behind it, in the owner's words: components "are not to be used as refe
 
 ## How the files reach Banava
 
-Banava never reads this repo. After every merge to `main`, the `styles` job in `.github/workflows/gallery.yml` runs `publish/build.mjs` and then `publish/upload.mjs`, which put every complete set in Firebase Storage, in the bucket `banava-41fa1.firebasestorage.app`. The README says how to do the same from a computer.
+Banava reads them from this repo's website, `https://cauldronpumpkin.github.io/banava-ui/styles/`. After every merge to `main`, `.github/workflows/gallery.yml` runs `publish/build.mjs`, which adds the new version of every complete set. The `styles` branch keeps every version, so the one an app was built with stays available.
 
-| In the bucket | What it is | Written by |
-| --- | --- | --- |
-| `styles/files/` | Each version's files: `<set>-<version>.json` (the pack: shared code once, each component's own code, the theme, 9 palettes), `<set>-<version>-page.txt` (a page to try the style on), `<set>-<version>-light.webp` and `-dark.webp` (its pictures), `guide-<version>.json` (`spec/agent.json`: what the model reads) | the upload, once each |
-| `styles/catalog.json` | Every version ever uploaded | the upload |
-| `styles/index.json` | The list of what users get | Banava's admin page only. Nothing here reads or writes it |
+| In `styles/` | What it is |
+| --- | --- |
+| `<set>-<version>.json` | The pack: shared code once, each component's own code, the theme, 9 palettes |
+| `<set>-<version>-page.txt` | A page to try the style on |
+| `<set>-<version>-light.webp`, `-dark.webp` | Its pictures |
+| `guide-<version>.json` | `spec/agent.json`: what the model reads |
+| `catalog.json` | Every version released so far |
 
-The upload deletes nothing, so the version an app was built with stays available. A new upload reaches users only after the owner publishes it from the admin page.
+A merge alone changes nothing for users. Banava's admin page reads the catalog, and the owner publishes a version there. That saves its entry, with the hash of each file, in Banava's own database. Phones take the list from there and refuse a file with another hash.
 
 ```json
 {
@@ -49,9 +51,7 @@ The upload deletes nothing, so the version an app was built with stays available
 }
 ```
 
-`FILE` is `{ "path": "drift-1.3.1.json", "sha256": "<hex>", "bytes": 123 }`, where `path` is the name inside `styles/files/`. `guide` is the guide version made together with that style. Entries are added and never change. Styles are in name order, and within a set the newest version comes first.
-
-The content types are `application/json`, `text/plain; charset=utf-8` and `image/webp`. Files under `styles/files/` are cached for good, and the catalog not at all. They are uploaded with Google's Storage API, so they have no Firebase download token: read them through the Firebase SDK or a server, under rules Banava sets.
+`FILE` is `{ "path": "drift-1.3.1.json", "sha256": "<hex>", "bytes": 123 }`, where `path` is the name inside `styles/`. `guide` is the guide version made together with that style. Entries are added and never change. Styles are in name order, and within a set the newest version comes first.
 
 `spec/colour.mjs` is only needed for the picker in step 7; each try-out page has it inside, as `window.look.pick`.
 
@@ -67,7 +67,7 @@ first line    /* Banava UI kit: drift 1.3.1: header button card */
 
 The same pack and names always give the same bytes, whatever order they were asked in. That is how Banava can tell its own file from a changed one: read the first line, make the kit again, compare. `spec/pack.mjs` does the same in JavaScript (`kit`, `kitHeader`).
 
-A released version never changes. A fix gets a new version, and storage keeps the older packs for the apps built with them. Without the old pack, Banava can't recognise an old app's kit, and shows it to the agent as ordinary code.
+A released version never changes. A fix gets a new version, and the website keeps the older packs for the apps built with them. Without the old pack, Banava can't recognise an old app's kit, and shows it to the agent as ordinary code.
 
 ## Do it in this order
 
@@ -100,7 +100,7 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
 import kotlinx.serialization.json.putJsonObject
 
-/** Where the component library comes from: files downloaded from storage. */
+/** Where the component library comes from: files downloaded from the website. */
 interface UiSource {
     /** The text of spec/agent.json, or null when there is no library. */
     fun agent(): String?
@@ -457,14 +457,11 @@ To change the look of an app that exists, open the same screen, make the kit aga
 
 **Test:** each palette of each set in light and dark, very light, very dark and very strong colours of the user's own, and an app built with a chosen look, whose `kit/colours.css` is still the same afterwards.
 
-### 8. When this repo goes private
+### 8. Keep the repo public
 
-The upload doesn't depend on the repo being public, and Banava reads only from storage. Two things do change:
+On GitHub Free, a repo's website goes offline when the repo becomes private, and then no phone can download a style.
 
-- GitHub takes the gallery website down: on GitHub Free, a published Pages site is unpublished when its repo becomes private. Then take publishing to Pages out of `.github/workflows/gallery.yml`, or that job fails on every merge.
-- A private repo has a limited number of free GitHub Actions minutes. The upload from a computer (README) needs none.
-
-A pack is code that runs in people's apps. Upload only from this repo's `main`, and never load a pack from an address that an app or a message gives.
+A pack is code that runs in people's apps, so read a contributor's code before merging it. Never load a pack from an address that an app or a message gives.
 
 ## What must not break
 
