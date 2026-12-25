@@ -10,4 +10,10 @@
 8. Run `node tests/clock.mjs <name> --all`: the phone's clock and gesture line have to be readable on every screen, in every palette, light and dark. Then look at the screens with them drawn on, at rest, scrolled, and with each pop-up open. The gallery page draws them: `node gallery/site.mjs <folder>`. A set that fails isn't complete, and its pull request fails too.
 9. Add the set to the table in `README.md`, and open a pull request. The gallery website picks the set and its palettes up by itself after the merge, once its status is `"complete"`.
 
+## After the merge
+
+The merge uploads the set to the storage Banava reads ([banava.md](banava.md)). Users only get it after the owner presses **Publish** in Banava's admin page.
+
+Every change to a released set needs a new `version` in its `set.json`, also when the change is in shared code that goes into its pack or try-out page, such as `gallery/scenes/everything.html` or `spec/colour.mjs`. A change to `spec/start.md`, a note or the list of components needs a new `version` in `spec/contract.json`. Otherwise the upload refuses the file and `main` turns red.
+
 The usage notes are in `spec/notes/` and serve every set. Tags, options, events and the names of parts that tests tap (`data-ui="more"`, `"bar"`, `"action"`) stay the same.

@@ -31,9 +31,10 @@ Every set can be recoloured: it comes with 9 palettes, and `spec/colour.mjs` mak
 spec/      what every set has to follow: rules, the list of 36, usage notes, shared code
 sets/      one folder per design; a new set adds a folder here and nothing else
 gallery/   example screens to try a set on a phone, and the website made from them
+publish/   sends the finished sets to the storage Banava reads
 tests/     the same checks for every set
 docs/      how to add a set, and how to plug the sets into Banava
-.github/   publishes the website on every merge
+.github/   publishes the website and uploads the sets on every merge
 ```
 
 The root stays like this. `tests/check.mjs` complains about anything new in it.
@@ -58,7 +59,7 @@ Each file in `sets/<set>/components/` also works alone, with `theme.css` beside 
 
 ## Plug it into Banava
 
-[docs/banava.md](docs/banava.md) says what to change in Banava, in what order, and how to test it. Banava needs two kinds of file from here: each set's `pack.json`, which is the whole set in one file, and `spec/agent.json`, which is what the AI model reads. The check makes both, so nobody edits them.
+[docs/banava.md](docs/banava.md) says what to change in Banava, in what order, and how to test it. Banava needs two kinds of file from here: each set's `pack.json`, which is the whole set in one file, and `spec/agent.json`, which is what the AI model reads. The check makes both, so nobody edits them, and the upload below sends them to storage, where Banava reads them.
 
 ## Try it
 
@@ -78,11 +79,33 @@ node gallery/site.mjs out-folder
 
 `.github/workflows/gallery.yml` runs the check, makes the website and publishes it on GitHub Pages after every merge to `main`. On a pull request it only checks that the website can be made. It needs one setting, once: **Settings > Pages > Source: GitHub Actions**. Whatever the repo's own visibility, the published website is open to anyone with its address.
 
+## Send the sets to Banava
+
+After every merge to `main`, the workflow uploads each complete set to Firebase Storage; [docs/banava.md](docs/banava.md) has the details. Banava never reads this repo. A version that was uploaded never changes, so every change to a released set needs a new version.
+
+If GitHub Actions is off, upload from a computer with Node 22 or newer, Chrome and the Google Cloud CLI, on an up-to-date `main`. In bash:
+
+```
+node tests/check.mjs && node publish/build.mjs publish/out
+STYLES_TOKEN="$(gcloud auth print-access-token)" node publish/upload.mjs publish/out
+```
+
+In PowerShell:
+
+```
+node tests/check.mjs
+node publish/build.mjs publish/out
+$env:STYLES_TOKEN = gcloud auth print-access-token
+node publish/upload.mjs publish/out
+Remove-Item Env:STYLES_TOKEN
+```
+
 ## Check it
 
 ```
 node tests/check.mjs            # rules, without a browser
 node tests/check.mjs --stamp    # after a change to shared code: copies it in, updates sizes, hashes, packs and spec/agent.json
+node tests/upload.mjs           # the uploader, against a fake storage server
 ```
 
 `tests/behaviour.js` taps through that page in a browser. Its first lines say how to run it.

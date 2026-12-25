@@ -24,15 +24,36 @@ Today Banava's agent types every file of an app, so it can't add a ready one. Th
 
 The rule behind it, in the owner's words: components "are not to be used as reference and then replicated by banava agent. as much copy and paste or plugging in we can do, the better."
 
-## What to take from this repo
+## How the files reach Banava
 
-| File | What it is | Size |
+Banava never reads this repo. After every merge to `main`, the `styles` job in `.github/workflows/gallery.yml` runs `publish/build.mjs` and then `publish/upload.mjs`, which put every complete set in Firebase Storage, in the bucket `banava-41fa1.firebasestorage.app`. The README says how to do the same from a computer.
+
+| In the bucket | What it is | Written by |
 | --- | --- | --- |
-| `sets/<set>/pack.json` | One set in one file: shared code once, each component's own code, the theme, 9 palettes | drift 201 KB, 44 KB compressed; etch 194 KB, 43 KB compressed; fold 231 KB, 53 KB compressed; inlay 208 KB, 46 KB compressed |
-| `spec/agent.json` | What the model reads: `list` for the first message, `rules` and `notes` for the tool's answer | 27 KB, 9 KB compressed |
-| `spec/colour.mjs` | For the picker in step 7 only: makes colours from one the user picks | 7 KB |
+| `styles/files/` | Each version's files: `<set>-<version>.json` (the pack: shared code once, each component's own code, the theme, 9 palettes), `<set>-<version>-page.txt` (a page to try the style on), `<set>-<version>-light.webp` and `-dark.webp` (its pictures), `guide-<version>.json` (`spec/agent.json`: what the model reads) | the upload, once each |
+| `styles/catalog.json` | Every version ever uploaded | the upload |
+| `styles/index.json` | The list of what users get | Banava's admin page only. Nothing here reads or writes it |
 
-Take nothing else. The first two are made by `node tests/check.mjs --stamp`, which also proves they are current. Don't edit them by hand.
+The upload deletes nothing, so the version an app was built with stays available. A new upload reaches users only after the owner publishes it from the admin page.
+
+```json
+{
+  "format": 1,
+  "guides": [ { "version": "1.2.1", "file": FILE } ],
+  "styles": [ {
+    "name": "drift", "title": "Drift", "look": "...", "version": "1.3.1",
+    "guide": "1.2.1",
+    "palettes": [ { "name": "Ink and orange", "primary": "#171716", "accent": "#ff5b2e" } ],
+    "pack": FILE, "page": FILE, "picture": FILE, "pictureDark": FILE
+  } ]
+}
+```
+
+`FILE` is `{ "path": "drift-1.3.1.json", "sha256": "<hex>", "bytes": 123 }`, where `path` is the name inside `styles/files/`. `guide` is the guide version made together with that style. Entries are added and never change. Styles are in name order, and within a set the newest version comes first.
+
+The content types are `application/json`, `text/plain; charset=utf-8` and `image/webp`. Files under `styles/files/` are cached for good, and the catalog not at all. They are uploaded with Google's Storage API, so they have no Firebase download token: read them through the Firebase SDK or a server, under rules Banava sets.
+
+`spec/colour.mjs` is only needed for the picker in step 7; each try-out page has it inside, as `window.look.pick`.
 
 A kit is made by joining text, with nothing to parse:
 
@@ -46,7 +67,7 @@ first line    /* Banava UI kit: drift 1.3.1: header button card */
 
 The same pack and names always give the same bytes, whatever order they were asked in. That is how Banava can tell its own file from a changed one: read the first line, make the kit again, compare. `spec/pack.mjs` does the same in JavaScript (`kit`, `kitHeader`).
 
-A released version never changes. A fix gets a new version, so keep the packs that existing apps were built with: this repo keeps older ones only in its git history. Without the old pack, Banava can't recognise an old app's kit, and shows it to the agent as ordinary code.
+A released version never changes. A fix gets a new version, and storage keeps the older packs for the apps built with them. Without the old pack, Banava can't recognise an old app's kit, and shows it to the agent as ordinary code.
 
 ## Do it in this order
 
@@ -54,14 +75,7 @@ Each step works on its own. Steps 1 to 5 are one pull request, behind a switch t
 
 ### 1. The library on the phone
 
-Copy the files into `app/src/main/assets/ui/`: `agent.json` and `<set>-<version>.json` for each pack. Read them through an interface, so a server can take over later without touching the agent:
-
-```kotlin
-class BundledUi(private val read: (String) -> String?, private val names: List<String>) : UiSource {
-    override fun agent() = read("ui/agent.json")
-    override fun packs() = names.mapNotNull { read("ui/$it.json") }   // newest version of each set first
-}
-```
+Download the guide and the packs that `styles/index.json` names, check each against its SHA-256, and keep them on the phone. Read them through an interface, so the agent doesn't care where they came from: `UiSource` below.
 
 Make one `UiKit` in `BanavaApplication`, lazily, next to `bridgeReference`.
 
@@ -86,7 +100,7 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
 import kotlinx.serialization.json.putJsonObject
 
-/** Where the component library comes from: files bundled with Banava now, a server later. */
+/** Where the component library comes from: files downloaded from storage. */
 interface UiSource {
     /** The text of spec/agent.json, or null when there is no library. */
     fun agent(): String?
@@ -443,50 +457,14 @@ To change the look of an app that exists, open the same screen, make the kit aga
 
 **Test:** each palette of each set in light and dark, very light, very dark and very strong colours of the user's own, and an app built with a chosen look, whose `kit/colours.css` is still the same afterwards.
 
-### 8. The private server, later
+### 8. When this repo goes private
 
-This repo is public for now, so its owner can look at the gallery. It goes private again once the library has grown. Until then nothing here is needed: Banava uses the packs bundled in step 1.
+The upload doesn't depend on the repo being public, and Banava reads only from storage. Two things do change:
 
-**Going private closes two doors.** Nobody can download from the repo any more without a GitHub sign-in, and GitHub takes the gallery website down: on GitHub Free, a published Pages site is unpublished when its repo becomes private ([GitHub's page on it](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility)). So the server has to run before the switch, not after it. What was public stays known: copies and forks made until then remain.
+- GitHub takes the gallery website down: on GitHub Free, a published Pages site is unpublished when its repo becomes private. Then take publishing to Pages out of `.github/workflows/gallery.yml`, or that job fails on every merge.
+- A private repo has a limited number of free GitHub Actions minutes. The upload from a computer (README) needs none.
 
-**What it is.** Two small Cloudflare Workers, both made from this repo:
-
-| Worker | Serves | Who gets in |
-| --- | --- | --- |
-| `banava-ui-packs` | the index and the packs, for the app | anyone signed in to Banava: it checks the Firebase token, as the AI proxy Worker in Banava's `cloudflare/ai-proxy/` does |
-| `banava-ui-gallery` | the folder `gallery/site.mjs` makes | the owner and people they invite, by a [Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) sign-in; it needs no code of its own |
-
-They are two because the sign-ins differ: a phone sends a token, a person types an email address. Both keep their files as [static assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), so there is no database.
-
-**What the packs Worker answers:**
-
-- `GET /v1/index.json`: the address of `agent.json`, and for each set its newest version, its look in one line, the pack's address and its SHA-256.
-- `GET /v1/agent-<version>.json`: `spec/agent.json`.
-- `GET /v1/packs/<set>-<version>.json`: never changes, so the phone keeps it for good. Every version ever released stays there, because apps built with it need it.
-- Anything without a valid token gets 401. Set `run_worker_first`, or Cloudflare hands out the files without asking the Worker.
-
-**What it costs.** On Cloudflare's free plan a Worker answers [100,000 requests a day](https://developers.cloudflare.com/workers/platform/limits/), across the whole account, so the AI proxy counts too. Past that, requests fail until midnight UTC, and the phone goes on with what it has. A phone asks for the index at most once a day and for a pack once per version, so this lasts a long time. Each request may use 10 ms of computing: check the token, then pass the file on without reading it. A file may be 25 MB, and there may be 20,000. (Read on Dec 24, 2026. Look again before you build.)
-
-**In Banava**, swap `BundledUi` for a source that downloads, and keep the bundled copy as the fallback:
-
-- Ask for the index at most once a day and when a build starts, and don't hold up a build for it: use what the phone has.
-- Check a pack's SHA-256 before you use it.
-- When an app's kit names a version the phone doesn't have, fetch that pack before the run starts.
-- With many sets, let the server choose which few to list for a request. One set costs about 45 tokens in the list.
-
-A pack is code that runs in people's apps. Publish packs only from this repo's `main`, and never load one from an address that an app or a message gives.
-
-**Publishing.** After a merge: run the check, collect the packs, make the gallery, deploy both Workers. Don't build this on GitHub Actions, whose free minutes are limited once a repo is private. Cloudflare can build from a private GitHub repo itself, with [3,000 minutes a month](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/) on the free plan, or the owner runs one command on their computer. Older packs are only in this repo's git history, so collect them from there: for each set and version, the last `pack.json` on `main` that carries it. Compare each with what the server already has, and stop if a released version differs. The code goes in one new root folder, `server/`; add it to `ROOT` in `tests/check.mjs` and to the README.
-
-**The order at the switch:**
-
-1. The owner makes or picks the Cloudflare account and turns on Access.
-2. Deploy both Workers while the repo is still public. Compare every pack with the repo's, and open the gallery on a phone.
-3. Try the packs Worker without a token, with an expired one and with another project's. All three must get 401.
-4. Release a Banava version that reads from the server, and wait until the people who matter have it. Older versions go on with their bundled packs.
-5. Change `.github/workflows/gallery.yml`: take out publishing to Pages, or the job fails on every merge.
-6. The owner makes the repo private.
-7. Open the gallery and build an app once more, and replace the old gallery address wherever it is written down.
+A pack is code that runs in people's apps. Upload only from this repo's `main`, and never load a pack from an address that an app or a message gives.
 
 ## What must not break
 

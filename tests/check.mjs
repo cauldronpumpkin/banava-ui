@@ -17,7 +17,7 @@ const problems = [];
 const bad = (where, what) => problems.push(`${where}: ${what}`);
 
 // The root stays as it is: a new set adds a folder in sets/ and nothing else.
-const ROOT = ["README.md", "AGENTS.md", ".github", "docs", "gallery", "sets", "spec", "tests", ".git", ".gitignore"];
+const ROOT = ["README.md", "AGENTS.md", ".github", "docs", "gallery", "publish", "sets", "spec", "tests", ".git", ".gitattributes", ".gitignore"];
 for (const name of readdirSync(root)) if (!ROOT.includes(name)) bad(name, "doesn't belong in the root");
 
 // What Banava refuses in an app's code (its StaticChecks), after comments are taken out.
