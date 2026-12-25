@@ -1,8 +1,8 @@
 {
   "name": "drape",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "status": "complete",
-  "look": "Soft full-width layers that lie over each other, one calm tone deeper each time, with light type, mid-tone buttons and a clear edge on whatever can be tapped",
+  "look": "Soft layers, one tone deeper each time: full-width sheets that lie over each other, with light type, mid-tone buttons and a clear edge on whatever can be tapped",
   "motion": "Things glide to their new place and settle without a bounce, and what a layer carries follows a moment later",
   "components": {
     "header": {

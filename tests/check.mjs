@@ -65,6 +65,9 @@ const bare = (js) => js.replace(/\/\*[\s\S]*?\*\//g, " ").split("\n").filter((li
 for (const set of readdirSync(join(root, "sets"))) {
   const at = (...path) => join(root, "sets", set, ...path);
   const info = JSON.parse(readFileSync(at("set.json"), "utf8"));
+  // Banava's gallery shows only what stands before the first colon, on a small card.
+  const colon = info.look.indexOf(":");
+  if (colon < 1 || colon > 45) bad(`sets/${set}/set.json`, "look needs a few words, at most 45 characters, then a colon and the rest");
   const parts = partsOf(set);
   const theme = readFileSync(at("theme.css"), "utf8");
   for (const token of contract.theme) if (!theme.includes(`${token}:`)) bad(`sets/${set}/theme.css`, `doesn't set ${token}`);
