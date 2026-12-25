@@ -1,4 +1,4 @@
-/* Banava UI, Inlay set. <ui-segments> 1.0.1. How to use it: spec/notes/segments.md */
+/* Banava UI, Inlay set. <ui-segments> 1.1.0. How to use it: spec/notes/segments.md */
 (() => {
   "use strict";
   /* core */
@@ -241,6 +241,61 @@ ${nights("--inlay-dip:.075")}
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight, solid) => name ? el.style.setProperty("--_icon", icon(name, weight, solid)) : el.style.removeProperty("--_icon");
   /* end icons */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--inlay-ac)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--ui-ink-3)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "var(--inlay-slot)", well: "var(--inlay-page)", page: "var(--inlay-page)", mid: "var(--ui-ink-3)", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--inlay-ease)", time: ".28s", round: "14px", small: "9px", strong: 700, plain: 450,
+    title: (px) => `font:700 ${px}px/1.2 var(--ui-font);letter-spacing:-.015em`,
+    figure: (px) => `font:700 ${px}px/1 var(--ui-font);letter-spacing:-.035em`,
+    focus: "outline:3px solid var(--inlay-ac);outline-offset:2px",
+    /** Something to tap that can be chosen: a tile in the page that turns solid. */
+    key: (s, on) => `${s}{border-radius:12px;background:var(--inlay-slot);color:var(--ui-ink)}${s}${on}{background:var(--ui-primary);color:var(--ui-on-primary);font-weight:700}${s}:active{box-shadow:inset 0 0 0 3px color-mix(in srgb,currentColor 45%,transparent)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{border-radius:12px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:650}${s}:active{box-shadow:inset 0 0 0 4px color-mix(in srgb,currentColor 45%,transparent)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** A small control beside other things: a tile. */
+    knob: (s) => `${s}{border-radius:10px;background:var(--inlay-slot);color:var(--ui-ink)}${s}:active{background:var(--ui-primary);color:var(--ui-on-primary)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:10px;color:inherit}${s}:active{background:var(--ui-primary);color:var(--ui-on-primary)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:-2px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:12px;box-shadow:inset 0 0 0 2px var(--ui-ink-3)}${busy}{box-shadow:inset 0 0 0 2.5px var(--ui-primary)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page. */
+    group: (s) => `${s}{border-radius:14px;background:var(--ui-surface)}`,
+    /** A list that lies over the page for a moment: a piece of the frame. */
+    float: (s) => `${s}{border:0;border-radius:14px;background:var(--inlay-frame);color:var(--inlay-on)}`,
+    /** Something new comes in: it slides out of its groove. */
+    arrive: (el, time = 260, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(18px)", clipPath: "inset(0 -4px 18px -4px)" }, { transform: "none", clipPath: "inset(-4px)" }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    /** Rings are squares with round corners: the point at t, 0 to 1 clockwise from the middle of the top, in a picture of 200 by 200. */
+    ring: (t) => {
+      const R = 56, flat = 176 - 2 * R, turn = R * Math.PI / 2, side = flat + turn;
+      let d = t * 4 * side + flat / 2, i = Math.floor(d / side + 1e-9);
+      d -= i * side;
+      const a = Math.max(0, d - flat) / R, x = -flat / 2 + Math.min(d, flat) + R * Math.sin(a), y = -flat / 2 - R * Math.cos(a), k = (i % 4) * Math.PI / 2;
+      return [100 + x * Math.cos(k) - y * Math.sin(k), 100 + x * Math.sin(k) + y * Math.cos(k)];
+    }, band: 20, thick: 28,
+  };
+  /* end look */
+  /* more-segments */
+  // More than five: they get their full width and the row scrolls sideways.
+  const manyStyle = `
+ui-segments[data-many]{display:flex;gap:7px;height:auto;padding:4px 0;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:0;background:none;box-shadow:none;clip-path:none;container-type:normal;isolation:auto;color:var(--ui-ink);touch-action:pan-x pan-y}
+ui-segments[data-many]::-webkit-scrollbar{display:none}
+ui-segments[data-many]::before{content:none}
+ui-segments[data-many]>[data-ui]{display:none!important}
+ui-segments[data-many]>button{all:unset;position:relative;flex:none;box-sizing:border-box;display:grid;place-items:center;height:48px;padding:0 17px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-segments[data-many]>button::before{content:none!important}
+${look.key("ui-segments[data-many]>button", '[aria-checked="true"]')}
+ui-segments[data-many]>button:focus-visible{outline-offset:-3px}`;
+  /** Says whether there are that many, and brings the chosen one into view. */
+  const manySegments = (el, all, at, first) => {
+    const many = all.length > 5;
+    el.toggleAttribute("data-many", many);
+    if (many) requestAnimationFrame(() => { const one = all[at], to = one.offsetLeft - el.offsetLeft - (el.clientWidth - one.offsetWidth) / 2; el.scrollTo({ left: to, behavior: first || calm.matches ? "instant" : "smooth" }); });
+    return many;
+  };
+  /* end more-segments */
   /* component */
 
   // A strip of the frame with one opening in it. The opening joins the page below and slides to your choice.
@@ -262,6 +317,7 @@ ui-segments[data-top]>[data-ui="opening"]{top:0;border-radius:14px 14px 0 0}
 ui-segments>[data-ui="opening"]::before,ui-segments>[data-ui="opening"]::after{content:"";position:absolute;bottom:0;width:14px;height:12px}
 ui-segments>[data-ui="opening"]::before{right:calc(100% - 2px);background:radial-gradient(circle at 0 0,transparent 11.5px,var(--inlay-page) 12px)}
 ui-segments>[data-ui="opening"]::after{left:calc(100% - 2px);background:radial-gradient(circle at 100% 0,transparent 11.5px,var(--inlay-page) 12px)}
+${manyStyle}
 @media (prefers-reduced-motion:reduce){ui-segments>[data-ui="opening"]{transition:none}ui-segments>button::before{animation:none!important}}`);
 
   class Segments extends UI {
@@ -287,7 +343,7 @@ ui-segments>[data-ui="opening"]::after{left:calc(100% - 2px);background:radial-g
       });
       // Slide a finger along the row to change it, as well as tapping.
       this.addEventListener("pointermove", (e) => {
-        if (!e.buttons) return;
+        if (!e.buttons || this.hasAttribute("data-many")) return;
         const box = this.getBoundingClientRect();
         const all = this.options;
         const at = Math.min(all.length - 1, Math.max(0, Math.floor((e.clientX - box.left) / box.width * all.length)));
@@ -309,12 +365,15 @@ ui-segments>[data-ui="opening"]::after{left:calc(100% - 2px);background:radial-g
       if (this.label) this.setAttribute("aria-label", this.label);
       let at = all.findIndex((el) => el.value === this.value);
       if (at < 0) { at = 0; this.setAttribute("value", all[0].value); }
+      const many = manySegments(this, all, at, !this._drawn);
+      this._drawn = true;
       all.forEach((el, i) => {
         el.type = "button";
         el.setAttribute("role", "radio");
         el.setAttribute("aria-checked", i === at);
         el.tabIndex = i === at ? 0 : -1;
       });
+      if (many) return;
       setIcon(all[at], "check", 3);
       // Long words or many options leave no room for the tick; a short line takes its place.
       this.toggleAttribute("data-tight", all.length > 3 || all.some((el) => el.textContent.trim().length > 9));

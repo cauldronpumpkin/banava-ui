@@ -1,4 +1,4 @@
-/* Banava UI, Fan set. <ui-slider> 1.0.1. How to use it: spec/notes/slider.md */
+/* Banava UI, Fan set. <ui-slider> 1.1.0. How to use it: spec/notes/slider.md */
 (() => {
   "use strict";
   /* core */
@@ -255,6 +255,72 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
     });
   };
   /* end motion */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--fan-pick)", pick: "var(--fan-pick)", onPick: "var(--fan-on-pick)", edge: "var(--fan-line)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "var(--fan-other)", well: "var(--fan-well)", page: "var(--fan-page)", mid: "var(--fan-mid)", good: "var(--fan-good)", warn: "var(--fan-warn)", bad: "var(--fan-bad)",
+    ease: "var(--fan-ease)", time: ".42s", round: "4px", small: "3px", strong: 760, plain: 520,
+    title: (px) => `font:760 ${px}px/1.2 var(--ui-font);letter-spacing:-.014em`,
+    figure: (px) => `font:800 ${px}px/1 var(--ui-font);letter-spacing:-.04em`,
+    focus: "outline:3px solid var(--fan-pick);outline-offset:2px",
+    /** Something to tap that can be chosen: a blade that turns dark. Its rim is the element, its face the ::after. */
+    key: (s, on, lean = "7px", rise = "6px") => `${s}{--_rim:var(--fan-line);--_face:var(--fan-well);isolation:isolate;clip-path:${blade(lean, rise)};background:var(--_rim);color:var(--ui-ink);transition:translate .34s var(--fan-ease),color .2s,background .2s}${s}::after{content:"";position:absolute;z-index:-1;inset:1.75px;clip-path:${blade(lean, rise)};background:var(--_face);transition:background .2s}${s}${on}{--_rim:var(--fan-pick);--_face:var(--fan-pick);color:var(--fan-on-pick);font-weight:760}${s}:active{translate:0 3px;transition-duration:.08s}${s}:focus-visible{outline:0;background:var(--fan-pick)}${s}:focus-visible::after{inset:4px}${s}${on}:focus-visible{background:var(--fan-on-pick)}`,
+    /** The main thing to press. */
+    solid: (s, lean = "8px", rise = "6px") => `${s}{clip-path:${blade(lean, rise)};background:var(--fan-face);color:var(--fan-on-face);font-weight:760;transition:translate .34s var(--fan-ease)}${s}:active{translate:0 4px;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--fan-on-face);outline-offset:-9px}`,
+    /** A small control beside other things: a small dark blade. */
+    knob: (s) => `${s}{clip-path:${blade("7px", "5px")};background:var(--fan-face);color:var(--fan-on-face);transition:translate .3s var(--fan-ease)}${s}:active{translate:0 3px;transition-duration:.08s}${s}:focus-visible{outline:3px solid currentColor;outline-offset:-10px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{color:inherit;transition:rotate .36s var(--fan-ease)}${s}:active{rotate:-16deg;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--fan-pick);outline-offset:-4px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{clip-path:${blade("", "10px")};background:var(--fan-line);transition:background .2s}${s}::after{content:"";position:absolute;inset:2px;clip-path:${blade("", "10px")};background:var(--fan-well);transition:inset .2s}${busy}{background:var(--fan-pick)}${busy}::after{inset:3.5px}${wrong}{background:var(--fan-bad)}${wrong}::after{inset:3px}`,
+    /** A surface of its own on the page: a band. */
+    group: (s) => `${s}{clip-path:${blade("", "12px")};background:var(--fan-other)}`,
+    /** A list that lies over the page for a moment: a dark blade. */
+    float: (s) => `${s}{border:0;clip-path:${blade("", "12px")};background:var(--fan-face);color:var(--fan-on-face)}`,
+    /** Something new comes in: it swings up about a point far below. */
+    arrive: (el, time = 420, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "rotate(5deg)", transformOrigin: "50% 620px", opacity: 0 }, { transform: "none", transformOrigin: "50% 620px", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+  };
+  /* end look */
+  /* more-slider */
+  // Two range inputs in one slider: from and to, on the same track. A finger takes the nearer one.
+  const twoStyle = `
+ui-slider[data-two]{touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ui-slider[data-two]>input{pointer-events:none}
+ui-slider>[data-ui="track"][data-low]{z-index:1}
+ui-slider:not([data-two])>[data-ui="track"][data-low]{display:none}
+ui-slider[data-two]>input:focus-visible{outline:0}
+ui-slider[data-two]:has(>input:focus-visible){outline:3px solid ${look.ac};outline-offset:6px;border-radius:${look.small}}`;
+  const twoInputs = (el) => [...el.children].filter((one) => one.localName === "input").slice(0, 2);
+  const dragTwo = (el) => {
+    let on = null, was = "";
+    const at = (e) => { const box = el.track.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - box.left - 17) / (box.width - 34))); };
+    const put = (input, part, end) => {
+      const [low, high] = twoInputs(el), min = +low.min || 0, max = +(low.max || 100), before = input.value;
+      let value = min + part * (max - min);
+      value = input === low ? Math.min(value, +high.value) : Math.max(value, +low.value);
+      input.value = value;
+      if (input.value !== before) input.dispatchEvent(new Event("input", { bubbles: true }));
+      if (end && input.value !== was) input.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    el.addEventListener("pointerdown", (e) => {
+      const [low, high] = twoInputs(el), box = el.track.getBoundingClientRect();
+      if (!high || low.disabled || e.button || e.clientY < box.top - 2 || e.clientY > box.bottom + 2) return;
+      const part = at(e), places = [low, high].map((one) => (one.value - (+low.min || 0)) / ((+(low.max || 100) - (+low.min || 0)) || 1));
+      on = Math.abs(part - places[0]) < Math.abs(part - places[1]) || part < places[0] ? low : high;
+      was = on.value;
+      el.setPointerCapture?.(e.pointerId);
+      put(on, part);
+      on.focus({ preventScroll: true, focusVisible: false });
+    });
+    el.addEventListener("pointermove", (e) => { if (on) put(on, at(e)); });
+    el.addEventListener("pointerup", (e) => { if (on) { put(on, at(e), true); on = null; } });
+    el.addEventListener("pointercancel", () => { if (on) { on.value = was; on.dispatchEvent(new Event("input", { bubbles: true })); on = null; } });
+    // The keys move one input alone; it stops at the other.
+    el.addEventListener("input", (e) => { const [low, high] = twoInputs(el); if (!high) return; if (e.target === low && +low.value > +high.value) low.value = high.value; if (e.target === high && +high.value < +low.value) high.value = low.value; }, true);
+  };
+  /* end more-slider */
   /* component */
 
   // A blade that travels along the curve of a band and leans with it.
@@ -275,6 +341,9 @@ ui-slider>input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:
 ui-slider>input::-moz-range-thumb{width:38px;height:56px;background:transparent;border:0}
 ui-slider>input:focus-visible{outline:3px solid var(--fan-pick);outline-offset:1px}
 ui-slider:has(input:disabled){opacity:.45}
+${twoStyle}
+ui-slider>[data-low]>[data-ui="rail"]{background:none}
+ui-slider>[data-low]>[data-ui="rail"]::before{background:linear-gradient(var(--fan-well) 0 0) 0 0/calc(var(--_at)*(100% - 22.5px) + 11.25px) 100% no-repeat}
 @media (prefers-reduced-motion:reduce){ui-slider [data-ui="knob"]{transition:none}}`);
 
   class Slider extends UI {
@@ -289,13 +358,20 @@ ui-slider:has(input:disabled){opacity:.45}
       this.track = this.part("span", "track", { "aria-hidden": "true" });
       this.track.append(this.part("span", "rail"), this.part("span", "knob"));
       this.prepend(this.labelText, this.figure, this.track);
+      this.low = this.track.cloneNode(true);
+      this.low.toggleAttribute("data-low", true);
+      this.track.after(this.low);
+      dragTwo(this);
       this.wire();
     }
     mended() { this.wire(); }
-    wire() {
-      const input = this.input;
-      if (!input || input === this._wired) return;
-      this._wired = input;
+    /** Both numbers of a slider with two inputs. */
+    get values() { return twoInputs(this).map((one) => Number(one.value)); }
+    set values([low, high]) { const [a, b] = twoInputs(this); a.value = low; if (b) b.value = high; this.draw(); }
+    wire() { twoInputs(this).forEach((input) => this.hear(input)); }
+    hear(input) {
+      if (input._heard) return;
+      input._heard = true;
       for (const type of ["input", "change"]) input.addEventListener(type, () => this.draw());
       input.form?.addEventListener("reset", () => setTimeout(() => this.draw()));
       const real = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
@@ -306,11 +382,20 @@ ui-slider:has(input:disabled){opacity:.45}
       if (!input) return;
       const min = Number(input.min || 0), max = Number(input.max || 100), value = Number(input.value);
       this.style.setProperty("--_at", max > min ? (value - min) / (max - min) : 0);
+      const [, high] = twoInputs(this);
+      this.toggleAttribute("data-two", !!high);
+      if (high) {
+        this.style.setProperty("--_at", max > min ? (high.value - min) / (max - min) : 0);
+        this.low.style.setProperty("--_at", max > min ? (value - min) / (max - min) : 0);
+      }
       this.labelText.textContent = this.label;
-      if (this.label) input.setAttribute("aria-label", this.label);
-      const unit = this.unit, text = value.toLocaleString() + (unit ? (unit === "%" ? unit : ` ${unit}`) : "");
-      input.setAttribute("aria-valuetext", text);
-      this.figure.textContent = text;
+      const unit = this.unit, said = (one) => one.toLocaleString() + (unit ? (unit === "%" ? unit : ` ${unit}`) : "");
+      [input, high].forEach((one, i) => {
+        if (!one) return;
+        if (this.label) one.setAttribute("aria-label", high ? `${this.label}, ${i ? "to" : "from"}` : this.label);
+        one.setAttribute("aria-valuetext", said(Number(one.value)));
+      });
+      this.figure.textContent = high ? `${value.toLocaleString()} to ${said(Number(high.value))}` : said(value);
     }
   }
   reflect(Slider, ["label", "unit"]);

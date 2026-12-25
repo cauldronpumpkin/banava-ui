@@ -23,6 +23,8 @@
   .quiet { margin: 0; color: var(--ui-ink-2); }
   .tip { min-height: 124px; display: grid; align-content: space-between; }
   .tip b { font-size: 20px; font-weight: 650; letter-spacing: -.025em; line-height: 1.2; }
+  .ends { display: flex; justify-content: space-between; }
+  h2[id] { scroll-margin-top: 130px; }
   .in { background: var(--ui-fill); border-radius: var(--ui-round, 16px); }
 </style>
 </head>
@@ -30,7 +32,7 @@
 <ui-screens id="screens" value="basics">
 
   <section data-screen="basics">
-    <ui-header class="top" label="Basics" note="All 36 components, live" large></ui-header>
+    <ui-header class="top" label="Basics" note="All 54 components, live" large></ui-header>
     <div class="page">
       <h2>Button <code>ui-button</code></h2>
       <div class="line">
@@ -40,6 +42,7 @@
         <ui-button kind="plain">Skip</ui-button>
         <ui-button kind="danger" icon="trash" size="small">Delete</ui-button>
       </div>
+      <div class="line"><ui-button id="pay" side="down" more="Other ways to pay">Pay €24</ui-button><ui-button kind="quiet" side="more" more="More about the ticket">Ticket</ui-button></div>
       <h2>Icon button <code>ui-icon-button</code></h2>
       <div class="line">
         <ui-icon-button icon="bell" label="Alerts" badge="3"></ui-icon-button>
@@ -50,6 +53,7 @@
       </div>
       <h2>Segments <code>ui-segments</code></h2>
       <ui-segments id="span" value="week" label="Span"><button value="day">Day</button><button value="week">Week</button><button value="month">Month</button></ui-segments>
+      <ui-segments id="kinds" value="all" label="Kind"><button value="all">All</button><button value="soup">Soups</button><button value="salad">Salads</button><button value="bread">Bread</button><button value="fish">Fish</button><button value="sweet">Sweet things</button><button value="drink">Drinks</button></ui-segments>
       <h2>Chip <code>ui-chip</code></h2>
       <div class="line" id="chips" style="gap:8px">
         <ui-chip id="chipOpen" selected>Open</ui-chip><ui-chip>Today</ui-chip><ui-chip icon="star">Starred</ui-chip><ui-chip icon="tag" removable>Garden</ui-chip>
@@ -69,6 +73,18 @@
       <div class="spread"><p class="quiet" id="picked">Opens from a button, in place.</p>
         <ui-menu id="more" label="More"><ui-icon-button icon="more" label="More" kind="quiet"></ui-icon-button>
           <button value="Rename" data-icon="edit">Rename</button><button value="Copy" data-icon="copy">Make a copy</button><button value="Share" data-icon="share">Share</button><hr><button value="Delete" data-icon="trash" data-tone="danger">Delete</button></ui-menu></div>
+      <ui-menu id="held" label="Lisbon in May" hold><ui-card><b>Or hold this card</b><p class="quiet">With a finger, for half a second.</p></ui-card><button value="Open" data-icon="right">Open</button><button value="Pin" data-icon="pin">Pin</button></ui-menu>
+      <h2>Tiles <code>ui-tiles</code></h2>
+      <ui-tiles id="place" label="Where?" value="home"><button value="home" data-icon="home" data-note="4 devices">Home</button><button value="cabin" data-icon="tag" data-note="Offline">Cabin</button></ui-tiles>
+      <ui-tiles id="likes" label="What do you like?" multiple columns="3" value="dunes"><button value="fog"><img data-pic="0" alt="">Fog</button><button value="dunes"><img data-pic="1" alt="">Dunes</button><button value="orchard"><img data-pic="2" alt="">Orchard</button></ui-tiles>
+      <h2>Steps <code>ui-steps</code></h2>
+      <ui-steps id="way" label="Set up" value="size"><button value="name">Name</button><button value="size">Size</button><button value="days">Days</button><button value="check">Check</button></ui-steps>
+      <div class="ends"><ui-button id="wayBack" kind="quiet" size="small">Back</ui-button><ui-button id="wayOn" size="small">Next</ui-button></div>
+      <h2>Scale <code>ui-scale</code></h2>
+      <ui-card><ui-scale id="mood" type="faces" label="How was today?"></ui-scale></ui-card>
+      <ui-card><ui-scale id="pain" label="How bad is the pain?" min="0" max="10" low="None" high="Worst" value="3"></ui-scale></ui-card>
+      <h2>Rating <code>ui-rating</code></h2>
+      <div class="line" style="gap:12px 26px"><ui-rating id="film" label="How was the film?" value="3"></ui-rating><ui-rating readonly value="4.3" label="4.3, 128 reviews"></ui-rating></div>
       <h2>Floating button <code>ui-fab</code></h2>
       <p class="quiet">The one at the bottom right.</p>
     </div>
@@ -81,15 +97,23 @@
       <ui-field id="titleField" label="Title" icon="edit"><input id="title" autocomplete="off"></ui-field>
       <ui-field id="mailField" label="Email" error="That needs an @"><input id="mail" type="email" value="maya.example.com" autocomplete="off"></ui-field>
       <ui-field label="Note" hint="Only you can see this"><textarea id="note">Bring the small tent and check the pegs first.</textarea></ui-field>
+      <ui-field id="phoneField" label="Phone" icon="phone" format="phone"><input id="phone" type="tel" autocomplete="off"></ui-field>
+      <div class="two"><ui-field id="priceField" label="Price" format="money"><input id="price" autocomplete="off" value="1240"></ui-field><ui-field id="codeField" label="Password" reveal><input id="code" type="password" value="tulip" autocomplete="off"></ui-field></div>
       <h2>Search <code>ui-search</code></h2>
       <ui-search label="Search recipes"><input id="find" type="search"></ui-search>
       <h2>Select <code>ui-select</code></h2>
       <ui-select id="listField" label="List"><select id="list"><option value="home">Home</option><option value="work" selected>Work</option><option value="trip">Trip to Lisbon</option><option value="garden">Garden</option></select></ui-select>
+      <ui-select id="onField" label="Days"><select id="on" multiple><option value="mo" selected>Monday</option><option value="tu">Tuesday</option><option value="we" selected>Wednesday</option><option value="th">Thursday</option><option value="fr">Friday</option></select></ui-select>
+      <ui-select id="landField" label="Country"><select id="land"><option>Austria</option><option>Belgium</option><option>Croatia</option><option>Denmark</option><option>Estonia</option><option>Finland</option><option selected>France</option><option>Germany</option><option>Greece</option><option>Hungary</option><option>Ireland</option><option>Italy</option><option>Latvia</option><option>Portugal</option><option>Spain</option></select></ui-select>
+      <h2>Suggest <code>ui-suggest</code></h2>
+      <ui-suggest id="food" label="Ingredient" hint="Try: le"><input id="foodName" autocomplete="off"><datalist><option value="Leek" data-note="61 kcal"></option><option value="Red lentils" data-note="350 kcal"></option><option value="Green lentils" data-note="352 kcal"></option><option value="Lemon" data-note="29 kcal"></option><option value="Kale" data-note="49 kcal"></option></datalist></ui-suggest>
+      <ui-suggest id="tags" label="Tags" multiple free><input id="tagName" autocomplete="off"></ui-suggest>
       <h2>Date and time <code>ui-date</code></h2>
       <div class="two">
         <ui-date id="dayField" label="Day"><input id="day" type="date" value="2027-01-14"></ui-date>
         <ui-date id="atField" label="Time"><input id="at" type="time" value="18:30"></ui-date>
       </div>
+      <ui-date id="stayField" label="Stay"><input id="stayFrom" type="date" value="2027-05-06"><input id="stayTo" type="date" value="2027-05-09"></ui-date>
       <h2>Checkbox <code>ui-checkbox</code></h2>
       <div class="line" style="gap:6px 26px"><ui-checkbox id="milk" label="Milk" checked></ui-checkbox><ui-checkbox id="bread" label="Bread"></ui-checkbox><ui-checkbox label="Some" mixed></ui-checkbox></div>
       <h2>Radio <code>ui-radio</code></h2>
@@ -98,8 +122,13 @@
       <ui-card flush><ui-row icon="bell" label="Reminder" note="Every day at 7 PM"><ui-switch data-end id="remind" checked></ui-switch></ui-row><ui-row icon="moon" label="Quiet at night"><ui-switch data-end id="night"></ui-switch></ui-row></ui-card>
       <h2>Slider <code>ui-slider</code></h2>
       <ui-slider id="volumeBox" label="Volume" unit="%"><input id="volume" type="range" min="0" max="100" step="5" value="40"></ui-slider>
+      <ui-slider id="rangeBox" label="Price" unit="€"><input id="rangeFrom" type="range" min="0" max="500" step="10" value="80"><input id="rangeTo" type="range" min="0" max="500" step="10" value="320"></ui-slider>
       <h2>Stepper <code>ui-stepper</code></h2>
       <div class="spread"><span>Guests</span><ui-stepper id="guests" label="guests" value="4" min="1" max="12"></ui-stepper></div>
+      <h2>Photo picker <code>ui-photo-picker</code></h2>
+      <ui-photo-picker id="shots" label="Photos of the receipt" hint="Up to 6" max="6"><input id="shotFiles" type="file" accept="image/*" multiple></ui-photo-picker>
+      <h2>Editor <code>ui-editor</code></h2>
+      <ui-editor id="memo" label="Note" placeholder="Write something"><div id="memoText" contenteditable="true"></div></ui-editor>
     </div>
   </section>
 
@@ -109,9 +138,24 @@
       <h2>Row <code>ui-row</code></h2>
       <ui-card flush id="rows">
         <ui-row icon="music" label="Scales in D minor" note="Pull me to the left" value="10 min"><button data-swipe data-icon="edit">Edit</button><button data-swipe="danger" data-icon="trash">Delete</button></ui-row>
-        <ui-row icon="book" label="Prelude in C" note="Bars 12 to 24" value="25 min"><button data-swipe data-icon="edit">Edit</button><button data-swipe="danger" data-icon="trash">Delete</button></ui-row>
+        <ui-row label="Prelude in C" note="Bars 12 to 24" value="25 min"><button data-swipe data-icon="edit">Edit</button><button data-swipe="danger" data-icon="trash">Delete</button></ui-row>
         <ui-row id="openDetail" icon="right" label="Open a screen on top" note="Then use Back" pressable></ui-row>
       </ui-card>
+      <ui-card flush><ui-row id="lake" src="" label="Lake, second day" note="A picture first" pressable></ui-row><ui-row id="water-row" label="Water the beans" note="Something of your own first"><ui-checkbox data-start id="beans"></ui-checkbox></ui-row></ui-card>
+      <h2>Reorder <code>ui-reorder</code></h2>
+      <ui-card flush><ui-reorder id="songs" label="Set list"><ui-row icon="music" label="Warm up" note="5 min"></ui-row><ui-row icon="book" label="Sight reading" note="10 min"></ui-row><ui-row icon="beat" label="Rhythm drill" note="5 min"></ui-row><ui-row icon="mic" label="Sing it back" note="5 min"></ui-row></ui-reorder></ui-card>
+      <h2>Table <code>ui-table</code></h2>
+      <ui-table id="costs" label="Costs in May" sortable sort="2 down"><table><thead><tr><th>What</th><th>Day</th><th>Cost</th><th>Shared</th><th>Paid by</th></tr></thead>
+        <tbody><tr><td>Hotel Avenida</td><td data-value="2027-05-01">1 May</td><td>€318.00</td><td>€159.00</td><td>Maya</td></tr><tr><td>Tram tickets</td><td data-value="2027-05-02">2 May</td><td>€12.40</td><td>€6.20</td><td>Tom</td></tr><tr><td>Dinner</td><td data-value="2027-05-02">2 May</td><td>€64.90</td><td>€32.45</td><td>Maya</td></tr><tr><td>Museum of tiles</td><td data-value="2027-05-03">3 May</td><td>€20.00</td><td>€10.00</td><td>Tom</td></tr></tbody>
+        <tfoot><tr><td>Total</td><td></td><td>€415.30</td><td>€207.65</td><td></td></tr></tfoot></table></ui-table>
+      <h2>Photos <code>ui-photos</code></h2>
+      <ui-photos id="album" label="Album" action="Delete"><img data-pic="0" alt="Morning fog" data-note="Tuesday, 7 AM"><img data-pic="1" alt="Dunes"><img data-pic="2" alt="Orchard" data-note="Behind the house"><img data-pic="3" alt="Heather"><img data-pic="4" alt="Lake" data-note="Second day"><img data-pic="5" alt="Clay hills"></ui-photos>
+      <h2>Chat <code>ui-chat</code></h2>
+      <ui-chat id="talk" label="Garden group"><p data-from="ana" data-name="Ana" data-time="2026-12-24T09:12">Did you water the beans?</p><p data-from="ana" data-time="2026-12-24T09:13">It was so dry yesterday that two of them gave up.</p><p data-from="me" data-time="2026-12-24T09:14" data-state="read">Yes, this morning. The tomatoes too.</p><p data-from="bo" data-name="Bo" data-time="2026-12-25T08:02">I can take tomorrow</p><p data-from="me" data-time="2026-12-25T08:05" data-state="failed">The key is under the blue pot</p></ui-chat>
+      <h2>Message box <code>ui-message-box</code></h2>
+      <ui-message-box id="write" label="Message to the group" attach mic><textarea id="words"></textarea></ui-message-box>
+      <h2>Timeline <code>ui-timeline</code></h2>
+      <ui-card><ui-timeline id="parcel" label="Parcel"><div data-time="Mon, 9:10 AM" data-state="done">Packed</div><div data-time="Today" data-state="now">On its way<small>Leaves Porto at noon</small></div><div data-state="next">Delivered</div></ui-timeline></ui-card>
       <h2>Carousel <code>ui-carousel</code></h2>
       <ui-carousel id="tips" label="Tips" bleed>
         <ui-card><div class="tip"><b>Start with two minutes</b><p class="quiet">The first step is the hard one.</p></div></ui-card>
@@ -126,10 +170,12 @@
       </ui-accordion>
       <h2>Empty state <code>ui-empty</code></h2>
       <ui-card><ui-empty icon="list" label="Nothing to do yet" note="Things you add show up here."><ui-button icon="plus" size="small">Add the first</ui-button></ui-empty></ui-card>
+      <ui-card><ui-empty tone="good" label="Order placed" note="It arrives on Friday."></ui-empty></ui-card>
       <h2>Skeleton <code>ui-skeleton</code></h2>
       <ui-card><ui-skeleton shape="row" lines="2"></ui-skeleton><ui-skeleton lines="3" style="margin-top:14px"></ui-skeleton></ui-card>
       <h2>Loader <code>ui-loader</code></h2>
       <ui-card><div class="line" style="justify-content:center;padding:12px"><ui-loader label="Reading the file"></ui-loader></div></ui-card>
+      <ui-card id="busyCard"><b>Lisbon in May</b><p class="quiet">Waiting may also lie over what is there already.</p><ui-button id="reload" style="margin-top:12px" size="small" kind="quiet" icon="refresh">Load again</ui-button></ui-card>
     </div>
   </section>
 
@@ -138,12 +184,17 @@
     <div class="page">
       <h2>Sheet <code>ui-sheet</code></h2>
       <ui-button id="openSheet" wide kind="quiet" icon="up">Slide up a sheet</ui-button>
+      <ui-button id="openPeek" wide kind="quiet" icon="pin">One that leaves the page usable</ui-button>
       <h2>Dialog <code>ui-dialog</code></h2>
       <ui-button id="openDialog" wide kind="quiet" icon="info">Ask a question</ui-button>
       <h2>Toast <code>ui-toast</code></h2>
       <div class="two"><ui-button id="openToast" wide kind="quiet">With Undo</ui-button><ui-button id="openToast2" wide kind="quiet">Saved</ui-button></div>
       <h2>Side menu <code>ui-side-menu</code></h2>
       <ui-button id="openMenu" wide kind="quiet" icon="menu">Open the side menu</ui-button>
+      <h2>Notice <code>ui-notice</code></h2>
+      <ui-notice id="offline" tone="warn" label="No connection" note="Changes are kept on this phone." closable><button id="retry">Try again</button></ui-notice>
+      <ui-notice tone="good" label="Everything is saved"></ui-notice>
+      <ui-notice label="Your plan starts on Monday" closable></ui-notice>
       <h2>Header, screens and tab bar</h2>
       <p class="quiet">You're using them: <code>ui-header</code> at the top, <code>ui-tab-bar</code> at the bottom, and <code>ui-screens</code> moving between them.</p>
     </div>
@@ -155,14 +206,29 @@
       <h2>Chart <code>ui-chart</code></h2>
       <ui-card><ui-chart id="bars" label="of 30 min goal" unit="min" goal="30" selected="3" labels="M,T,W,T,F,S,S" names="Monday,Tuesday,Wednesday,Today,Friday,Saturday,Sunday" values="32,18,45,38,26,51,12"></ui-chart></ui-card>
       <ui-card><ui-chart id="line" type="line" label="degrees outside" unit="°" labels="6,9,12,15,18,21" names="6 AM,9 AM,Noon,3 PM,6 PM,9 PM" selected="3" values="9,13,18,21,17,12"></ui-chart></ui-card>
+      <ui-card><ui-chart id="weight" type="area" label="pages read" unit="pages" labels="M,T,W,T,F,S,S" names="Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday" values="12,18,15,24,21,30,26"></ui-chart></ui-card>
+      <ui-card><ui-chart id="power" type="stacked" label="used" unit="kWh" series="Heating,Kitchen,Rest" labels="Jan,Feb,Mar,Apr,May" values="90,80,60,30,12;24,22,25,23,24;18,17,20,19,21"></ui-chart></ui-card>
+      <ui-card><ui-chart id="twoLines" type="line" label="High and low" unit="°" series="High,Low" labels="6,9,12,15,18,21" selected="3" values="12,14,19,22,20,17;8,9,12,15,14,11"></ui-chart></ui-card>
+      <h2>Donut <code>ui-donut</code></h2>
+      <ui-card><ui-donut id="spent" label="Spent in May" unit="€" names="Rent,Food,Travel,Fun,Other" values="820,310,240,160,95"></ui-donut></ui-card>
       <h2>Ring <code>ui-ring</code></h2>
       <ui-card><div class="spread" style="justify-content:space-around"><ui-ring id="water" label="Water" value="5" max="8" unit="cups"></ui-ring><div class="stack" style="justify-items:center"><ui-ring label="Battery" value="72" style="width:92px"></ui-ring><ui-button id="drink" size="small" kind="quiet" icon="plus">Cup</ui-button></div></div></ui-card>
+      <ui-card><ui-ring id="move" label="Today" values="420,25,9" maxes="500,30,12" names="Move,Exercise,Stand"></ui-ring></ui-card>
       <h2>Stat <code>ui-stat</code></h2>
       <div class="two"><ui-stat id="distance" label="Distance" icon="pin" value="42.5" unit="km" change="+12%" values="3,5,4,8,6,9,11"></ui-stat><ui-stat label="Spent" icon="money" value="318" unit="€" change="+8%" tone="bad" values="9,7,8,5,6,8,10"></ui-stat></div>
       <h2>Progress <code>ui-progress</code></h2>
-      <ui-card><div class="stack" style="gap:20px"><ui-progress id="packing" label="Packing" value="8" max="12"></ui-progress><ui-progress label="Copying photos"></ui-progress></div></ui-card>
+      <ui-card><div class="stack" style="gap:20px"><ui-progress id="packing" label="Packing" value="8" max="12"></ui-progress><ui-progress label="Copying photos"></ui-progress><ui-progress id="storage" label="Storage" values="42,18,9,4" names="Photos,Videos,Music,Apps" unit="GB" max="128"></ui-progress></div></ui-card>
       <h2>Calendar <code>ui-calendar</code></h2>
       <ui-card><ui-calendar id="days" value="2026-12-24" marks="2026-12-03,2026-12-08,2026-12-12,2026-12-19,2026-12-24"></ui-calendar></ui-card>
+      <ui-card><ui-calendar id="may" month="2027-05" value="2027-05-18"></ui-calendar></ui-card>
+      <ui-card><ui-calendar id="nights" month="2027-06" range from="2027-06-10" to="2027-06-16"></ui-calendar></ui-card>
+      <h2>Week <code>ui-week</code></h2>
+      <ui-card><ui-week id="seven" value="2027-05-05" marks="2027-05-03,2027-05-05,2027-05-07"></ui-week></ui-card>
+      <h2>Day plan <code>ui-day-plan</code></h2>
+      <ui-day-plan id="agenda" from="8" to="15"><button data-start="08:00" data-end="08:30">Stand-up</button><button data-start="09:00" data-end="10:45" data-note="Room 4" data-tone="strong">Team meeting</button><button data-start="10:00" data-end="11:30">Call with the printer</button><button data-start="12:15" data-end="13:00" data-tone="good">Lunch with Ana</button><button data-start="13:30" data-end="14:30" data-tone="warn" data-note="Bring the folder">Dentist</button></ui-day-plan>
+      <h2>Timer <code>ui-timer</code></h2>
+      <ui-card><ui-timer id="tea" label="Green tea" seconds="180"></ui-timer></ui-card>
+      <ui-card><ui-timer id="laps" label="Lap time" laps></ui-timer></ui-card>
     </div>
   </section>
 
@@ -184,9 +250,20 @@
   <ui-field label="What"><input id="what" autocomplete="off"></ui-field>
   <div class="in"><ui-row icon="clock" label="Remind me"><ui-switch data-end checked></ui-switch></ui-row></div>
   <ui-button id="go" wide icon="play">Start</ui-button></div></ui-sheet>
+<ui-sheet id="near" label="Near you" peek="42"><div class="stack"><ui-button wide icon="pin">Plan a route</ui-button><div class="in"><ui-row label="Bakery" note="Open until 6 PM" value="200 m"></ui-row><ui-row label="Market" note="Saturdays only" value="450 m"></ui-row><ui-row label="Library" note="Quiet floor upstairs" value="600 m"></ui-row><ui-row label="Station" note="Trains every half hour" value="900 m"></ui-row><ui-row label="Garden" note="Open all day" value="1.2 km"></ui-row></div></div></ui-sheet>
+<ui-sheet id="index" label="All components" full><div class="stack"><ui-search label="Find a component"><input id="indexFind" type="search" autocomplete="off"></ui-search><div id="indexList"></div></div></ui-sheet>
 <ui-dialog id="sure" label="Delete this list?" note="Its 12 items go too."><button value="">Keep it</button><button value="delete" data-tone="danger">Delete</button></ui-dialog>
 <ui-toast id="toast"></ui-toast>
 
+<script>
+  /* Six small landscapes, drawn here, so the page needs no files. */
+  const picture = (i) => {
+    const [a, b, c, h] = [["#c9d6dc", "#7d95a1", "#5b7683", 400], ["#e6d9c4", "#b59b78", "#8a7154", 220], ["#cfd8c6", "#86997a", "#5f7457", 300], ["#dccfd6", "#9d8492", "#735e6c", 400], ["#c7cfe0", "#7988a8", "#55658a", 210], ["#e2d3cb", "#b18a78", "#87604f", 300]][i];
+    return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 ${h}" width="900" height="${h * 3}"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path fill="url(#g)" d="M0 0h300v${h}H0z"/><path d="M0 ${h * .62}Q70 ${h * .4} 130 ${h * .6}T300 ${h * .5}V${h}H0z" fill="${c}"/><path d="M0 ${h * .8}Q90 ${h * .62} 170 ${h * .78}T300 ${h * .7}V${h}H0z" fill="${b}" opacity=".8"/><circle cx="210" cy="${h * .26}" r="24" fill="#fff" opacity=".75"/></svg>`);
+  };
+  document.querySelectorAll("[data-pic]").forEach((img) => { img.src = picture(img.dataset.pic); });
+  document.getElementById("lake").setAttribute("src", picture(4));
+</script>
 <script src="../../sets/etch/components/header.js"></script>
 <script src="../../sets/etch/components/tab-bar.js"></script>
 <script src="../../sets/etch/components/side-menu.js"></script>
@@ -223,13 +300,49 @@
 <script src="../../sets/etch/components/ring.js"></script>
 <script src="../../sets/etch/components/stat.js"></script>
 <script src="../../sets/etch/components/calendar.js"></script>
+<script src="../../sets/etch/components/table.js"></script>
+<script src="../../sets/etch/components/week.js"></script>
+<script src="../../sets/etch/components/donut.js"></script>
+<script src="../../sets/etch/components/timer.js"></script>
+<script src="../../sets/etch/components/chat.js"></script>
+<script src="../../sets/etch/components/message-box.js"></script>
+<script src="../../sets/etch/components/photos.js"></script>
+<script src="../../sets/etch/components/photo-picker.js"></script>
+<script src="../../sets/etch/components/reorder.js"></script>
+<script src="../../sets/etch/components/suggest.js"></script>
+<script src="../../sets/etch/components/day-plan.js"></script>
+<script src="../../sets/etch/components/editor.js"></script>
+<script src="../../sets/etch/components/notice.js"></script>
+<script src="../../sets/etch/components/tiles.js"></script>
+<script src="../../sets/etch/components/timeline.js"></script>
+<script src="../../sets/etch/components/steps.js"></script>
+<script src="../../sets/etch/components/scale.js"></script>
+<script src="../../sets/etch/components/rating.js"></script>
 <script>
   const $ = (id) => document.getElementById(id);
   document.querySelectorAll(".top").forEach((top) => {
-    const button = document.createElement("ui-icon-button");
-    button.setAttribute("icon", "sun"); button.setAttribute("label", "Light or dark");
-    button.addEventListener("click", () => $("look").show());
-    top.append(button);
+    for (const [icon, label, opens] of [["search", "All components", "index"], ["sun", "Light or dark", "look"]]) {
+      const button = document.createElement("ui-icon-button");
+      button.setAttribute("icon", icon); button.setAttribute("label", label);
+      button.addEventListener("click", () => $(opens).show());
+      top.append(button);
+    }
+  });
+  /* The list of all components, from the titles on the pages. */
+  for (const title of document.querySelectorAll("section h2")) {
+    const tab = title.closest("section").dataset.screen, tag = title.querySelector("code")?.textContent;
+    title.id = "at-" + (tag || "ui-screens");
+    const row = Object.assign(document.createElement("ui-row"), { label: title.firstChild.data.trim(), value: tab === "popups" ? "Pop-ups" : tab[0].toUpperCase() + tab.slice(1), pressable: true });
+    row.addEventListener("click", async () => {
+      $("index").close(); $("tabs").value = tab; $("screens").go(tab); $("add").hidden = tab !== "basics";
+      await new Promise((done) => setTimeout(done, 380));
+      title.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+    $("indexList").append(row);
+  }
+  $("indexFind").addEventListener("input", () => {
+    const words = $("indexFind").value.trim().toLowerCase();
+    for (const row of $("indexList").children) row.hidden = !row.label.toLowerCase().includes(words);
   });
   $("tabs").addEventListener("change", (e) => { $("screens").go(e.target.value); $("add").hidden = e.target.value !== "basics"; });
   $("openDetail").addEventListener("click", () => $("screens").go("detail"));
@@ -259,6 +372,31 @@
   $("openSheet").addEventListener("click", () => $("sheet").show());
   $("length").addEventListener("change", (e) => { $("go").textContent = `Start ${e.target.value} min`; });
   $("go").addEventListener("click", () => { $("sheet").close(); $("toast").show("Session started", { tone: "good" }); });
+  $("openPeek").addEventListener("click", () => $("near").show());
+  $("pay").addEventListener("click", () => $("toast").show("Paid", { tone: "good" }));
+  $("pay").addEventListener("side", () => $("toast").show("Other ways would open here"));
+  $("held").addEventListener("change", (e) => $("toast").show(`${e.detail.value} from the held card`));
+  $("wayOn").addEventListener("click", () => $("way").next());
+  $("wayBack").addEventListener("click", () => $("way").next(-1));
+  $("album").addEventListener("action", (e) => { e.detail.image.remove(); });
+  $("talk").addEventListener("retry", (e) => { e.detail.message.dataset.state = "sending"; setTimeout(() => { e.detail.message.dataset.state = "sent"; }, 900); });
+  $("write").addEventListener("send", (e) => {
+    const sent = $("talk").add({ from: "me", text: e.detail.text, time: new Date().toISOString(), state: "sending" });
+    setTimeout(() => { sent.dataset.state = "read"; $("talk").typing = "Ana"; }, 800);
+    setTimeout(() => { $("talk").typing = ""; $("talk").add({ from: "ana", name: "Ana", text: "Good, thank you", time: new Date().toISOString() }); }, 2400);
+  });
+  for (const type of ["attach", "mic"]) $("write").addEventListener(type, () => $("toast").show(type === "mic" ? "The microphone would start here" : "The files would open here"));
+  $("reload").addEventListener("click", () => {
+    const wait = Object.assign(document.createElement("ui-loader"), { label: "Loading", over: true });
+    $("busyCard").append(wait); setTimeout(() => wait.remove(), 1600);
+  });
+  $("retry").addEventListener("click", () => $("toast").show("Still no connection"));
+  $("agenda").addEventListener("slot", (e) => $("toast").show(`Something new at ${e.detail.time}`));
+  $("tea").addEventListener("done", () => $("toast").show("The tea is ready", { tone: "good" }));
+  $("may").events = [{ from: "2027-05-03", to: "2027-05-07", label: "Lisbon" }, { from: "2027-05-06", to: "2027-05-06", label: "Dentist", tone: "warn" }, { from: "2027-05-18", to: "2027-05-21", label: "Fair", tone: "good" }];
+  $("memo").value = "<h3>Weekend</h3><p>Pack <strong>light</strong>, it stays <em>dry</em>.</p><ul data-check><li data-done>Tickets</li><li>Water the plants</li></ul>";
+  $("shots").add({ src: picture(1), name: "dunes.jpg" });
+  $("tags").values = ["Quick", "Winter"];
   $("openDialog").addEventListener("click", async () => { if (await $("sure").ask() === "delete") $("toast").show("List deleted", { action: "Undo" }); });
   $("openToast").addEventListener("click", () => $("toast").show("Milk deleted", { action: "Undo" }));
   $("openToast2").addEventListener("click", () => $("toast").show("Saved", { tone: "good" }));

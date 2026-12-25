@@ -14,4 +14,4 @@ What an AI model reads once per app, ahead of the notes for the components it us
 
 Names for `icon` and `data-icon`, the same in every set (another name draws nothing and writes a console error):
 
-`play plus minus check close right today list chart settings clock bell trash edit music book beat eye left up down more menu search home user people heart star flag tag folder file image camera mic phone mail chat send share download link copy lock info warn refresh filter pin cart money bolt drop fire moon sun pause stop`
+`play plus minus check close right today list chart settings clock bell trash edit music book beat eye left up down more menu search home user people heart star flag tag folder file image camera mic phone mail chat send share download link copy lock info warn refresh filter pin cart money bolt drop fire moon sun pause stop undo`

@@ -1,4 +1,4 @@
-/* Banava UI, Fan set. <ui-button> 1.0.1. How to use it: spec/notes/button.md */
+/* Banava UI, Fan set. <ui-button> 1.1.0. How to use it: spec/notes/button.md */
 (() => {
   "use strict";
   /* core */
@@ -318,6 +318,7 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
     sun: '<circle cx="12" cy="12" r="4"/>~|<path d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7M5.5 5.5l1.2 1.2M17.3 17.3l1.2 1.2M5.5 18.5l1.2-1.2M17.3 6.7l1.2-1.2"/>',
     pause: '<rect x="6" y="5" width="4" height="14" rx="2"/><rect x="14" y="5" width="4" height="14" rx="2"/>~',
     stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="5"/>~',
+    undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   const sign = (text, weight, solid) => {
     const [shape, rest] = text.split("~"), [cut = "", line = ""] = (rest || "").split("|");
@@ -331,6 +332,63 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight, solid) => name ? el.style.setProperty("--_icon", icon(name, weight, solid)) : el.style.removeProperty("--_icon");
   /* end icons */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--fan-pick)", pick: "var(--fan-pick)", onPick: "var(--fan-on-pick)", edge: "var(--fan-line)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "var(--fan-other)", well: "var(--fan-well)", page: "var(--fan-page)", mid: "var(--fan-mid)", good: "var(--fan-good)", warn: "var(--fan-warn)", bad: "var(--fan-bad)",
+    ease: "var(--fan-ease)", time: ".42s", round: "4px", small: "3px", strong: 760, plain: 520,
+    title: (px) => `font:760 ${px}px/1.2 var(--ui-font);letter-spacing:-.014em`,
+    figure: (px) => `font:800 ${px}px/1 var(--ui-font);letter-spacing:-.04em`,
+    focus: "outline:3px solid var(--fan-pick);outline-offset:2px",
+    /** Something to tap that can be chosen: a blade that turns dark. Its rim is the element, its face the ::after. */
+    key: (s, on, lean = "7px", rise = "6px") => `${s}{--_rim:var(--fan-line);--_face:var(--fan-well);isolation:isolate;clip-path:${blade(lean, rise)};background:var(--_rim);color:var(--ui-ink);transition:translate .34s var(--fan-ease),color .2s,background .2s}${s}::after{content:"";position:absolute;z-index:-1;inset:1.75px;clip-path:${blade(lean, rise)};background:var(--_face);transition:background .2s}${s}${on}{--_rim:var(--fan-pick);--_face:var(--fan-pick);color:var(--fan-on-pick);font-weight:760}${s}:active{translate:0 3px;transition-duration:.08s}${s}:focus-visible{outline:0;background:var(--fan-pick)}${s}:focus-visible::after{inset:4px}${s}${on}:focus-visible{background:var(--fan-on-pick)}`,
+    /** The main thing to press. */
+    solid: (s, lean = "8px", rise = "6px") => `${s}{clip-path:${blade(lean, rise)};background:var(--fan-face);color:var(--fan-on-face);font-weight:760;transition:translate .34s var(--fan-ease)}${s}:active{translate:0 4px;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--fan-on-face);outline-offset:-9px}`,
+    /** A small control beside other things: a small dark blade. */
+    knob: (s) => `${s}{clip-path:${blade("7px", "5px")};background:var(--fan-face);color:var(--fan-on-face);transition:translate .3s var(--fan-ease)}${s}:active{translate:0 3px;transition-duration:.08s}${s}:focus-visible{outline:3px solid currentColor;outline-offset:-10px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{color:inherit;transition:rotate .36s var(--fan-ease)}${s}:active{rotate:-16deg;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--fan-pick);outline-offset:-4px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{clip-path:${blade("", "10px")};background:var(--fan-line);transition:background .2s}${s}::after{content:"";position:absolute;inset:2px;clip-path:${blade("", "10px")};background:var(--fan-well);transition:inset .2s}${busy}{background:var(--fan-pick)}${busy}::after{inset:3.5px}${wrong}{background:var(--fan-bad)}${wrong}::after{inset:3px}`,
+    /** A surface of its own on the page: a band. */
+    group: (s) => `${s}{clip-path:${blade("", "12px")};background:var(--fan-other)}`,
+    /** A list that lies over the page for a moment: a dark blade. */
+    float: (s) => `${s}{border:0;clip-path:${blade("", "12px")};background:var(--fan-face);color:var(--fan-on-face)}`,
+    /** Something new comes in: it swings up about a point far below. */
+    arrive: (el, time = 420, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "rotate(5deg)", transformOrigin: "50% 620px", opacity: 0 }, { transform: "none", transformOrigin: "50% 620px", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+  };
+  /* end look */
+  /* more-button */
+  // A second, smaller thing to press at the end of a button: side="down", and its own event.
+  const sideStyle = `
+ui-button[side]{padding-right:calc(var(--_side,54px) + 16px)}
+ui-button[side][wide]{padding-left:calc(var(--_side,54px) + 16px)}
+ui-button>[data-ui="side"]{all:unset;position:absolute;z-index:1;top:0;right:0;bottom:0;box-sizing:border-box;display:grid;place-items:center;width:var(--_side,54px);color:var(--_text);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-button>[data-ui="side"]::before{content:"";width:22px;height:22px;${SIGN}}
+ui-button>[data-ui="side"]::after{content:"";position:absolute;left:0;top:11px;bottom:11px;width:2px;background:currentColor;opacity:.5}
+ui-button>[data-ui="side"]:active::before{translate:0 3px}
+ui-button>[data-ui="side"]:focus-visible{outline:3px solid currentColor;outline-offset:-7px}
+ui-button[loading]>[data-ui="side"]{visibility:hidden}`;
+  const drawSide = (el) => {
+    let side = el.querySelector(':scope>[data-ui="side"]');
+    if (!el.side) return side?.remove();
+    if (!side) {
+      side = el._side ||= el.part("button", "side");
+      if (!side._heard) {
+        side._heard = true;
+        side.addEventListener("click", (e) => { e.stopPropagation(); if (!el.disabled && !el.loading) el.tell("side"); });
+        // New words from the app take it out; put it back.
+        new MutationObserver(() => { if (el.side && side.parentNode !== el) el.append(side); }).observe(el, { childList: true });
+      }
+      el.append(side);
+    }
+    setIcon(side, el.side, 2.2);
+    side.setAttribute("aria-label", el.more || "More");
+    side.tabIndex = el.disabled || el.loading ? -1 : 0;
+  };
+  /* end more-button */
   /* component */
 
   // One blade. Pressed, it goes down a little, as if the fan gave way under your finger.
@@ -354,10 +412,14 @@ ui-button[disabled]{opacity:.45;pointer-events:none}
 ui-button[loading]{color:transparent;text-decoration-color:transparent;pointer-events:none}
 ui-button[loading]::before{content:"";position:absolute;top:calc(50% - 15px);left:calc(50% - 7px);width:14px;height:24px;margin:0;background:var(--_text);-webkit-mask:none;mask:none;clip-path:${blade("4px", "2px")};transform-origin:50% 150%;animation:fan-sway .8s cubic-bezier(.45,0,.55,1) infinite alternate}
 @keyframes fan-sway{0%{transform:rotate(-46deg)}100%{transform:rotate(46deg)}}
+${sideStyle}
+ui-button>[data-ui="side"]{padding:0 6px 6px 0}
+ui-button[wide]>[data-ui="side"]{padding-bottom:13px;width:62px}
+ui-button>[data-ui="side"]::after{top:14px;bottom:17px}
 @media (prefers-reduced-motion:reduce){ui-button{transition:none}ui-button:active{scale:none;translate:none}ui-button[loading]::before{animation:fan-breathe 2.4s infinite}}`);
 
   class Button extends UI {
-    static observedAttributes = ["icon", "disabled", "loading"];
+    static observedAttributes = ["icon", "disabled", "loading", "side", "more"];
     constructor() {
       super();
       // Runs before the app's own click listeners, so a disabled button really does nothing.
@@ -366,7 +428,7 @@ ui-button[loading]::before{content:"";position:absolute;top:calc(50% - 15px);lef
     build() {
       if (!this.hasAttribute("role")) this.setAttribute("role", "button");
       this.addEventListener("keydown", (e) => {
-        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target !== this || e.key !== "Enter" && e.key !== " ") return;
         e.preventDefault();
         if (!e.repeat) this.click();
       });
@@ -376,12 +438,13 @@ ui-button[loading]::before{content:"";position:absolute;top:calc(50% - 15px);lef
     }
     draw() {
       setIcon(this, this.icon);
+      drawSide(this);
       const off = this.disabled || this.loading;
       this.tabIndex = off ? -1 : 0;
       this.setAttribute("aria-disabled", off);
       this.setAttribute("aria-busy", this.loading);
     }
   }
-  reflect(Button, ["icon", "kind", "size", "type"], ["disabled", "loading", "wide"]);
+  reflect(Button, ["icon", "kind", "size", "type", "side", "more"], ["disabled", "loading", "wide"]);
   define("ui-button", Button);
 })();

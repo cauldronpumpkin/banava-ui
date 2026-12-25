@@ -1,4 +1,4 @@
-/* Banava UI, Fold set. <ui-field> 1.2.1. How to use it: spec/notes/field.md */
+/* Banava UI, Fold set. <ui-field> 1.3.0. How to use it: spec/notes/field.md */
 (() => {
   "use strict";
   /* core */
@@ -296,6 +296,7 @@
     sun: '<path d="M12 7.5l4.5 4.5-4.5 4.5L7.5 12zM12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/><path class="o" d="M16.5 12L12 16.5 7.5 12z"/>',
     pause: '<path stroke-width="3.4" d="M8.5 5.5v13M15.5 5.5v13"/>',
     stop: '<path d="M6 6h12v12H6z"/><path class="o" d="M18 6v12H6z"/>',
+    undo: '<path d="M9.5 4.5L4.5 9.5l5 5M4.5 9.5h11l4 3.5v3l-4 3.5H9"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
   const icon = (name) => ICONS[name]
@@ -303,6 +304,96 @@
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name) => name ? el.style.setProperty("--_icon", icon(name)) : el.style.removeProperty("--_icon");
   /* end icons */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--ui-ink)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "color-mix(in srgb,var(--ui-ink) 42%,transparent)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "color-mix(in srgb,var(--ui-ink) 9%,var(--ui-bg))", well: "var(--ui-surface)", page: "var(--ui-surface)", mid: "color-mix(in srgb,var(--ui-ink) 46%,var(--ui-surface))", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--fold-out)", time: ".4s", round: "3px", small: "3px", strong: 700, plain: 500,
+    title: (px) => `font:700 ${px}px/1.2 ${big};letter-spacing:-.01em`,
+    figure: (px) => `font:750 ${px}px/1 ${big};letter-spacing:-.02em`,
+    focus: "outline:3px solid var(--ui-ink);outline-offset:3px",
+    /** Something to tap that can be chosen: a flap of paper; chosen, it is dark and its corner turns up. */
+    key: (s, on) => `${s}{--_f:0px;--_face:var(--ui-surface);border-radius:3px;background:${paper("var(--_face)", "var(--ui-accent)")};box-shadow:inset 0 0 0 1.5px var(--ui-line);color:var(--ui-ink);transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}${s}${on}{--_f:13px;--_face:var(--ui-primary);box-shadow:none;color:var(--ui-on-primary);font-weight:700}${s}:active{transform:perspective(420px) rotateX(-9deg) scale(.985);transition-duration:.1s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{--_f:12px;border-radius:3px;background:${paper("var(--ui-primary)", "var(--ui-accent)")};color:var(--ui-on-primary);font-weight:650;transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}${s}:active{--_f:22px;transform:perspective(420px) rotateX(-9deg) scale(.985);transition-duration:.12s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
+    /** A small control beside other things: a piece of paper in shade. */
+    knob: (s) => `${s}{border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--ui-ink) 16%,var(--ui-surface)),color-mix(in srgb,var(--ui-ink) 6%,var(--ui-surface)));color:var(--ui-ink);transition:transform .42s var(--fold-spring)}${s}:active{transform:perspective(220px) rotateY(26deg);transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:3px;color:inherit;transition:transform .42s var(--fold-spring)}${s}:active{transform:perspective(220px) rotateY(34deg);transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:-3px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:3px;background:var(--ui-surface);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 42%,transparent)}${busy}{box-shadow:inset 0 0 0 2.5px var(--ui-ink)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page: a sheet on a pile. */
+    group: (s) => `${s}{border-radius:3px;background:var(--ui-surface);box-shadow:0 1px 1.5px rgb(var(--ui-shade)/.2),0 6px 0 -3.5px color-mix(in srgb,var(--ui-surface) 80%,rgb(var(--ui-shade))),0 7px 2px -3.5px rgb(var(--ui-shade)/.3)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:0;border-radius:3px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:0 0 0 1px var(--ui-line),0 10px 22px -8px rgb(var(--ui-shade)/.45)}`,
+    /** Something new comes in: it folds down from its top edge. */
+    arrive: (el, time = 460, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "perspective(700px) rotateX(-86deg)", transformOrigin: "50% 0" }, { transform: "perspective(700px) rotateX(0deg)", transformOrigin: "50% 0" }], { duration: time, delay, easing: curve("spring"), fill: "backwards" }); },
+    /** Rings have twelve straight sides: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200. */
+    ring: (t) => {
+      const side = Math.min(11, Math.floor(t * 12 + 1e-9)), rest = t * 12 - side, at = (i) => [100 + 85 * Math.sin(i * Math.PI / 6), 100 - 85 * Math.cos(i * Math.PI / 6)], [a, b] = [at(side), at(side + 1)];
+      return [a[0] + (b[0] - a[0]) * rest, a[1] + (b[1] - a[1]) * rest];
+    }, band: 22, thick: 30, corners: 12,
+  };
+  /* end look */
+  /* more-field */
+  // reveal: an eye that shows a password. format: phone numbers in groups, money with its separators, as somebody types.
+  const revealStyle = `
+ui-field>button[data-ui="reveal"]{appearance:none;border:0;padding:0;background:none;color:inherit;position:relative;box-sizing:border-box;display:grid;place-items:center;width:46px;height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-field>[data-ui="reveal"]::before{content:"";width:24px;height:24px;${SIGN}}
+ui-field>[data-ui="reveal"][aria-pressed="true"]::after{content:"";position:absolute;left:calc(50% - 14px);top:calc(50% - 1px);width:28px;height:2px;rotate:-45deg;background:currentColor;box-shadow:0 2px 0 ${look.well}}
+${look.bare('ui-field>button[data-ui="reveal"]')}`;
+  const drawReveal = (el) => {
+    const input = el.input;
+    if (!el.reveal || !input) { el._eye?.remove(); return; }
+    if (!el._eye) {
+      const eye = el._eye = el.part("button", "reveal", { "data-end": "", "aria-label": "Show password", "aria-pressed": "false" });
+      setIcon(eye, "eye", 1.9);
+      eye.addEventListener("pointerdown", (e) => e.preventDefault()); // The keyboard stays.
+      eye.addEventListener("click", () => {
+        const input = el.input, show = input.type === "password", at = input.selectionStart;
+        input.type = show ? "text" : "password";
+        eye.setAttribute("aria-pressed", show);
+        if (doc.activeElement === input) input.setSelectionRange(at, at);
+      });
+    }
+    if (el._eye.parentNode !== el) el.append(el._eye);
+  };
+  const signs = () => { const parts = new Intl.NumberFormat().formatToParts(-12345.6), get = (type, or) => parts.find((one) => one.type === type)?.value || or; return { group: get("group", ","), point: get("decimal", ".") }; };
+  const TWO = /^(2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58])/;
+  const formats = {
+    phone(text) {
+      const plus = text.trim().startsWith("+"), all = text.replace(/\D/g, "").slice(0, 15);
+      if (!plus) return /-(US|CA)$/.test(navigator.language) && all.length <= 10 ? all.length < 4 ? all : all.length < 7 ? `(${all.slice(0, 3)}) ${all.slice(3)}` : `(${all.slice(0, 3)}) ${all.slice(3, 6)}-${all.slice(6)}` : all.replace(/(\d{3})(?=\d)/g, "$1 ");
+      const code = /^[17]/.test(all) ? 1 : TWO.test(all) ? 2 : 3;
+      return `+${all.slice(0, code)}${all.length > code ? ` ${all.slice(code).replace(/(\d{3})(?=\d)/g, "$1 ")}` : ""}`;
+    },
+    money(text) {
+      const { group, point } = signs(), minus = /^\s*-/.test(text) ? "-" : "", at = text.indexOf(point), whole = (at < 0 ? text : text.slice(0, at)).replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 15), part = at < 0 ? "" : point + text.slice(at + 1).replace(/\D/g, "").slice(0, 2);
+      return minus + (whole || (part ? "0" : "")).replace(/\B(?=(\d{3})+$)/g, group) + part;
+    },
+  };
+  /** The number in a text as formatted above, or NaN. */
+  const numberIn = (text) => { const { point } = signs(), clean = text.replace(new RegExp(`[^\\d\\-\\${point}]`, "g"), "").replace(point, "."); return /\d/.test(clean) ? parseFloat(clean) : NaN; };
+  /** Writes the field's text anew and leaves the caret where it was among the digits. */
+  const reformat = (el, real) => {
+    const input = el.input, make = formats[el.format];
+    if (!make || !input || input.localName !== "input") return;
+    if (!input.inputMode) input.inputMode = el.format === "phone" ? "tel" : "decimal";
+    const was = real ?? input.value, now = make(was);
+    if (now === input.value) return;
+    const caret = input.selectionStart ?? was.length, before = was.slice(0, caret).replace(/[^\d+\-.,]/g, "").replace(new RegExp(`\\${signs().group}`, "g"), "").length;
+    input.value = now;
+    if (doc.activeElement !== input) return;
+    let at = 0, seen = 0;
+    const own = el.format === "money" ? signs().group : " ()-";
+    while (at < now.length && seen < before) { if (!own.includes(now[at])) seen++; at++; }
+    try { input.setSelectionRange(at, at); } catch { /* not a kind with a caret */ }
+  };
+  /** A text or number set by code, as the format shows it. A number is written as code writes it: 1234.5 */
+  const formatted = (format, value) => { const text = String(value ?? ""); return format === "money" && /^-?\d+(\.\d+)?$/.test(text) ? formats.money(text.replace(".", signs().point)) : format === "phone" ? formats.phone(text) : text; };
+  /* end more-field */
   /* component */
   // The label is an index tab: when you write in the box, the tab stands up.
   style("fold-field", `
@@ -330,12 +421,13 @@ ui-field[error]:not([error=""])>[data-ui="help"]{color:var(--ui-bad);font-weight
 ui-field>input:disabled,ui-field>textarea:disabled{opacity:.4}
 ui-field>input[type="number"]{appearance:textfield;-moz-appearance:textfield}
 ui-field>input::-webkit-inner-spin-button{display:none}
+${revealStyle}
 @media (prefers-reduced-motion:reduce){ui-field>label,ui-field>label::before,ui-field>[data-ui]{transition:none!important}}`);
 
   let count = 0;
   class Field extends UI {
     static needs = "input,textarea";
-    static observedAttributes = ["label", "hint", "error", "icon"];
+    static observedAttributes = ["label", "hint", "error", "icon", "reveal", "format"];
     get input() { return this.querySelector(":scope>input,:scope>textarea"); }
     build() {
       this.box = this.part("span", "box", { "aria-hidden": "true" });
@@ -345,9 +437,14 @@ ui-field>input::-webkit-inner-spin-button{display:none}
       this.prepend(this.box, this.tile);
       this.append(this.labelText, this.help);
       this.wire();
+      // Before the app hears of it, so it reads the text as it stands.
+      this.addEventListener("input", () => reformat(this), true);
       for (const type of ["input", "change", "focusin", "focusout"]) this.addEventListener(type, () => this.fill());
     }
     mended() { this.wire(); }
+    /** The number in a field with format="money". */
+    get number() { return numberIn(this.input?.value || ""); }
+    set number(value) { this.input.value = value === null || Number.isNaN(+value) ? "" : String(+value); }
     /** Ties the label and hint to the app's input, once for each input it is given. */
     wire() {
       const input = this.input;
@@ -363,7 +460,7 @@ ui-field>input::-webkit-inner-spin-button{display:none}
       input?.form?.addEventListener("reset", () => setTimeout(() => this.fill()));
       if (input) {
         const real = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), "value");
-        Object.defineProperty(input, "value", { configurable: true, get() { return real.get.call(this); }, set: (text) => { real.set.call(input, text); this.fill(); } });
+        Object.defineProperty(input, "value", { configurable: true, get() { return real.get.call(this); }, set: (text) => { real.set.call(input, formatted(this.format, text)); this.fill(); } });
       }
     }
     fill() {
@@ -379,9 +476,11 @@ ui-field>input::-webkit-inner-spin-button{display:none}
       this.help.textContent = wrong || this.hint;
       this.input?.setAttribute("aria-invalid", !!wrong);
       if (name === "error" && wrong) flip(this.help); // The message drops out from under the box.
+      drawReveal(this);
+      if (name === undefined || name === "format") reformat(this);
       this.fill();
     }
   }
-  reflect(Field, ["label", "hint", "error", "icon"]);
+  reflect(Field, ["label", "hint", "error", "icon", "format"], ["reveal"]);
   define("ui-field", Field);
 })();

@@ -1,4 +1,4 @@
-/* Banava UI, Fan set. <ui-progress> 1.0.1. How to use it: spec/notes/progress.md */
+/* Banava UI, Fan set. <ui-progress> 1.1.0. How to use it: spec/notes/progress.md */
 (() => {
   "use strict";
   /* core */
@@ -267,6 +267,71 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
     el.animate([{ transform: `translateY(${up ? 38 : -38}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: EASE });
   };
   /* end roll */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--fan-pick)", pick: "var(--fan-pick)", onPick: "var(--fan-on-pick)", edge: "var(--fan-line)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "var(--fan-other)", well: "var(--fan-well)", page: "var(--fan-page)", mid: "var(--fan-mid)", good: "var(--fan-good)", warn: "var(--fan-warn)", bad: "var(--fan-bad)",
+    ease: "var(--fan-ease)", time: ".42s", round: "4px", small: "3px", strong: 760, plain: 520,
+    title: (px) => `font:760 ${px}px/1.2 var(--ui-font);letter-spacing:-.014em`,
+    figure: (px) => `font:800 ${px}px/1 var(--ui-font);letter-spacing:-.04em`,
+    focus: "outline:3px solid var(--fan-pick);outline-offset:2px",
+    /** Something to tap that can be chosen: a blade that turns dark. Its rim is the element, its face the ::after. */
+    key: (s, on, lean = "7px", rise = "6px") => `${s}{--_rim:var(--fan-line);--_face:var(--fan-well);isolation:isolate;clip-path:${blade(lean, rise)};background:var(--_rim);color:var(--ui-ink);transition:translate .34s var(--fan-ease),color .2s,background .2s}${s}::after{content:"";position:absolute;z-index:-1;inset:1.75px;clip-path:${blade(lean, rise)};background:var(--_face);transition:background .2s}${s}${on}{--_rim:var(--fan-pick);--_face:var(--fan-pick);color:var(--fan-on-pick);font-weight:760}${s}:active{translate:0 3px;transition-duration:.08s}${s}:focus-visible{outline:0;background:var(--fan-pick)}${s}:focus-visible::after{inset:4px}${s}${on}:focus-visible{background:var(--fan-on-pick)}`,
+    /** The main thing to press. */
+    solid: (s, lean = "8px", rise = "6px") => `${s}{clip-path:${blade(lean, rise)};background:var(--fan-face);color:var(--fan-on-face);font-weight:760;transition:translate .34s var(--fan-ease)}${s}:active{translate:0 4px;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--fan-on-face);outline-offset:-9px}`,
+    /** A small control beside other things: a small dark blade. */
+    knob: (s) => `${s}{clip-path:${blade("7px", "5px")};background:var(--fan-face);color:var(--fan-on-face);transition:translate .3s var(--fan-ease)}${s}:active{translate:0 3px;transition-duration:.08s}${s}:focus-visible{outline:3px solid currentColor;outline-offset:-10px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{color:inherit;transition:rotate .36s var(--fan-ease)}${s}:active{rotate:-16deg;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--fan-pick);outline-offset:-4px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{clip-path:${blade("", "10px")};background:var(--fan-line);transition:background .2s}${s}::after{content:"";position:absolute;inset:2px;clip-path:${blade("", "10px")};background:var(--fan-well);transition:inset .2s}${busy}{background:var(--fan-pick)}${busy}::after{inset:3.5px}${wrong}{background:var(--fan-bad)}${wrong}::after{inset:3px}`,
+    /** A surface of its own on the page: a band. */
+    group: (s) => `${s}{clip-path:${blade("", "12px")};background:var(--fan-other)}`,
+    /** A list that lies over the page for a moment: a dark blade. */
+    float: (s) => `${s}{border:0;clip-path:${blade("", "12px")};background:var(--fan-face);color:var(--fan-on-face)}`,
+    /** Something new comes in: it swings up about a point far below. */
+    arrive: (el, time = 420, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "rotate(5deg)", transformOrigin: "50% 620px", opacity: 0 }, { transform: "none", transformOrigin: "50% 620px", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+  };
+  /* end look */
+  /* more-progress */
+  // Several parts in one bar: values="42,18,9", with what they are called under it.
+  const sharesStyle = `
+ui-progress[values]>[data-ui="track"]{display:none}
+ui-progress[values]:not([label])>[data-ui="value"]{display:none}
+ui-progress[values]>[data-ui="value"]{visibility:visible}
+ui-progress>[data-ui="shares"]{grid-column:1/3;display:flex;gap:3px;height:var(--_high,18px);overflow:hidden;border-radius:var(--_round,0px);background:var(--_rest,${look.slot})}
+ui-progress [data-ui="shares"]>i{flex:none;width:calc(var(--_part)*100% - 3px);min-width:3px;background:var(--_tone);transition:width .5s ${look.ease}}
+ui-progress>[data-ui="names"]{grid-column:1/3;display:flex;flex-wrap:wrap;gap:7px 18px;font-size:max(14px,calc(var(--ui-text)*.9375));font-weight:500;line-height:1.3}
+ui-progress [data-ui="names"]>span{display:inline-flex;align-items:center;gap:8px}
+ui-progress [data-ui="names"]>span::before{content:"";flex:none;width:13px;height:13px;border-radius:${look.small === "3px" ? "0" : "4px"};background:var(--_tone);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 45%,transparent)}
+ui-progress [data-ui="names"] b{font-weight:${look.strong};font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){ui-progress [data-ui="shares"]>i{transition:none}}`;
+  const drawShares = (el) => {
+    const values = (el.getAttribute("values") || "").split(",").map(parseFloat).filter((one) => one >= 0);
+    if (!el.hasAttribute("values")) { el._shares?.remove(); el._names?.remove(); return false; }
+    const names = el.names.split(",").map((one) => one.trim()), sum = values.reduce((a, b) => a + b, 0), max = Math.max(sum, el.num("max", 0)) || 1, unit = el.unit, tell = (one) => `${one.toLocaleString()}${unit ? ` ${unit}` : ""}`;
+    el._shares ||= el.part("span", "shares", { "aria-hidden": "true" });
+    el._names ||= el.part("span", "names");
+    if (!el._shares.isConnected) el.append(el._shares, el._names);
+    const tone = (i) => `color-mix(in oklab,${look.ac} ${Math.round(values.length < 2 ? 100 : 100 - i * 50 / (values.length - 1))}%,${look.page})`;
+    while (el._shares.childElementCount > values.length) { el._shares.lastChild.remove(); el._names.lastChild.remove(); }
+    while (el._shares.childElementCount < values.length) { el._shares.append(doc.createElement("i")); const name = doc.createElement("span"); name.append(doc.createElement("span"), doc.createElement("b")); el._names.append(name); }
+    values.forEach((value, i) => {
+      const share = el._shares.children[i], name = el._names.children[i];
+      for (const one of [share, name]) one.style.setProperty("--_tone", tone(i));
+      share.style.setProperty("--_part", value / max);
+      share.style.display = value ? "" : "none";
+      name.firstChild.textContent = names[i] || "";
+      name.lastChild.textContent = tell(value);
+    });
+    el.figure.textContent = el.hasAttribute("max") ? `${sum.toLocaleString()} of ${tell(max)}` : tell(sum);
+    el.setAttribute("aria-valuenow", Math.round(sum / max * 100));
+    el.setAttribute("aria-valuetext", `${el.figure.textContent}: ${values.map((value, i) => `${names[i] || ""} ${tell(value)}`.trim()).join(", ")}`);
+    return true;
+  };
+  /* end more-progress */
   /* component */
 
   // A band that fills from the left, along its curve.
@@ -282,10 +347,13 @@ ui-progress[data-done] [data-ui="fill"]{background:var(--fan-good)}
 ui-progress:not([value])>[data-ui="value"]{visibility:hidden}
 ui-progress:not([value]) [data-ui="fill"]{right:66%;transition:none;animation:fan-run 1.4s cubic-bezier(.45,0,.55,1) infinite alternate}
 @keyframes fan-run{0%{transform:translateX(0)}100%{transform:translateX(194%)}}
+${sharesStyle}
+ui-progress{--_high:34px}
+ui-progress>[data-ui="shares"]{clip-path:${blade("", "13px")}}
 @media (prefers-reduced-motion:reduce){ui-progress [data-ui="fill"]{transition:none}ui-progress:not([value]) [data-ui="fill"]{right:0;animation:fan-breathe 2.4s ease-in-out infinite;transform:none}}`);
 
   class Progress extends UI {
-    static observedAttributes = ["label", "value", "max"];
+    static observedAttributes = ["label", "value", "max", "values", "names", "unit"];
     build() {
       this.setAttribute("role", "progressbar");
       this.labelText = this.part("span", "label", { "aria-hidden": "true" });
@@ -302,11 +370,15 @@ ui-progress:not([value]) [data-ui="fill"]{right:66%;transition:none;animation:fa
     /** 0 to max (100 unless you say). Without a value it shows that something runs. */
     get value() { return this.num("value", 0); }
     set value(value) { if (value === null) this.removeAttribute("value"); else this.setAttribute("value", value); }
+    /** Several parts in one bar. */
+    get values() { return (this.getAttribute("values") || "").split(",").map(parseFloat).filter((one) => one >= 0); }
+    set values(list) { this.setAttribute("values", [].concat(list).join(",")); }
     draw() {
       const part = Math.min(1, Math.max(0, this.value / (this.num("max", 100) || 100)));
       const known = this.hasAttribute("value");
       this.labelText.textContent = this.label;
       this.setAttribute("aria-label", this.label || "Progress");
+      if (drawShares(this)) return;
       this.fill.style.setProperty("--_r", `${(1 - part) * 100}%`);
       this.toggleAttribute("data-done", known && part === 1);
       if (known) this.setAttribute("aria-valuenow", Math.round(part * 100)); else this.removeAttribute("aria-valuenow");
@@ -314,6 +386,6 @@ ui-progress:not([value]) [data-ui="fill"]{right:66%;transition:none;animation:fa
       this._was = part;
     }
   }
-  reflect(Progress, ["label", "max"]);
+  reflect(Progress, ["label", "max", "names", "unit"]);
   define("ui-progress", Progress);
 })();

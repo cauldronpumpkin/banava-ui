@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-segments> 1.0.1. How to use it: spec/notes/segments.md */
+/* Banava UI, Etch set. <ui-segments> 1.1.0. How to use it: spec/notes/segments.md */
 (() => {
   "use strict";
   /* core */
@@ -229,6 +229,55 @@
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
   /* end icons */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--etch-ac)", pick: "var(--ui-accent)", onPick: "var(--ui-on-accent)", edge: "var(--ui-ink-3)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "color-mix(in srgb,var(--ui-ink) 7%,var(--ui-bg))", well: "var(--ui-raised)", page: "var(--ui-bg)", mid: "var(--ui-ink-3)", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--etch-ease)", time: ".26s", round: "14px", small: "10px", strong: 650, plain: 400,
+    title: (px) => `font:450 ${px}px/1.2 ${big};letter-spacing:-.01em`,
+    figure: (px) => `font:400 ${px}px/1 ${big};letter-spacing:-.03em;font-variant-numeric:lining-nums`,
+    focus: "outline:3px solid var(--etch-ac);outline-offset:2px",
+    /** Something to tap that can be chosen: a fine outline that turns heavy. */
+    key: (s, on) => `${s}{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink)}${s}:active{background:var(--ui-fill)}${s}${on}{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac);font-weight:650}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:2px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{border-radius:26px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:600}${s}:active{box-shadow:inset 0 0 0 60px color-mix(in srgb,currentColor 16%,transparent)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}`,
+    /** A small control beside other things: ringed. */
+    knob: (s) => `${s}{border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:50%;color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:-2px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3)}${busy}{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page. */
+    group: (s) => `${s}{border-top:1px solid var(--ui-ink-3)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:1.5px solid var(--ui-ink-3);border-radius:14px;background:var(--ui-raised);color:var(--ui-ink)}`,
+    /** Something new comes in: it is uncovered from its top edge. */
+    arrive: (el, time = 260, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ clipPath: "inset(-4px -4px 100% -4px)" }, { clipPath: "inset(-4px)" }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
+    ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 9, thick: 20,
+  };
+  /* end look */
+  /* more-segments */
+  // More than five: they get their full width and the row scrolls sideways.
+  const manyStyle = `
+ui-segments[data-many]{display:flex;gap:7px;height:auto;padding:4px 0;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:0;background:none;box-shadow:none;clip-path:none;container-type:normal;isolation:auto;color:var(--ui-ink);touch-action:pan-x pan-y}
+ui-segments[data-many]::-webkit-scrollbar{display:none}
+ui-segments[data-many]::before{content:none}
+ui-segments[data-many]>[data-ui]{display:none!important}
+ui-segments[data-many]>button{all:unset;position:relative;flex:none;box-sizing:border-box;display:grid;place-items:center;height:48px;padding:0 17px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-segments[data-many]>button::before{content:none!important}
+${look.key("ui-segments[data-many]>button", '[aria-checked="true"]')}
+ui-segments[data-many]>button:focus-visible{outline-offset:-3px}`;
+  /** Says whether there are that many, and brings the chosen one into view. */
+  const manySegments = (el, all, at, first) => {
+    const many = all.length > 5;
+    el.toggleAttribute("data-many", many);
+    if (many) requestAnimationFrame(() => { const one = all[at], to = one.offsetLeft - el.offsetLeft - (el.clientWidth - one.offsetWidth) / 2; el.scrollTo({ left: to, behavior: first || calm.matches ? "instant" : "smooth" }); });
+    return many;
+  };
+  /* end more-segments */
   /* component */
 
   // One heavy ring lies around the chosen option and slides to the next one.
@@ -242,6 +291,8 @@ ui-segments[data-tight]>button[aria-checked="true"]::before{content:none}
 @keyframes etch-tick{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0)}}
 ui-segments>button:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px;border-radius:24px}
 ui-segments>[data-ui="ring"]{position:absolute;top:0;bottom:0;left:0;width:var(--_wide);border-radius:24px;background:var(--ui-bg);box-shadow:inset 0 0 0 2.5px var(--etch-ac);transform:translateX(calc(var(--_at)*100%));transition:transform .28s var(--etch-ease);pointer-events:none}
+${manyStyle}
+ui-segments[data-many]>button{border-radius:24px}
 @media (prefers-reduced-motion:reduce){ui-segments>[data-ui="ring"]{transition:none}ui-segments>button::before{animation:none!important}}`);
 
   class Segments extends UI {
@@ -266,7 +317,7 @@ ui-segments>[data-ui="ring"]{position:absolute;top:0;bottom:0;left:0;width:var(-
       });
       // Slide a finger along the row to change it, as well as tapping.
       this.addEventListener("pointermove", (e) => {
-        if (!e.buttons) return;
+        if (!e.buttons || this.hasAttribute("data-many")) return;
         const box = this.getBoundingClientRect();
         const all = this.options;
         const at = Math.min(all.length - 1, Math.max(0, Math.floor((e.clientX - box.left) / box.width * all.length)));
@@ -288,12 +339,15 @@ ui-segments>[data-ui="ring"]{position:absolute;top:0;bottom:0;left:0;width:var(-
       if (this.label) this.setAttribute("aria-label", this.label);
       let at = all.findIndex((el) => el.value === this.value);
       if (at < 0) { at = 0; this.setAttribute("value", all[0].value); }
+      const many = manySegments(this, all, at, !this._drawn);
+      this._drawn = true;
       all.forEach((el, i) => {
         el.type = "button";
         el.setAttribute("role", "radio");
         el.setAttribute("aria-checked", i === at);
         el.tabIndex = i === at ? 0 : -1;
       });
+      if (many) return;
       setIcon(all[at], "check", 2.4);
       // Long words or many options leave no room for the tick; the ring and the weight still tell.
       this.toggleAttribute("data-tight", all.length > 3 || all.some((el) => el.textContent.trim().length > 9));

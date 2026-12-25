@@ -60,6 +60,7 @@
     sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.7M12 18.8v2.7M2.5 12h2.7M18.8 12h2.7M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M5.3 18.7l1.9-1.9M16.8 7.2l1.9-1.9"/>',
     pause: '<path d="M8.5 5v14M15.5 5v14"/>',
     stop: '<path d="M6 6h12v12H6z"/>',
+    undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
   const icon = (name, weight = 1.8) => ICONS[name]

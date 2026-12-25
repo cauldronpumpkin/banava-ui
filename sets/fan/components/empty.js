@@ -1,4 +1,4 @@
-/* Banava UI, Fan set. <ui-empty> 1.0.1. How to use it: spec/notes/empty.md */
+/* Banava UI, Fan set. <ui-empty> 1.1.0. How to use it: spec/notes/empty.md */
 (() => {
   "use strict";
   /* core */
@@ -318,6 +318,7 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
     sun: '<circle cx="12" cy="12" r="4"/>~|<path d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7M5.5 5.5l1.2 1.2M17.3 17.3l1.2 1.2M5.5 18.5l1.2-1.2M17.3 6.7l1.2-1.2"/>',
     pause: '<rect x="6" y="5" width="4" height="14" rx="2"/><rect x="14" y="5" width="4" height="14" rx="2"/>~',
     stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="5"/>~',
+    undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   const sign = (text, weight, solid) => {
     const [shape, rest] = text.split("~"), [cut = "", line = ""] = (rest || "").split("|");
@@ -344,10 +345,14 @@ ui-empty>[data-ui="art"]::after{content:"";position:relative;width:34px;height:3
 ui-empty>[data-ui="label"]{display:block;margin:0;color:var(--ui-ink);font:760 21px/1.25 var(--ui-font);letter-spacing:-.012em;text-wrap:balance}
 ui-empty>[data-ui="note"]{margin:0;max-width:30ch;text-wrap:balance}
 ui-empty>[data-ui="note"]:empty{display:none}
-ui-empty>:not([data-ui]){margin-top:14px}`);
+ui-empty>:not([data-ui]){margin-top:14px}
+ui-empty[tone="good"] svg>path:nth-child(n){fill:var(--fan-good);stroke:var(--fan-good)}
+ui-empty[tone="good"]>[data-ui="art"]{color:var(--fan-good)}
+ui-empty[tone="bad"] svg>path:nth-child(3){fill:var(--fan-bad);stroke:var(--fan-bad)}
+ui-empty[tone="bad"]>[data-ui="art"]{color:var(--fan-bad)}`);
 
   class Empty extends UI {
-    static observedAttributes = ["icon", "label", "note"];
+    static observedAttributes = ["icon", "label", "note", "tone"];
     build() {
       this.art = this.part("div", "art", { "aria-hidden": "true" });
       this.heading = this.part("h2", "label");
@@ -359,11 +364,11 @@ ui-empty>:not([data-ui]){margin-top:14px}`);
       if (!calm.matches && this.art.animate) this.art.firstChild.childNodes.forEach((blade, i) => blade.animate([{ transform: `rotate(${-36 * i}deg)` }, { transform: "none" }], { duration: 700, delay: 60, easing: EASE, fill: "backwards" }));
     }
     draw() {
-      setIcon(this.art, this.icon || "list", 2);
+      setIcon(this.art, this.icon || { good: "check", bad: "warn" }[this.tone] || "list", 2);
       this.heading.textContent = this.label;
       this.words.textContent = this.note;
     }
   }
-  reflect(Empty, ["icon", "label", "note"]);
+  reflect(Empty, ["icon", "label", "note", "tone"]);
   define("ui-empty", Empty);
 })();

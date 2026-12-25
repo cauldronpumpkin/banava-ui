@@ -1,4 +1,4 @@
-/* Banava UI, Fan set. <ui-ring> 1.0.1. How to use it: spec/notes/ring.md */
+/* Banava UI, Fan set. <ui-ring> 1.1.0. How to use it: spec/notes/ring.md */
 (() => {
   "use strict";
   /* core */
@@ -285,6 +285,77 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
     return (Math.sqrt(b * b + 4 * a * (r * r - up * up)) - b) / (2 * a);
   };
   /* end wedge */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--fan-pick)", pick: "var(--fan-pick)", onPick: "var(--fan-on-pick)", edge: "var(--fan-line)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "var(--fan-other)", well: "var(--fan-well)", page: "var(--fan-page)", mid: "var(--fan-mid)", good: "var(--fan-good)", warn: "var(--fan-warn)", bad: "var(--fan-bad)",
+    ease: "var(--fan-ease)", time: ".42s", round: "4px", small: "3px", strong: 760, plain: 520,
+    title: (px) => `font:760 ${px}px/1.2 var(--ui-font);letter-spacing:-.014em`,
+    figure: (px) => `font:800 ${px}px/1 var(--ui-font);letter-spacing:-.04em`,
+    focus: "outline:3px solid var(--fan-pick);outline-offset:2px",
+    /** Something to tap that can be chosen: a blade that turns dark. Its rim is the element, its face the ::after. */
+    key: (s, on, lean = "7px", rise = "6px") => `${s}{--_rim:var(--fan-line);--_face:var(--fan-well);isolation:isolate;clip-path:${blade(lean, rise)};background:var(--_rim);color:var(--ui-ink);transition:translate .34s var(--fan-ease),color .2s,background .2s}${s}::after{content:"";position:absolute;z-index:-1;inset:1.75px;clip-path:${blade(lean, rise)};background:var(--_face);transition:background .2s}${s}${on}{--_rim:var(--fan-pick);--_face:var(--fan-pick);color:var(--fan-on-pick);font-weight:760}${s}:active{translate:0 3px;transition-duration:.08s}${s}:focus-visible{outline:0;background:var(--fan-pick)}${s}:focus-visible::after{inset:4px}${s}${on}:focus-visible{background:var(--fan-on-pick)}`,
+    /** The main thing to press. */
+    solid: (s, lean = "8px", rise = "6px") => `${s}{clip-path:${blade(lean, rise)};background:var(--fan-face);color:var(--fan-on-face);font-weight:760;transition:translate .34s var(--fan-ease)}${s}:active{translate:0 4px;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--fan-on-face);outline-offset:-9px}`,
+    /** A small control beside other things: a small dark blade. */
+    knob: (s) => `${s}{clip-path:${blade("7px", "5px")};background:var(--fan-face);color:var(--fan-on-face);transition:translate .3s var(--fan-ease)}${s}:active{translate:0 3px;transition-duration:.08s}${s}:focus-visible{outline:3px solid currentColor;outline-offset:-10px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{color:inherit;transition:rotate .36s var(--fan-ease)}${s}:active{rotate:-16deg;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--fan-pick);outline-offset:-4px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{clip-path:${blade("", "10px")};background:var(--fan-line);transition:background .2s}${s}::after{content:"";position:absolute;inset:2px;clip-path:${blade("", "10px")};background:var(--fan-well);transition:inset .2s}${busy}{background:var(--fan-pick)}${busy}::after{inset:3.5px}${wrong}{background:var(--fan-bad)}${wrong}::after{inset:3px}`,
+    /** A surface of its own on the page: a band. */
+    group: (s) => `${s}{clip-path:${blade("", "12px")};background:var(--fan-other)}`,
+    /** A list that lies over the page for a moment: a dark blade. */
+    float: (s) => `${s}{border:0;clip-path:${blade("", "12px")};background:var(--fan-face);color:var(--fan-on-face)}`,
+    /** Something new comes in: it swings up about a point far below. */
+    arrive: (el, time = 420, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "rotate(5deg)", transformOrigin: "50% 620px", opacity: 0 }, { transform: "none", transformOrigin: "50% 620px", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+  };
+  /* end look */
+  /* more-ring */
+  // Two or three goals as rings, one inside the other: values="80,45,9", with what they are called beside them.
+  const ringsStyle = `
+ui-ring[values]{display:inline-flex;align-items:center;gap:20px;width:auto;max-width:100%;aspect-ratio:auto;container-type:normal;text-align:left}
+ui-ring[values]>:not([data-ui="rings"],[data-ui="names"]){display:none}
+ui-ring>svg[data-ui="rings"]{position:static;flex:0 1 auto;width:var(--_wide,156px);height:auto;min-width:0;rotate:none;overflow:visible}
+ui-ring>svg[data-ui="rings"] path{fill:none;opacity:1;scale:none;stroke:${look.slot};stroke-width:${look.band > 12 ? 17 : 12};stroke-dasharray:none;stroke-dashoffset:0;stroke-linejoin:round;stroke-linecap:butt}
+ui-ring>svg[data-ui="rings"] path[data-part="done"]{stroke:var(--_tone);stroke-dasharray:100 200;stroke-dashoffset:var(--_left,100);transition:stroke-dashoffset .8s ${look.ease}}
+ui-ring>svg[data-ui="rings"] path[data-none]{opacity:0}
+ui-ring>[data-ui="names"]{display:grid;gap:10px;min-width:0;font-size:max(14px,calc(var(--ui-text)*.9375));line-height:1.25}
+ui-ring [data-ui="names"]>span{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-items:center}
+ui-ring [data-ui="names"]>span::before{content:"";width:13px;height:13px;border-radius:${look.small === "3px" ? "0" : "4px"};background:var(--_tone);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 45%,transparent)}
+ui-ring [data-ui="names"] b{font-size:calc(var(--ui-text)*1.0625);font-weight:${look.strong}}
+ui-ring [data-ui="names"] small{grid-column:2;color:${look.quiet};font-size:max(14px,calc(var(--ui-text)*.9375));font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){ui-ring>svg[data-ui="rings"] path{transition:none!important}}`;
+  const drawRings = (el, band) => {
+    if (!el.hasAttribute("values")) { el._rings?.remove(); el._names?.remove(); return false; }
+    const list = (name) => (el.getAttribute(name) || "").split(",").map((one) => one.trim()), values = list("values").map((one) => parseFloat(one) || 0).slice(0, 3), maxes = list("maxes").map(parseFloat), names = list("names"), key = values.length;
+    if (el._rings?.childElementCount !== key * 2 || !el._rings.isConnected) {
+      el._rings?.remove(); el._names?.remove();
+      // A ring of the set, made smaller for each one inside.
+      const path = (i) => { const small = 1 - i * .25, last = look.corners || 96; return `M${Array.from({ length: last }, (_, n) => look.ring(n / last).map((v) => (100 + (v - 100) * small).toFixed(2)).join(" ")).join("L")}Z`; };
+      el.insertAdjacentHTML("afterbegin", `<svg data-ui="rings" viewBox="${band ? "0 0 200 104" : "0 0 200 200"}" aria-hidden="true">${values.map((_, i) => `<path ${band ? "" : `d="${path(i)}" `}data-part="way"/><path ${band ? "" : `d="${path(i)}" pathLength="100" `}data-part="done"/>`).join("")}</svg>`);
+      el._rings = el.firstElementChild;
+      el._names = el.part("span", "names");
+      el._names.append(...values.map(() => { const one = doc.createElement("span"); one.append(doc.createElement("b"), doc.createElement("small")); return one; }));
+      el.append(el._names);
+      el._rings.getBoundingClientRect(); // They start empty, then fill.
+    }
+    const words = values.map((value, i) => {
+      const max = maxes[i] || 100, share = !maxes[i], part = Math.min(1, Math.max(0, value / max)), tone = `color-mix(in oklab,${look.ac} ${[100, 64, 36][i]}%,${look.page})`, [way, done] = [el._rings.children[i * 2], el._rings.children[i * 2 + 1]], name = el._names.children[i];
+      done.style.setProperty("--_tone", tone);
+      name.style.setProperty("--_tone", tone);
+      if (band) band(way, done, i, part);
+      else { done.style.setProperty("--_left", 100 - part * 100); done.toggleAttribute("data-none", !part); }
+      name.firstChild.textContent = names[i] || "";
+      name.lastChild.textContent = share ? `${value.toLocaleString()}%` : `${value.toLocaleString()} of ${max.toLocaleString()}`;
+      return `${names[i] || ""} ${name.lastChild.textContent}`.trim();
+    });
+    el.setAttribute("aria-label", `${el.label ? `${el.label}: ` : ""}${words.join(", ")}`);
+    return true;
+  };
+  /* end more-ring */
   /* component */
 
   // Progress as a fan of blades that turn dark one after the other. A goal of up to 12 gets a blade for each step.
@@ -299,10 +370,15 @@ ui-ring>[data-ui="text"]{position:absolute;left:0;right:0;top:27cqw;display:grid
 ui-ring [data-ui="value"]{font:800 calc(var(--_size,19)*1cqw)/17cqw var(--ui-font);letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
 ui-ring [data-ui="note"]{margin-top:calc(9cqw - 1px);color:var(--ui-ink-2);font-size:max(14px,9cqw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ui-ring>[data-ui="room"]{display:block;height:calc(max(17px,11cqw) + 8px)}
+${ringsStyle}
+ui-ring{--_wide:178px}
+ui-ring>svg[data-ui="rings"]{aspect-ratio:200/104}
+ui-ring>svg[data-ui="rings"] path{fill:color-mix(in srgb,var(--fan-mid) 24%,var(--fan-page));stroke:none}
+ui-ring>svg[data-ui="rings"] path[data-part="done"]{fill:var(--_tone);stroke:none}
 @media (prefers-reduced-motion:reduce){ui-ring path{transition:none}}`);
 
   class Ring extends UI {
-    static observedAttributes = ["label", "value", "max", "unit"];
+    static observedAttributes = ["label", "value", "max", "unit", "values", "maxes", "names"];
     build() {
       this.setAttribute("role", "img");
       const text = this.part("span", "text", { "aria-hidden": "true" });
@@ -315,7 +391,16 @@ ui-ring>[data-ui="room"]{display:block;height:calc(max(17px,11cqw) + 8px)}
     }
     get value() { return this.num("value", 0); }
     set value(value) { this.setAttribute("value", value); }
+    /** Two or three goals in one picture. */
+    get values() { return (this.getAttribute("values") || "").split(",").map(parseFloat).filter((one) => one >= 0); }
+    set values(list) { this.setAttribute("values", [].concat(list).join(",")); }
     draw() {
+      if (drawRings(this, (way, done, i, part) => {
+        const outer = 96 - i * 27, inner = outer - 22;
+        way.setAttribute("d", wedge([100, 100], inner, outer, -90, 90));
+        done.setAttribute("d", wedge([100, 100], inner, outer, -90, -90 + Math.max(.02, part) * 180));
+        done.style.display = part ? "" : "none";
+      })) return;
       const value = this.value, max = this.num("max", 100) || 100, unit = this.unit, share = unit === "%" || !unit && !this.hasAttribute("max");
       const part = Math.min(1, Math.max(0, value / max));
       // One blade for each step towards a small goal, such as a glass of water; ten for anything else.
@@ -341,6 +426,6 @@ ui-ring>[data-ui="room"]{display:block;height:calc(max(17px,11cqw) + 8px)}
       this.setAttribute("aria-label", `${this.label ? `${this.label}: ` : ""}${shown}${share ? "" : ` of ${max.toLocaleString()} ${unit}`}`.trim());
     }
   }
-  reflect(Ring, ["label", "max", "unit"]);
+  reflect(Ring, ["label", "max", "unit", "maxes", "names"]);
   define("ui-ring", Ring);
 })();

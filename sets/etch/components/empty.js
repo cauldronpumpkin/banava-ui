@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-empty> 1.0.1. How to use it: spec/notes/empty.md */
+/* Banava UI, Etch set. <ui-empty> 1.1.0. How to use it: spec/notes/empty.md */
 (() => {
   "use strict";
   /* core */
@@ -280,6 +280,7 @@
     sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.7M12 18.8v2.7M2.5 12h2.7M18.8 12h2.7M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M5.3 18.7l1.9-1.9M16.8 7.2l1.9-1.9"/>',
     pause: '<path d="M8.5 5v14M15.5 5v14"/>',
     stop: '<path d="M6 6h12v12H6z"/>',
+    undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
   const icon = (name, weight = 1.8) => ICONS[name]
@@ -297,10 +298,13 @@ ui-empty>[data-ui="art"]::after{content:"";width:38px;height:38px;background:cur
 ui-empty>[data-ui="label"]{margin:0;color:var(--ui-ink);font:450 24px/1.25 ${big};letter-spacing:-.012em;text-wrap:balance}
 ui-empty>[data-ui="note"]{margin:0;max-width:30ch;text-wrap:balance}
 ui-empty>[data-ui="note"]:empty{display:none}
-ui-empty>:not([data-ui]){margin-top:16px}`);
+ui-empty>:not([data-ui]){margin-top:16px}
+ui-empty[tone="good"]>[data-ui="art"]{color:var(--ui-good)}
+ui-empty[tone="bad"]>[data-ui="art"]{color:var(--ui-bad)}
+ui-empty:is([tone="good"],[tone="bad"])>[data-ui="art"]::before{background:conic-gradient(currentColor calc(var(--_tall)*100%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}`);
 
   class Empty extends UI {
-    static observedAttributes = ["icon", "label", "note"];
+    static observedAttributes = ["icon", "label", "note", "tone"];
     build() {
       this.art = this.part("div", "art", { "aria-hidden": "true" });
       this.heading = this.part("h2", "label");
@@ -310,11 +314,11 @@ ui-empty>:not([data-ui]){margin-top:16px}`);
       if (!calm.matches && this.art.animate) this.art.animate([{ "--_tall": 0 }, { "--_tall": 1 }], { duration: 600, easing: "ease-in-out", pseudoElement: "::before" });
     }
     draw() {
-      setIcon(this.art, this.icon || "list", 1.4);
+      setIcon(this.art, this.icon || { good: "check", bad: "warn" }[this.tone] || "list", 1.4);
       this.heading.textContent = this.label;
       this.words.textContent = this.note;
     }
   }
-  reflect(Empty, ["icon", "label", "note"]);
+  reflect(Empty, ["icon", "label", "note", "tone"]);
   define("ui-empty", Empty);
 })();

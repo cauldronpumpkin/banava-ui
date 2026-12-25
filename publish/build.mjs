@@ -29,7 +29,7 @@ const put = (path, data) => {
 /** The page a person tries a style on: the gallery's page with every component, without their code names, and `look`, which Banava calls. */
 const page = (name, pack) => {
   const colour = readFileSync(join(root, "spec/colour.mjs"), "utf8").replace(/^\/\/.*\n/gm, "").replaceAll("export const", "const");
-  const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:";
+  const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:";
   const look = `<style>h2 code { display: none }</style>
 <style id="chosen"></style>
 <script>

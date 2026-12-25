@@ -9,6 +9,7 @@ Picks a date, a time or both, in a panel. Your own input holds the value.
 - Read and listen on the input: `day.value`, `day.addEventListener("change", …)`
 - `min`, `max` (days); `step` in seconds sets the minutes offered, 5 minutes if left out
 - `required` on the input takes the Clear button away
+- Two inputs of type `date` inside make a range: `<ui-date label="Stay"><input id="from" type="date"><input id="to" type="date"></ui-date>`. Each keeps its own value and sends its own `change`.
 - `label`, `hint`, `error`: also properties
 
 To show a month all the time, use `ui-calendar`. In a test, set the input's value and send `change`.

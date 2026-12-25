@@ -5,9 +5,13 @@ import { join } from "node:path";
 
 export const root = fileURLToPath(new URL("..", import.meta.url));
 
-/** name -> code: spec/core.js and everything in sets/<set>/parts/. */
+/** The names in spec/shared/: how some components work, once for all sets. Each set draws them with its parts/look.js. */
+export const sharedNames = readdirSync(join(root, "spec", "shared")).map((file) => file.slice(0, -3));
+
+/** name -> code: spec/core.js, what stands in spec/shared/, and everything in sets/<set>/parts/. */
 export const partsOf = (set) => {
   const parts = { core: readFileSync(join(root, "spec", "core.js"), "utf8") };
+  for (const name of sharedNames) parts[name] = readFileSync(join(root, "spec", "shared", `${name}.js`), "utf8");
   const dir = join(root, "sets", set, "parts");
   if (existsSync(dir)) for (const file of readdirSync(dir)) parts[file.slice(0, -3)] = readFileSync(join(dir, file), "utf8");
   return parts;

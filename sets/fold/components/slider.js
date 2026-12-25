@@ -1,4 +1,4 @@
-/* Banava UI, Fold set. <ui-slider> 1.2.1. How to use it: spec/notes/slider.md */
+/* Banava UI, Fold set. <ui-slider> 1.3.0. How to use it: spec/notes/slider.md */
 (() => {
   "use strict";
   /* core */
@@ -234,6 +234,77 @@
     return low;
   };
   /* end motion */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--ui-ink)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "color-mix(in srgb,var(--ui-ink) 42%,transparent)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "color-mix(in srgb,var(--ui-ink) 9%,var(--ui-bg))", well: "var(--ui-surface)", page: "var(--ui-surface)", mid: "color-mix(in srgb,var(--ui-ink) 46%,var(--ui-surface))", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--fold-out)", time: ".4s", round: "3px", small: "3px", strong: 700, plain: 500,
+    title: (px) => `font:700 ${px}px/1.2 ${big};letter-spacing:-.01em`,
+    figure: (px) => `font:750 ${px}px/1 ${big};letter-spacing:-.02em`,
+    focus: "outline:3px solid var(--ui-ink);outline-offset:3px",
+    /** Something to tap that can be chosen: a flap of paper; chosen, it is dark and its corner turns up. */
+    key: (s, on) => `${s}{--_f:0px;--_face:var(--ui-surface);border-radius:3px;background:${paper("var(--_face)", "var(--ui-accent)")};box-shadow:inset 0 0 0 1.5px var(--ui-line);color:var(--ui-ink);transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}${s}${on}{--_f:13px;--_face:var(--ui-primary);box-shadow:none;color:var(--ui-on-primary);font-weight:700}${s}:active{transform:perspective(420px) rotateX(-9deg) scale(.985);transition-duration:.1s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{--_f:12px;border-radius:3px;background:${paper("var(--ui-primary)", "var(--ui-accent)")};color:var(--ui-on-primary);font-weight:650;transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}${s}:active{--_f:22px;transform:perspective(420px) rotateX(-9deg) scale(.985);transition-duration:.12s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
+    /** A small control beside other things: a piece of paper in shade. */
+    knob: (s) => `${s}{border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--ui-ink) 16%,var(--ui-surface)),color-mix(in srgb,var(--ui-ink) 6%,var(--ui-surface)));color:var(--ui-ink);transition:transform .42s var(--fold-spring)}${s}:active{transform:perspective(220px) rotateY(26deg);transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:3px;color:inherit;transition:transform .42s var(--fold-spring)}${s}:active{transform:perspective(220px) rotateY(34deg);transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:-3px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:3px;background:var(--ui-surface);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 42%,transparent)}${busy}{box-shadow:inset 0 0 0 2.5px var(--ui-ink)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page: a sheet on a pile. */
+    group: (s) => `${s}{border-radius:3px;background:var(--ui-surface);box-shadow:0 1px 1.5px rgb(var(--ui-shade)/.2),0 6px 0 -3.5px color-mix(in srgb,var(--ui-surface) 80%,rgb(var(--ui-shade))),0 7px 2px -3.5px rgb(var(--ui-shade)/.3)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:0;border-radius:3px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:0 0 0 1px var(--ui-line),0 10px 22px -8px rgb(var(--ui-shade)/.45)}`,
+    /** Something new comes in: it folds down from its top edge. */
+    arrive: (el, time = 460, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "perspective(700px) rotateX(-86deg)", transformOrigin: "50% 0" }, { transform: "perspective(700px) rotateX(0deg)", transformOrigin: "50% 0" }], { duration: time, delay, easing: curve("spring"), fill: "backwards" }); },
+    /** Rings have twelve straight sides: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200. */
+    ring: (t) => {
+      const side = Math.min(11, Math.floor(t * 12 + 1e-9)), rest = t * 12 - side, at = (i) => [100 + 85 * Math.sin(i * Math.PI / 6), 100 - 85 * Math.cos(i * Math.PI / 6)], [a, b] = [at(side), at(side + 1)];
+      return [a[0] + (b[0] - a[0]) * rest, a[1] + (b[1] - a[1]) * rest];
+    }, band: 22, thick: 30, corners: 12,
+  };
+  /* end look */
+  /* more-slider */
+  // Two range inputs in one slider: from and to, on the same track. A finger takes the nearer one.
+  const twoStyle = `
+ui-slider[data-two]{touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ui-slider[data-two]>input{pointer-events:none}
+ui-slider>[data-ui="track"][data-low]{z-index:1}
+ui-slider:not([data-two])>[data-ui="track"][data-low]{display:none}
+ui-slider[data-two]>input:focus-visible{outline:0}
+ui-slider[data-two]:has(>input:focus-visible){outline:3px solid ${look.ac};outline-offset:6px;border-radius:${look.small}}`;
+  const twoInputs = (el) => [...el.children].filter((one) => one.localName === "input").slice(0, 2);
+  const dragTwo = (el) => {
+    let on = null, was = "";
+    const at = (e) => { const box = el.track.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - box.left - 17) / (box.width - 34))); };
+    const put = (input, part, end) => {
+      const [low, high] = twoInputs(el), min = +low.min || 0, max = +(low.max || 100), before = input.value;
+      let value = min + part * (max - min);
+      value = input === low ? Math.min(value, +high.value) : Math.max(value, +low.value);
+      input.value = value;
+      if (input.value !== before) input.dispatchEvent(new Event("input", { bubbles: true }));
+      if (end && input.value !== was) input.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    el.addEventListener("pointerdown", (e) => {
+      const [low, high] = twoInputs(el), box = el.track.getBoundingClientRect();
+      if (!high || low.disabled || e.button || e.clientY < box.top - 2 || e.clientY > box.bottom + 2) return;
+      const part = at(e), places = [low, high].map((one) => (one.value - (+low.min || 0)) / ((+(low.max || 100) - (+low.min || 0)) || 1));
+      on = Math.abs(part - places[0]) < Math.abs(part - places[1]) || part < places[0] ? low : high;
+      was = on.value;
+      el.setPointerCapture?.(e.pointerId);
+      put(on, part);
+      on.focus({ preventScroll: true, focusVisible: false });
+    });
+    el.addEventListener("pointermove", (e) => { if (on) put(on, at(e)); });
+    el.addEventListener("pointerup", (e) => { if (on) { put(on, at(e), true); on = null; } });
+    el.addEventListener("pointercancel", () => { if (on) { on.value = was; on.dispatchEvent(new Event("input", { bubbles: true })); on = null; } });
+    // The keys move one input alone; it stops at the other.
+    el.addEventListener("input", (e) => { const [low, high] = twoInputs(el); if (!high) return; if (e.target === low && +low.value > +high.value) low.value = high.value; if (e.target === high && +high.value < +low.value) high.value = low.value; }, true);
+  };
+  /* end more-slider */
   /* component */
   // A pleated strip that you draw out by its end. The end leans into the pull.
   style("fold-slider", `
@@ -251,6 +322,9 @@ ui-slider>input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:
 ui-slider>input::-moz-range-thumb{width:26px;height:48px;background:transparent;border:0}
 ui-slider>input:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
 ui-slider:has(input:disabled){opacity:.38}
+${twoStyle}
+ui-slider>[data-ui="track"][data-low]::before{background:linear-gradient(color-mix(in srgb,var(--ui-primary) 15%,var(--ui-bg)) 0 0) 0 0/calc(var(--_at)*(100% - 26px) + 13px) 100% no-repeat}
+ui-slider>[data-ui="track"][data-low]>i{display:none}
 @media (prefers-reduced-motion:reduce){ui-slider>[data-ui="track"]::after{transition:none;transform:none}}`);
 
   class Slider extends UI {
@@ -265,13 +339,20 @@ ui-slider:has(input:disabled){opacity:.38}
       this.track = this.part("span", "track", { "aria-hidden": "true" });
       this.track.append(doc.createElement("i"));
       this.prepend(this.labelText, this.figure, this.track);
+      this.low = this.track.cloneNode(true);
+      this.low.toggleAttribute("data-low", true);
+      this.track.after(this.low);
+      dragTwo(this);
       this.wire();
     }
     mended() { this.wire(); }
-    wire() {
-      const input = this.input;
-      if (!input || input === this._wired) return;
-      this._wired = input;
+    /** Both numbers of a slider with two inputs. */
+    get values() { return twoInputs(this).map((one) => Number(one.value)); }
+    set values([low, high]) { const [a, b] = twoInputs(this); a.value = low; if (b) b.value = high; this.draw(); }
+    wire() { twoInputs(this).forEach((input) => this.hear(input)); }
+    hear(input) {
+      if (input._heard) return;
+      input._heard = true;
       let was = Number(input.value), rest = 0;
       input.addEventListener("input", () => {
         const now = Number(input.value), way = now - was, wide = Number(input.max || 100) - Number(input.min || 0) || 1;
@@ -290,11 +371,20 @@ ui-slider:has(input:disabled){opacity:.38}
       if (!input) return;
       const min = Number(input.min || 0), max = Number(input.max || 100), value = Number(input.value);
       this.style.setProperty("--_at", max > min ? (value - min) / (max - min) : 0);
+      const [, high] = twoInputs(this);
+      this.toggleAttribute("data-two", !!high);
+      if (high) {
+        this.style.setProperty("--_at", max > min ? (high.value - min) / (max - min) : 0);
+        this.low.style.setProperty("--_at", max > min ? (value - min) / (max - min) : 0);
+      }
       this.labelText.textContent = this.label;
-      if (this.label) input.setAttribute("aria-label", this.label);
-      const unit = this.unit, text = value.toLocaleString() + (unit ? (unit === "%" ? unit : ` ${unit}`) : "");
-      input.setAttribute("aria-valuetext", text);
-      this.figure.textContent = text;
+      const unit = this.unit, said = (one) => one.toLocaleString() + (unit ? (unit === "%" ? unit : ` ${unit}`) : "");
+      [input, high].forEach((one, i) => {
+        if (!one) return;
+        if (this.label) one.setAttribute("aria-label", high ? `${this.label}, ${i ? "to" : "from"}` : this.label);
+        one.setAttribute("aria-valuetext", said(Number(one.value)));
+      });
+      this.figure.textContent = high ? `${value.toLocaleString()} to ${said(Number(high.value))}` : said(value);
     }
   }
   reflect(Slider, ["label", "unit"]);

@@ -1,4 +1,4 @@
-/* Banava UI, Inlay set. <ui-ring> 1.0.1. How to use it: spec/notes/ring.md */
+/* Banava UI, Inlay set. <ui-ring> 1.1.0. How to use it: spec/notes/ring.md */
 (() => {
   "use strict";
   /* core */
@@ -235,6 +235,85 @@ ${nights("--inlay-dip:.075")}
     el.animate([{ transform: `translateY(${up ? 80 : -80}%)`, clipPath: up ? "inset(0 -10% 80% -10%)" : "inset(80% -10% 0 -10%)" }, { transform: "none", clipPath: "inset(0 -10%)" }], { duration: 240, easing: EASE });
   };
   /* end roll */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--inlay-ac)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--ui-ink-3)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "var(--inlay-slot)", well: "var(--inlay-page)", page: "var(--inlay-page)", mid: "var(--ui-ink-3)", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--inlay-ease)", time: ".28s", round: "14px", small: "9px", strong: 700, plain: 450,
+    title: (px) => `font:700 ${px}px/1.2 var(--ui-font);letter-spacing:-.015em`,
+    figure: (px) => `font:700 ${px}px/1 var(--ui-font);letter-spacing:-.035em`,
+    focus: "outline:3px solid var(--inlay-ac);outline-offset:2px",
+    /** Something to tap that can be chosen: a tile in the page that turns solid. */
+    key: (s, on) => `${s}{border-radius:12px;background:var(--inlay-slot);color:var(--ui-ink)}${s}${on}{background:var(--ui-primary);color:var(--ui-on-primary);font-weight:700}${s}:active{box-shadow:inset 0 0 0 3px color-mix(in srgb,currentColor 45%,transparent)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{border-radius:12px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:650}${s}:active{box-shadow:inset 0 0 0 4px color-mix(in srgb,currentColor 45%,transparent)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** A small control beside other things: a tile. */
+    knob: (s) => `${s}{border-radius:10px;background:var(--inlay-slot);color:var(--ui-ink)}${s}:active{background:var(--ui-primary);color:var(--ui-on-primary)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:10px;color:inherit}${s}:active{background:var(--ui-primary);color:var(--ui-on-primary)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:-2px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:12px;box-shadow:inset 0 0 0 2px var(--ui-ink-3)}${busy}{box-shadow:inset 0 0 0 2.5px var(--ui-primary)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page. */
+    group: (s) => `${s}{border-radius:14px;background:var(--ui-surface)}`,
+    /** A list that lies over the page for a moment: a piece of the frame. */
+    float: (s) => `${s}{border:0;border-radius:14px;background:var(--inlay-frame);color:var(--inlay-on)}`,
+    /** Something new comes in: it slides out of its groove. */
+    arrive: (el, time = 260, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(18px)", clipPath: "inset(0 -4px 18px -4px)" }, { transform: "none", clipPath: "inset(-4px)" }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    /** Rings are squares with round corners: the point at t, 0 to 1 clockwise from the middle of the top, in a picture of 200 by 200. */
+    ring: (t) => {
+      const R = 56, flat = 176 - 2 * R, turn = R * Math.PI / 2, side = flat + turn;
+      let d = t * 4 * side + flat / 2, i = Math.floor(d / side + 1e-9);
+      d -= i * side;
+      const a = Math.max(0, d - flat) / R, x = -flat / 2 + Math.min(d, flat) + R * Math.sin(a), y = -flat / 2 - R * Math.cos(a), k = (i % 4) * Math.PI / 2;
+      return [100 + x * Math.cos(k) - y * Math.sin(k), 100 + x * Math.sin(k) + y * Math.cos(k)];
+    }, band: 20, thick: 28,
+  };
+  /* end look */
+  /* more-ring */
+  // Two or three goals as rings, one inside the other: values="80,45,9", with what they are called beside them.
+  const ringsStyle = `
+ui-ring[values]{display:inline-flex;align-items:center;gap:20px;width:auto;max-width:100%;aspect-ratio:auto;container-type:normal;text-align:left}
+ui-ring[values]>:not([data-ui="rings"],[data-ui="names"]){display:none}
+ui-ring>svg[data-ui="rings"]{position:static;flex:0 1 auto;width:var(--_wide,156px);height:auto;min-width:0;rotate:none;overflow:visible}
+ui-ring>svg[data-ui="rings"] path{fill:none;opacity:1;scale:none;stroke:${look.slot};stroke-width:${look.band > 12 ? 17 : 12};stroke-dasharray:none;stroke-dashoffset:0;stroke-linejoin:round;stroke-linecap:butt}
+ui-ring>svg[data-ui="rings"] path[data-part="done"]{stroke:var(--_tone);stroke-dasharray:100 200;stroke-dashoffset:var(--_left,100);transition:stroke-dashoffset .8s ${look.ease}}
+ui-ring>svg[data-ui="rings"] path[data-none]{opacity:0}
+ui-ring>[data-ui="names"]{display:grid;gap:10px;min-width:0;font-size:max(14px,calc(var(--ui-text)*.9375));line-height:1.25}
+ui-ring [data-ui="names"]>span{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-items:center}
+ui-ring [data-ui="names"]>span::before{content:"";width:13px;height:13px;border-radius:${look.small === "3px" ? "0" : "4px"};background:var(--_tone);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 45%,transparent)}
+ui-ring [data-ui="names"] b{font-size:calc(var(--ui-text)*1.0625);font-weight:${look.strong}}
+ui-ring [data-ui="names"] small{grid-column:2;color:${look.quiet};font-size:max(14px,calc(var(--ui-text)*.9375));font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){ui-ring>svg[data-ui="rings"] path{transition:none!important}}`;
+  const drawRings = (el, band) => {
+    if (!el.hasAttribute("values")) { el._rings?.remove(); el._names?.remove(); return false; }
+    const list = (name) => (el.getAttribute(name) || "").split(",").map((one) => one.trim()), values = list("values").map((one) => parseFloat(one) || 0).slice(0, 3), maxes = list("maxes").map(parseFloat), names = list("names"), key = values.length;
+    if (el._rings?.childElementCount !== key * 2 || !el._rings.isConnected) {
+      el._rings?.remove(); el._names?.remove();
+      // A ring of the set, made smaller for each one inside.
+      const path = (i) => { const small = 1 - i * .25, last = look.corners || 96; return `M${Array.from({ length: last }, (_, n) => look.ring(n / last).map((v) => (100 + (v - 100) * small).toFixed(2)).join(" ")).join("L")}Z`; };
+      el.insertAdjacentHTML("afterbegin", `<svg data-ui="rings" viewBox="${band ? "0 0 200 104" : "0 0 200 200"}" aria-hidden="true">${values.map((_, i) => `<path ${band ? "" : `d="${path(i)}" `}data-part="way"/><path ${band ? "" : `d="${path(i)}" pathLength="100" `}data-part="done"/>`).join("")}</svg>`);
+      el._rings = el.firstElementChild;
+      el._names = el.part("span", "names");
+      el._names.append(...values.map(() => { const one = doc.createElement("span"); one.append(doc.createElement("b"), doc.createElement("small")); return one; }));
+      el.append(el._names);
+      el._rings.getBoundingClientRect(); // They start empty, then fill.
+    }
+    const words = values.map((value, i) => {
+      const max = maxes[i] || 100, share = !maxes[i], part = Math.min(1, Math.max(0, value / max)), tone = `color-mix(in oklab,${look.ac} ${[100, 64, 36][i]}%,${look.page})`, [way, done] = [el._rings.children[i * 2], el._rings.children[i * 2 + 1]], name = el._names.children[i];
+      done.style.setProperty("--_tone", tone);
+      name.style.setProperty("--_tone", tone);
+      if (band) band(way, done, i, part);
+      else { done.style.setProperty("--_left", 100 - part * 100); done.toggleAttribute("data-none", !part); }
+      name.firstChild.textContent = names[i] || "";
+      name.lastChild.textContent = share ? `${value.toLocaleString()}%` : `${value.toLocaleString()} of ${max.toLocaleString()}`;
+      return `${names[i] || ""} ${name.lastChild.textContent}`.trim();
+    });
+    el.setAttribute("aria-label", `${el.label ? `${el.label}: ` : ""}${words.join(", ")}`);
+    return true;
+  };
+  /* end more-ring */
   /* component */
 
   // A groove around a square with round corners, that fills clockwise.
@@ -249,13 +328,14 @@ ui-ring>[data-ui="text"]{position:relative;display:grid;gap:3px;max-width:72%}
 ui-ring [data-ui="value"]{font:700 28cqw/1 var(--ui-font);letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
 ui-ring [data-ui="note"]{color:var(--ui-ink-2);font-size:max(14px,9.4cqw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ui-ring [data-ui="note"]:empty{display:none}
+${ringsStyle}
 @media (prefers-reduced-motion:reduce){ui-ring path:last-child{transition:none}}`);
 
   // From the middle of the top, clockwise.
   const BAND = "M50 6H66A28 28 0 0 1 94 34V66A28 28 0 0 1 66 94H34A28 28 0 0 1 6 66V34A28 28 0 0 1 34 6H50";
 
   class Ring extends UI {
-    static observedAttributes = ["label", "value", "max", "unit"];
+    static observedAttributes = ["label", "value", "max", "unit", "values", "maxes", "names"];
     build() {
       this.setAttribute("role", "img");
       const text = this.part("span", "text", { "aria-hidden": "true" });
@@ -269,7 +349,11 @@ ui-ring [data-ui="note"]:empty{display:none}
     }
     get value() { return this.num("value", 0); }
     set value(value) { this.setAttribute("value", value); }
+    /** Two or three goals in one picture. */
+    get values() { return (this.getAttribute("values") || "").split(",").map(parseFloat).filter((one) => one >= 0); }
+    set values(list) { this.setAttribute("values", [].concat(list).join(",")); }
     draw() {
+      if (drawRings(this)) return;
       const value = this.value, max = this.num("max", 100) || 100, unit = this.unit, share = unit === "%" || !unit && !this.hasAttribute("max");
       const part = Math.min(1, Math.max(0, value / max));
       this.style.setProperty("--_off", (1 - part) * 100);
@@ -282,6 +366,6 @@ ui-ring [data-ui="note"]:empty{display:none}
       this.setAttribute("aria-label", `${this.label ? `${this.label}: ` : ""}${shown}${share ? "" : ` of ${max.toLocaleString()} ${unit}`}`.trim());
     }
   }
-  reflect(Ring, ["label", "max", "unit"]);
+  reflect(Ring, ["label", "max", "unit", "maxes", "names"]);
   define("ui-ring", Ring);
 })();

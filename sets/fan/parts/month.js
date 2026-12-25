@@ -44,7 +44,7 @@
   const readDay = (text) => { const m = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(text || ""); return m ? new Date(+m[1], m[2] - 1, +(m[3] || 1)) : null; };
   const firstWeekday = () => { try { const l = new Intl.Locale(navigator.language); return ((l.getWeekInfo?.() || l.weekInfo).firstDay) % 7; } catch { return /-(US|CA|IN|JP|BR|MX|IL)\b/.test(navigator.language) ? 0 : 1; } };
 
-  /** Draws into host. state() gives { value, month, min, max, marks }; pick(day) and turn(month) report. */
+  /** Draws into host. state() gives { value, month, min, max, marks, events, range }; pick(day) and turn(month) report. */
   const monthView = (host, state, pick, turn) => {
     const make = (tag, name) => { const el = doc.createElement(tag); el.dataset.ui = name; if (tag === "button") el.type = "button"; return el; };
     const box = make("div", "month-sheet"), head = make("div", "month-head"), name = make("span", "month-name");
@@ -57,7 +57,7 @@
     const start = firstWeekday();
     const narrow = new Intl.DateTimeFormat(undefined, { weekday: "narrow" });
     for (let i = 0; i < 7; i++) { const el = doc.createElement("span"); el.textContent = narrow.format(new Date(2023, 0, 1 + start + i)); week.append(el); }
-    let shown = "", spot = "";
+    let shown = "", spot = "", high = 0;
     const shift = (by) => { const d = readDay(shown); d.setMonth(d.getMonth() + by); turn(isoDay(d).slice(0, 7)); };
     back.addEventListener("click", () => shift(-1));
     next.addEventListener("click", () => shift(1));
@@ -87,7 +87,7 @@
       if (!button.disabled) shift(x < 0 ? 1 : -1);
     });
     return () => {
-      const { value = "", month, min = "", max = "", marks = [] } = state();
+      const { value = "", month, min = "", max = "", marks = [], events, range } = state();
       const today = isoDay(new Date());
       const now = (month || value || today).slice(0, 7);
       const first = readDay(now);
@@ -99,9 +99,10 @@
       const rows = Math.ceil((lead + count) / 7);
       const spoken = new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "long" });
       const list = Array.from({ length: rows * 7 }, (_, i) => new Date(first.getFullYear(), first.getMonth(), 1 - lead + i));
+      const isos = list.map(isoDay), plan = planBars(isos, events), base = 46, tall = base + (plan.lines ? plan.lines * 9 + 8 : 0);
       const focus = days.contains(doc.activeElement) ? doc.activeElement.dataset.day : "";
       const at = list.findIndex((d) => isoDay(d) === value);
-      const rest = at >= 0 ? at : Math.max(lead, list.findIndex((d) => isoDay(d) === today));
+      const rest = at >= 0 ? at : isos.includes(range?.from) ? isos.indexOf(range.from) : Math.max(lead, list.findIndex((d) => isoDay(d) === today));
       days.replaceChildren(...list.map((d, i) => {
         const day = doc.createElement("button"), iso = isoDay(d);
         day.type = "button"; day.dataset.day = iso; day.textContent = d.getDate();
@@ -114,14 +115,16 @@
         day.tabIndex = i === rest ? 0 : -1;
         return day;
       }));
-      if (bands.childElementCount !== rows) bands.replaceChildren(...Array.from({ length: rows }, (_, i) => { const band = doc.createElement("i"); band.style.top = `${i * 46}px`; return band; }));
+      if (bands.childElementCount !== rows || high !== tall) bands.replaceChildren(...Array.from({ length: rows }, (_, i) => { const band = doc.createElement("i"); band.style.top = `${i * tall}px`; band.style.height = `${tall + 12}px`; return band; }));
+      high = tall;
+      dressMonth(days, isos, { range, plan, base, tall, bend: (col) => { const side = col / 3 - 1; return side * side * 8.8; } });
       if (focus) days.querySelector(`[data-day="${focus}"]`)?.focus();
       const jump = !spot || spot === "none" || moved;
       spot = at < 0 ? "none" : value;
       spotlight.toggleAttribute("data-none", at < 0);
       if (at >= 0) {
         const col = at % 7, side = col / 3 - 1; // The blade leans the way the curve does.
-        settle(spotlight, { translate: `${col * 100}% ${Math.floor(at / 7) * 46 + side * side * 8.8}px`, rotate: `${side * 7}deg` }, jump);
+        settle(spotlight, { translate: `${col * 100}% ${Math.floor(at / 7) * tall + side * side * 8.8}px`, rotate: `${side * 7}deg` }, jump);
       }
       back.disabled = !!min && now <= min.slice(0, 7);
       next.disabled = !!max && now >= max.slice(0, 7);

@@ -1,4 +1,4 @@
-/* Banava UI, Fan set. <ui-row> 1.0.1. How to use it: spec/notes/row.md */
+/* Banava UI, Fan set. <ui-row> 1.1.0. How to use it: spec/notes/row.md */
 (() => {
   "use strict";
   /* core */
@@ -318,6 +318,7 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
     sun: '<circle cx="12" cy="12" r="4"/>~|<path d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7M5.5 5.5l1.2 1.2M17.3 17.3l1.2 1.2M5.5 18.5l1.2-1.2M17.3 6.7l1.2-1.2"/>',
     pause: '<rect x="6" y="5" width="4" height="14" rx="2"/><rect x="14" y="5" width="4" height="14" rx="2"/>~',
     stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="5"/>~',
+    undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   const sign = (text, weight, solid) => {
     const [shape, rest] = text.split("~"), [cut = "", line = ""] = (rest || "").split("|");
@@ -331,6 +332,41 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight, solid) => name ? el.style.setProperty("--_icon", icon(name, weight, solid)) : el.style.removeProperty("--_icon");
   /* end icons */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--fan-pick)", pick: "var(--fan-pick)", onPick: "var(--fan-on-pick)", edge: "var(--fan-line)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "var(--fan-other)", well: "var(--fan-well)", page: "var(--fan-page)", mid: "var(--fan-mid)", good: "var(--fan-good)", warn: "var(--fan-warn)", bad: "var(--fan-bad)",
+    ease: "var(--fan-ease)", time: ".42s", round: "4px", small: "3px", strong: 760, plain: 520,
+    title: (px) => `font:760 ${px}px/1.2 var(--ui-font);letter-spacing:-.014em`,
+    figure: (px) => `font:800 ${px}px/1 var(--ui-font);letter-spacing:-.04em`,
+    focus: "outline:3px solid var(--fan-pick);outline-offset:2px",
+    /** Something to tap that can be chosen: a blade that turns dark. Its rim is the element, its face the ::after. */
+    key: (s, on, lean = "7px", rise = "6px") => `${s}{--_rim:var(--fan-line);--_face:var(--fan-well);isolation:isolate;clip-path:${blade(lean, rise)};background:var(--_rim);color:var(--ui-ink);transition:translate .34s var(--fan-ease),color .2s,background .2s}${s}::after{content:"";position:absolute;z-index:-1;inset:1.75px;clip-path:${blade(lean, rise)};background:var(--_face);transition:background .2s}${s}${on}{--_rim:var(--fan-pick);--_face:var(--fan-pick);color:var(--fan-on-pick);font-weight:760}${s}:active{translate:0 3px;transition-duration:.08s}${s}:focus-visible{outline:0;background:var(--fan-pick)}${s}:focus-visible::after{inset:4px}${s}${on}:focus-visible{background:var(--fan-on-pick)}`,
+    /** The main thing to press. */
+    solid: (s, lean = "8px", rise = "6px") => `${s}{clip-path:${blade(lean, rise)};background:var(--fan-face);color:var(--fan-on-face);font-weight:760;transition:translate .34s var(--fan-ease)}${s}:active{translate:0 4px;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--fan-on-face);outline-offset:-9px}`,
+    /** A small control beside other things: a small dark blade. */
+    knob: (s) => `${s}{clip-path:${blade("7px", "5px")};background:var(--fan-face);color:var(--fan-on-face);transition:translate .3s var(--fan-ease)}${s}:active{translate:0 3px;transition-duration:.08s}${s}:focus-visible{outline:3px solid currentColor;outline-offset:-10px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{color:inherit;transition:rotate .36s var(--fan-ease)}${s}:active{rotate:-16deg;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--fan-pick);outline-offset:-4px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{clip-path:${blade("", "10px")};background:var(--fan-line);transition:background .2s}${s}::after{content:"";position:absolute;inset:2px;clip-path:${blade("", "10px")};background:var(--fan-well);transition:inset .2s}${busy}{background:var(--fan-pick)}${busy}::after{inset:3.5px}${wrong}{background:var(--fan-bad)}${wrong}::after{inset:3px}`,
+    /** A surface of its own on the page: a band. */
+    group: (s) => `${s}{clip-path:${blade("", "12px")};background:var(--fan-other)}`,
+    /** A list that lies over the page for a moment: a dark blade. */
+    float: (s) => `${s}{border:0;clip-path:${blade("", "12px")};background:var(--fan-face);color:var(--fan-on-face)}`,
+    /** Something new comes in: it swings up about a point far below. */
+    arrive: (el, time = 420, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "rotate(5deg)", transformOrigin: "50% 620px", opacity: 0 }, { transform: "none", transformOrigin: "50% 620px", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+  };
+  /* end look */
+  /* more-row */
+  // A picture at the start of a row in place of the icon.
+  const pictureStyle = `
+ui-row[src]:not([src=""])>[data-ui="icon"]{width:46px;height:46px;margin-right:14px;border-radius:${look.small};background:${look.slot} var(--_picture) center/cover no-repeat;-webkit-mask:none;mask:none}
+ui-row>[data-start]{grid-area:1/1;margin-right:14px}
+ui-row:has(>[data-start])>[data-ui="icon"]{display:none!important}`;
+  /* end more-row */
   /* component */
 
   // One band of a list: it starts under the arch of the row before, and the next one starts under its own. Pull it to
@@ -366,12 +402,14 @@ ui-row>[data-swipe]::before{content:"";width:23px;height:23px;flex:none;backgrou
 ui-row>[data-swipe="danger"]{background:var(--fan-bad);color:var(--fan-on-bad)}
 ui-row>[data-swipe]:active{padding-top:6px}
 ui-row>[data-swipe]:focus-visible{outline:3px solid currentColor;outline-offset:-12px}
+${pictureStyle}
+ui-row[src]:not([src=""])>[data-ui="icon"]{border-radius:0;clip-path:${blade("4px","4px")}}
 @media (prefers-reduced-motion:reduce){ui-row,ui-row::before,ui-row>[data-ui="icon"]{transition:none!important}}`);
 
   const SLOT = 82;
 
   class Row extends UI {
-    static observedAttributes = ["label", "note", "icon", "value", "pressable", "open"];
+    static observedAttributes = ["label", "note", "icon", "value", "pressable", "open", "src"];
     get actions() { return [...this.children].filter((el) => el.hasAttribute("data-swipe")); }
     build() {
       this.tile = this.part("span", "icon", { "aria-hidden": "true" });
@@ -392,8 +430,8 @@ ui-row>[data-swipe]:focus-visible{outline:3px solid currentColor;outline-offset:
         const action = this.actions.find((el) => el.contains(e.target));
         if (action) { this.open = false; return; }
         // A tap anywhere on a row that ends in a switch or a checkbox turns it.
-        const end = this.querySelector(":scope > [data-end]");
-        if (end && !end.contains(e.target) && end.matches("ui-switch,ui-checkbox,ui-radio")) end.click();
+        const end = this.querySelector(":scope > [data-end]") || (!this.pressable && this.querySelector(":scope > [data-start]"));
+        if (end && !e.target.closest("[data-start],[data-end]") && end.matches("ui-switch,ui-checkbox,ui-radio")) end.click();
       });
       this.addEventListener("contextmenu", (e) => { if (this.actions.length) { e.preventDefault(); this.open = true; } });
       this.addEventListener("keydown", (e) => {
@@ -408,7 +446,7 @@ ui-row>[data-swipe]:focus-visible{outline:3px solid currentColor;outline-offset:
       let from = null, base = 0, pull = 0, last = 0, speed = 0, time = 0;
       const set = (px) => { pull = px; this.toggleAttribute("data-pulled", px > 0); this.style.setProperty("--_pull", `${px}px`); };
       this.addEventListener("pointerdown", (e) => {
-        if (!this.actions.length || e.target.closest("[data-swipe],[data-end]") || e.button) return;
+        if (!this.actions.length || e.target.closest("[data-swipe],[data-start],[data-end]") || e.button) return;
         from = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false };
         base = this.open ? this.actions.length * SLOT : 0;
         last = e.clientX; time = e.timeStamp; speed = 0;
@@ -473,9 +511,10 @@ ui-row>[data-swipe]:focus-visible{outline:3px solid currentColor;outline-offset:
       this.labelText.textContent = this.getAttribute("label") || "";
       this.noteText.textContent = this.getAttribute("note") || "";
       this.valueText.textContent = this.getAttribute("value") || "";
-      this.tile.hidden = !this.getAttribute("icon");
+      this.tile.hidden = !this.icon && !this.src;
       this.tile.style.display = this.tile.hidden ? "none" : "";
-      setIcon(this.tile, this.getAttribute("icon"));
+      setIcon(this.tile, this.icon);
+      if (this.src) this.tile.style.setProperty("--_picture", `url(${JSON.stringify(new URL(this.src, doc.baseURI).href)})`);
       const actions = this.actions;
       this.style.setProperty("--_n", actions.length || 1);
       actions.forEach((el, i) => {
@@ -491,6 +530,6 @@ ui-row>[data-swipe]:focus-visible{outline:3px solid currentColor;outline-offset:
       }
     }
   }
-  reflect(Row, ["label", "note", "icon", "value"], ["pressable", "open"]);
+  reflect(Row, ["label", "note", "icon", "value", "src"], ["pressable", "open"]);
   define("ui-row", Row);
 })();

@@ -1,4 +1,4 @@
-/* Banava UI, Drape set. <ui-calendar> 1.0.1. How to use it: spec/notes/calendar.md */
+/* Banava UI, Drape set. <ui-calendar> 1.1.0. How to use it: spec/notes/calendar.md */
 (() => {
   "use strict";
   /* core */
@@ -299,7 +299,7 @@ ${nights("--drape-step:.043;--drape-dip:.09;--drape-mid:.61;--drape-over:1.4;--d
   const readDay = (text) => { const m = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(text || ""); return m ? new Date(+m[1], m[2] - 1, +(m[3] || 1)) : null; };
   const firstWeekday = () => { try { const l = new Intl.Locale(navigator.language); return ((l.getWeekInfo?.() || l.weekInfo).firstDay) % 7; } catch { return /-(US|CA|IN|JP|BR|MX|IL)\b/.test(navigator.language) ? 0 : 1; } };
 
-  /** Draws into host. state() gives { value, month, min, max, marks }; pick(day) and turn(month) report. */
+  /** Draws into host. state() gives { value, month, min, max, marks, events, range }; pick(day) and turn(month) report. */
   const monthView = (host, state, pick, turn) => {
     const make = (tag, name) => { const el = doc.createElement(tag); el.dataset.ui = name; if (tag === "button") el.type = "button"; return el; };
     const box = make("div", "month-sheet"), head = make("div", "month-head"), name = make("span", "month-name");
@@ -342,7 +342,7 @@ ${nights("--drape-step:.043;--drape-dip:.09;--drape-mid:.61;--drape-over:1.4;--d
       if (!button.disabled) shift(x < 0 ? 1 : -1);
     });
     return () => {
-      const { value = "", month, min = "", max = "", marks = [] } = state();
+      const { value = "", month, min = "", max = "", marks = [], events, range } = state();
       const today = isoDay(new Date());
       const now = (month || value || today).slice(0, 7);
       const first = readDay(now);
@@ -354,9 +354,10 @@ ${nights("--drape-step:.043;--drape-dip:.09;--drape-mid:.61;--drape-over:1.4;--d
       const rows = Math.ceil((lead + count) / 7);
       const spoken = new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "long" });
       const list = Array.from({ length: rows * 7 }, (_, i) => new Date(first.getFullYear(), first.getMonth(), 1 - lead + i));
+      const isos = list.map(isoDay), plan = planBars(isos, events), base = 46, tall = base + (plan.lines ? plan.lines * 9 + 5 : 0);
       const focus = days.contains(doc.activeElement) ? doc.activeElement.dataset.day : "";
       const at = list.findIndex((d) => isoDay(d) === value);
-      const rest = at >= 0 ? at : Math.max(lead, list.findIndex((d) => isoDay(d) === today));
+      const rest = at >= 0 ? at : isos.includes(range?.from) ? isos.indexOf(range.from) : Math.max(lead, list.findIndex((d) => isoDay(d) === today));
       days.replaceChildren(...list.map((d, i) => {
         const day = doc.createElement("button"), iso = isoDay(d);
         day.type = "button"; day.dataset.day = iso; day.textContent = d.getDate();
@@ -369,11 +370,12 @@ ${nights("--drape-step:.043;--drape-dip:.09;--drape-mid:.61;--drape-over:1.4;--d
         day.tabIndex = i === rest ? 0 : -1;
         return day;
       }));
+      dressMonth(days, isos, { range, plan, base, tall });
       if (focus) days.querySelector(`[data-day="${focus}"]`)?.focus();
       const jump = !spot || spot === "none" || moved;
       spot = at < 0 ? "none" : value;
       spotlight.toggleAttribute("data-none", at < 0);
-      if (at >= 0) settle(spotlight, { translate: `${at % 7 * 100}% ${Math.floor(at / 7) * 100}%` }, jump);
+      if (at >= 0) settle(spotlight, { translate: `${at % 7 * 100}% ${Math.floor(at / 7) * tall}px` }, jump);
       back.disabled = !!min && now <= min.slice(0, 7);
       next.disabled = !!max && now >= max.slice(0, 7);
       if (moved && !calm.matches && grid.animate) {
@@ -383,21 +385,126 @@ ${nights("--drape-step:.043;--drape-dip:.09;--drape-mid:.61;--drape-over:1.4;--d
     };
   };
   /* end month */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--drape-deep)", pick: "var(--drape-soft)", onPick: "var(--drape-on)", edge: "var(--drape-edge)", line: "var(--ui-line)", quiet: "var(--drape-quiet)",
+    slot: "var(--drape-slot)", well: "var(--drape-well)", page: "var(--drape-page)", mid: "var(--drape-mark)", good: "var(--drape-good)", warn: "var(--drape-warn)", bad: "var(--drape-bad)",
+    ease: "var(--drape-ease)", time: ".38s", round: "22px", small: "14px", strong: 640, plain: 440,
+    title: (px) => `font:480 ${px}px/1.2 var(--ui-font);letter-spacing:-.015em`,
+    figure: (px) => `font:400 ${px}px/1 var(--ui-font);letter-spacing:-.035em`,
+    focus: "outline:3px solid var(--drape-deep);outline-offset:3px",
+    /** Something to tap that can be chosen: a piece of a lower layer that comes up and lies on top. */
+    key: (s, on) => `${s}{border-radius:22px;background:var(--drape-slot);box-shadow:inset 0 0 0 0 transparent;color:var(--ui-ink);transition:scale .36s var(--drape-ease),background .24s,box-shadow .24s}${s}${on}{background:var(--drape-top);box-shadow:inset 0 0 0 2px var(--drape-edge),0 3px 9px var(--drape-shade);font-weight:640}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{border-radius:27px;background:var(--drape-soft);box-shadow:inset 0 0 0 2px var(--drape-rim),0 4px 12px var(--drape-shade);color:var(--drape-on);font-weight:600;transition:scale .36s var(--drape-ease)}${s}:active{scale:.94;transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px}`,
+    /** A small control beside other things: a light disc on top. */
+    knob: (s) => `${s}{border-radius:22px;background:var(--drape-top);box-shadow:inset 0 0 0 1.75px var(--drape-edge),0 2px 6px var(--drape-shade);color:var(--ui-ink);transition:scale .36s var(--drape-ease)}${s}:active{scale:.88;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:22px;color:inherit;transition:scale .36s var(--drape-ease)}${s}:active{scale:.82;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--drape-deep);outline-offset:-2px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:22px;background:var(--drape-well);box-shadow:inset 0 0 0 2px var(--drape-edge);transition:box-shadow .26s}${busy}{box-shadow:inset 0 0 0 2.5px var(--drape-deep),0 6px 18px var(--drape-shade)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--drape-bad)}`,
+    /** A surface of its own on the page. */
+    group: (s) => `${s}{border-radius:24px;background:var(--ui-surface)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:0;border-radius:26px;background:var(--drape-top);color:var(--ui-ink);box-shadow:inset 0 0 0 1.75px var(--drape-edge),0 10px 34px var(--drape-shade)}`,
+    /** Something new comes in: it glides up and settles. */
+    arrive: (el, time = 340, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(16px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
+    ring: (t) => [100 + 84 * Math.sin(t * 2 * Math.PI), 100 - 84 * Math.cos(t * 2 * Math.PI)], band: 20, thick: 30,
+  };
+  /* end look */
+  /* more-month */
+  // In a month: a range of days as a band from the first to the last, and events as bars under the days.
+  const rangeStyle = `
+[data-ui="month-days"]:not(#_):not(#_):not(#_){isolation:isolate;--_band:color-mix(in srgb,${look.ac} 17%,transparent)}
+[data-ui="month-days"]:not(#_):not(#_):not(#_)>button[data-range]{z-index:0;color:var(--ui-ink)}
+[data-ui="month-days"]:not(#_):not(#_):not(#_)>button:is([data-range="start"],[data-range="end"],[data-range="one"]){color:${look.onPick};font-weight:${look.strong};opacity:1;text-decoration:none}
+[data-ui="month-days"]:not(#_):not(#_):not(#_)>button:is([data-range="start"],[data-range="end"],[data-range="one"])::before{content:"";position:absolute;z-index:-1;box-sizing:border-box;inset:2px calc(50% - 21px);width:auto;height:auto;border:0;border-radius:${look.small === "14px" ? "21px" : look.small === "10px" ? "50%" : look.small};background:${look.pick}}
+[data-ui="month-days"]:not(#_):not(#_):not(#_)>i{all:unset;position:absolute;z-index:1;left:calc(var(--_col)*100%/7 + var(--_in,0px));top:var(--_top);width:calc(var(--_days)*100%/7 - var(--_in,0px) - var(--_out,0px));height:var(--_bar,6px);translate:none;border-radius:var(--_l,0) var(--_r,0) var(--_r,0) var(--_l,0);background:var(--_tone);pointer-events:none}`;
+  const inRange = (range, iso) => !range?.from || iso < range.from || iso > (range.to || range.from) ? "" : !range.to || range.from === range.to ? "one" : iso === range.from ? "start" : iso === range.to ? "end" : "mid";
+  /** Which bars lie in the weeks shown, and in which line under the days. Three lines at most. */
+  const planBars = (isos, events = []) => {
+    const lines = [], bars = [], first = isos[0], last = isos.at(-1);
+    for (const one of [...events].map((one) => ({ ...one, to: one.to || one.from })).filter((one) => one.from && one.from <= last && one.to >= first).sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : a.to > b.to ? -1 : 1)) {
+      let line = lines.findIndex((end) => end < one.from);
+      if (line < 0) line = lines.length;
+      if (line > 2) continue;
+      lines[line] = one.to;
+      const from = Math.max(0, isos.findIndex((iso) => iso >= one.from)), to = isos.findLastIndex((iso) => iso <= one.to);
+      for (let at = from; at <= to;) { const end = Math.min(to, at + 6 - at % 7); bars.push({ ...one, at, end, line, starts: isos[at] === one.from, ends: isos[end] === one.to }); at = end + 1; }
+    }
+    return { bars, lines: lines.length };
+  };
+  /** The outline of a bar that follows the curve of its week. */
+  const curved = (col, wide, bend, thick) => {
+    const n = Math.max(2, Math.round(wide * 4)), at = Array.from({ length: n + 1 }, (_, i) => [i / n * 100, bend(col - .5 + i / n * wide)]);
+    return `polygon(${at.map(([x, y]) => `${x}% ${y}px`).join(",")},${at.reverse().map(([x, y]) => `${x}% ${y + thick}px`).join(",")})`;
+  };
+  /** Marks the days of the range and lays the bars; bend says how far a set's weeks curve at a column. */
+  const dressMonth = (days, isos, { range, plan, base, tall, bend }) => {
+    const all = [...days.children];
+    days.style.position = "relative";
+    days.style.gridAutoRows = `${tall}px`;
+    all.forEach((day, i) => {
+      const kind = inRange(range, isos[i]), names = plan.bars.filter((bar) => i >= bar.at && i <= bar.end && bar.label).map((bar) => bar.label);
+      if (tall !== base) Object.assign(day.style, { height: `${base}px`, alignSelf: "start" });
+      if (kind) day.dataset.range = kind;
+      const said = [{ start: "from", end: "to", one: "chosen", mid: "in the range" }[kind], ...names].filter(Boolean);
+      if (said.length) day.setAttribute("aria-label", `${day.getAttribute("aria-label")}, ${said.join(", ")}`);
+    });
+    // The band of the range: from the middle of its first day to the middle of its last, week by week.
+    const marked = isos.map((iso, i) => inRange(range, iso) ? i : -1).filter((i) => i >= 0), band = [];
+    if (range?.to && range.to !== range.from) for (let i = 0; i < marked.length;) { const at = marked[i], end = Math.min(marked.at(-1), at + 6 - at % 7); band.push({ at, end, from: isos[at] === range.from ? .5 : 0, to: isos[end] === range.to ? .5 : 0 }); i += end - at + 1; }
+    for (const { at, end, from, to } of band) {
+      const el = doc.createElement("i"), col = at % 7 + from, wide = end - at + 1 - from - to, thick = base - 8, low = bend ? 9 : 0;
+      el.dataset.ui = "month-band";
+      const set = { "--_col": col, "--_days": wide, "--_top": `${Math.floor(at / 7) * tall + 4}px`, "--_bar": `${thick + low}px`, "--_tone": "var(--_band)" };
+      for (const name in set) el.style.setProperty(name, set[name]);
+      el.style.zIndex = -1;
+      if (bend) el.style.clipPath = curved(col, wide, bend, thick);
+      days.append(el);
+    }
+    for (const bar of plan.bars) {
+      const el = doc.createElement("i"), col = bar.at % 7, wide = bar.end - bar.at + 1;
+      el.dataset.ui = "month-bar";
+      const set = { "--_col": col, "--_days": wide, "--_top": `${Math.floor(bar.at / 7) * tall + base + bar.line * 9}px`, "--_tone": { good: look.good, warn: look.warn, bad: look.bad, quiet: look.mid }[bar.tone] || look.ac, "--_in": bar.starts ? "4px" : "0px", "--_out": bar.ends ? "4px" : "0px", "--_l": bar.starts ? look.small === "3px" ? "0" : "3px" : 0, "--_r": bar.ends ? look.small === "3px" ? "0" : "3px" : 0 };
+      if (bend) {
+        set["--_bar"] = "15px";
+        el.style.clipPath = curved(col, wide, bend, 6);
+      }
+      for (const name in set) el.style.setProperty(name, set[name]);
+      days.append(el);
+    }
+  };
+  /** The next range after a tap on a day: first the one end, then the other. */
+  const nextRange = ({ from, to }, day) => !from || to ? { from: day, to: "" } : day < from ? { from: day, to: from } : { from, to: day };
+  /* end more-month */
   /* component */
 
   style("drape-calendar", `
 ui-calendar{display:block}
-ui-calendar:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px}`);
+ui-calendar:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px}
+${rangeStyle}`);
 
   class Calendar extends UI {
-    static observedAttributes = ["value", "month", "marks", "min", "max"];
+    static observedAttributes = ["value", "month", "marks", "min", "max", "range", "from", "to"];
     get marks() { return this.hasAttribute("marks") ? this.getAttribute("marks").split(",").map((day) => day.trim()).filter(Boolean) : []; }
     set marks(days) { this.setAttribute("marks", [...days].join(",")); }
+    /** Bars under the days: [{ from, to, label, tone }]. */
+    get events() { return this._events || []; }
+    set events(list) { this._events = [...(list || [])]; if (this._ready) this.draw(); }
     build() {
-      this.view = monthView(this, () => ({ value: this.value, month: this.month, min: this.min, max: this.max, marks: this.marks }), (day) => {
-        const month = day.slice(0, 7), was = this.month || (this.value || isoDay(new Date())).slice(0, 7);
+      this.view = monthView(this, () => ({ value: this.range ? "" : this.value, month: this.month || (this.range ? this.from : ""), min: this.min, max: this.max, marks: this.marks, events: this.events, range: this.range ? { from: this.from, to: this.to } : null }), (day) => {
+        const month = day.slice(0, 7), was = this.month || ((this.range ? this.from : this.value) || isoDay(new Date())).slice(0, 7);
         this.month = month;
         if (month !== was) this.tell("month", { month });
+        if (this.range) {
+          const { from, to } = nextRange(this, day);
+          this.from = from; this.to = to;
+          return void this.tell("change", { from, to });
+        }
         if (day === this.value) return;
         this.value = day;
         this.tell("change", { value: day });
@@ -408,6 +515,6 @@ ui-calendar:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px
     }
     draw() { this.view(); }
   }
-  reflect(Calendar, ["value", "month", "min", "max"]);
+  reflect(Calendar, ["value", "month", "min", "max", "from", "to"], ["range"]);
   define("ui-calendar", Calendar);
 })();
