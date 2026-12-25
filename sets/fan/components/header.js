@@ -1,4 +1,4 @@
-/* Banava UI, Fan set. <ui-header> 1.0.1. How to use it: spec/notes/header.md */
+/* Banava UI, Fan set. <ui-header> 1.0.2. How to use it: spec/notes/header.md */
 (() => {
   "use strict";
   /* core */
@@ -401,7 +401,7 @@ ui-header:not([large])>[data-ui="big"]{display:none}
       let box = this.parentElement;
       while (box && box !== doc.body && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
       const y = Math.max(0, !box || box === doc.body ? scrollY : box.scrollTop);
-      const far = this.hasAttribute("large") ? this.big.offsetHeight : 4;
+      const far = this.hasAttribute("large") ? this.big.offsetHeight || 64 : 4; // It has no height yet on a screen that isn't shown.
       const s = Math.min(1, y / far);
       if (s === this._s && s === 1) return;
       this._s = s;

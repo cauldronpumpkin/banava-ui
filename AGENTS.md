@@ -13,7 +13,7 @@ Read `spec/README.md` first: it holds the rules. `docs/adding-a-set.md` is the w
 - **Taking a set out:** delete its folder and add its name to `publish/retired.json`. Never take its files or entries off the website: apps built with it need them, and Banava's admin page stops working without the entries.
 - Don't change files in the Banava repo from here. `docs/banava.md` says how Banava uses the sets and what must not change shape; keep it true.
 
-State on Dec 25, 2026: Fold 1.3.0, Etch 1.1.0, Inlay 1.2.0, Drape 1.1.0 and Fan 1.1.0 are complete, 54 components and 9 palettes each. `tests/behaviour.js` passes in desktop Chrome (289 of 289, light and dark) for all five, for each mixed half and half with another, and for Etch and Fan with less motion. Nothing of the 18 newest components has been tried on a phone, in Android WebView, or inside Banava.
+State on Dec 25, 2026: Fold 1.3.0, Etch 1.1.0, Inlay 1.2.0, Drape 1.1.1 and Fan 1.1.1 are complete, 54 components and 9 palettes each. `tests/behaviour.js` passes in desktop Chrome (289 of 289, light and dark) for all five, for each mixed half and half with another, and for Etch and Fan with less motion. Nothing of the 18 newest components has been tried on a phone, in Android WebView, or inside Banava.
 
 The owner wants looks that are calm and easy to read, never very colourful or cartoony, and wants to see a new one as a picture before it is built.
 

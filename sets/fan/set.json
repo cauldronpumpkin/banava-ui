@@ -1,15 +1,15 @@
 {
   "name": "fan",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "status": "complete",
   "look": "A hand fan in flat, solid colour: blades and curved bands instead of boxes, bold type, one deep colour for what is chosen",
   "motion": "Things swing about a far point like the blades of a fan: they unfold, turn to what is chosen, and close again",
   "components": {
     "header": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "line": "A deeper band the page rises into as an arch; the large title goes under it as you scroll",
-      "bytes": 31816,
-      "sha256": "9699ab8c39303f266800b80ee6d74119506ac6986879a7d8f35a204dccab45f9"
+      "bytes": 31876,
+      "sha256": "77087217b44c6036497bd4add986bda4ada1ea6b8b049c0c80e22bb977577a49"
     },
     "tab-bar": {
       "version": "1.0.1",
