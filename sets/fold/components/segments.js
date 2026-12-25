@@ -1,4 +1,4 @@
-/* Banava UI, Fold set. <ui-segments> 1.2.1. How to use it: spec/notes/segments.md */
+/* Banava UI, Fold set. <ui-segments> 1.3.0. How to use it: spec/notes/segments.md */
 (() => {
   "use strict";
   /* core */
@@ -292,6 +292,58 @@
   };
   const word = (face, text) => { const el = doc.createElement("span"); el.textContent = text; face.append(el); return el; };
   /* end turn */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--ui-ink)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "color-mix(in srgb,var(--ui-ink) 42%,transparent)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "color-mix(in srgb,var(--ui-ink) 9%,var(--ui-bg))", well: "var(--ui-surface)", page: "var(--ui-surface)", mid: "color-mix(in srgb,var(--ui-ink) 46%,var(--ui-surface))", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--fold-out)", time: ".4s", round: "3px", small: "3px", strong: 700, plain: 500,
+    title: (px) => `font:700 ${px}px/1.2 ${big};letter-spacing:-.01em`,
+    figure: (px) => `font:750 ${px}px/1 ${big};letter-spacing:-.02em`,
+    focus: "outline:3px solid var(--ui-ink);outline-offset:3px",
+    /** Something to tap that can be chosen: a flap of paper; chosen, it is dark and its corner turns up. */
+    key: (s, on) => `${s}{--_f:0px;--_face:var(--ui-surface);border-radius:3px;background:${paper("var(--_face)", "var(--ui-accent)")};box-shadow:inset 0 0 0 1.5px var(--ui-line);color:var(--ui-ink);transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}${s}${on}{--_f:13px;--_face:var(--ui-primary);box-shadow:none;color:var(--ui-on-primary);font-weight:700}${s}:active{transform:perspective(420px) rotateX(-9deg) scale(.985);transition-duration:.1s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{--_f:12px;border-radius:3px;background:${paper("var(--ui-primary)", "var(--ui-accent)")};color:var(--ui-on-primary);font-weight:650;transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}${s}:active{--_f:22px;transform:perspective(420px) rotateX(-9deg) scale(.985);transition-duration:.12s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
+    /** A small control beside other things: a piece of paper in shade. */
+    knob: (s) => `${s}{border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--ui-ink) 16%,var(--ui-surface)),color-mix(in srgb,var(--ui-ink) 6%,var(--ui-surface)));color:var(--ui-ink);transition:transform .42s var(--fold-spring)}${s}:active{transform:perspective(220px) rotateY(26deg);transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:3px;color:inherit;transition:transform .42s var(--fold-spring)}${s}:active{transform:perspective(220px) rotateY(34deg);transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:-3px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:3px;background:var(--ui-surface);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 42%,transparent)}${busy}{box-shadow:inset 0 0 0 2.5px var(--ui-ink)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page: a sheet on a pile. */
+    group: (s) => `${s}{border-radius:3px;background:var(--ui-surface);box-shadow:0 1px 1.5px rgb(var(--ui-shade)/.2),0 6px 0 -3.5px color-mix(in srgb,var(--ui-surface) 80%,rgb(var(--ui-shade))),0 7px 2px -3.5px rgb(var(--ui-shade)/.3)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:0;border-radius:3px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:0 0 0 1px var(--ui-line),0 10px 22px -8px rgb(var(--ui-shade)/.45)}`,
+    /** Something new comes in: it folds down from its top edge. */
+    arrive: (el, time = 460, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "perspective(700px) rotateX(-86deg)", transformOrigin: "50% 0" }, { transform: "perspective(700px) rotateX(0deg)", transformOrigin: "50% 0" }], { duration: time, delay, easing: curve("spring"), fill: "backwards" }); },
+    /** Rings have twelve straight sides: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200. */
+    ring: (t) => {
+      const side = Math.min(11, Math.floor(t * 12 + 1e-9)), rest = t * 12 - side, at = (i) => [100 + 85 * Math.sin(i * Math.PI / 6), 100 - 85 * Math.cos(i * Math.PI / 6)], [a, b] = [at(side), at(side + 1)];
+      return [a[0] + (b[0] - a[0]) * rest, a[1] + (b[1] - a[1]) * rest];
+    }, band: 22, thick: 30, corners: 12,
+  };
+  /* end look */
+  /* more-segments */
+  // More than five: they get their full width and the row scrolls sideways.
+  const manyStyle = `
+ui-segments[data-many]{display:flex;gap:7px;height:auto;padding:4px 0;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:0;background:none;box-shadow:none;clip-path:none;container-type:normal;isolation:auto;color:var(--ui-ink);touch-action:pan-x pan-y}
+ui-segments[data-many]::-webkit-scrollbar{display:none}
+ui-segments[data-many]::before{content:none}
+ui-segments[data-many]>[data-ui]{display:none!important}
+ui-segments[data-many]>button{all:unset;position:relative;flex:none;box-sizing:border-box;display:grid;place-items:center;height:48px;padding:0 17px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-segments[data-many]>button::before{content:none!important}
+${look.key("ui-segments[data-many]>button", '[aria-checked="true"]')}
+ui-segments[data-many]>button:focus-visible{outline-offset:-3px}`;
+  /** Says whether there are that many, and brings the chosen one into view. */
+  const manySegments = (el, all, at, first) => {
+    const many = all.length > 5;
+    el.toggleAttribute("data-many", many);
+    if (many) requestAnimationFrame(() => { const one = all[at], to = one.offsetLeft - el.offsetLeft - (el.clientWidth - one.offsetWidth) / 2; el.scrollTo({ left: to, behavior: first || calm.matches ? "instant" : "smooth" }); });
+    return many;
+  };
+  /* end more-segments */
   /* component */
   // A strip folded into as many panels as there are options, with one flap that turns over between them.
   style("fold-segments", `
@@ -300,7 +352,10 @@ ui-segments>button{all:unset;box-sizing:border-box;min-height:44px;padding:0 6px
 ui-segments>button:nth-of-type(even){background:linear-gradient(90deg,color-mix(in srgb,var(--ui-ink) 2%,transparent),color-mix(in srgb,var(--ui-ink) 6%,transparent))}
 ui-segments>button:focus-visible{z-index:3;outline:3px solid var(--ui-ink);outline-offset:-1px}
 ui-segments>button[aria-checked="true"]:focus-visible{color:transparent;outline-offset:3px}
-ui-segments [data-fold-flaps]>span>i{padding:0 6px}`);
+ui-segments [data-fold-flaps]>span>i{padding:0 6px}
+${manyStyle}
+ui-segments[data-many]>button:nth-of-type(n){background-image:none;background:${paper("var(--_face)","var(--ui-accent)")};color:var(--ui-ink)}
+ui-segments[data-many]>button[aria-checked="true"]:nth-of-type(n){color:var(--ui-on-primary)}`);
 
   class Segments extends UI {
     static observedAttributes = ["value", "label"];
@@ -323,7 +378,7 @@ ui-segments [data-fold-flaps]>span>i{padding:0 6px}`);
       });
       // Slide a finger along the strip to change it, as well as tapping.
       this.addEventListener("pointermove", (e) => {
-        if (!e.buttons) return;
+        if (!e.buttons || this.hasAttribute("data-many")) return;
         const box = this.getBoundingClientRect();
         const all = this.options;
         const at = Math.min(all.length - 1, Math.max(0, Math.floor((e.clientX - box.left) / box.width * all.length)));
@@ -344,12 +399,15 @@ ui-segments [data-fold-flaps]>span>i{padding:0 6px}`);
       if (this.label) this.setAttribute("aria-label", this.label);
       let at = all.findIndex((el) => el.value === this.value);
       if (at < 0) { at = 0; this.setAttribute("value", all[0].value); }
+      const many = manySegments(this, all, at, !this._drawn);
+      this._drawn = true;
       all.forEach((el, i) => {
         el.type = "button";
         el.setAttribute("role", "radio");
         el.setAttribute("aria-checked", i === at);
         el.tabIndex = i === at ? 0 : -1;
       });
+      if (many) return;
       this.flap.lay({ left: `${at / all.length * 100}%`, top: "-3px", bottom: "-3px", width: `${100 / all.length}%` }, (face) => word(face, all[at].textContent.trim()));
     }
   }

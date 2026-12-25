@@ -1,4 +1,4 @@
-/* Banava UI, Inlay set. <ui-button> 1.0.1. How to use it: spec/notes/button.md */
+/* Banava UI, Inlay set. <ui-button> 1.1.0. How to use it: spec/notes/button.md */
 (() => {
   "use strict";
   /* core */
@@ -286,6 +286,7 @@ ${nights("--inlay-dip:.075")}
     sun: '<circle cx="12" cy="12" r="4"/>~|<path d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7M5.5 5.5l1.2 1.2M17.3 17.3l1.2 1.2M5.5 18.5l1.2-1.2M17.3 6.7l1.2-1.2"/>',
     pause: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>~',
     stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="2.5"/>~',
+    undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   const sign = (text, weight, solid) => {
     const [shape, rest] = text.split("~"), [cut = "", line = ""] = (rest || "").split("|");
@@ -299,6 +300,71 @@ ${nights("--inlay-dip:.075")}
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight, solid) => name ? el.style.setProperty("--_icon", icon(name, weight, solid)) : el.style.removeProperty("--_icon");
   /* end icons */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--inlay-ac)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--ui-ink-3)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "var(--inlay-slot)", well: "var(--inlay-page)", page: "var(--inlay-page)", mid: "var(--ui-ink-3)", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--inlay-ease)", time: ".28s", round: "14px", small: "9px", strong: 700, plain: 450,
+    title: (px) => `font:700 ${px}px/1.2 var(--ui-font);letter-spacing:-.015em`,
+    figure: (px) => `font:700 ${px}px/1 var(--ui-font);letter-spacing:-.035em`,
+    focus: "outline:3px solid var(--inlay-ac);outline-offset:2px",
+    /** Something to tap that can be chosen: a tile in the page that turns solid. */
+    key: (s, on) => `${s}{border-radius:12px;background:var(--inlay-slot);color:var(--ui-ink)}${s}${on}{background:var(--ui-primary);color:var(--ui-on-primary);font-weight:700}${s}:active{box-shadow:inset 0 0 0 3px color-mix(in srgb,currentColor 45%,transparent)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{border-radius:12px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:650}${s}:active{box-shadow:inset 0 0 0 4px color-mix(in srgb,currentColor 45%,transparent)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** A small control beside other things: a tile. */
+    knob: (s) => `${s}{border-radius:10px;background:var(--inlay-slot);color:var(--ui-ink)}${s}:active{background:var(--ui-primary);color:var(--ui-on-primary)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:10px;color:inherit}${s}:active{background:var(--ui-primary);color:var(--ui-on-primary)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:-2px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:12px;box-shadow:inset 0 0 0 2px var(--ui-ink-3)}${busy}{box-shadow:inset 0 0 0 2.5px var(--ui-primary)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page. */
+    group: (s) => `${s}{border-radius:14px;background:var(--ui-surface)}`,
+    /** A list that lies over the page for a moment: a piece of the frame. */
+    float: (s) => `${s}{border:0;border-radius:14px;background:var(--inlay-frame);color:var(--inlay-on)}`,
+    /** Something new comes in: it slides out of its groove. */
+    arrive: (el, time = 260, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(18px)", clipPath: "inset(0 -4px 18px -4px)" }, { transform: "none", clipPath: "inset(-4px)" }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    /** Rings are squares with round corners: the point at t, 0 to 1 clockwise from the middle of the top, in a picture of 200 by 200. */
+    ring: (t) => {
+      const R = 56, flat = 176 - 2 * R, turn = R * Math.PI / 2, side = flat + turn;
+      let d = t * 4 * side + flat / 2, i = Math.floor(d / side + 1e-9);
+      d -= i * side;
+      const a = Math.max(0, d - flat) / R, x = -flat / 2 + Math.min(d, flat) + R * Math.sin(a), y = -flat / 2 - R * Math.cos(a), k = (i % 4) * Math.PI / 2;
+      return [100 + x * Math.cos(k) - y * Math.sin(k), 100 + x * Math.sin(k) + y * Math.cos(k)];
+    }, band: 20, thick: 28,
+  };
+  /* end look */
+  /* more-button */
+  // A second, smaller thing to press at the end of a button: side="down", and its own event.
+  const sideStyle = `
+ui-button[side]{padding-right:calc(var(--_side,54px) + 16px)}
+ui-button[side][wide]{padding-left:calc(var(--_side,54px) + 16px)}
+ui-button>[data-ui="side"]{all:unset;position:absolute;z-index:1;top:0;right:0;bottom:0;box-sizing:border-box;display:grid;place-items:center;width:var(--_side,54px);color:var(--_text);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-button>[data-ui="side"]::before{content:"";width:22px;height:22px;${SIGN}}
+ui-button>[data-ui="side"]::after{content:"";position:absolute;left:0;top:11px;bottom:11px;width:2px;background:currentColor;opacity:.5}
+ui-button>[data-ui="side"]:active::before{translate:0 3px}
+ui-button>[data-ui="side"]:focus-visible{outline:3px solid currentColor;outline-offset:-7px}
+ui-button[loading]>[data-ui="side"]{visibility:hidden}`;
+  const drawSide = (el) => {
+    let side = el.querySelector(':scope>[data-ui="side"]');
+    if (!el.side) return side?.remove();
+    if (!side) {
+      side = el._side ||= el.part("button", "side");
+      if (!side._heard) {
+        side._heard = true;
+        side.addEventListener("click", (e) => { e.stopPropagation(); if (!el.disabled && !el.loading) el.tell("side"); });
+        // New words from the app take it out; put it back.
+        new MutationObserver(() => { if (el.side && side.parentNode !== el) el.append(side); }).observe(el, { childList: true });
+      }
+      el.append(side);
+    }
+    setIcon(side, el.side, 2.2);
+    side.setAttribute("aria-label", el.more || "More");
+    side.tabIndex = el.disabled || el.loading ? -1 : 0;
+  };
+  /* end more-button */
   /* component */
 
   // Pressed, it sinks: an edge closes in from all sides.
@@ -320,10 +386,11 @@ ui-button[loading]{color:transparent;pointer-events:none}
 ui-button[loading]::before{background:transparent}
 ui-button[loading]::after{inset:calc(50% - 5px) calc(50% - 26px);border-radius:3px;box-shadow:none;background:linear-gradient(var(--_text) 0 0) 0 0/16px 100% no-repeat,color-mix(in srgb,var(--_text) 35%,var(--_face));animation:inlay-run 1.1s cubic-bezier(.6,0,.4,1) infinite alternate}
 @keyframes inlay-run{to{background-position:100% 0,0 0}}
+${sideStyle}
 @media (prefers-reduced-motion:reduce){ui-button::after{transition:none}ui-button[loading]::after{animation:inlay-breathe 2.4s infinite}}`);
 
   class Button extends UI {
-    static observedAttributes = ["icon", "disabled", "loading"];
+    static observedAttributes = ["icon", "disabled", "loading", "side", "more"];
     constructor() {
       super();
       // Runs before the app's own click listeners, so a disabled button really does nothing.
@@ -332,7 +399,7 @@ ui-button[loading]::after{inset:calc(50% - 5px) calc(50% - 26px);border-radius:3
     build() {
       if (!this.hasAttribute("role")) this.setAttribute("role", "button");
       this.addEventListener("keydown", (e) => {
-        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target !== this || e.key !== "Enter" && e.key !== " ") return;
         e.preventDefault();
         if (!e.repeat) this.click();
       });
@@ -342,12 +409,13 @@ ui-button[loading]::after{inset:calc(50% - 5px) calc(50% - 26px);border-radius:3
     }
     draw() {
       setIcon(this, this.icon);
+      drawSide(this);
       const off = this.disabled || this.loading;
       this.tabIndex = off ? -1 : 0;
       this.setAttribute("aria-disabled", off);
       this.setAttribute("aria-busy", this.loading);
     }
   }
-  reflect(Button, ["icon", "kind", "size", "type"], ["disabled", "loading", "wide"]);
+  reflect(Button, ["icon", "kind", "size", "type", "side", "more"], ["disabled", "loading", "wide"]);
   define("ui-button", Button);
 })();

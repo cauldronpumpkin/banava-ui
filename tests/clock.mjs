@@ -133,7 +133,13 @@ const inPage = () => {
     "menu": () => $("more").querySelector("ui-icon-button button, ui-icon-button").click(),
     "floating button": () => ($("add").querySelector("[data-ui=main]") || $("add").querySelector("button")).click(),
     "toast": () => $("toast").show("Milk deleted", { action: "Undo" }),
+    "sheet that leaves the page usable": () => $("near").show(),
+    "list of all components": () => $("index").show(),
+    "a picture over the screen": () => { tab("lists"); $("album").show(1); },
+    "a tall picture over the screen": () => { tab("lists"); $("album").show(0); },
     "list of a select": () => { tab("forms"); $("list").click(); },
+    "long list with a search box": () => { tab("forms"); $("land").click(); },
+    "suggestions": () => { tab("forms"); $("foodName").focus(); $("foodName").value = "l"; $("foodName").dispatchEvent(new Event("input", { bubbles: true })); },
     "date picker": () => { tab("forms"); $("day").click(); },
     "time picker": () => { tab("forms"); $("at").click(); },
     "writing in a search box": () => { tab("forms"); $("find").focus(); },
@@ -142,6 +148,7 @@ const inPage = () => {
   for (const name of ["side menu", "sheet", "dialog", "date picker"]) states[`${name}, page scrolled`] = () => { over[name](); down(330); };
   // An app without a header or a tab bar.
   const bare = () => { const css = document.createElement("style"); css.textContent = "ui-header,ui-tab-bar{display:none!important}"; document.head.append(css); tab("basics"); extra(hard, document.querySelector(".page")); };
+  states["a chat with its box at the bottom, no tab bar"] = () => { bare(); extra(hard + "<ui-chat><p data-from='me'>One</p></ui-chat><ui-message-box fixed label='Message'><textarea></textarea></ui-message-box>", document.querySelector(".page")); down(200); };
   for (const y of [0, 60, 190, 350, 470, 540]) states[`no header, no tab bar, scrolled ${y}`] = () => { bare(); down(y); };
   for (const name of ["side menu", "sheet", "dialog"]) states[`no header, ${name}`] = () => { bare(); down(60); over[name](); };
   window.clock = {
@@ -151,7 +158,7 @@ const inPage = () => {
   };
 };
 
-const MAIN = ["basics", "basics, scrolled 210", "data", "side menu", "sheet", "dialog", "menu", "floating button", "toast", "date picker", "no header, no tab bar, scrolled 350", "no header, dialog"];
+const MAIN = ["basics", "basics, scrolled 210", "data", "side menu", "sheet", "dialog", "menu", "floating button", "toast", "date picker", "sheet that leaves the page usable", "a picture over the screen", "a chat with its box at the bottom, no tab bar", "no header, no tab bar, scrolled 350", "no header, dialog"];
 const own = [["black", "#000000"], ["white", "#ffffff"], ["yellow", "#ffe45c"], ["red", "#ff1f3d"], ["blue", "#2b6cff"]];
 const problems = [];
 const test = async (set) => {

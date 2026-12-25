@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import vm from "node:vm";
-import { root, partsOf, fill, split } from "../spec/parts.mjs";
+import { root, partsOf, fill, split, sharedNames } from "../spec/parts.mjs";
 import { contrast, palettesOf, themeOf } from "../spec/colour.mjs";
 import { kit, kitHeader, packFile, agentFile } from "../spec/pack.mjs";
 
@@ -102,7 +102,8 @@ for (const set of readdirSync(join(root, "sets"))) {
     if (!rule) { bad(where, "isn't in spec/contract.json"); continue; }
     let text = readFileSync(at("components", file), "utf8");
     let whole, own;
-    try { whole = fill(text, parts); own = split(whole).own; } catch (e) { bad(where, e.message); continue; }
+    // How a shared component works counts as its own code.
+    try { whole = fill(text, parts); const { used, own: rest } = split(whole); own = sharedNames.filter((one) => one in used).map((one) => parts[one]).join("") + rest; } catch (e) { bad(where, e.message); continue; }
     if (whole !== text) {
       if (stamp) writeFileSync(at("components", file), text = whole);
       else bad(where, "has old shared code; run with --stamp");

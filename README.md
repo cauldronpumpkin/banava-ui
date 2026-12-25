@@ -2,32 +2,32 @@
 
 Ready-made interface components for the small web apps that Banava builds. The aim is faster builds and better-looking apps: Banava's agent writes one tag, and the finished component comes with it.
 
-A **set** is a complete family of the same 36 components in one design. Every set has the same tags, options and events, so changing the set changes an app's look and nothing else.
+A **set** is a complete family of the same 54 components in one design. Every set has the same tags, options and events, so changing the set changes an app's look and nothing else.
 
 | Set | Look | State |
 | --- | --- | --- |
-| [Fold](sets/fold) | Folded paper: crisp sheets with a turned-up corner, and choices that turn over | Complete, 1.2.1 |
-| [Etch](sets/etch) | Fine lines on a plain page, serif titles, one deep colour for what is chosen | Complete, 1.0.1 |
-| [Inlay](sets/inlay) | A deep frame with a warm page let into it; what is chosen opens into the page | Complete, 1.1.0 |
-| [Drape](sets/drape) | Soft fog-blue layers that lie over each other, with a light piece that glides to what is chosen | Complete, 1.0.2 |
-| [Fan](sets/fan) | A hand fan: blades and curved bands instead of boxes, one deep colour, and a blade that swings to what is chosen | Complete, 1.0.1 |
+| [Fold](sets/fold) | Folded paper: crisp sheets with a turned-up corner, and choices that turn over | Complete, 1.3.0 |
+| [Etch](sets/etch) | Fine lines on a plain page, serif titles, one deep colour for what is chosen | Complete, 1.1.0 |
+| [Inlay](sets/inlay) | A deep frame with a warm page let into it; what is chosen opens into the page | Complete, 1.2.0 |
+| [Drape](sets/drape) | Soft fog-blue layers that lie over each other, with a light piece that glides to what is chosen | Complete, 1.1.0 |
+| [Fan](sets/fan) | A hand fan: blades and curved bands instead of boxes, one deep colour, and a blade that swings to what is chosen | Complete, 1.1.0 |
 
-![Fold in light and dark: a practice app, charts, a sheet and the basics](gallery/fold.png)
+![Fold in light and dark: the basics, a day plan, a table and a date picker](gallery/fold.png)
 
-![Etch in light and dark: the basics, a date picker, lists and charts](gallery/etch.png)
+![Etch in light and dark: the basics, a day plan, a table and a date picker](gallery/etch.png)
 
-![Inlay in light and dark: the basics, a date picker, a list with its actions, and charts](gallery/inlay.png)
+![Inlay in light and dark: the basics, a day plan, a table and a date picker](gallery/inlay.png)
 
-![Drape in light and dark: the basics, a date picker, a list with its actions, and charts](gallery/drape.png)
+![Drape in light and dark: the basics, a day plan, a table and a date picker](gallery/drape.png)
 
-![Fan in light and dark: the basics, a date picker, a list with its actions, and charts](gallery/fan.png)
+![Fan in light and dark: the basics, a day plan, a table and a date picker](gallery/fan.png)
 
 Every set can be recoloured: it comes with 9 palettes, and `spec/colour.mjs` makes one from any colour, light and dark, with text that stays readable.
 
 ## Where things are
 
 ```
-spec/      what every set has to follow: rules, the list of 36, usage notes, shared code
+spec/      what every set has to follow: rules, the list of 54, usage notes, shared code
 sets/      one folder per design; a new set adds a folder here and nothing else
 gallery/   example screens to try a set on a phone, and the website made from them
 publish/   makes the files Banava reads from the website, and names the sets that were taken out
@@ -58,11 +58,11 @@ Each file in `sets/<set>/components/` also works alone, with `theme.css` beside 
 
 ## Plug it into Banava
 
-[docs/banava.md](docs/banava.md) says what to change in Banava, in what order, and how to test it. Banava needs two kinds of file from here: each set's `pack.json`, which is the whole set in one file, and `spec/agent.json`, which is what the AI model reads. The check makes both, so nobody edits them, and Banava reads them from the website.
+Banava has this built in. [docs/banava.md](docs/banava.md) says how a style gets there, in what order to release one, and what has to stay as it is. Banava needs two kinds of file from here: each set's `pack.json`, which is the whole set in one file, and `spec/agent.json`, which is what the AI model reads. The check makes both, so nobody edits them, and Banava reads them from the website.
 
 ## Try it
 
-`gallery/scenes/everything.html` shows all 36, live. `practice.html` is a small example app. Make either one file for a phone:
+`gallery/scenes/everything.html` shows all 54, live. The magnifier at the top lists them and goes to the one you tap. `practice.html` is a small example app. Make either one file for a phone:
 
 ```
 node gallery/bundle.mjs gallery/scenes/everything.html out.html
@@ -70,7 +70,7 @@ node gallery/bundle.mjs gallery/scenes/everything.html out.html
 
 ### The gallery website
 
-`gallery/site.mjs` makes a small website: a first page with a live preview of every set, and a page per set with all 36 components and a strip on top to change sets and colours. **Colours** opens a second strip along the bottom, with the set's palettes in a row and a pencil for a colour of your own. The page changes at once, and all of it stays in view, also with a sheet or a menu open. The tab, the light or dark choice, the open strip and your own colour stay when you change sets. It reads `sets/`, so a new set appears by itself once its `set.json` says `"complete"`.
+`gallery/site.mjs` makes a small website: a first page with a live preview of every set, and a page per set with all 54 components and a strip on top to change sets and colours. **Colours** opens a second strip along the bottom, with the set's palettes in a row and a pencil for a colour of your own. The page changes at once, and all of it stays in view, also with a sheet or a menu open. The tab, the light or dark choice, the open strip and your own colour stay when you change sets. It reads `sets/`, so a new set appears by itself once its `set.json` says `"complete"`.
 
 ```
 node gallery/site.mjs out-folder
@@ -89,4 +89,4 @@ node tests/check.mjs            # rules, without a browser
 node tests/check.mjs --stamp    # after a change to shared code: copies it in, updates sizes, hashes, packs and spec/agent.json
 ```
 
-`tests/behaviour.js` taps through that page in a browser. Its first lines say how to run it.
+`tests/behaviour.js` taps through the gallery's page in a browser and checks all 54. Its first lines say how to run it.

@@ -2,7 +2,7 @@
 
 ## Names
 
-- A component's tag is `ui-` and its name in `contract.json`: `card` is `<ui-card>`. The list of 36, with attributes, events and what goes inside, is there.
+- A component's tag is `ui-` and its name in `contract.json`: `card` is `<ui-card>`. The list of 54, with attributes, events and what goes inside, is there.
 - The tag is the same in every set. A component from a certain set is named `<set>/<name>`, with a version when it matters: `etch/card`, `etch/card@1.0.0`. That is the name for a list, a server or an agent. It never appears in an app's HTML.
 - `value`, `checked`, `open`, `disabled` and `selected` are attributes and properties, and so is every other attribute in the contract. A change by the person sends `change`; a change by code sends nothing.
 - `change` bubbles, so one listener on a list hears all of its switches. What holds other components has an event of its own instead: `screen`, `slide` and `section`. `open` and `close` never bubble.
@@ -55,6 +55,7 @@ Light and dark follow the phone. `data-theme="light"` or `"dark"` on `<html>` fi
 - `spec/notes/<name>.md`: how to use a component, under 1,600 characters. With `start.md`, this is all an AI model gets to read, and it is written once for all sets.
 - `sets/<set>/components/<name>.js`: one plain script, no dependencies, no build step for whoever uses it.
 - `sets/<set>/parts/<name>.js`: code that several components of the set share, such as motion, icons and the panel. It is copied into each file that names it in a `/* name */` mark.
+- `spec/shared/<name>.js`: a component, or an option of one, that is drawn once for all sets. See [One drawing for every set](#one-drawing-for-every-set).
 - `sets/<set>/set.json`: name, look, and each component's version, one-line description, size and SHA-256.
 - `sets/<set>/theme.css`: the set's colours.
 - `sets/<set>/palettes.json`: other colours that suit the set, by name. `spec/colour.mjs` makes them whole.
@@ -64,6 +65,22 @@ Light and dark follow the phone. `data-theme="light"` or `"dark"` on `<html>` fi
 
 A released version never changes. A fix gets a new number.
 
+## One drawing for every set
+
+The first 36 components were drawn by hand in every set. The 18 after them, and the options that came with them, are written once, in `spec/shared/`:
+
+- `<name>.js` has the behaviour as `class Shared<Name>` and the common CSS as `<name>Style`. `more-<name>.js` adds an option to one of the first 36: the CSS and the functions that the set's own component calls.
+- `sets/<set>/parts/look.js` is the set's hand. It says what a thing to choose looks like (`key`), a main button (`solid`), a small control (`knob`), a box to write in (`box`), a list over the page (`float`), how something arrives, the points along a ring, and the set's colours and type. The shared CSS asks it for all of those.
+- `sets/<set>/components/<name>.js` puts the two together, and adds what only that set does: a bar that folds, a ring with twelve sides, a band that bends. **A shared drawing that looks like the same component in five colours isn't finished.** Give it something of the set.
+
+A mark such as `/* week */` takes the text from the set's `parts/` first and from `spec/shared/` otherwise.
+
+Traps:
+
+- `core.js` watches a component's children and draws it again when they change. So code that draws must not move or rewrite a child that is already right, or it never stops.
+- What is measured, such as a place to lay something on, may be measured while the page is hidden, on another tab. Watch the size with a `ResizeObserver`.
+- An attribute with a dash gets no property. Use one word.
+
 ## Inside a component
 
 These come from what Banava accepts and tests (read in its code on Dec 24, 2026):
@@ -72,7 +89,7 @@ These come from what Banava accepts and tests (read in its code on Dec 24, 2026)
 - **Everything you can tap is a real button, or has `role="button"`**, with a tap area of at least 44 px. The drawing can be smaller: extend it with a pseudo-element.
 - **A button that only leaves carries `data-ui-exit`:** Close on a panel, Back in the header. Banava's tap test can then try what is inside first.
 - **The app's own elements stay where the app put them.** A component adds its own parts, marked `data-ui`, and never moves or wraps the app's children, so ids and listeners keep working. One exception: `ui-menu` moves its buttons into a list, once, when it starts.
-- **Whatever is typed or picked stays in an ordinary input.** `field`, `search`, `select`, `date` and `slider` hold the app's own `<input>` or `<select>`, reachable and on top, so forms, listeners and Banava's typing work as usual. A value set by code shows at once.
+- **Whatever is typed or picked stays in an ordinary input.** `field`, `search`, `select`, `date`, `slider`, `suggest`, `message-box` and `photo-picker` hold the app's own `<input>` or `<select>`, reachable and on top, so forms, listeners and Banava's typing work as usual. A value set by code shows at once.
 - **It can be copied, cut and refilled.** A component made from a `<template>`, cloned, or written again with `innerHTML` draws itself once. One whose `innerHTML` the app replaces puts its parts back. `core.js` does this for whatever carries `data-ui`; listeners on the app's own input go in `wire()`.
 - **It says what is missing.** A component that can't work without the app's own input names it in `static needs`; `core.js` waits for it and writes a console error if it doesn't come. Banava hands console errors to its agent.
 - **Parts outside the tag carry the set's name.** A panel or a month appears in several components, and two sets can be on one page, so their styles hang on an attribute like `data-fold-panel`.
@@ -94,12 +111,12 @@ Android draws its clock, battery and gesture line over the app: dark in light mo
 - **What dims the page behind a sheet or dialog** comes from `veil(what, dark)` in `core.js`: a light veil in light mode, the set's own dark one in dark mode.
 - **What code puts on the screen**, such as a menu beside its button, keeps `bar("top")` and `bar("bottom")` clear.
 
-`node tests/clock.mjs` opens every complete set in Chrome and measures this: 47 screens, light and dark, in the set's palettes and in hard colours. It asks for a contrast of 4.5 to 1. A pull request that breaks the rule fails.
+`node tests/clock.mjs` opens every complete set in Chrome and measures this: 54 screens, light and dark, in the set's palettes and in hard colours. It asks for a contrast of 4.5 to 1. A pull request that breaks the rule fails.
 
 ## Icons
 
 All sets answer to the same names. A set draws them its own way. The 59 of today:
 
-`play plus minus check close right today list chart settings clock bell trash edit music book beat eye left up down more menu search home user people heart star flag tag folder file image camera mic phone mail chat send share download link copy lock info warn refresh filter pin cart money bolt drop fire moon sun pause stop`
+`play plus minus check close right today list chart settings clock bell trash edit music book beat eye left up down more menu search home user people heart star flag tag folder file image camera mic phone mail chat send share download link copy lock info warn refresh filter pin cart money bolt drop fire moon sun pause stop undo`
 
 To add one, add its name here and its drawing to every set's `parts/icons.js`.

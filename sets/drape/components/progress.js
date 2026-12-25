@@ -1,4 +1,4 @@
-/* Banava UI, Drape set. <ui-progress> 1.0.1. How to use it: spec/notes/progress.md */
+/* Banava UI, Drape set. <ui-progress> 1.1.0. How to use it: spec/notes/progress.md */
 (() => {
   "use strict";
   /* core */
@@ -254,6 +254,73 @@ ${nights("--drape-step:.043;--drape-dip:.09;--drape-mid:.61;--drape-over:1.4;--d
     el.animate([{ transform: `translateY(${up ? 38 : -38}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: EASE });
   };
   /* end roll */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--drape-deep)", pick: "var(--drape-soft)", onPick: "var(--drape-on)", edge: "var(--drape-edge)", line: "var(--ui-line)", quiet: "var(--drape-quiet)",
+    slot: "var(--drape-slot)", well: "var(--drape-well)", page: "var(--drape-page)", mid: "var(--drape-mark)", good: "var(--drape-good)", warn: "var(--drape-warn)", bad: "var(--drape-bad)",
+    ease: "var(--drape-ease)", time: ".38s", round: "22px", small: "14px", strong: 640, plain: 440,
+    title: (px) => `font:480 ${px}px/1.2 var(--ui-font);letter-spacing:-.015em`,
+    figure: (px) => `font:400 ${px}px/1 var(--ui-font);letter-spacing:-.035em`,
+    focus: "outline:3px solid var(--drape-deep);outline-offset:3px",
+    /** Something to tap that can be chosen: a piece of a lower layer that comes up and lies on top. */
+    key: (s, on) => `${s}{border-radius:22px;background:var(--drape-slot);box-shadow:inset 0 0 0 0 transparent;color:var(--ui-ink);transition:scale .36s var(--drape-ease),background .24s,box-shadow .24s}${s}${on}{background:var(--drape-top);box-shadow:inset 0 0 0 2px var(--drape-edge),0 3px 9px var(--drape-shade);font-weight:640}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{border-radius:27px;background:var(--drape-soft);box-shadow:inset 0 0 0 2px var(--drape-rim),0 4px 12px var(--drape-shade);color:var(--drape-on);font-weight:600;transition:scale .36s var(--drape-ease)}${s}:active{scale:.94;transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px}`,
+    /** A small control beside other things: a light disc on top. */
+    knob: (s) => `${s}{border-radius:22px;background:var(--drape-top);box-shadow:inset 0 0 0 1.75px var(--drape-edge),0 2px 6px var(--drape-shade);color:var(--ui-ink);transition:scale .36s var(--drape-ease)}${s}:active{scale:.88;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:22px;color:inherit;transition:scale .36s var(--drape-ease)}${s}:active{scale:.82;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--drape-deep);outline-offset:-2px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:22px;background:var(--drape-well);box-shadow:inset 0 0 0 2px var(--drape-edge);transition:box-shadow .26s}${busy}{box-shadow:inset 0 0 0 2.5px var(--drape-deep),0 6px 18px var(--drape-shade)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--drape-bad)}`,
+    /** A surface of its own on the page. */
+    group: (s) => `${s}{border-radius:24px;background:var(--ui-surface)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:0;border-radius:26px;background:var(--drape-top);color:var(--ui-ink);box-shadow:inset 0 0 0 1.75px var(--drape-edge),0 10px 34px var(--drape-shade)}`,
+    /** Something new comes in: it glides up and settles. */
+    arrive: (el, time = 340, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(16px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
+    ring: (t) => [100 + 84 * Math.sin(t * 2 * Math.PI), 100 - 84 * Math.cos(t * 2 * Math.PI)], band: 20, thick: 30,
+  };
+  /* end look */
+  /* more-progress */
+  // Several parts in one bar: values="42,18,9", with what they are called under it.
+  const sharesStyle = `
+ui-progress[values]>[data-ui="track"]{display:none}
+ui-progress[values]:not([label])>[data-ui="value"]{display:none}
+ui-progress[values]>[data-ui="value"]{visibility:visible}
+ui-progress>[data-ui="shares"]{grid-column:1/3;display:flex;gap:3px;height:var(--_high,18px);overflow:hidden;border-radius:var(--_round,0px);background:var(--_rest,${look.slot})}
+ui-progress [data-ui="shares"]>i{flex:none;width:calc(var(--_part)*100% - 3px);min-width:3px;background:var(--_tone);transition:width .5s ${look.ease}}
+ui-progress>[data-ui="names"]{grid-column:1/3;display:flex;flex-wrap:wrap;gap:7px 18px;font-size:max(14px,calc(var(--ui-text)*.9375));font-weight:500;line-height:1.3}
+ui-progress [data-ui="names"]>span{display:inline-flex;align-items:center;gap:8px}
+ui-progress [data-ui="names"]>span::before{content:"";flex:none;width:13px;height:13px;border-radius:${look.small === "3px" ? "0" : "4px"};background:var(--_tone);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 45%,transparent)}
+ui-progress [data-ui="names"] b{font-weight:${look.strong};font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){ui-progress [data-ui="shares"]>i{transition:none}}`;
+  const drawShares = (el) => {
+    const values = (el.getAttribute("values") || "").split(",").map(parseFloat).filter((one) => one >= 0);
+    if (!el.hasAttribute("values")) { el._shares?.remove(); el._names?.remove(); return false; }
+    const names = el.names.split(",").map((one) => one.trim()), sum = values.reduce((a, b) => a + b, 0), max = Math.max(sum, el.num("max", 0)) || 1, unit = el.unit, tell = (one) => `${one.toLocaleString()}${unit ? ` ${unit}` : ""}`;
+    el._shares ||= el.part("span", "shares", { "aria-hidden": "true" });
+    el._names ||= el.part("span", "names");
+    if (!el._shares.isConnected) el.append(el._shares, el._names);
+    const tone = (i) => `color-mix(in oklab,${look.ac} ${Math.round(values.length < 2 ? 100 : 100 - i * 50 / (values.length - 1))}%,${look.page})`;
+    while (el._shares.childElementCount > values.length) { el._shares.lastChild.remove(); el._names.lastChild.remove(); }
+    while (el._shares.childElementCount < values.length) { el._shares.append(doc.createElement("i")); const name = doc.createElement("span"); name.append(doc.createElement("span"), doc.createElement("b")); el._names.append(name); }
+    values.forEach((value, i) => {
+      const share = el._shares.children[i], name = el._names.children[i];
+      for (const one of [share, name]) one.style.setProperty("--_tone", tone(i));
+      share.style.setProperty("--_part", value / max);
+      share.style.display = value ? "" : "none";
+      name.firstChild.textContent = names[i] || "";
+      name.lastChild.textContent = tell(value);
+    });
+    el.figure.textContent = el.hasAttribute("max") ? `${sum.toLocaleString()} of ${tell(max)}` : tell(sum);
+    el.setAttribute("aria-valuenow", Math.round(sum / max * 100));
+    el.setAttribute("aria-valuetext", `${el.figure.textContent}: ${values.map((value, i) => `${names[i] || ""} ${tell(value)}`.trim()).join(", ")}`);
+    return true;
+  };
+  /* end more-progress */
   /* component */
 
   // The soft piece is drawn over its track like a cloth.
@@ -268,10 +335,12 @@ ui-progress[data-done] [data-ui="fill"]{background:color-mix(in srgb,var(--drape
 ui-progress:not([value])>[data-ui="value"]{visibility:hidden}
 ui-progress:not([value]) [data-ui="fill"]{right:60%;transition:none;animation:drape-pull 1.5s cubic-bezier(.45,0,.55,1) infinite alternate}
 @keyframes drape-pull{0%{transform:translateX(0)}100%{transform:translateX(150%)}}
+${sharesStyle}
+ui-progress{--_round:9px;--_high:20px}
 @media (prefers-reduced-motion:reduce){ui-progress [data-ui="fill"]{transition:none}ui-progress:not([value]) [data-ui="fill"]{right:0;animation:drape-breathe 2.4s ease-in-out infinite;transform:none}}`);
 
   class Progress extends UI {
-    static observedAttributes = ["label", "value", "max"];
+    static observedAttributes = ["label", "value", "max", "values", "names", "unit"];
     build() {
       this.setAttribute("role", "progressbar");
       this.labelText = this.part("span", "label", { "aria-hidden": "true" });
@@ -286,11 +355,15 @@ ui-progress:not([value]) [data-ui="fill"]{right:60%;transition:none;animation:dr
     /** 0 to max (100 unless you say). Without a value it shows that something runs. */
     get value() { return this.num("value", 0); }
     set value(value) { if (value === null) this.removeAttribute("value"); else this.setAttribute("value", value); }
+    /** Several parts in one bar. */
+    get values() { return (this.getAttribute("values") || "").split(",").map(parseFloat).filter((one) => one >= 0); }
+    set values(list) { this.setAttribute("values", [].concat(list).join(",")); }
     draw() {
       const part = Math.min(1, Math.max(0, this.value / (this.num("max", 100) || 100)));
       const known = this.hasAttribute("value");
       this.labelText.textContent = this.label;
       this.setAttribute("aria-label", this.label || "Progress");
+      if (drawShares(this)) return;
       this.fill.style.setProperty("--_r", `${(1 - part) * 100}%`);
       this.toggleAttribute("data-done", known && part === 1);
       if (known) this.setAttribute("aria-valuenow", Math.round(part * 100)); else this.removeAttribute("aria-valuenow");
@@ -298,6 +371,6 @@ ui-progress:not([value]) [data-ui="fill"]{right:60%;transition:none;animation:dr
       this._was = part;
     }
   }
-  reflect(Progress, ["label", "max"]);
+  reflect(Progress, ["label", "max", "names", "unit"]);
   define("ui-progress", Progress);
 })();

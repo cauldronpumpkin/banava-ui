@@ -1,4 +1,4 @@
-/* Banava UI, Fold set. <ui-ring> 1.2.1. How to use it: spec/notes/ring.md */
+/* Banava UI, Fold set. <ui-ring> 1.3.0. How to use it: spec/notes/ring.md */
 (() => {
   "use strict";
   /* core */
@@ -257,6 +257,82 @@
     }));
   };
   /* end roll */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--ui-ink)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "color-mix(in srgb,var(--ui-ink) 42%,transparent)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "color-mix(in srgb,var(--ui-ink) 9%,var(--ui-bg))", well: "var(--ui-surface)", page: "var(--ui-surface)", mid: "color-mix(in srgb,var(--ui-ink) 46%,var(--ui-surface))", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--fold-out)", time: ".4s", round: "3px", small: "3px", strong: 700, plain: 500,
+    title: (px) => `font:700 ${px}px/1.2 ${big};letter-spacing:-.01em`,
+    figure: (px) => `font:750 ${px}px/1 ${big};letter-spacing:-.02em`,
+    focus: "outline:3px solid var(--ui-ink);outline-offset:3px",
+    /** Something to tap that can be chosen: a flap of paper; chosen, it is dark and its corner turns up. */
+    key: (s, on) => `${s}{--_f:0px;--_face:var(--ui-surface);border-radius:3px;background:${paper("var(--_face)", "var(--ui-accent)")};box-shadow:inset 0 0 0 1.5px var(--ui-line);color:var(--ui-ink);transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}${s}${on}{--_f:13px;--_face:var(--ui-primary);box-shadow:none;color:var(--ui-on-primary);font-weight:700}${s}:active{transform:perspective(420px) rotateX(-9deg) scale(.985);transition-duration:.1s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{--_f:12px;border-radius:3px;background:${paper("var(--ui-primary)", "var(--ui-accent)")};color:var(--ui-on-primary);font-weight:650;transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}${s}:active{--_f:22px;transform:perspective(420px) rotateX(-9deg) scale(.985);transition-duration:.12s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
+    /** A small control beside other things: a piece of paper in shade. */
+    knob: (s) => `${s}{border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--ui-ink) 16%,var(--ui-surface)),color-mix(in srgb,var(--ui-ink) 6%,var(--ui-surface)));color:var(--ui-ink);transition:transform .42s var(--fold-spring)}${s}:active{transform:perspective(220px) rotateY(26deg);transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:3px;color:inherit;transition:transform .42s var(--fold-spring)}${s}:active{transform:perspective(220px) rotateY(34deg);transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:-3px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:3px;background:var(--ui-surface);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 42%,transparent)}${busy}{box-shadow:inset 0 0 0 2.5px var(--ui-ink)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page: a sheet on a pile. */
+    group: (s) => `${s}{border-radius:3px;background:var(--ui-surface);box-shadow:0 1px 1.5px rgb(var(--ui-shade)/.2),0 6px 0 -3.5px color-mix(in srgb,var(--ui-surface) 80%,rgb(var(--ui-shade))),0 7px 2px -3.5px rgb(var(--ui-shade)/.3)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:0;border-radius:3px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:0 0 0 1px var(--ui-line),0 10px 22px -8px rgb(var(--ui-shade)/.45)}`,
+    /** Something new comes in: it folds down from its top edge. */
+    arrive: (el, time = 460, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "perspective(700px) rotateX(-86deg)", transformOrigin: "50% 0" }, { transform: "perspective(700px) rotateX(0deg)", transformOrigin: "50% 0" }], { duration: time, delay, easing: curve("spring"), fill: "backwards" }); },
+    /** Rings have twelve straight sides: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200. */
+    ring: (t) => {
+      const side = Math.min(11, Math.floor(t * 12 + 1e-9)), rest = t * 12 - side, at = (i) => [100 + 85 * Math.sin(i * Math.PI / 6), 100 - 85 * Math.cos(i * Math.PI / 6)], [a, b] = [at(side), at(side + 1)];
+      return [a[0] + (b[0] - a[0]) * rest, a[1] + (b[1] - a[1]) * rest];
+    }, band: 22, thick: 30, corners: 12,
+  };
+  /* end look */
+  /* more-ring */
+  // Two or three goals as rings, one inside the other: values="80,45,9", with what they are called beside them.
+  const ringsStyle = `
+ui-ring[values]{display:inline-flex;align-items:center;gap:20px;width:auto;max-width:100%;aspect-ratio:auto;container-type:normal;text-align:left}
+ui-ring[values]>:not([data-ui="rings"],[data-ui="names"]){display:none}
+ui-ring>svg[data-ui="rings"]{position:static;flex:0 1 auto;width:var(--_wide,156px);height:auto;min-width:0;rotate:none;overflow:visible}
+ui-ring>svg[data-ui="rings"] path{fill:none;opacity:1;scale:none;stroke:${look.slot};stroke-width:${look.band > 12 ? 17 : 12};stroke-dasharray:none;stroke-dashoffset:0;stroke-linejoin:round;stroke-linecap:butt}
+ui-ring>svg[data-ui="rings"] path[data-part="done"]{stroke:var(--_tone);stroke-dasharray:100 200;stroke-dashoffset:var(--_left,100);transition:stroke-dashoffset .8s ${look.ease}}
+ui-ring>svg[data-ui="rings"] path[data-none]{opacity:0}
+ui-ring>[data-ui="names"]{display:grid;gap:10px;min-width:0;font-size:max(14px,calc(var(--ui-text)*.9375));line-height:1.25}
+ui-ring [data-ui="names"]>span{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-items:center}
+ui-ring [data-ui="names"]>span::before{content:"";width:13px;height:13px;border-radius:${look.small === "3px" ? "0" : "4px"};background:var(--_tone);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 45%,transparent)}
+ui-ring [data-ui="names"] b{font-size:calc(var(--ui-text)*1.0625);font-weight:${look.strong}}
+ui-ring [data-ui="names"] small{grid-column:2;color:${look.quiet};font-size:max(14px,calc(var(--ui-text)*.9375));font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){ui-ring>svg[data-ui="rings"] path{transition:none!important}}`;
+  const drawRings = (el, band) => {
+    if (!el.hasAttribute("values")) { el._rings?.remove(); el._names?.remove(); return false; }
+    const list = (name) => (el.getAttribute(name) || "").split(",").map((one) => one.trim()), values = list("values").map((one) => parseFloat(one) || 0).slice(0, 3), maxes = list("maxes").map(parseFloat), names = list("names"), key = values.length;
+    if (el._rings?.childElementCount !== key * 2 || !el._rings.isConnected) {
+      el._rings?.remove(); el._names?.remove();
+      // A ring of the set, made smaller for each one inside.
+      const path = (i) => { const small = 1 - i * .25, last = look.corners || 96; return `M${Array.from({ length: last }, (_, n) => look.ring(n / last).map((v) => (100 + (v - 100) * small).toFixed(2)).join(" ")).join("L")}Z`; };
+      el.insertAdjacentHTML("afterbegin", `<svg data-ui="rings" viewBox="${band ? "0 0 200 104" : "0 0 200 200"}" aria-hidden="true">${values.map((_, i) => `<path ${band ? "" : `d="${path(i)}" `}data-part="way"/><path ${band ? "" : `d="${path(i)}" pathLength="100" `}data-part="done"/>`).join("")}</svg>`);
+      el._rings = el.firstElementChild;
+      el._names = el.part("span", "names");
+      el._names.append(...values.map(() => { const one = doc.createElement("span"); one.append(doc.createElement("b"), doc.createElement("small")); return one; }));
+      el.append(el._names);
+      el._rings.getBoundingClientRect(); // They start empty, then fill.
+    }
+    const words = values.map((value, i) => {
+      const max = maxes[i] || 100, share = !maxes[i], part = Math.min(1, Math.max(0, value / max)), tone = `color-mix(in oklab,${look.ac} ${[100, 64, 36][i]}%,${look.page})`, [way, done] = [el._rings.children[i * 2], el._rings.children[i * 2 + 1]], name = el._names.children[i];
+      done.style.setProperty("--_tone", tone);
+      name.style.setProperty("--_tone", tone);
+      if (band) band(way, done, i, part);
+      else { done.style.setProperty("--_left", 100 - part * 100); done.toggleAttribute("data-none", !part); }
+      name.firstChild.textContent = names[i] || "";
+      name.lastChild.textContent = share ? `${value.toLocaleString()}%` : `${value.toLocaleString()} of ${max.toLocaleString()}`;
+      return `${names[i] || ""} ${name.lastChild.textContent}`.trim();
+    });
+    el.setAttribute("aria-label", `${el.label ? `${el.label}: ` : ""}${words.join(", ")}`);
+    return true;
+  };
+  /* end more-ring */
   /* component */
   // A paper band folded into twelve sides, every other one in shade.
   style("fold-ring", `
@@ -271,10 +347,13 @@ ui-ring>[data-ui="text"]{position:relative;display:grid;gap:1px;max-width:66%}
 ui-ring [data-ui="value"]{font:750 var(--_big,36cqw)/.95 ${big};font-variant-numeric:tabular-nums;white-space:nowrap}
 ui-ring [data-ui="note"]{color:var(--ui-ink-2);font-size:max(11px,8.6cqw);overflow:hidden;text-overflow:ellipsis}
 ui-ring [data-ui="note"]:empty{display:none}
+${ringsStyle}
+ui-ring>svg[data-ui="rings"] path{stroke-linejoin:miter}
+ui-ring>svg[data-ui="rings"] path[data-part="way"]{stroke:color-mix(in srgb,var(--ui-ink) 13%,transparent)}
 @media (prefers-reduced-motion:reduce){ui-ring path{transition:none!important}}`);
 
   class Ring extends UI {
-    static observedAttributes = ["label", "value", "max", "unit"];
+    static observedAttributes = ["label", "value", "max", "unit", "values", "maxes", "names"];
     build() {
       this.setAttribute("role", "img");
       const text = this.part("span", "text", { "aria-hidden": "true" });
@@ -290,7 +369,11 @@ ui-ring [data-ui="note"]:empty{display:none}
     }
     get value() { return this.num("value", 0); }
     set value(value) { this.setAttribute("value", value); }
+    /** Two or three goals in one picture. */
+    get values() { return (this.getAttribute("values") || "").split(",").map(parseFloat).filter((one) => one >= 0); }
+    set values(list) { this.setAttribute("values", [].concat(list).join(",")); }
     draw() {
+      if (drawRings(this)) return;
       const value = this.value, max = this.num("max", 100) || 100, unit = this.unit, share = unit === "%" || !unit && !this.hasAttribute("max");
       const part = Math.min(1, Math.max(0, value / max));
       this.style.setProperty("--_off", (1 - part) * 100);
@@ -305,6 +388,6 @@ ui-ring [data-ui="note"]:empty{display:none}
       this.setAttribute("aria-label", `${this.label ? `${this.label}: ` : ""}${shown}${share ? "" : ` of ${max.toLocaleString()} ${unit}`}`.trim());
     }
   }
-  reflect(Ring, ["label", "max", "unit"]);
+  reflect(Ring, ["label", "max", "unit", "maxes", "names"]);
   define("ui-ring", Ring);
 })();

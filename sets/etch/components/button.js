@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-button> 1.0.1. How to use it: spec/notes/button.md */
+/* Banava UI, Etch set. <ui-button> 1.1.0. How to use it: spec/notes/button.md */
 (() => {
   "use strict";
   /* core */
@@ -280,6 +280,7 @@
     sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.7M12 18.8v2.7M2.5 12h2.7M18.8 12h2.7M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M5.3 18.7l1.9-1.9M16.8 7.2l1.9-1.9"/>',
     pause: '<path d="M8.5 5v14M15.5 5v14"/>',
     stop: '<path d="M6 6h12v12H6z"/>',
+    undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
   const icon = (name, weight = 1.8) => ICONS[name]
@@ -287,6 +288,65 @@
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
   /* end icons */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--etch-ac)", pick: "var(--ui-accent)", onPick: "var(--ui-on-accent)", edge: "var(--ui-ink-3)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "color-mix(in srgb,var(--ui-ink) 7%,var(--ui-bg))", well: "var(--ui-raised)", page: "var(--ui-bg)", mid: "var(--ui-ink-3)", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--etch-ease)", time: ".26s", round: "14px", small: "10px", strong: 650, plain: 400,
+    title: (px) => `font:450 ${px}px/1.2 ${big};letter-spacing:-.01em`,
+    figure: (px) => `font:400 ${px}px/1 ${big};letter-spacing:-.03em;font-variant-numeric:lining-nums`,
+    focus: "outline:3px solid var(--etch-ac);outline-offset:2px",
+    /** Something to tap that can be chosen: a fine outline that turns heavy. */
+    key: (s, on) => `${s}{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink)}${s}:active{background:var(--ui-fill)}${s}${on}{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac);font-weight:650}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:2px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{border-radius:26px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:600}${s}:active{box-shadow:inset 0 0 0 60px color-mix(in srgb,currentColor 16%,transparent)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}`,
+    /** A small control beside other things: ringed. */
+    knob: (s) => `${s}{border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:50%;color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:-2px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3)}${busy}{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page. */
+    group: (s) => `${s}{border-top:1px solid var(--ui-ink-3)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:1.5px solid var(--ui-ink-3);border-radius:14px;background:var(--ui-raised);color:var(--ui-ink)}`,
+    /** Something new comes in: it is uncovered from its top edge. */
+    arrive: (el, time = 260, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ clipPath: "inset(-4px -4px 100% -4px)" }, { clipPath: "inset(-4px)" }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
+    ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 9, thick: 20,
+  };
+  /* end look */
+  /* more-button */
+  // A second, smaller thing to press at the end of a button: side="down", and its own event.
+  const sideStyle = `
+ui-button[side]{padding-right:calc(var(--_side,54px) + 16px)}
+ui-button[side][wide]{padding-left:calc(var(--_side,54px) + 16px)}
+ui-button>[data-ui="side"]{all:unset;position:absolute;z-index:1;top:0;right:0;bottom:0;box-sizing:border-box;display:grid;place-items:center;width:var(--_side,54px);color:var(--_text);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-button>[data-ui="side"]::before{content:"";width:22px;height:22px;${SIGN}}
+ui-button>[data-ui="side"]::after{content:"";position:absolute;left:0;top:11px;bottom:11px;width:2px;background:currentColor;opacity:.5}
+ui-button>[data-ui="side"]:active::before{translate:0 3px}
+ui-button>[data-ui="side"]:focus-visible{outline:3px solid currentColor;outline-offset:-7px}
+ui-button[loading]>[data-ui="side"]{visibility:hidden}`;
+  const drawSide = (el) => {
+    let side = el.querySelector(':scope>[data-ui="side"]');
+    if (!el.side) return side?.remove();
+    if (!side) {
+      side = el._side ||= el.part("button", "side");
+      if (!side._heard) {
+        side._heard = true;
+        side.addEventListener("click", (e) => { e.stopPropagation(); if (!el.disabled && !el.loading) el.tell("side"); });
+        // New words from the app take it out; put it back.
+        new MutationObserver(() => { if (el.side && side.parentNode !== el) el.append(side); }).observe(el, { childList: true });
+      }
+      el.append(side);
+    }
+    setIcon(side, el.side, 2.2);
+    side.setAttribute("aria-label", el.more || "More");
+    side.tabIndex = el.disabled || el.loading ? -1 : 0;
+  };
+  /* end more-button */
   /* component */
 
   style("etch-button", `
@@ -307,10 +367,11 @@ ui-button[disabled]{opacity:.42;pointer-events:none}
 ui-button[loading]{color:transparent;pointer-events:none}
 ui-button[loading]::before{background:transparent}
 ui-button[loading]::after{inset:calc(50% - 12px);border-radius:50%;opacity:1;background:conic-gradient(var(--_text) 75%,transparent 0);-webkit-mask:radial-gradient(circle,transparent 9px,#000 9.5px);mask:radial-gradient(circle,transparent 9px,#000 9.5px);animation:etch-turn 1s linear infinite}
+${sideStyle}
 @media (prefers-reduced-motion:reduce){ui-button::after{transition:none}ui-button[loading]::after{animation-duration:3s}}`);
 
   class Button extends UI {
-    static observedAttributes = ["icon", "disabled", "loading"];
+    static observedAttributes = ["icon", "disabled", "loading", "side", "more"];
     constructor() {
       super();
       // Runs before the app's own click listeners, so a disabled button really does nothing.
@@ -319,7 +380,7 @@ ui-button[loading]::after{inset:calc(50% - 12px);border-radius:50%;opacity:1;bac
     build() {
       if (!this.hasAttribute("role")) this.setAttribute("role", "button");
       this.addEventListener("keydown", (e) => {
-        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target !== this || e.key !== "Enter" && e.key !== " ") return;
         e.preventDefault();
         if (!e.repeat) this.click();
       });
@@ -329,12 +390,13 @@ ui-button[loading]::after{inset:calc(50% - 12px);border-radius:50%;opacity:1;bac
     }
     draw() {
       setIcon(this, this.icon);
+      drawSide(this);
       const off = this.disabled || this.loading;
       this.tabIndex = off ? -1 : 0;
       this.setAttribute("aria-disabled", off);
       this.setAttribute("aria-busy", this.loading);
     }
   }
-  reflect(Button, ["icon", "kind", "size", "type"], ["disabled", "loading", "wide"]);
+  reflect(Button, ["icon", "kind", "size", "type", "side", "more"], ["disabled", "loading", "wide"]);
   define("ui-button", Button);
 })();

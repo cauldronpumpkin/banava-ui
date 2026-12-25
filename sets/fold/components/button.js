@@ -1,4 +1,4 @@
-/* Banava UI, Fold set. <ui-button> 1.2.1. How to use it: spec/notes/button.md */
+/* Banava UI, Fold set. <ui-button> 1.3.0. How to use it: spec/notes/button.md */
 (() => {
   "use strict";
   /* core */
@@ -296,6 +296,7 @@
     sun: '<path d="M12 7.5l4.5 4.5-4.5 4.5L7.5 12zM12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/><path class="o" d="M16.5 12L12 16.5 7.5 12z"/>',
     pause: '<path stroke-width="3.4" d="M8.5 5.5v13M15.5 5.5v13"/>',
     stop: '<path d="M6 6h12v12H6z"/><path class="o" d="M18 6v12H6z"/>',
+    undo: '<path d="M9.5 4.5L4.5 9.5l5 5M4.5 9.5h11l4 3.5v3l-4 3.5H9"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
   const icon = (name) => ICONS[name]
@@ -303,6 +304,68 @@
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name) => name ? el.style.setProperty("--_icon", icon(name)) : el.style.removeProperty("--_icon");
   /* end icons */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--ui-ink)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "color-mix(in srgb,var(--ui-ink) 42%,transparent)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "color-mix(in srgb,var(--ui-ink) 9%,var(--ui-bg))", well: "var(--ui-surface)", page: "var(--ui-surface)", mid: "color-mix(in srgb,var(--ui-ink) 46%,var(--ui-surface))", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--fold-out)", time: ".4s", round: "3px", small: "3px", strong: 700, plain: 500,
+    title: (px) => `font:700 ${px}px/1.2 ${big};letter-spacing:-.01em`,
+    figure: (px) => `font:750 ${px}px/1 ${big};letter-spacing:-.02em`,
+    focus: "outline:3px solid var(--ui-ink);outline-offset:3px",
+    /** Something to tap that can be chosen: a flap of paper; chosen, it is dark and its corner turns up. */
+    key: (s, on) => `${s}{--_f:0px;--_face:var(--ui-surface);border-radius:3px;background:${paper("var(--_face)", "var(--ui-accent)")};box-shadow:inset 0 0 0 1.5px var(--ui-line);color:var(--ui-ink);transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}${s}${on}{--_f:13px;--_face:var(--ui-primary);box-shadow:none;color:var(--ui-on-primary);font-weight:700}${s}:active{transform:perspective(420px) rotateX(-9deg) scale(.985);transition-duration:.1s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{--_f:12px;border-radius:3px;background:${paper("var(--ui-primary)", "var(--ui-accent)")};color:var(--ui-on-primary);font-weight:650;transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}${s}:active{--_f:22px;transform:perspective(420px) rotateX(-9deg) scale(.985);transition-duration:.12s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
+    /** A small control beside other things: a piece of paper in shade. */
+    knob: (s) => `${s}{border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--ui-ink) 16%,var(--ui-surface)),color-mix(in srgb,var(--ui-ink) 6%,var(--ui-surface)));color:var(--ui-ink);transition:transform .42s var(--fold-spring)}${s}:active{transform:perspective(220px) rotateY(26deg);transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:3px;color:inherit;transition:transform .42s var(--fold-spring)}${s}:active{transform:perspective(220px) rotateY(34deg);transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:-3px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:3px;background:var(--ui-surface);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 42%,transparent)}${busy}{box-shadow:inset 0 0 0 2.5px var(--ui-ink)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page: a sheet on a pile. */
+    group: (s) => `${s}{border-radius:3px;background:var(--ui-surface);box-shadow:0 1px 1.5px rgb(var(--ui-shade)/.2),0 6px 0 -3.5px color-mix(in srgb,var(--ui-surface) 80%,rgb(var(--ui-shade))),0 7px 2px -3.5px rgb(var(--ui-shade)/.3)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:0;border-radius:3px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:0 0 0 1px var(--ui-line),0 10px 22px -8px rgb(var(--ui-shade)/.45)}`,
+    /** Something new comes in: it folds down from its top edge. */
+    arrive: (el, time = 460, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "perspective(700px) rotateX(-86deg)", transformOrigin: "50% 0" }, { transform: "perspective(700px) rotateX(0deg)", transformOrigin: "50% 0" }], { duration: time, delay, easing: curve("spring"), fill: "backwards" }); },
+    /** Rings have twelve straight sides: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200. */
+    ring: (t) => {
+      const side = Math.min(11, Math.floor(t * 12 + 1e-9)), rest = t * 12 - side, at = (i) => [100 + 85 * Math.sin(i * Math.PI / 6), 100 - 85 * Math.cos(i * Math.PI / 6)], [a, b] = [at(side), at(side + 1)];
+      return [a[0] + (b[0] - a[0]) * rest, a[1] + (b[1] - a[1]) * rest];
+    }, band: 22, thick: 30, corners: 12,
+  };
+  /* end look */
+  /* more-button */
+  // A second, smaller thing to press at the end of a button: side="down", and its own event.
+  const sideStyle = `
+ui-button[side]{padding-right:calc(var(--_side,54px) + 16px)}
+ui-button[side][wide]{padding-left:calc(var(--_side,54px) + 16px)}
+ui-button>[data-ui="side"]{all:unset;position:absolute;z-index:1;top:0;right:0;bottom:0;box-sizing:border-box;display:grid;place-items:center;width:var(--_side,54px);color:var(--_text);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-button>[data-ui="side"]::before{content:"";width:22px;height:22px;${SIGN}}
+ui-button>[data-ui="side"]::after{content:"";position:absolute;left:0;top:11px;bottom:11px;width:2px;background:currentColor;opacity:.5}
+ui-button>[data-ui="side"]:active::before{translate:0 3px}
+ui-button>[data-ui="side"]:focus-visible{outline:3px solid currentColor;outline-offset:-7px}
+ui-button[loading]>[data-ui="side"]{visibility:hidden}`;
+  const drawSide = (el) => {
+    let side = el.querySelector(':scope>[data-ui="side"]');
+    if (!el.side) return side?.remove();
+    if (!side) {
+      side = el._side ||= el.part("button", "side");
+      if (!side._heard) {
+        side._heard = true;
+        side.addEventListener("click", (e) => { e.stopPropagation(); if (!el.disabled && !el.loading) el.tell("side"); });
+        // New words from the app take it out; put it back.
+        new MutationObserver(() => { if (el.side && side.parentNode !== el) el.append(side); }).observe(el, { childList: true });
+      }
+      el.append(side);
+    }
+    setIcon(side, el.side, 2.2);
+    side.setAttribute("aria-label", el.more || "More");
+    side.tabIndex = el.disabled || el.loading ? -1 : 0;
+  };
+  /* end more-button */
   /* component */
   // Paper with its corner folded over. A press folds the corner further and dips the sheet where you touch.
   style("fold-button", `
@@ -321,10 +384,12 @@ ui-button:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
 ui-button[disabled]{--_f:0px;opacity:.4;pointer-events:none}
 ui-button[loading]{--_f:0px;color:transparent;pointer-events:none}
 ui-button[loading]::before{content:"";position:absolute;width:17px;height:17px;margin:0;background:var(--_text);-webkit-mask:none;mask:none;animation:fold-over 1.2s cubic-bezier(.5,.1,.3,1) infinite}
+${sideStyle}
+ui-button[side]{--_f:0px}
 @media (prefers-reduced-motion:reduce){ui-button{transition:none}ui-button:active{transform:none}ui-button[loading]::before{animation:fold-breathe 2s ease-in-out infinite}}`);
 
   class Button extends UI {
-    static observedAttributes = ["icon", "disabled", "loading"];
+    static observedAttributes = ["icon", "disabled", "loading", "side", "more"];
     constructor() {
       super();
       // Runs before the app's own click listeners, so a disabled button really does nothing.
@@ -334,7 +399,7 @@ ui-button[loading]::before{content:"";position:absolute;width:17px;height:17px;m
       if (!this.hasAttribute("role")) this.setAttribute("role", "button");
       dips(this);
       this.addEventListener("keydown", (e) => {
-        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target !== this || e.key !== "Enter" && e.key !== " ") return;
         e.preventDefault();
         if (!e.repeat) this.click();
       });
@@ -345,12 +410,13 @@ ui-button[loading]::before{content:"";position:absolute;width:17px;height:17px;m
     draw(name) {
       if (name === "loading" && !this.loading) flip(this); // Done: it turns over, back to its words.
       setIcon(this, this.icon);
+      drawSide(this);
       const off = this.disabled || this.loading;
       this.tabIndex = off ? -1 : 0;
       this.setAttribute("aria-disabled", off);
       this.setAttribute("aria-busy", this.loading);
     }
   }
-  reflect(Button, ["icon", "kind", "size", "type"], ["disabled", "loading", "wide"]);
+  reflect(Button, ["icon", "kind", "size", "type", "side", "more"], ["disabled", "loading", "wide"]);
   define("ui-button", Button);
 })();

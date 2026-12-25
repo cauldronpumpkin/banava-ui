@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-row> 1.0.1. How to use it: spec/notes/row.md */
+/* Banava UI, Etch set. <ui-row> 1.1.0. How to use it: spec/notes/row.md */
 (() => {
   "use strict";
   /* core */
@@ -280,6 +280,7 @@
     sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.7M12 18.8v2.7M2.5 12h2.7M18.8 12h2.7M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M5.3 18.7l1.9-1.9M16.8 7.2l1.9-1.9"/>',
     pause: '<path d="M8.5 5v14M15.5 5v14"/>',
     stop: '<path d="M6 6h12v12H6z"/>',
+    undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
   const icon = (name, weight = 1.8) => ICONS[name]
@@ -287,6 +288,43 @@
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
   /* end icons */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--etch-ac)", pick: "var(--ui-accent)", onPick: "var(--ui-on-accent)", edge: "var(--ui-ink-3)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "color-mix(in srgb,var(--ui-ink) 7%,var(--ui-bg))", well: "var(--ui-raised)", page: "var(--ui-bg)", mid: "var(--ui-ink-3)", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--etch-ease)", time: ".26s", round: "14px", small: "10px", strong: 650, plain: 400,
+    title: (px) => `font:450 ${px}px/1.2 ${big};letter-spacing:-.01em`,
+    figure: (px) => `font:400 ${px}px/1 ${big};letter-spacing:-.03em;font-variant-numeric:lining-nums`,
+    focus: "outline:3px solid var(--etch-ac);outline-offset:2px",
+    /** Something to tap that can be chosen: a fine outline that turns heavy. */
+    key: (s, on) => `${s}{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink)}${s}:active{background:var(--ui-fill)}${s}${on}{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac);font-weight:650}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:2px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{border-radius:26px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:600}${s}:active{box-shadow:inset 0 0 0 60px color-mix(in srgb,currentColor 16%,transparent)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}`,
+    /** A small control beside other things: ringed. */
+    knob: (s) => `${s}{border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:50%;color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:-2px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3)}${busy}{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page. */
+    group: (s) => `${s}{border-top:1px solid var(--ui-ink-3)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:1.5px solid var(--ui-ink-3);border-radius:14px;background:var(--ui-raised);color:var(--ui-ink)}`,
+    /** Something new comes in: it is uncovered from its top edge. */
+    arrive: (el, time = 260, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ clipPath: "inset(-4px -4px 100% -4px)" }, { clipPath: "inset(-4px)" }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
+    ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 9, thick: 20,
+  };
+  /* end look */
+  /* more-row */
+  // A picture at the start of a row in place of the icon.
+  const pictureStyle = `
+ui-row[src]:not([src=""])>[data-ui="icon"]{width:46px;height:46px;margin-right:14px;border-radius:${look.small};background:${look.slot} var(--_picture) center/cover no-repeat;-webkit-mask:none;mask:none}
+ui-row>[data-start]{grid-area:1/1;margin-right:14px}
+ui-row:has(>[data-start])>[data-ui="icon"]{display:none!important}`;
+  /* end more-row */
   /* component */
 
   style("etch-row", `
@@ -314,12 +352,13 @@ ui-row[data-pulled]>[data-swipe]{visibility:visible}
 ui-row>[data-swipe]::before{content:"";width:22px;height:22px;flex:none;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-row>[data-swipe="danger"]{background:var(--ui-bad);color:var(--ui-surface);box-shadow:none}
 ui-row>[data-swipe]:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
+${pictureStyle}
 @media (prefers-reduced-motion:reduce){ui-row,ui-row::after{transition:none!important}}`);
 
   const SLOT = 84;
 
   class Row extends UI {
-    static observedAttributes = ["label", "note", "icon", "value", "pressable", "open"];
+    static observedAttributes = ["label", "note", "icon", "value", "pressable", "open", "src"];
     get actions() { return [...this.children].filter((el) => el.hasAttribute("data-swipe")); }
     build() {
       this.tile = this.part("span", "icon", { "aria-hidden": "true" });
@@ -334,8 +373,8 @@ ui-row>[data-swipe]:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
         const action = this.actions.find((el) => el.contains(e.target));
         if (action) { this.open = false; return; }
         // A tap anywhere on a row that ends in a switch or a checkbox turns it.
-        const end = this.querySelector(":scope > [data-end]");
-        if (end && !end.contains(e.target) && end.matches("ui-switch,ui-checkbox,ui-radio")) end.click();
+        const end = this.querySelector(":scope > [data-end]") || (!this.pressable && this.querySelector(":scope > [data-start]"));
+        if (end && !e.target.closest("[data-start],[data-end]") && end.matches("ui-switch,ui-checkbox,ui-radio")) end.click();
       });
       this.addEventListener("contextmenu", (e) => { if (this.actions.length) { e.preventDefault(); this.open = true; } });
       this.addEventListener("keydown", (e) => {
@@ -350,7 +389,7 @@ ui-row>[data-swipe]:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
       let from = null, base = 0, pull = 0, last = 0, speed = 0, time = 0;
       const set = (px) => { pull = px; this.toggleAttribute("data-pulled", px > 0); this.style.setProperty("--_pull", `${px}px`); };
       this.addEventListener("pointerdown", (e) => {
-        if (!this.actions.length || e.target.closest("[data-swipe],[data-end]") || e.button) return;
+        if (!this.actions.length || e.target.closest("[data-swipe],[data-start],[data-end]") || e.button) return;
         from = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false };
         base = this.open ? this.actions.length * SLOT : 0;
         last = e.clientX; time = e.timeStamp; speed = 0;
@@ -415,9 +454,10 @@ ui-row>[data-swipe]:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
       this.labelText.textContent = this.getAttribute("label") || "";
       this.noteText.textContent = this.getAttribute("note") || "";
       this.valueText.textContent = this.getAttribute("value") || "";
-      this.tile.hidden = !this.getAttribute("icon");
+      this.tile.hidden = !this.icon && !this.src;
       this.tile.style.display = this.tile.hidden ? "none" : "";
-      setIcon(this.tile, this.getAttribute("icon"));
+      setIcon(this.tile, this.icon);
+      if (this.src) this.tile.style.setProperty("--_picture", `url(${JSON.stringify(new URL(this.src, doc.baseURI).href)})`);
       const actions = this.actions;
       this.style.setProperty("--_n", actions.length || 1);
       actions.forEach((el, i) => {
@@ -433,6 +473,6 @@ ui-row>[data-swipe]:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
       }
     }
   }
-  reflect(Row, ["label", "note", "icon", "value"], ["pressable", "open"]);
+  reflect(Row, ["label", "note", "icon", "value", "src"], ["pressable", "open"]);
   define("ui-row", Row);
 })();

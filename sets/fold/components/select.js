@@ -1,4 +1,4 @@
-/* Banava UI, Fold set. <ui-select> 1.2.1. How to use it: spec/notes/select.md */
+/* Banava UI, Fold set. <ui-select> 1.3.0. How to use it: spec/notes/select.md */
 (() => {
   "use strict";
   /* core */
@@ -367,6 +367,122 @@ ${veil("[data-fold-panel]:not(#_)","rgb(3 18 18/.56)")}
     };
   };
   /* end panel */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--ui-ink)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "color-mix(in srgb,var(--ui-ink) 42%,transparent)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "color-mix(in srgb,var(--ui-ink) 9%,var(--ui-bg))", well: "var(--ui-surface)", page: "var(--ui-surface)", mid: "color-mix(in srgb,var(--ui-ink) 46%,var(--ui-surface))", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--fold-out)", time: ".4s", round: "3px", small: "3px", strong: 700, plain: 500,
+    title: (px) => `font:700 ${px}px/1.2 ${big};letter-spacing:-.01em`,
+    figure: (px) => `font:750 ${px}px/1 ${big};letter-spacing:-.02em`,
+    focus: "outline:3px solid var(--ui-ink);outline-offset:3px",
+    /** Something to tap that can be chosen: a flap of paper; chosen, it is dark and its corner turns up. */
+    key: (s, on) => `${s}{--_f:0px;--_face:var(--ui-surface);border-radius:3px;background:${paper("var(--_face)", "var(--ui-accent)")};box-shadow:inset 0 0 0 1.5px var(--ui-line);color:var(--ui-ink);transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}${s}${on}{--_f:13px;--_face:var(--ui-primary);box-shadow:none;color:var(--ui-on-primary);font-weight:700}${s}:active{transform:perspective(420px) rotateX(-9deg) scale(.985);transition-duration:.1s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{--_f:12px;border-radius:3px;background:${paper("var(--ui-primary)", "var(--ui-accent)")};color:var(--ui-on-primary);font-weight:650;transition:--_f .45s var(--fold-spring),transform .5s var(--fold-spring)}${s}:active{--_f:22px;transform:perspective(420px) rotateX(-9deg) scale(.985);transition-duration:.12s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
+    /** A small control beside other things: a piece of paper in shade. */
+    knob: (s) => `${s}{border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--ui-ink) 16%,var(--ui-surface)),color-mix(in srgb,var(--ui-ink) 6%,var(--ui-surface)));color:var(--ui-ink);transition:transform .42s var(--fold-spring)}${s}:active{transform:perspective(220px) rotateY(26deg);transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:3px;color:inherit;transition:transform .42s var(--fold-spring)}${s}:active{transform:perspective(220px) rotateY(34deg);transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:-3px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:3px;background:var(--ui-surface);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 42%,transparent)}${busy}{box-shadow:inset 0 0 0 2.5px var(--ui-ink)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page: a sheet on a pile. */
+    group: (s) => `${s}{border-radius:3px;background:var(--ui-surface);box-shadow:0 1px 1.5px rgb(var(--ui-shade)/.2),0 6px 0 -3.5px color-mix(in srgb,var(--ui-surface) 80%,rgb(var(--ui-shade))),0 7px 2px -3.5px rgb(var(--ui-shade)/.3)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:0;border-radius:3px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:0 0 0 1px var(--ui-line),0 10px 22px -8px rgb(var(--ui-shade)/.45)}`,
+    /** Something new comes in: it folds down from its top edge. */
+    arrive: (el, time = 460, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "perspective(700px) rotateX(-86deg)", transformOrigin: "50% 0" }, { transform: "perspective(700px) rotateX(0deg)", transformOrigin: "50% 0" }], { duration: time, delay, easing: curve("spring"), fill: "backwards" }); },
+    /** Rings have twelve straight sides: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200. */
+    ring: (t) => {
+      const side = Math.min(11, Math.floor(t * 12 + 1e-9)), rest = t * 12 - side, at = (i) => [100 + 85 * Math.sin(i * Math.PI / 6), 100 - 85 * Math.cos(i * Math.PI / 6)], [a, b] = [at(side), at(side + 1)];
+      return [a[0] + (b[0] - a[0]) * rest, a[1] + (b[1] - a[1]) * rest];
+    }, band: 22, thick: 30, corners: 12,
+  };
+  /* end look */
+  /* more-select */
+  // <select multiple>: several choices, ticked one by one. And a box to search in when the list is long.
+  const severalStyle = `
+ui-select>select[multiple] option,ui-select>select[multiple] optgroup{display:none}
+ui-select>[data-ui="chosen"]{position:absolute;z-index:1;pointer-events:none;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ui-select>[data-ui="chosen"][data-none]{color:${look.quiet}}
+[data-ui="choices"][data-several]:not(#_):not(#_):not(#_)>button::before{content:"";position:static;order:-1;flex:none;box-sizing:border-box;width:25px;height:25px;border:2px solid ${look.mid};border-radius:${look.small};background:none;clip-path:none}
+[data-ui="choices"][data-several]:not(#_):not(#_):not(#_)>button[aria-selected="true"]{color:var(--ui-ink);background:none}
+[data-ui="choices"][data-several]:not(#_):not(#_):not(#_)>button[aria-selected="true"]::before{border-color:${look.pick};background:linear-gradient(${look.onPick} 0 0) no-repeat center/0,${look.pick}}
+[data-ui="choices"][data-several]:not(#_):not(#_):not(#_)>button::after{position:absolute;left:var(--_tick,5px);width:16px;height:16px;margin:0;color:${look.onPick};transition:none!important}
+[data-ui="choices"][data-several]:not(#_):not(#_):not(#_)>button{position:relative}
+[data-ui="choices"][data-several]:not(#_):not(#_):not(#_)>[data-ui="patch"]{display:none}
+[data-ui="choices-find"]:not(#_){position:relative;z-index:1;display:block;margin:0 0 10px}
+[data-ui="choices-find"]:not(#_)>input{all:unset;position:relative;z-index:1;box-sizing:border-box;width:100%;height:50px;padding:0 16px;color:var(--ui-ink);caret-color:${look.ac};font:${look.plain} max(16px,var(--ui-text))/1.35 var(--ui-font)}
+[data-ui="choices-find"]:not(#_)>input::placeholder{color:${look.quiet};opacity:1}
+[data-ui="choices-find"]:not(#_)>input::-webkit-search-cancel-button{display:none}
+[data-ui="choices-find"]:not(#_)>i{position:absolute;z-index:-1;inset:0}
+[data-ui="choices"]:not(#_):not(#_):not(#_)>[data-ui="nothing"]{padding:22px 16px;color:${look.quiet};text-align:center}
+[data-ui="choices"]:not(#_):not(#_):not(#_)>[hidden]{display:none}
+[data-ui="choices-done"]:not(#_){all:unset;position:sticky;z-index:3;bottom:0;box-sizing:border-box;display:grid;place-items:center;width:100%;min-height:54px;margin-top:18px;font-size:calc(var(--ui-text)*1.0625);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+${look.solid('[data-ui="choices-done"]:not(#_)')}
+${look.box('[data-ui="choices-find"]:not(#_)>i', '[data-ui="choices-find"]:not(#_):focus-within>i', "[data-never]>i")}`;
+  const plainWords = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  /** Dresses the list each time it opens. */
+  const dressChoices = (el) => {
+    const { select, list, sheet } = el, all = [...list.querySelectorAll(":scope>button")];
+    list.toggleAttribute("data-several", select.multiple);
+    if (select.multiple) list.setAttribute("aria-multiselectable", "true"); else list.removeAttribute("aria-multiselectable");
+    if (select.multiple && !el._done) {
+      el._done = el.part("button", "choices-done");
+      el._done.textContent = "Done";
+      el._done.addEventListener("click", () => el.hide("button"));
+    }
+    if (select.multiple) list.after(el._done); else el._done?.remove();
+    if (all.length > 12 && !el._find) {
+      const find = el._find = el.part("div", "choices-find"), input = doc.createElement("input"), none = el._nothing = el.part("p", "nothing");
+      none.textContent = "Nothing found";
+      input.type = "search";
+      input.placeholder = "Search";
+      input.setAttribute("aria-label", "Search");
+      input.autocomplete = "off";
+      find.append(doc.createElement("i"), input);
+      input.addEventListener("input", () => {
+        const word = plainWords(input.value.trim());
+        let group = null, some = false;
+        for (const one of el.list.children) {
+          if (one.localName === "b") { group = one; one.hidden = true; continue; }
+          if (one.localName !== "button") continue;
+          one.hidden = !!word && !plainWords(one.textContent).includes(word);
+          if (!one.hidden) { some = true; if (group) group.hidden = false; }
+        }
+        el.list.querySelectorAll(':scope>[data-ui="patch"]').forEach((one) => { one.hidden = !!word; });
+        none.hidden = some;
+        el.sheet.scrollTop = 0;
+      });
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); el.list.querySelector(":scope>button:not([hidden],:disabled)")?.click(); } });
+    }
+    if (all.length > 12) { list.before(el._find); el._find.lastChild.value = ""; el._nothing.hidden = true; list.append(el._nothing); } else el._find?.remove();
+    // Its height stays as the list gets shorter, so the box doesn't move from under the finger.
+    sheet.style.minHeight = all.length > 12 ? "min(620px,calc(100dvh - var(--safe-top,0px) - 28px))" : "";
+  };
+  /** A tap in a list where several can be chosen. */
+  const tickChoice = (el, item) => {
+    const option = el.select.options[+item.dataset.at];
+    option.selected = !option.selected;
+    item.setAttribute("aria-selected", option.selected);
+    for (const type of ["input", "change"]) el.select.dispatchEvent(new Event(type, { bubbles: true }));
+  };
+  /** The closed box of such a list says what is chosen. */
+  const drawChosen = (el) => {
+    const { select } = el;
+    if (!select?.multiple) { el._chosen?.remove(); return; }
+    // It lies on the select, so it is laid again once that shows, for instance on another tab, and when it changes size.
+    if (el._over !== select) { el._over = select; el._fits?.disconnect(); (el._fits = new ResizeObserver(() => drawChosen(el))).observe(select); }
+    el._chosen ||= el.part("span", "chosen", { "aria-hidden": "true" });
+    if (el._chosen.parentNode !== el) el.append(el._chosen);
+    const on = [...select.selectedOptions].map((one) => one.label);
+    el._chosen.textContent = on.length ? on.join(", ") : "None";
+    el._chosen.toggleAttribute("data-none", !on.length);
+    const look = getComputedStyle(select);
+    Object.assign(el._chosen.style, { left: `${select.offsetLeft}px`, top: `${select.offsetTop}px`, width: `${select.offsetWidth}px`, height: `${select.offsetHeight}px`, padding: look.padding, font: look.font, lineHeight: look.lineHeight });
+  };
+  /* end more-select */
   /* component */
   style("fold-select", `
 ui-select{position:relative;display:block;padding-top:26px;color:var(--ui-ink);font:400 var(--ui-text)/1.35 var(--ui-font)}
@@ -380,6 +496,8 @@ ui-select:active>[data-ui="sign"]{transform:perspective(220px) rotateY(34deg);tr
 ui-select>[data-ui="help"]{margin:7px 14px 0;color:var(--ui-ink-2);font-size:calc(var(--ui-text)*.85)}
 ui-select>[data-ui="help"]:empty{display:none}
 ui-select[error]:not([error=""])>[data-ui="help"]{color:var(--ui-bad);font-weight:600}
+${severalStyle}
+[data-ui="choices"][data-several]:not(#_):not(#_):not(#_)>button{--_f:0px;--_face:transparent;--_tick:25px}
 @media (prefers-reduced-motion:reduce){ui-select>[data-ui="sign"]{transition:none;transform:none!important}}
 ui-select>select{all:unset;position:relative;z-index:1;box-sizing:border-box;display:block;width:100%;height:50px;padding:0 56px 0 14px;color:var(--ui-ink);font:500 max(16px,var(--ui-text))/50px var(--ui-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-select>select:focus-visible{outline:3px solid var(--ui-ink);outline-offset:1px;border-radius:3px}
@@ -419,6 +537,8 @@ ui-select>select option{color:#171716;background:#fff}
       this.panel?.hide("app");
       this.sheet?.remove();
       this.sheet = this.panel = null;
+      for (const type of ["input", "change"]) select.addEventListener(type, () => drawChosen(this));
+      select.form?.addEventListener("reset", () => setTimeout(() => drawChosen(this)));
       select.addEventListener("mousedown", (e) => { e.preventDefault(); select.focus(); });
       select.addEventListener("click", () => this.show());
       // iPhones open their own list from the touch itself, so there the touch has to be taken.
@@ -432,6 +552,9 @@ ui-select>select option{color:#171716;background:#fff}
       });
       select.addEventListener("keydown", (e) => { if ([" ", "Enter", "ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); this.show(); } });
     }
+    /** Everything chosen in a <select multiple>, as values. */
+    get values() { return [...this.select.selectedOptions].map((one) => one.value); }
+    set values(list) { const on = [].concat(list).map(String); for (const one of this.select.options) one.selected = on.includes(one.value); this.draw(); }
     show() {
       const select = this.select;
       if (select.disabled || this.panel?.shown) return;
@@ -443,6 +566,7 @@ ui-select>select option{color:#171716;background:#fff}
         this.list.addEventListener("click", (e) => {
           const item = e.target.closest("button");
           if (!item) return;
+          if (select.multiple) return tickChoice(this, item);
           this.list.querySelectorAll("button").forEach((el) => el.setAttribute("aria-selected", el === item));
           flip(item, "X", -96, 380);
           if (select.selectedIndex !== +item.dataset.at) {
@@ -478,11 +602,12 @@ ui-select>select option{color:#171716;background:#fff}
         items.push(item);
       });
       this.list.replaceChildren(...items);
+      dressChoices(this);
       doc.body.append(this.sheet);
       this.panel.name(this.label);
       this.panel.show();
       const on = this.list.querySelector('[aria-selected="true"]');
-      if (on) this.sheet.scrollTop = on.offsetTop - this.sheet.clientHeight / 2;
+      if (on && on.offsetTop > this.sheet.clientHeight * .62) this.sheet.scrollTop = on.offsetTop - this.sheet.clientHeight / 2;
     }
     hide(why) { this.panel?.hide(why); }
     draw() {
@@ -491,6 +616,7 @@ ui-select>select option{color:#171716;background:#fff}
       this.select.setAttribute("aria-label", this.label);
       this.help.textContent = this.error || this.hint;
       this.select.setAttribute("aria-invalid", !!this.error);
+      drawChosen(this);
     }
   }
   reflect(Select, ["label", "hint", "error"]);

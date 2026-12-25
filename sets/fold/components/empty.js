@@ -1,4 +1,4 @@
-/* Banava UI, Fold set. <ui-empty> 1.2.1. How to use it: spec/notes/empty.md */
+/* Banava UI, Fold set. <ui-empty> 1.3.0. How to use it: spec/notes/empty.md */
 (() => {
   "use strict";
   /* core */
@@ -296,6 +296,7 @@
     sun: '<path d="M12 7.5l4.5 4.5-4.5 4.5L7.5 12zM12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/><path class="o" d="M16.5 12L12 16.5 7.5 12z"/>',
     pause: '<path stroke-width="3.4" d="M8.5 5.5v13M15.5 5.5v13"/>',
     stop: '<path d="M6 6h12v12H6z"/><path class="o" d="M18 6v12H6z"/>',
+    undo: '<path d="M9.5 4.5L4.5 9.5l5 5M4.5 9.5h11l4 3.5v3l-4 3.5H9"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
   const icon = (name) => ICONS[name]
@@ -318,10 +319,13 @@ ui-empty>[data-ui="art"]>:nth-child(5){right:100%;top:0;width:32px;height:64px;c
 ui-empty>[data-ui="label"]{margin:0;color:var(--ui-ink);font:750 29px/1.05 ${big};text-wrap:balance}
 ui-empty>[data-ui="note"]{margin:0;max-width:30ch;text-wrap:balance}
 ui-empty>[data-ui="note"]:empty{display:none}
-ui-empty>:not([data-ui]){margin-top:16px}`);
+ui-empty>:not([data-ui]){margin-top:16px}
+ui-empty[tone="good"]>[data-ui="art"]>*{--ui-primary:var(--ui-good);--ui-on-primary:var(--ui-surface)}
+ui-empty[tone="bad"]>[data-ui="art"]>*{--ui-primary:var(--ui-bad);--ui-on-primary:var(--ui-surface)}
+ui-empty[tone="bad"]>[data-ui="art"]>:nth-child(5){background:color-mix(in srgb,var(--ui-bad) 48%,var(--ui-bg))}`);
 
   class Empty extends UI {
-    static observedAttributes = ["icon", "label", "note"];
+    static observedAttributes = ["icon", "label", "note", "tone"];
     build() {
       this.art = this.part("div", "art", { "aria-hidden": "true" });
       this.art.append(...Array.from({ length: 5 }, () => doc.createElement("i")));
@@ -333,11 +337,11 @@ ui-empty>:not([data-ui]){margin-top:16px}`);
       [["X", 180], ["Y", 180], ["X", -180], ["Y", -180]].forEach(([axis, deg], i) => this.art.children[i + 1].animate([{ transform: `perspective(420px) rotate${axis}(${deg}deg)` }, { transform: `perspective(420px) rotate${axis}(0deg)` }], { duration: 560, delay: 180 + (3 - i) * 110, fill: "backwards", easing: curve("land") }));
     }
     draw() {
-      setIcon(this.art.firstElementChild, this.icon || "list");
+      setIcon(this.art.firstElementChild, this.icon || { good: "check", bad: "warn" }[this.tone] || "list");
       this.heading.textContent = this.label;
       this.words.textContent = this.note;
     }
   }
-  reflect(Empty, ["icon", "label", "note"]);
+  reflect(Empty, ["icon", "label", "note", "tone"]);
   define("ui-empty", Empty);
 })();

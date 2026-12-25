@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-loader> 1.0.1. How to use it: spec/notes/loader.md */
+/* Banava UI, Etch set. <ui-loader> 1.1.0. How to use it: spec/notes/loader.md */
 (() => {
   "use strict";
   /* core */
@@ -217,6 +217,22 @@
   /** Titles and large figures: the theme's display font if it has one. */
   const big = "var(--ui-display,var(--ui-font))";
   /* end motion */
+  /* more-loader */
+  // over: a loader that takes the place of a part of the page, which goes pale and can't be tapped until the loader is gone.
+  const overStyle = `
+ui-loader[over]{position:absolute;z-index:6;inset:0;display:flex;justify-content:center;box-sizing:border-box;padding:12px;border-radius:inherit}
+ui-loader[over][hidden]{display:none}`;
+  const coverPart = (el) => {
+    const on = el.isConnected && el.hasAttribute("over") && !el.hidden;
+    for (const [one, was] of el._under || []) { one.inert = false; one.style.opacity = was; }
+    el._under = null;
+    if (!on) return;
+    const box = el.parentElement;
+    if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    el._under = [...box.children].filter((one) => one !== el && !one.inert).map((one) => [one, one.style.opacity]);
+    for (const [one] of el._under) { one.inert = true; one.style.opacity = .08; }
+  };
+  /* end more-loader */
   /* component */
 
   style("etch-loader", `
@@ -224,21 +240,25 @@ ui-loader{--_size:40px;display:inline-flex;flex-direction:column;align-items:cen
 ui-loader>[data-ui="track"]{position:relative;display:block;width:var(--_size);height:var(--_size);border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3)}
 ui-loader>[data-ui="track"]::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:conic-gradient(var(--etch-ac) 27%,transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4.5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 4.5px),#000 calc(100% - 4px));animation:etch-turn 1.3s linear infinite}
 ui-loader>[data-ui="label"]:empty{display:none}
+${overStyle}
 @media (prefers-reduced-motion:reduce){ui-loader>[data-ui="track"]::before{animation:etch-breathe 2.4s ease-in-out infinite}}`);
 
   class Loader extends UI {
-    static observedAttributes = ["label", "size"];
+    static observedAttributes = ["label", "size", "over", "hidden"];
     build() {
       this.setAttribute("role", "status");
       this.text = this.part("span", "label");
       this.append(this.part("span", "track", { "aria-hidden": "true" }), this.text);
     }
+    connectedCallback() { super.connectedCallback(); if (this._ready) coverPart(this); }
+    disconnectedCallback() { coverPart(this); }
     draw() {
+      coverPart(this);
       this.text.textContent = this.label;
       this.setAttribute("aria-label", this.label || "Loading");
       if (this.hasAttribute("size")) this.style.setProperty("--_size", `${this.num("size", 40)}px`);
     }
   }
-  reflect(Loader, ["label", "size"]);
+  reflect(Loader, ["label", "size"], ["over"]);
   define("ui-loader", Loader);
 })();

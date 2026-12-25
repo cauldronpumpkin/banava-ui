@@ -1,4 +1,4 @@
-/* Banava UI, Drape set. <ui-empty> 1.0.1. How to use it: spec/notes/empty.md */
+/* Banava UI, Drape set. <ui-empty> 1.1.0. How to use it: spec/notes/empty.md */
 (() => {
   "use strict";
   /* core */
@@ -305,6 +305,7 @@ ${nights("--drape-step:.043;--drape-dip:.09;--drape-mid:.61;--drape-over:1.4;--d
     sun: '<circle cx="12" cy="12" r="4"/>~|<path d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7M5.5 5.5l1.2 1.2M17.3 17.3l1.2 1.2M5.5 18.5l1.2-1.2M17.3 6.7l1.2-1.2"/>',
     pause: '<rect x="6" y="5" width="4" height="14" rx="2"/><rect x="14" y="5" width="4" height="14" rx="2"/>~',
     stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="5"/>~',
+    undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   const sign = (text, weight, solid) => {
     const [shape, rest] = text.split("~"), [cut = "", line = ""] = (rest || "").split("|");
@@ -329,10 +330,12 @@ ui-empty>[data-ui="art"]::after{content:"";width:38px;height:38px;background:cur
 ui-empty>[data-ui="label"]{margin:0;color:var(--ui-ink);font:500 21px/1.3 var(--ui-font);letter-spacing:-.012em;text-wrap:balance}
 ui-empty>[data-ui="note"]{margin:0;max-width:30ch;text-wrap:balance}
 ui-empty>[data-ui="note"]:empty{display:none}
-ui-empty>:not([data-ui]){margin-top:14px}`);
+ui-empty>:not([data-ui]){margin-top:14px}
+ui-empty[tone="good"]>[data-ui="art"]{background:color-mix(in srgb,var(--drape-good) 18%,var(--drape-page));color:var(--drape-good);box-shadow:inset 0 0 0 2px var(--drape-good)}
+ui-empty[tone="bad"]>[data-ui="art"]{background:color-mix(in srgb,var(--drape-bad) 14%,var(--drape-page));color:var(--drape-bad);box-shadow:inset 0 0 0 2px var(--drape-bad)}`);
 
   class Empty extends UI {
-    static observedAttributes = ["icon", "label", "note"];
+    static observedAttributes = ["icon", "label", "note", "tone"];
     build() {
       this.art = this.part("div", "art", { "aria-hidden": "true" });
       this.heading = this.part("h2", "label");
@@ -346,11 +349,11 @@ ui-empty>:not([data-ui]){margin-top:14px}`);
       }
     }
     draw() {
-      setIcon(this.art, this.icon || "list", 1.7);
+      setIcon(this.art, this.icon || { good: "check", bad: "warn" }[this.tone] || "list", 1.7);
       this.heading.textContent = this.label;
       this.words.textContent = this.note;
     }
   }
-  reflect(Empty, ["icon", "label", "note"]);
+  reflect(Empty, ["icon", "label", "note", "tone"]);
   define("ui-empty", Empty);
 })();

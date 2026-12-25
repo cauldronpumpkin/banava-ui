@@ -10,6 +10,8 @@ Picks one from a list that slides up. Your own `<select>` holds the value.
 </ui-select>
 ```
 - Read and listen on the select: `list.value`, `list.addEventListener("change", …)`
+- `<select multiple>`: several, ticked one by one, with Done at the end. The closed box names them. `listField.values` is the list of values, to read and to set.
+- A list of more than 12 options gets a box to search in.
 - `label`, `hint`, `error` (`""` clears it): also properties
 - `<optgroup label>` makes headings. Options can change at any time.
 

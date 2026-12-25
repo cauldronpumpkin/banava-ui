@@ -1,4 +1,4 @@
-/* Banava UI, Drape set. <ui-loader> 1.0.1. How to use it: spec/notes/loader.md */
+/* Banava UI, Drape set. <ui-loader> 1.1.0. How to use it: spec/notes/loader.md */
 (() => {
   "use strict";
   /* core */
@@ -242,6 +242,22 @@ ${nights("--drape-step:.043;--drape-dip:.09;--drape-mid:.61;--drape-over:1.4;--d
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
   /* end motion */
+  /* more-loader */
+  // over: a loader that takes the place of a part of the page, which goes pale and can't be tapped until the loader is gone.
+  const overStyle = `
+ui-loader[over]{position:absolute;z-index:6;inset:0;display:flex;justify-content:center;box-sizing:border-box;padding:12px;border-radius:inherit}
+ui-loader[over][hidden]{display:none}`;
+  const coverPart = (el) => {
+    const on = el.isConnected && el.hasAttribute("over") && !el.hidden;
+    for (const [one, was] of el._under || []) { one.inert = false; one.style.opacity = was; }
+    el._under = null;
+    if (!on) return;
+    const box = el.parentElement;
+    if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    el._under = [...box.children].filter((one) => one !== el && !one.inert).map((one) => [one, one.style.opacity]);
+    for (const [one] of el._under) { one.inert = true; one.style.opacity = .08; }
+  };
+  /* end more-loader */
   /* component */
 
   // Round-topped layers that rise through it, one after the other.
@@ -252,21 +268,25 @@ ui-loader>[data-ui="track"]::before,ui-loader>[data-ui="track"]::after{content:"
 ui-loader>[data-ui="track"]::after{background:var(--drape-top);animation-delay:-1.3s}
 @keyframes drape-layer{0%{transform:translateY(106%);animation-timing-function:cubic-bezier(.45,0,.2,1)}42%{transform:translateY(38%);animation-timing-function:cubic-bezier(.45,0,.2,1)}92%,100%{transform:translateY(-112%)}}
 ui-loader>[data-ui="label"]:empty{display:none}
+${overStyle}
 @media (prefers-reduced-motion:reduce){ui-loader>[data-ui="track"]::before{transform:translateY(45%);animation:drape-breathe 2.4s ease-in-out infinite}ui-loader>[data-ui="track"]::after{display:none}}`);
 
   class Loader extends UI {
-    static observedAttributes = ["label", "size"];
+    static observedAttributes = ["label", "size", "over", "hidden"];
     build() {
       this.setAttribute("role", "status");
       this.text = this.part("span", "label");
       this.append(this.part("span", "track", { "aria-hidden": "true" }), this.text);
     }
+    connectedCallback() { super.connectedCallback(); if (this._ready) coverPart(this); }
+    disconnectedCallback() { coverPart(this); }
     draw() {
+      coverPart(this);
       this.text.textContent = this.label;
       this.setAttribute("aria-label", this.label || "Loading");
       if (this.hasAttribute("size")) this.style.setProperty("--_size", `${this.num("size", 46)}px`);
     }
   }
-  reflect(Loader, ["label", "size"]);
+  reflect(Loader, ["label", "size"], ["over"]);
   define("ui-loader", Loader);
 })();

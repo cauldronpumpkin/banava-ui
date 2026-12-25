@@ -1,4 +1,4 @@
-/* Banava UI, Fan set. <ui-loader> 1.0.1. How to use it: spec/notes/loader.md */
+/* Banava UI, Fan set. <ui-loader> 1.1.0. How to use it: spec/notes/loader.md */
 (() => {
   "use strict";
   /* core */
@@ -255,6 +255,22 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
     });
   };
   /* end motion */
+  /* more-loader */
+  // over: a loader that takes the place of a part of the page, which goes pale and can't be tapped until the loader is gone.
+  const overStyle = `
+ui-loader[over]{position:absolute;z-index:6;inset:0;display:flex;justify-content:center;box-sizing:border-box;padding:12px;border-radius:inherit}
+ui-loader[over][hidden]{display:none}`;
+  const coverPart = (el) => {
+    const on = el.isConnected && el.hasAttribute("over") && !el.hidden;
+    for (const [one, was] of el._under || []) { one.inert = false; one.style.opacity = was; }
+    el._under = null;
+    if (!on) return;
+    const box = el.parentElement;
+    if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    el._under = [...box.children].filter((one) => one !== el && !one.inert).map((one) => [one, one.style.opacity]);
+    for (const [one] of el._under) { one.inert = true; one.style.opacity = .08; }
+  };
+  /* end more-loader */
   /* component */
 
   // A hand fan that opens from the left, stands for a moment, and folds away to the right.
@@ -264,10 +280,11 @@ ui-loader>svg{display:block;width:var(--_size);height:calc(var(--_size)*.56);ove
 ui-loader path{fill:var(--fan-pick);transform-origin:50px 52px;animation:fan-fold 2.2s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes fan-fold{0%,8%{transform:rotate(var(--_shut))}42%,58%{transform:none}92%,100%{transform:rotate(var(--_gone))}}
 ui-loader>[data-ui="label"]:empty{display:none}
+${overStyle}
 @media (prefers-reduced-motion:reduce){ui-loader path{animation:fan-breathe 2.4s calc(var(--_i)*.16s) ease-in-out infinite}}`);
 
   class Loader extends UI {
-    static observedAttributes = ["label", "size"];
+    static observedAttributes = ["label", "size", "over", "hidden"];
     build() {
       this.setAttribute("role", "status");
       this.text = this.part("span", "label");
@@ -276,12 +293,15 @@ ui-loader>[data-ui="label"]:empty{display:none}
       this.insertAdjacentHTML("afterbegin", `<svg data-ui="track" viewBox="0 0 100 54" aria-hidden="true">${blades.join("")}</svg>`);
       this.append(this.text);
     }
+    connectedCallback() { super.connectedCallback(); if (this._ready) coverPart(this); }
+    disconnectedCallback() { coverPart(this); }
     draw() {
+      coverPart(this);
       this.text.textContent = this.label;
       this.setAttribute("aria-label", this.label || "Loading");
       if (this.hasAttribute("size")) this.style.setProperty("--_size", `${this.num("size", 58)}px`);
     }
   }
-  reflect(Loader, ["label", "size"]);
+  reflect(Loader, ["label", "size"], ["over"]);
   define("ui-loader", Loader);
 })();

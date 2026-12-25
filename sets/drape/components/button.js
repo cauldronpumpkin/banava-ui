@@ -1,4 +1,4 @@
-/* Banava UI, Drape set. <ui-button> 1.0.1. How to use it: spec/notes/button.md */
+/* Banava UI, Drape set. <ui-button> 1.1.0. How to use it: spec/notes/button.md */
 (() => {
   "use strict";
   /* core */
@@ -305,6 +305,7 @@ ${nights("--drape-step:.043;--drape-dip:.09;--drape-mid:.61;--drape-over:1.4;--d
     sun: '<circle cx="12" cy="12" r="4"/>~|<path d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7M5.5 5.5l1.2 1.2M17.3 17.3l1.2 1.2M5.5 18.5l1.2-1.2M17.3 6.7l1.2-1.2"/>',
     pause: '<rect x="6" y="5" width="4" height="14" rx="2"/><rect x="14" y="5" width="4" height="14" rx="2"/>~',
     stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="5"/>~',
+    undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   const sign = (text, weight, solid) => {
     const [shape, rest] = text.split("~"), [cut = "", line = ""] = (rest || "").split("|");
@@ -318,6 +319,65 @@ ${nights("--drape-step:.043;--drape-dip:.09;--drape-mid:.61;--drape-over:1.4;--d
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight, solid) => name ? el.style.setProperty("--_icon", icon(name, weight, solid)) : el.style.removeProperty("--_icon");
   /* end icons */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--drape-deep)", pick: "var(--drape-soft)", onPick: "var(--drape-on)", edge: "var(--drape-edge)", line: "var(--ui-line)", quiet: "var(--drape-quiet)",
+    slot: "var(--drape-slot)", well: "var(--drape-well)", page: "var(--drape-page)", mid: "var(--drape-mark)", good: "var(--drape-good)", warn: "var(--drape-warn)", bad: "var(--drape-bad)",
+    ease: "var(--drape-ease)", time: ".38s", round: "22px", small: "14px", strong: 640, plain: 440,
+    title: (px) => `font:480 ${px}px/1.2 var(--ui-font);letter-spacing:-.015em`,
+    figure: (px) => `font:400 ${px}px/1 var(--ui-font);letter-spacing:-.035em`,
+    focus: "outline:3px solid var(--drape-deep);outline-offset:3px",
+    /** Something to tap that can be chosen: a piece of a lower layer that comes up and lies on top. */
+    key: (s, on) => `${s}{border-radius:22px;background:var(--drape-slot);box-shadow:inset 0 0 0 0 transparent;color:var(--ui-ink);transition:scale .36s var(--drape-ease),background .24s,box-shadow .24s}${s}${on}{background:var(--drape-top);box-shadow:inset 0 0 0 2px var(--drape-edge),0 3px 9px var(--drape-shade);font-weight:640}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{border-radius:27px;background:var(--drape-soft);box-shadow:inset 0 0 0 2px var(--drape-rim),0 4px 12px var(--drape-shade);color:var(--drape-on);font-weight:600;transition:scale .36s var(--drape-ease)}${s}:active{scale:.94;transition-duration:.09s}${s}:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px}`,
+    /** A small control beside other things: a light disc on top. */
+    knob: (s) => `${s}{border-radius:22px;background:var(--drape-top);box-shadow:inset 0 0 0 1.75px var(--drape-edge),0 2px 6px var(--drape-shade);color:var(--ui-ink);transition:scale .36s var(--drape-ease)}${s}:active{scale:.88;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--drape-deep);outline-offset:3px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:22px;color:inherit;transition:scale .36s var(--drape-ease)}${s}:active{scale:.82;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--drape-deep);outline-offset:-2px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:22px;background:var(--drape-well);box-shadow:inset 0 0 0 2px var(--drape-edge);transition:box-shadow .26s}${busy}{box-shadow:inset 0 0 0 2.5px var(--drape-deep),0 6px 18px var(--drape-shade)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--drape-bad)}`,
+    /** A surface of its own on the page. */
+    group: (s) => `${s}{border-radius:24px;background:var(--ui-surface)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:0;border-radius:26px;background:var(--drape-top);color:var(--ui-ink);box-shadow:inset 0 0 0 1.75px var(--drape-edge),0 10px 34px var(--drape-shade)}`,
+    /** Something new comes in: it glides up and settles. */
+    arrive: (el, time = 340, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(16px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
+    ring: (t) => [100 + 84 * Math.sin(t * 2 * Math.PI), 100 - 84 * Math.cos(t * 2 * Math.PI)], band: 20, thick: 30,
+  };
+  /* end look */
+  /* more-button */
+  // A second, smaller thing to press at the end of a button: side="down", and its own event.
+  const sideStyle = `
+ui-button[side]{padding-right:calc(var(--_side,54px) + 16px)}
+ui-button[side][wide]{padding-left:calc(var(--_side,54px) + 16px)}
+ui-button>[data-ui="side"]{all:unset;position:absolute;z-index:1;top:0;right:0;bottom:0;box-sizing:border-box;display:grid;place-items:center;width:var(--_side,54px);color:var(--_text);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-button>[data-ui="side"]::before{content:"";width:22px;height:22px;${SIGN}}
+ui-button>[data-ui="side"]::after{content:"";position:absolute;left:0;top:11px;bottom:11px;width:2px;background:currentColor;opacity:.5}
+ui-button>[data-ui="side"]:active::before{translate:0 3px}
+ui-button>[data-ui="side"]:focus-visible{outline:3px solid currentColor;outline-offset:-7px}
+ui-button[loading]>[data-ui="side"]{visibility:hidden}`;
+  const drawSide = (el) => {
+    let side = el.querySelector(':scope>[data-ui="side"]');
+    if (!el.side) return side?.remove();
+    if (!side) {
+      side = el._side ||= el.part("button", "side");
+      if (!side._heard) {
+        side._heard = true;
+        side.addEventListener("click", (e) => { e.stopPropagation(); if (!el.disabled && !el.loading) el.tell("side"); });
+        // New words from the app take it out; put it back.
+        new MutationObserver(() => { if (el.side && side.parentNode !== el) el.append(side); }).observe(el, { childList: true });
+      }
+      el.append(side);
+    }
+    setIcon(side, el.side, 2.2);
+    side.setAttribute("aria-label", el.more || "More");
+    side.tabIndex = el.disabled || el.loading ? -1 : 0;
+  };
+  /* end more-button */
   /* component */
 
   // A soft layer with an edge. Pressed, it settles onto the page: it gets a little smaller and its shadow goes.
@@ -341,10 +401,11 @@ ui-button[loading]{color:transparent;text-decoration-color:transparent;pointer-e
 ui-button[loading]::before{background:transparent}
 ui-button[loading]::after{content:"";z-index:0;inset:calc(50% - 5px) auto auto calc(50% - 5px);width:10px;height:10px;border-radius:5px;box-shadow:none;background:var(--_text);animation:drape-sway 1s cubic-bezier(.45,0,.55,1) infinite alternate}
 @keyframes drape-sway{0%{transform:translateX(-20px)}100%{transform:translateX(20px)}}
+${sideStyle}
 @media (prefers-reduced-motion:reduce){ui-button,ui-button::after{transition:none}ui-button:active{scale:none}ui-button[loading]::after{animation:drape-breathe 2.4s infinite}}`);
 
   class Button extends UI {
-    static observedAttributes = ["icon", "disabled", "loading"];
+    static observedAttributes = ["icon", "disabled", "loading", "side", "more"];
     constructor() {
       super();
       // Runs before the app's own click listeners, so a disabled button really does nothing.
@@ -353,7 +414,7 @@ ui-button[loading]::after{content:"";z-index:0;inset:calc(50% - 5px) auto auto c
     build() {
       if (!this.hasAttribute("role")) this.setAttribute("role", "button");
       this.addEventListener("keydown", (e) => {
-        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target !== this || e.key !== "Enter" && e.key !== " ") return;
         e.preventDefault();
         if (!e.repeat) this.click();
       });
@@ -363,12 +424,13 @@ ui-button[loading]::after{content:"";z-index:0;inset:calc(50% - 5px) auto auto c
     }
     draw() {
       setIcon(this, this.icon);
+      drawSide(this);
       const off = this.disabled || this.loading;
       this.tabIndex = off ? -1 : 0;
       this.setAttribute("aria-disabled", off);
       this.setAttribute("aria-busy", this.loading);
     }
   }
-  reflect(Button, ["icon", "kind", "size", "type"], ["disabled", "loading", "wide"]);
+  reflect(Button, ["icon", "kind", "size", "type", "side", "more"], ["disabled", "loading", "wide"]);
   define("ui-button", Button);
 })();

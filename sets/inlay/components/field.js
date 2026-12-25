@@ -1,4 +1,4 @@
-/* Banava UI, Inlay set. <ui-field> 1.0.1. How to use it: spec/notes/field.md */
+/* Banava UI, Inlay set. <ui-field> 1.1.0. How to use it: spec/notes/field.md */
 (() => {
   "use strict";
   /* core */
@@ -286,6 +286,7 @@ ${nights("--inlay-dip:.075")}
     sun: '<circle cx="12" cy="12" r="4"/>~|<path d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7M5.5 5.5l1.2 1.2M17.3 17.3l1.2 1.2M5.5 18.5l1.2-1.2M17.3 6.7l1.2-1.2"/>',
     pause: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>~',
     stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="2.5"/>~',
+    undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   const sign = (text, weight, solid) => {
     const [shape, rest] = text.split("~"), [cut = "", line = ""] = (rest || "").split("|");
@@ -299,6 +300,99 @@ ${nights("--inlay-dip:.075")}
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight, solid) => name ? el.style.setProperty("--_icon", icon(name, weight, solid)) : el.style.removeProperty("--_icon");
   /* end icons */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--inlay-ac)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--ui-ink-3)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "var(--inlay-slot)", well: "var(--inlay-page)", page: "var(--inlay-page)", mid: "var(--ui-ink-3)", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--inlay-ease)", time: ".28s", round: "14px", small: "9px", strong: 700, plain: 450,
+    title: (px) => `font:700 ${px}px/1.2 var(--ui-font);letter-spacing:-.015em`,
+    figure: (px) => `font:700 ${px}px/1 var(--ui-font);letter-spacing:-.035em`,
+    focus: "outline:3px solid var(--inlay-ac);outline-offset:2px",
+    /** Something to tap that can be chosen: a tile in the page that turns solid. */
+    key: (s, on) => `${s}{border-radius:12px;background:var(--inlay-slot);color:var(--ui-ink)}${s}${on}{background:var(--ui-primary);color:var(--ui-on-primary);font-weight:700}${s}:active{box-shadow:inset 0 0 0 3px color-mix(in srgb,currentColor 45%,transparent)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{border-radius:12px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:650}${s}:active{box-shadow:inset 0 0 0 4px color-mix(in srgb,currentColor 45%,transparent)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** A small control beside other things: a tile. */
+    knob: (s) => `${s}{border-radius:10px;background:var(--inlay-slot);color:var(--ui-ink)}${s}:active{background:var(--ui-primary);color:var(--ui-on-primary)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:10px;color:inherit}${s}:active{background:var(--ui-primary);color:var(--ui-on-primary)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:-2px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:12px;box-shadow:inset 0 0 0 2px var(--ui-ink-3)}${busy}{box-shadow:inset 0 0 0 2.5px var(--ui-primary)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page. */
+    group: (s) => `${s}{border-radius:14px;background:var(--ui-surface)}`,
+    /** A list that lies over the page for a moment: a piece of the frame. */
+    float: (s) => `${s}{border:0;border-radius:14px;background:var(--inlay-frame);color:var(--inlay-on)}`,
+    /** Something new comes in: it slides out of its groove. */
+    arrive: (el, time = 260, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(18px)", clipPath: "inset(0 -4px 18px -4px)" }, { transform: "none", clipPath: "inset(-4px)" }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    /** Rings are squares with round corners: the point at t, 0 to 1 clockwise from the middle of the top, in a picture of 200 by 200. */
+    ring: (t) => {
+      const R = 56, flat = 176 - 2 * R, turn = R * Math.PI / 2, side = flat + turn;
+      let d = t * 4 * side + flat / 2, i = Math.floor(d / side + 1e-9);
+      d -= i * side;
+      const a = Math.max(0, d - flat) / R, x = -flat / 2 + Math.min(d, flat) + R * Math.sin(a), y = -flat / 2 - R * Math.cos(a), k = (i % 4) * Math.PI / 2;
+      return [100 + x * Math.cos(k) - y * Math.sin(k), 100 + x * Math.sin(k) + y * Math.cos(k)];
+    }, band: 20, thick: 28,
+  };
+  /* end look */
+  /* more-field */
+  // reveal: an eye that shows a password. format: phone numbers in groups, money with its separators, as somebody types.
+  const revealStyle = `
+ui-field>button[data-ui="reveal"]{appearance:none;border:0;padding:0;background:none;color:inherit;position:relative;box-sizing:border-box;display:grid;place-items:center;width:46px;height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-field>[data-ui="reveal"]::before{content:"";width:24px;height:24px;${SIGN}}
+ui-field>[data-ui="reveal"][aria-pressed="true"]::after{content:"";position:absolute;left:calc(50% - 14px);top:calc(50% - 1px);width:28px;height:2px;rotate:-45deg;background:currentColor;box-shadow:0 2px 0 ${look.well}}
+${look.bare('ui-field>button[data-ui="reveal"]')}`;
+  const drawReveal = (el) => {
+    const input = el.input;
+    if (!el.reveal || !input) { el._eye?.remove(); return; }
+    if (!el._eye) {
+      const eye = el._eye = el.part("button", "reveal", { "data-end": "", "aria-label": "Show password", "aria-pressed": "false" });
+      setIcon(eye, "eye", 1.9);
+      eye.addEventListener("pointerdown", (e) => e.preventDefault()); // The keyboard stays.
+      eye.addEventListener("click", () => {
+        const input = el.input, show = input.type === "password", at = input.selectionStart;
+        input.type = show ? "text" : "password";
+        eye.setAttribute("aria-pressed", show);
+        if (doc.activeElement === input) input.setSelectionRange(at, at);
+      });
+    }
+    if (el._eye.parentNode !== el) el.append(el._eye);
+  };
+  const signs = () => { const parts = new Intl.NumberFormat().formatToParts(-12345.6), get = (type, or) => parts.find((one) => one.type === type)?.value || or; return { group: get("group", ","), point: get("decimal", ".") }; };
+  const TWO = /^(2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58])/;
+  const formats = {
+    phone(text) {
+      const plus = text.trim().startsWith("+"), all = text.replace(/\D/g, "").slice(0, 15);
+      if (!plus) return /-(US|CA)$/.test(navigator.language) && all.length <= 10 ? all.length < 4 ? all : all.length < 7 ? `(${all.slice(0, 3)}) ${all.slice(3)}` : `(${all.slice(0, 3)}) ${all.slice(3, 6)}-${all.slice(6)}` : all.replace(/(\d{3})(?=\d)/g, "$1 ");
+      const code = /^[17]/.test(all) ? 1 : TWO.test(all) ? 2 : 3;
+      return `+${all.slice(0, code)}${all.length > code ? ` ${all.slice(code).replace(/(\d{3})(?=\d)/g, "$1 ")}` : ""}`;
+    },
+    money(text) {
+      const { group, point } = signs(), minus = /^\s*-/.test(text) ? "-" : "", at = text.indexOf(point), whole = (at < 0 ? text : text.slice(0, at)).replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 15), part = at < 0 ? "" : point + text.slice(at + 1).replace(/\D/g, "").slice(0, 2);
+      return minus + (whole || (part ? "0" : "")).replace(/\B(?=(\d{3})+$)/g, group) + part;
+    },
+  };
+  /** The number in a text as formatted above, or NaN. */
+  const numberIn = (text) => { const { point } = signs(), clean = text.replace(new RegExp(`[^\\d\\-\\${point}]`, "g"), "").replace(point, "."); return /\d/.test(clean) ? parseFloat(clean) : NaN; };
+  /** Writes the field's text anew and leaves the caret where it was among the digits. */
+  const reformat = (el, real) => {
+    const input = el.input, make = formats[el.format];
+    if (!make || !input || input.localName !== "input") return;
+    if (!input.inputMode) input.inputMode = el.format === "phone" ? "tel" : "decimal";
+    const was = real ?? input.value, now = make(was);
+    if (now === input.value) return;
+    const caret = input.selectionStart ?? was.length, before = was.slice(0, caret).replace(/[^\d+\-.,]/g, "").replace(new RegExp(`\\${signs().group}`, "g"), "").length;
+    input.value = now;
+    if (doc.activeElement !== input) return;
+    let at = 0, seen = 0;
+    const own = el.format === "money" ? signs().group : " ()-";
+    while (at < now.length && seen < before) { if (!own.includes(now[at])) seen++; at++; }
+    try { input.setSelectionRange(at, at); } catch { /* not a kind with a caret */ }
+  };
+  /** A text or number set by code, as the format shows it. A number is written as code writes it: 1234.5 */
+  const formatted = (format, value) => { const text = String(value ?? ""); return format === "money" && /^-?\d+(\.\d+)?$/.test(text) ? formats.money(text.replace(".", signs().point)) : format === "phone" ? formats.phone(text) : text; };
+  /* end more-field */
   /* component */
 
   // The label stands on a strip of its own, always in view. While you write, that strip takes the colour of the frame.
@@ -323,12 +417,13 @@ ui-field[error]:not([error=""])>[data-ui="help"]{color:var(--ui-bad);font-weight
 ui-field[error]:not([error=""])>[data-ui="help"]::before{content:"";display:inline-block;width:1.25em;height:1.25em;margin-right:6px;vertical-align:-.27em;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-field>input:disabled,ui-field>textarea:disabled{opacity:.42}
 ui-field>input[type="number"]{appearance:textfield;-moz-appearance:textfield}
-ui-field>input::-webkit-inner-spin-button{display:none}`);
+ui-field>input::-webkit-inner-spin-button{display:none}
+${revealStyle}`);
 
   let count = 0;
   class Field extends UI {
     static needs = "input,textarea";
-    static observedAttributes = ["label", "hint", "error", "icon"];
+    static observedAttributes = ["label", "hint", "error", "icon", "reveal", "format"];
     get input() { return this.querySelector(":scope>input,:scope>textarea"); }
     build() {
       this.box = this.part("span", "box", { "aria-hidden": "true" });
@@ -338,9 +433,14 @@ ui-field>input::-webkit-inner-spin-button{display:none}`);
       this.prepend(this.box, this.tile);
       this.append(this.labelText, this.help);
       this.wire();
+      // Before the app hears of it, so it reads the text as it stands.
+      this.addEventListener("input", () => reformat(this), true);
       for (const type of ["input", "change", "focusin", "focusout"]) this.addEventListener(type, () => this.fill());
     }
     mended() { this.wire(); }
+    /** The number in a field with format="money". */
+    get number() { return numberIn(this.input?.value || ""); }
+    set number(value) { this.input.value = value === null || Number.isNaN(+value) ? "" : String(+value); }
     /** Ties the label and hint to the app's input, once for each input it is given. */
     wire() {
       const input = this.input;
@@ -356,7 +456,7 @@ ui-field>input::-webkit-inner-spin-button{display:none}`);
       input?.form?.addEventListener("reset", () => setTimeout(() => this.fill()));
       if (input) {
         const real = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), "value");
-        Object.defineProperty(input, "value", { configurable: true, get() { return real.get.call(this); }, set: (text) => { real.set.call(input, text); this.fill(); } });
+        Object.defineProperty(input, "value", { configurable: true, get() { return real.get.call(this); }, set: (text) => { real.set.call(input, formatted(this.format, text)); this.fill(); } });
       }
     }
     fill() {
@@ -373,9 +473,11 @@ ui-field>input::-webkit-inner-spin-button{display:none}`);
       this.help.textContent = wrong || this.hint;
       this.input?.setAttribute("aria-invalid", !!wrong);
       if (name === "error" && wrong && !calm.matches && this.animate) this.help.animate([{ transform: "translateY(-60%)", clipPath: "inset(60% 0 0 0)" }, { transform: "none", clipPath: "inset(0)" }], { duration: 240, easing: EASE });
+      drawReveal(this);
+      if (name === undefined || name === "format") reformat(this);
       this.fill();
     }
   }
-  reflect(Field, ["label", "hint", "error", "icon"]);
+  reflect(Field, ["label", "hint", "error", "icon", "format"], ["reveal"]);
   define("ui-field", Field);
 })();

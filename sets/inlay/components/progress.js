@@ -1,4 +1,4 @@
-/* Banava UI, Inlay set. <ui-progress> 1.0.1. How to use it: spec/notes/progress.md */
+/* Banava UI, Inlay set. <ui-progress> 1.1.0. How to use it: spec/notes/progress.md */
 (() => {
   "use strict";
   /* core */
@@ -235,6 +235,79 @@ ${nights("--inlay-dip:.075")}
     el.animate([{ transform: `translateY(${up ? 80 : -80}%)`, clipPath: up ? "inset(0 -10% 80% -10%)" : "inset(80% -10% 0 -10%)" }, { transform: "none", clipPath: "inset(0 -10%)" }], { duration: 240, easing: EASE });
   };
   /* end roll */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const look = {
+    ac: "var(--inlay-ac)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--ui-ink-3)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
+    slot: "var(--inlay-slot)", well: "var(--inlay-page)", page: "var(--inlay-page)", mid: "var(--ui-ink-3)", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
+    ease: "var(--inlay-ease)", time: ".28s", round: "14px", small: "9px", strong: 700, plain: 450,
+    title: (px) => `font:700 ${px}px/1.2 var(--ui-font);letter-spacing:-.015em`,
+    figure: (px) => `font:700 ${px}px/1 var(--ui-font);letter-spacing:-.035em`,
+    focus: "outline:3px solid var(--inlay-ac);outline-offset:2px",
+    /** Something to tap that can be chosen: a tile in the page that turns solid. */
+    key: (s, on) => `${s}{border-radius:12px;background:var(--inlay-slot);color:var(--ui-ink)}${s}${on}{background:var(--ui-primary);color:var(--ui-on-primary);font-weight:700}${s}:active{box-shadow:inset 0 0 0 3px color-mix(in srgb,currentColor 45%,transparent)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{border-radius:12px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:650}${s}:active{box-shadow:inset 0 0 0 4px color-mix(in srgb,currentColor 45%,transparent)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** A small control beside other things: a tile. */
+    knob: (s) => `${s}{border-radius:10px;background:var(--inlay-slot);color:var(--ui-ink)}${s}:active{background:var(--ui-primary);color:var(--ui-on-primary)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:2px}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:10px;color:inherit}${s}:active{background:var(--ui-primary);color:var(--ui-on-primary)}${s}:focus-visible{outline:3px solid var(--inlay-ac);outline-offset:-2px}`,
+    /** The frame of something you write in: an empty part behind it. */
+    box: (s, busy, wrong) => `${s}{border-radius:12px;box-shadow:inset 0 0 0 2px var(--ui-ink-3)}${busy}{box-shadow:inset 0 0 0 2.5px var(--ui-primary)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    /** A surface of its own on the page. */
+    group: (s) => `${s}{border-radius:14px;background:var(--ui-surface)}`,
+    /** A list that lies over the page for a moment: a piece of the frame. */
+    float: (s) => `${s}{border:0;border-radius:14px;background:var(--inlay-frame);color:var(--inlay-on)}`,
+    /** Something new comes in: it slides out of its groove. */
+    arrive: (el, time = 260, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(18px)", clipPath: "inset(0 -4px 18px -4px)" }, { transform: "none", clipPath: "inset(-4px)" }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    /** Rings are squares with round corners: the point at t, 0 to 1 clockwise from the middle of the top, in a picture of 200 by 200. */
+    ring: (t) => {
+      const R = 56, flat = 176 - 2 * R, turn = R * Math.PI / 2, side = flat + turn;
+      let d = t * 4 * side + flat / 2, i = Math.floor(d / side + 1e-9);
+      d -= i * side;
+      const a = Math.max(0, d - flat) / R, x = -flat / 2 + Math.min(d, flat) + R * Math.sin(a), y = -flat / 2 - R * Math.cos(a), k = (i % 4) * Math.PI / 2;
+      return [100 + x * Math.cos(k) - y * Math.sin(k), 100 + x * Math.sin(k) + y * Math.cos(k)];
+    }, band: 20, thick: 28,
+  };
+  /* end look */
+  /* more-progress */
+  // Several parts in one bar: values="42,18,9", with what they are called under it.
+  const sharesStyle = `
+ui-progress[values]>[data-ui="track"]{display:none}
+ui-progress[values]:not([label])>[data-ui="value"]{display:none}
+ui-progress[values]>[data-ui="value"]{visibility:visible}
+ui-progress>[data-ui="shares"]{grid-column:1/3;display:flex;gap:3px;height:var(--_high,18px);overflow:hidden;border-radius:var(--_round,0px);background:var(--_rest,${look.slot})}
+ui-progress [data-ui="shares"]>i{flex:none;width:calc(var(--_part)*100% - 3px);min-width:3px;background:var(--_tone);transition:width .5s ${look.ease}}
+ui-progress>[data-ui="names"]{grid-column:1/3;display:flex;flex-wrap:wrap;gap:7px 18px;font-size:max(14px,calc(var(--ui-text)*.9375));font-weight:500;line-height:1.3}
+ui-progress [data-ui="names"]>span{display:inline-flex;align-items:center;gap:8px}
+ui-progress [data-ui="names"]>span::before{content:"";flex:none;width:13px;height:13px;border-radius:${look.small === "3px" ? "0" : "4px"};background:var(--_tone);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 45%,transparent)}
+ui-progress [data-ui="names"] b{font-weight:${look.strong};font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){ui-progress [data-ui="shares"]>i{transition:none}}`;
+  const drawShares = (el) => {
+    const values = (el.getAttribute("values") || "").split(",").map(parseFloat).filter((one) => one >= 0);
+    if (!el.hasAttribute("values")) { el._shares?.remove(); el._names?.remove(); return false; }
+    const names = el.names.split(",").map((one) => one.trim()), sum = values.reduce((a, b) => a + b, 0), max = Math.max(sum, el.num("max", 0)) || 1, unit = el.unit, tell = (one) => `${one.toLocaleString()}${unit ? ` ${unit}` : ""}`;
+    el._shares ||= el.part("span", "shares", { "aria-hidden": "true" });
+    el._names ||= el.part("span", "names");
+    if (!el._shares.isConnected) el.append(el._shares, el._names);
+    const tone = (i) => `color-mix(in oklab,${look.ac} ${Math.round(values.length < 2 ? 100 : 100 - i * 50 / (values.length - 1))}%,${look.page})`;
+    while (el._shares.childElementCount > values.length) { el._shares.lastChild.remove(); el._names.lastChild.remove(); }
+    while (el._shares.childElementCount < values.length) { el._shares.append(doc.createElement("i")); const name = doc.createElement("span"); name.append(doc.createElement("span"), doc.createElement("b")); el._names.append(name); }
+    values.forEach((value, i) => {
+      const share = el._shares.children[i], name = el._names.children[i];
+      for (const one of [share, name]) one.style.setProperty("--_tone", tone(i));
+      share.style.setProperty("--_part", value / max);
+      share.style.display = value ? "" : "none";
+      name.firstChild.textContent = names[i] || "";
+      name.lastChild.textContent = tell(value);
+    });
+    el.figure.textContent = el.hasAttribute("max") ? `${sum.toLocaleString()} of ${tell(max)}` : tell(sum);
+    el.setAttribute("aria-valuenow", Math.round(sum / max * 100));
+    el.setAttribute("aria-valuetext", `${el.figure.textContent}: ${values.map((value, i) => `${names[i] || ""} ${tell(value)}`.trim()).join(", ")}`);
+    return true;
+  };
+  /* end more-progress */
   /* component */
 
   style("inlay-progress", `
@@ -247,10 +320,12 @@ ui-progress[data-done] [data-ui="fill"]{background:var(--ui-good)}
 ui-progress:not([value])>[data-ui="value"]{visibility:hidden}
 ui-progress:not([value]) [data-ui="fill"]{animation:inlay-shift 1.5s cubic-bezier(.6,0,.4,1) infinite alternate}
 @keyframes inlay-shift{0%{clip-path:inset(0 72% 0 0 round 6px)}100%{clip-path:inset(0 0 0 72% round 6px)}}
+${sharesStyle}
+ui-progress{--_round:6px}
 @media (prefers-reduced-motion:reduce){ui-progress [data-ui="fill"]{transition:none}ui-progress:not([value]) [data-ui="fill"]{clip-path:none;animation:inlay-breathe 2.4s ease-in-out infinite}}`);
 
   class Progress extends UI {
-    static observedAttributes = ["label", "value", "max"];
+    static observedAttributes = ["label", "value", "max", "values", "names", "unit"];
     build() {
       this.setAttribute("role", "progressbar");
       this.labelText = this.part("span", "label", { "aria-hidden": "true" });
@@ -265,11 +340,15 @@ ui-progress:not([value]) [data-ui="fill"]{animation:inlay-shift 1.5s cubic-bezie
     /** 0 to max (100 unless you say). Without a value it shows that something runs. */
     get value() { return this.num("value", 0); }
     set value(value) { if (value === null) this.removeAttribute("value"); else this.setAttribute("value", value); }
+    /** Several parts in one bar. */
+    get values() { return (this.getAttribute("values") || "").split(",").map(parseFloat).filter((one) => one >= 0); }
+    set values(list) { this.setAttribute("values", [].concat(list).join(",")); }
     draw() {
       const part = Math.min(1, Math.max(0, this.value / (this.num("max", 100) || 100)));
       const known = this.hasAttribute("value");
       this.labelText.textContent = this.label;
       this.setAttribute("aria-label", this.label || "Progress");
+      if (drawShares(this)) return;
       this.fill.style.setProperty("--_r", `${(1 - part) * 100}%`);
       this.toggleAttribute("data-done", known && part === 1);
       if (known) this.setAttribute("aria-valuenow", Math.round(part * 100)); else this.removeAttribute("aria-valuenow");
@@ -277,6 +356,6 @@ ui-progress:not([value]) [data-ui="fill"]{animation:inlay-shift 1.5s cubic-bezie
       this._was = part;
     }
   }
-  reflect(Progress, ["label", "max"]);
+  reflect(Progress, ["label", "max", "names", "unit"]);
   define("ui-progress", Progress);
 })();

@@ -1,4 +1,4 @@
-/* Banava UI, Inlay set. <ui-loader> 1.0.1. How to use it: spec/notes/loader.md */
+/* Banava UI, Inlay set. <ui-loader> 1.1.0. How to use it: spec/notes/loader.md */
 (() => {
   "use strict";
   /* core */
@@ -223,6 +223,22 @@ ${nights("--inlay-dip:.075")}
 @keyframes inlay-breathe{50%{opacity:.4}}`);
   const EASE = "cubic-bezier(.25,.8,.25,1)";
   /* end motion */
+  /* more-loader */
+  // over: a loader that takes the place of a part of the page, which goes pale and can't be tapped until the loader is gone.
+  const overStyle = `
+ui-loader[over]{position:absolute;z-index:6;inset:0;display:flex;justify-content:center;box-sizing:border-box;padding:12px;border-radius:inherit}
+ui-loader[over][hidden]{display:none}`;
+  const coverPart = (el) => {
+    const on = el.isConnected && el.hasAttribute("over") && !el.hidden;
+    for (const [one, was] of el._under || []) { one.inert = false; one.style.opacity = was; }
+    el._under = null;
+    if (!on) return;
+    const box = el.parentElement;
+    if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    el._under = [...box.children].filter((one) => one !== el && !one.inert).map((one) => [one, one.style.opacity]);
+    for (const [one] of el._under) { one.inert = true; one.style.opacity = .08; }
+  };
+  /* end more-loader */
   /* component */
 
   // One tile that goes round the four corners of its tray.
@@ -232,21 +248,25 @@ ui-loader>[data-ui="track"]{position:relative;display:block;width:var(--_size);h
 ui-loader>[data-ui="track"]::before{content:"";position:absolute;top:calc(var(--_size)*.12);left:calc(var(--_size)*.12);width:calc(var(--_size)*.34);height:calc(var(--_size)*.34);border-radius:calc(var(--_size)*.14);background:var(--ui-primary);animation:inlay-round 2s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes inlay-round{0%,8%{translate:0 0}25%,33%{translate:calc(var(--_size)*.42) 0}50%,58%{translate:calc(var(--_size)*.42) calc(var(--_size)*.42)}75%,83%{translate:0 calc(var(--_size)*.42)}100%{translate:0 0}}
 ui-loader>[data-ui="label"]:empty{display:none}
+${overStyle}
 @media (prefers-reduced-motion:reduce){ui-loader>[data-ui="track"]::before{animation:inlay-breathe 2.4s ease-in-out infinite}}`);
 
   class Loader extends UI {
-    static observedAttributes = ["label", "size"];
+    static observedAttributes = ["label", "size", "over", "hidden"];
     build() {
       this.setAttribute("role", "status");
       this.text = this.part("span", "label");
       this.append(this.part("span", "track", { "aria-hidden": "true" }), this.text);
     }
+    connectedCallback() { super.connectedCallback(); if (this._ready) coverPart(this); }
+    disconnectedCallback() { coverPart(this); }
     draw() {
+      coverPart(this);
       this.text.textContent = this.label;
       this.setAttribute("aria-label", this.label || "Loading");
       if (this.hasAttribute("size")) this.style.setProperty("--_size", `${this.num("size", 44)}px`);
     }
   }
-  reflect(Loader, ["label", "size"]);
+  reflect(Loader, ["label", "size"], ["over"]);
   define("ui-loader", Loader);
 })();

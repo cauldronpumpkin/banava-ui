@@ -1,5 +1,5 @@
 {
- "version": "1.2.1",
+ "version": "1.3.0",
  "theme": ["--ui-bg", "--ui-surface", "--ui-raised", "--ui-fill", "--ui-line", "--ui-ink", "--ui-ink-2", "--ui-ink-3", "--ui-primary", "--ui-on-primary", "--ui-accent", "--ui-on-accent", "--ui-good", "--ui-warn", "--ui-bad", "--ui-shade", "--ui-font", "--ui-text", "--ui-gap"],
  "optional": ["--ui-display", "--ui-round"],
  "published": ["--ui-tab-bar-room", "--ui-chart-height"],
@@ -30,15 +30,15 @@
    "focus": false
   },
   "segments": {
-   "use": "Picks one of 2 to 5 views or options",
+   "use": "Two or more views or choices, one at a time",
    "attributes": ["value", "label"],
    "events": ["change"],
    "children": "<button value>"
   },
   "button": {
    "use": "The main actions",
-   "attributes": ["kind", "size", "wide", "icon", "type", "disabled", "loading"],
-   "events": [],
+   "attributes": ["kind", "size", "wide", "icon", "type", "side", "more", "disabled", "loading"],
+   "events": ["side"],
    "children": "Its text"
   },
   "icon-button": {
@@ -55,7 +55,7 @@
   },
   "menu": {
    "use": "A short list of actions that opens from a button",
-   "attributes": ["label", "open"],
+   "attributes": ["label", "open", "hold"],
    "events": ["open", "close", "change"],
    "children": "The opening button, then <button value data-icon data-tone>"
   },
@@ -67,7 +67,7 @@
   },
   "field": {
    "use": "A text box with label, hint and error",
-   "attributes": ["label", "hint", "error", "icon"],
+   "attributes": ["label", "hint", "error", "icon", "reveal", "format"],
    "events": [],
    "children": "The app's own <input> or <textarea>; optional control with data-end",
    "native": true
@@ -80,17 +80,17 @@
    "native": true
   },
   "select": {
-   "use": "Picks one from a list in a sheet",
+   "use": "Picks one or several from a list that slides up",
    "attributes": ["label", "hint", "error"],
    "events": [],
    "children": "The app's own <select>",
    "native": true
   },
   "date": {
-   "use": "Picks a date, a time or both",
+   "use": "Picks a date, a time or both, or from a day to a day",
    "attributes": ["label", "hint", "error"],
    "events": [],
-   "children": "The app's own <input type=date|time|datetime-local>",
+   "children": "The app's own <input type=date|time|datetime-local>; two of type date for a range",
    "native": true
   },
   "checkbox": {
@@ -112,10 +112,10 @@
    "children": ""
   },
   "slider": {
-   "use": "Picks a rough amount by dragging",
+   "use": "A rough amount, or a range from one to another",
    "attributes": ["label", "unit"],
    "events": [],
-   "children": "The app's own <input type=range>",
+   "children": "The app's own <input type=range>, or two of them",
    "native": true
   },
   "stepper": {
@@ -132,9 +132,9 @@
   },
   "row": {
    "use": "One line of a list, with swipe actions",
-   "attributes": ["label", "note", "icon", "value", "pressable", "open"],
+   "attributes": ["label", "note", "icon", "src", "value", "pressable", "open"],
    "events": ["swipe"],
-   "children": "One control with data-end; <button data-swipe data-icon>"
+   "children": "One control with data-end, one thing with data-start; <button data-swipe data-icon>"
   },
   "avatar": {
    "use": "A person or thing as a picture or initials",
@@ -163,8 +163,8 @@
    "children": "One element per slide"
   },
   "sheet": {
-   "use": "A panel that slides up for a task or details",
-   "attributes": ["label", "open"],
+   "use": "Content over the page, for a detail or a form; or at half height beside it",
+   "attributes": ["label", "open", "peek", "full"],
    "events": ["open", "close"],
    "children": "Anything"
   },
@@ -182,7 +182,7 @@
   },
   "loader": {
    "use": "Shows that something of unknown length runs",
-   "attributes": ["label", "size"],
+   "attributes": ["label", "size", "over"],
    "events": [],
    "children": "",
    "focus": false
@@ -195,28 +195,28 @@
    "focus": false
   },
   "progress": {
-   "use": "Shows how far something is",
-   "attributes": ["label", "value", "max"],
+   "use": "Shows how far something is, or what fills it",
+   "attributes": ["label", "value", "max", "values", "names", "unit"],
    "events": [],
    "children": "",
    "focus": false
   },
   "empty": {
-   "use": "What a list shows before it has anything",
-   "attributes": ["icon", "label", "note"],
+   "use": "What a list shows before it has anything; how something ended",
+   "attributes": ["icon", "label", "note", "tone"],
    "events": [],
    "children": "Optional <ui-button>",
    "focus": false
   },
   "chart": {
-   "use": "Bars or a line over time, with the chosen value large",
-   "attributes": ["type", "label", "values", "labels", "names", "selected", "goal", "max", "unit"],
+   "use": "Bars, stacked bars, lines or areas over time",
+   "attributes": ["type", "label", "values", "series", "labels", "names", "selected", "goal", "max", "unit"],
    "events": ["change"],
    "children": ""
   },
   "ring": {
-   "use": "Progress to one goal as a circle",
-   "attributes": ["label", "value", "max", "unit"],
+   "use": "Progress to one goal as a circle, or to two or three",
+   "attributes": ["label", "value", "max", "unit", "values", "maxes", "names"],
    "events": [],
    "children": "",
    "focus": false
@@ -229,10 +229,123 @@
    "focus": false
   },
   "calendar": {
-   "use": "A month with marked days",
-   "attributes": ["value", "month", "marks", "min", "max"],
+   "use": "A month in view, with marked days, events or a range",
+   "attributes": ["value", "month", "marks", "range", "from", "to", "min", "max"],
    "events": ["change", "month"],
    "children": ""
+  },
+  "table": {
+   "use": "Rows and columns that sort, with a first column that stays",
+   "attributes": ["label", "sortable", "sort"],
+   "events": ["sort"],
+   "children": "The app's own <table> with <thead>, <tbody> and, for totals, <tfoot>",
+   "native": true
+  },
+  "week": {
+   "use": "Seven days in a row to pick from, with marks; swipes by week",
+   "attributes": ["label", "value", "marks", "min", "max"],
+   "events": ["change", "week"],
+   "children": ""
+  },
+  "donut": {
+   "use": "Parts of a whole as a ring with a list; tap a part to read it",
+   "attributes": ["label", "values", "names", "unit", "selected"],
+   "events": ["change"],
+   "children": ""
+  },
+  "timer": {
+   "use": "A countdown or stopwatch as a dial, with start, pause and laps",
+   "attributes": ["label", "seconds", "running", "laps"],
+   "events": ["change", "done", "lap"],
+   "children": ""
+  },
+  "chat": {
+   "use": "A conversation as bubbles by sender and day, with typing and failed states",
+   "attributes": ["label", "typing"],
+   "events": ["retry"],
+   "children": "<p data-from=\"me\" data-time data-state data-name> per message, with any content"
+  },
+  "message-box": {
+   "use": "A text box that grows, with attach, microphone and send",
+   "attributes": ["label", "attach", "mic", "busy", "fixed", "disabled"],
+   "events": ["send", "attach", "mic", "stop"],
+   "children": "The app's own <textarea>",
+   "native": true
+  },
+  "photo-picker": {
+   "use": "Tiles to add photos or files, with progress and remove",
+   "attributes": ["label", "hint", "error", "max", "text"],
+   "events": ["change", "remove"],
+   "children": "The app's own <input type=file>, with accept and multiple as needed",
+   "native": true
+  },
+  "photos": {
+   "use": "Pictures in a grid; a tap opens one full screen to swipe and zoom",
+   "attributes": ["label", "columns", "value", "open", "action"],
+   "events": ["open", "close", "slide", "action"],
+   "children": "The app's own <img src alt data-note>"
+  },
+  "reorder": {
+   "use": "A list whose rows are dragged into a new order by a handle",
+   "attributes": ["label", "disabled"],
+   "events": ["order"],
+   "children": "One element per thing, usually <ui-row>"
+  },
+  "suggest": {
+   "use": "Suggestions while typing; keeps one choice, or several as tags",
+   "attributes": ["label", "hint", "error", "multiple", "free"],
+   "events": ["change", "pick"],
+   "children": "The app's own <input> and, for a fixed list, a <datalist> with <option>",
+   "native": true
+  },
+  "day-plan": {
+   "use": "One day hour by hour, with events at their times",
+   "attributes": ["label", "date", "from", "to"],
+   "events": ["slot"],
+   "children": "<button data-start data-end data-note data-tone> with its name"
+  },
+  "editor": {
+   "use": "Writing with bold, italic, a heading, lists and a checklist",
+   "attributes": ["label", "hint", "placeholder", "tools", "lines"],
+   "events": [],
+   "children": "The app's own <div contenteditable>",
+   "native": true
+  },
+  "notice": {
+   "use": "A message that stays on the page: offline, not saved, good to know",
+   "attributes": ["label", "note", "tone", "icon", "closable"],
+   "events": ["close"],
+   "children": "Optional <button>"
+  },
+  "rating": {
+   "use": "Stars to give or to show",
+   "attributes": ["label", "value", "max", "readonly"],
+   "events": ["change"],
+   "children": ""
+  },
+  "scale": {
+   "use": "A mood in five faces, or a number from low to high",
+   "attributes": ["label", "type", "value", "min", "max", "low", "high"],
+   "events": ["change"],
+   "children": ""
+  },
+  "steps": {
+   "use": "Where somebody is in a form with several pages",
+   "attributes": ["label", "value"],
+   "events": ["change"],
+   "children": "<button value> with a short name"
+  },
+  "tiles": {
+   "use": "Large choices with a picture or an icon, for one or several",
+   "attributes": ["label", "value", "multiple", "columns"],
+   "events": ["change"],
+   "children": "<button value data-icon data-note> with its name, optionally an <img> first"
+  },
+  "timeline": {
+   "use": "What happened and what comes, in order down a line",
+   "attributes": ["label"],
+   "events": [],
+   "children": "<div data-time data-icon data-state=done|now|next>, with any content"
   }
  }
 }

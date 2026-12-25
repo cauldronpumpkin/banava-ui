@@ -33,7 +33,7 @@
   const readDay = (text) => { const m = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(text || ""); return m ? new Date(+m[1], m[2] - 1, +(m[3] || 1)) : null; };
   const firstWeekday = () => { try { const l = new Intl.Locale(navigator.language); return ((l.getWeekInfo?.() || l.weekInfo).firstDay) % 7; } catch { return /-(US|CA|IN|JP|BR|MX|IL)\b/.test(navigator.language) ? 0 : 1; } };
 
-  /** Draws into host. state() gives { value, month, min, max, marks }; pick(day) and turn(month) report. */
+  /** Draws into host. state() gives { value, month, min, max, marks, events, range }; pick(day) and turn(month) report. */
   const monthView = (host, state, pick, turn) => {
     const make = (tag, name) => { const el = doc.createElement(tag); el.dataset.ui = name; if (tag === "button") el.type = "button"; return el; };
     const box = make("div", "month-sheet"), head = make("div", "month-head"), name = make("span", "month-name");
@@ -77,7 +77,7 @@
       if (!button.disabled) shift(x < 0 ? 1 : -1);
     });
     return () => {
-      const { value = "", month, min = "", max = "", marks = [] } = state();
+      const { value = "", month, min = "", max = "", marks = [], events, range } = state();
       const today = isoDay(new Date());
       const now = (month || value || today).slice(0, 7);
       const first = readDay(now);
@@ -90,9 +90,10 @@
       const rows = Math.ceil((lead + count) / 7);
       const spoken = new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "long" });
       const list = Array.from({ length: rows * 7 }, (_, i) => new Date(first.getFullYear(), first.getMonth(), 1 - lead + i));
+      const isos = list.map(isoDay), plan = planBars(isos, events), base = 44, tall = base + (plan.lines ? plan.lines * 9 + 5 : 0);
       const focus = days.contains(doc.activeElement) ? doc.activeElement.dataset.day : "";
       const at = list.findIndex((d) => isoDay(d) === value);
-      const rest = at >= 0 ? at : Math.max(lead, list.findIndex((d) => isoDay(d) === today));
+      const rest = at >= 0 ? at : isos.includes(range?.from) ? isos.indexOf(range.from) : Math.max(lead, list.findIndex((d) => isoDay(d) === today));
       days.replaceChildren(...list.map((d, i) => {
         const day = doc.createElement("button"), iso = isoDay(d);
         day.type = "button"; day.dataset.day = iso; day.textContent = d.getDate();
@@ -105,12 +106,13 @@
         day.tabIndex = i === rest ? 0 : -1;
         return day;
       }));
+      dressMonth(days, isos, { range, plan, base, tall });
       if (focus) days.querySelector(`[data-day="${focus}"]`)?.focus();
       // Appear in place on a new month; turn over only within one that was already showing.
       if (at < 0) flap.clear();
       else {
         const col = at % 7, row = Math.floor(at / 7);
-        flap.lay({ left: `calc(${col / 7 * 100}% + 2px)`, top: `${row * 44 + 1}px`, width: `calc(${100 / 7}% - 4px)`, height: "42px" }, (face) => word(face, list[at].getDate()), same);
+        flap.lay({ left: `calc(${col / 7 * 100}% + 2px)`, top: `${row * tall + 1}px`, width: `calc(${100 / 7}% - 4px)`, height: "42px" }, (face) => word(face, list[at].getDate()), same);
       }
       back.disabled = !!min && now <= min.slice(0, 7);
       next.disabled = !!max && now >= max.slice(0, 7);

@@ -1,4 +1,4 @@
-/* Banava UI, Fan set. <ui-menu> 1.0.1. How to use it: spec/notes/menu.md */
+/* Banava UI, Fan set. <ui-menu> 1.1.0. How to use it: spec/notes/menu.md */
 (() => {
   "use strict";
   /* core */
@@ -318,6 +318,7 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
     sun: '<circle cx="12" cy="12" r="4"/>~|<path d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7M5.5 5.5l1.2 1.2M17.3 17.3l1.2 1.2M5.5 18.5l1.2-1.2M17.3 6.7l1.2-1.2"/>',
     pause: '<rect x="6" y="5" width="4" height="14" rx="2"/><rect x="14" y="5" width="4" height="14" rx="2"/>~',
     stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="5"/>~',
+    undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   const sign = (text, weight, solid) => {
     const [shape, rest] = text.split("~"), [cut = "", line = ""] = (rest || "").split("|");
@@ -380,6 +381,46 @@ ${nights("--fan-well:var(--ui-bg);--fan-line:color-mix(in srgb,var(--ui-ink-2) 7
     };
   };
   /* end over */
+  /* more-menu */
+  // hold: a menu that opens by a long press on the thing in it, where the finger is. A tap still does what it did.
+  const holdStyle = `
+ui-menu[hold]>:not([data-ui]){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+ui-menu[hold][data-press]>:not([data-ui]){scale:.98;transition:scale .4s}`;
+  const holdMenu = (el) => {
+    let timer = 0, from = null;
+    const stop = () => { clearTimeout(timer); timer = 0; from = null; el.toggleAttribute("data-press", false); };
+    const open = (x, y) => {
+      stop();
+      if (el.open) return;
+      el._finger = { left: x, right: x, top: y, bottom: y, width: 0, height: 0 };
+      el.open = true;
+      // Letting go is not a tap, neither on the thing nor beside the menu.
+      const eat = (e) => { e.stopImmediatePropagation(); e.preventDefault(); }, free = () => setTimeout(() => removeEventListener("click", eat, true), 60);
+      addEventListener("click", eat, true);
+      addEventListener("pointerup", free, { once: true, capture: true });
+      addEventListener("pointercancel", free, { once: true, capture: true });
+    };
+    el.addEventListener("pointerdown", (e) => {
+      if (!el.hold || el.open || e.button || !el.opener?.contains(e.target)) return;
+      stop();
+      from = { x: e.clientX, y: e.clientY };
+      el.toggleAttribute("data-press", true);
+      timer = setTimeout(() => { if (from) open(from.x, from.y); }, 480);
+    });
+    el.addEventListener("pointermove", (e) => { if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 9) stop(); });
+    for (const type of ["pointerup", "pointercancel"]) el.addEventListener(type, stop);
+    addEventListener("scroll", stop, { capture: true, passive: true });
+    // The phone's own long press, a mouse's other button, and the keyboard's menu key.
+    el.addEventListener("contextmenu", (e) => {
+      if (!el.hold || !el.opener?.contains(e.target)) return;
+      e.preventDefault();
+      if (from) return; // The finger is still down: the timer opens it.
+      const box = el.opener.getBoundingClientRect();
+      open(e.clientX || box.left + box.width / 2, e.clientY || box.top + box.height / 2);
+      if (e.pointerType !== "touch") dispatchEvent(new Event("pointercancel"));
+    });
+  };
+  /* end more-menu */
   /* component */
 
   // A dark blade that swings out of the corner by its button, cut into bands, one for each line.
@@ -396,10 +437,11 @@ ui-menu{position:relative;display:inline-block}
 [data-fan-menu]:not(#_):not(#_)>button:focus-visible{outline:3px solid currentColor;outline-offset:-9px}
 [data-fan-menu]:not(#_):not(#_)>button[data-tone="danger"]{color:#ffc4bc}
 [data-fan-menu]:not(#_):not(#_)>button:disabled{opacity:.5;pointer-events:none}
-[data-fan-menu]:not(#_):not(#_)>hr{height:0;margin:0;border:0}`);
+[data-fan-menu]:not(#_):not(#_)>hr{height:0;margin:0;border:0}
+${holdStyle}`);
 
   class Menu extends UI {
-    static observedAttributes = ["open", "label"];
+    static observedAttributes = ["open", "label", "hold"];
     build() {
       // The one component that moves the app's buttons: into its list, once. Ids and listeners stay.
       this.box = this.part("div", "menu-list", { role: "menu", "data-ui-holds": "", "data-fan-menu": "" });
@@ -411,8 +453,9 @@ ui-menu{position:relative;display:inline-block}
         if (item && this.box.contains(item)) {
           this.open = false;
           this.tell("change", { value: item.value });
-        } else if (e.target === this || this.opener?.contains(e.target)) this.open = !this.open;
+        } else if (!this.hold && (e.target === this || this.opener?.contains(e.target))) this.open = !this.open;
       });
+      holdMenu(this);
       this.box.addEventListener("keydown", (e) => {
         const by = { ArrowDown: 1, ArrowUp: -1 }[e.key];
         if (!by) return;
@@ -429,7 +472,7 @@ ui-menu{position:relative;display:inline-block}
     mended() { this.take(); }
     /** Below the opener if it fits, above if not, and it grows out of that corner. */
     place() {
-      const at = (this.opener || this).getBoundingClientRect();
+      const at = this.hold && this._finger || (this.opener || this).getBoundingClientRect();
       const w = this.box.offsetWidth, h = this.box.offsetHeight;
       const right = at.left + at.width / 2 > innerWidth / 2;
       // It keeps clear of the clock and of the line at the bottom of the phone: what lies behind those has to stay light.
@@ -459,6 +502,6 @@ ui-menu{position:relative;display:inline-block}
       }
     }
   }
-  reflect(Menu, ["label"], ["open"]);
+  reflect(Menu, ["label"], ["open", "hold"]);
   define("ui-menu", Menu);
 })();
