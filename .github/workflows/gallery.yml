@@ -23,6 +23,21 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: node tests/check.mjs
+      # The fonts Android uses, so the pictures look like a phone.
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends fonts-roboto-unhinted fonts-noto-core
+          mkdir -p ~/.config/fontconfig
+          cat > ~/.config/fontconfig/fonts.conf <<'END'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <alias binding="same"><family>system-ui</family><prefer><family>Roboto</family></prefer></alias>
+            <alias binding="same"><family>sans-serif</family><prefer><family>Roboto</family></prefer></alias>
+            <alias binding="same"><family>serif</family><prefer><family>Noto Serif</family></prefer></alias>
+          </fontconfig>
+          END
+          fc-match system-ui | grep Roboto
       # Adds new versions to the released ones, and stops when a released one would change.
       - run: |
           git fetch --depth 1 origin styles
@@ -35,8 +50,8 @@ jobs:
           node gallery/site.mjs "$RUNNER_TEMP/site"
           mkdir "$RUNNER_TEMP/site/styles"
           cp "$RUNNER_TEMP"/styles/*.{json,txt,webp} "$RUNNER_TEMP/site/styles/"
+      # On a pull request too: a reviewer can download them and see the pictures.
       - uses: actions/upload-artifact@v7
-        if: github.ref == 'refs/heads/main'
         with:
           name: styles
           path: ${{ runner.temp }}/site/styles
