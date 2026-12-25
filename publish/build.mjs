@@ -2,7 +2,8 @@
 //   node publish/build.mjs publish/out
 // A complete set gets its pack, the page to try it on and two pictures; the AI's guide gets one file.
 // catalog.json lists them all (docs/banava.md). What is already there never changes. The workflow keeps
-// the folder in the `styles` branch and puts it on the website, where Banava reads it.
+// the folder in the `styles` branch and puts it on the website, where Banava reads it. A set that was taken out
+// of this repo stands in retired.json: its files and entries stay, for the apps built with it.
 // The pictures need a Chrome on this computer (CHROME=/path says where) and Node 22 or newer.
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -117,6 +118,11 @@ const newer = (a, b) => {
 
 const guide = makeAgent(), guideText = JSON.stringify(guide);
 const added = [];
+const retired = JSON.parse(readFileSync(join(root, "publish/retired.json"), "utf8"));
+if (JSON.stringify(catalog.retired || []) !== JSON.stringify(retired)) {
+  catalog.retired = retired;
+  added.push(`the list of retired sets: ${retired.join(", ") || "none"}`);
+}
 if (!released(catalog.guides.find((one) => one.version === guide.version)?.file, guideText)) {
   catalog.guides.push({ version: guide.version, file: put(`guide-${guide.version}.json`, guideText) });
   added.push(`guide ${guide.version}`);

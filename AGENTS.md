@@ -10,9 +10,10 @@ Read `spec/README.md` first: it holds the rules. `docs/adding-a-set.md` is the w
 - Run `node tests/check.mjs` and `node tests/clock.mjs <set>` before you commit. Then look at the result at phone size, in light and dark.
 - Work on a branch and open a pull request. The owner merges it.
 - `pack.json` and `spec/agent.json` are made by `--stamp`. Change their sources, never them.
+- **Taking a set out:** delete its folder and add its name to `publish/retired.json`. Never take its files or entries off the website: apps built with it need them, and Banava's admin page stops working without the entries.
 - Don't change files in the Banava repo from here. `docs/banava.md` holds the changes it needs; keep it true when a pack, a kit or the notes change shape.
 
-State on Dec 24, 2026: Drift 1.3.1, Fold 1.2.1, Etch 1.0.1, Inlay 1.1.0, Drape 1.0.2 and Fan 1.0.1 are complete, 36 components and 9 palettes each. `tests/behaviour.js` passes in desktop Chrome (145 of 145, light and dark) for all six, and for Etch, Inlay, Drape and Fan mixed half and half with each of the others. Nothing has been tried on a phone, in Android WebView, or inside Banava.
+State on Dec 25, 2026: Fold 1.2.1, Etch 1.0.1, Inlay 1.1.0, Drape 1.0.2 and Fan 1.0.1 are complete, 36 components and 9 palettes each. `tests/behaviour.js` passes in desktop Chrome (145 of 145, light and dark) for all five, and for Etch, Inlay, Drape and Fan mixed half and half with each of the others. Nothing has been tried on a phone, in Android WebView, or inside Banava.
 
 The owner wants looks that are calm and easy to read, never very colourful or cartoony, and wants to see a new one as a picture before it is built.
 
