@@ -1,0 +1,237 @@
+{
+ "format": 1,
+ "guides": [
+  {
+   "version": "1.2.0",
+   "file": {
+    "path": "guide-1.2.0.json",
+    "sha256": "b8e5640d03d11a621452deb043d841ae0cbbec67b538f15604d3dbe2457c19da",
+    "bytes": 27203
+   }
+  }
+ ],
+ "styles": [
+  {
+   "name": "drift",
+   "title": "Drift",
+   "look": "Clean and neutral: near-black controls on soft grey and white, one warm accent, rounded shapes",
+   "version": "1.3.0",
+   "guide": "1.2.0",
+   "palettes": [
+    {
+     "name": "Ink and orange",
+     "primary": "#171716",
+     "accent": "#ff5b2e"
+    },
+    {
+     "name": "Harbour",
+     "primary": "#2d496d",
+     "accent": "#c59361"
+    },
+    {
+     "name": "Forest",
+     "primary": "#2c513c",
+     "accent": "#cbad6d"
+    },
+    {
+     "name": "Plum",
+     "primary": "#5c324b",
+     "accent": "#ce8d6f"
+    },
+    {
+     "name": "Olive",
+     "primary": "#4c5030",
+     "accent": "#ca896c"
+    },
+    {
+     "name": "Steel",
+     "primary": "#404f5d",
+     "accent": "#73a6c4"
+    },
+    {
+     "name": "Clay",
+     "primary": "#6b4130",
+     "accent": "#8ab091"
+    },
+    {
+     "name": "Lagoon",
+     "primary": "#1c565d",
+     "accent": "#d0a16b"
+    },
+    {
+     "name": "Fig",
+     "primary": "#4c395d",
+     "accent": "#cfb473"
+    }
+   ],
+   "pack": {
+    "path": "drift-1.3.0.json",
+    "sha256": "1d27b014a697bafb8a230a385801fcae28b0c9baec2fd8900cf1aeb57a18a42a",
+    "bytes": 203292
+   },
+   "page": {
+    "path": "drift-1.3.0-page.txt",
+    "sha256": "5bd912b6a24609b6b76f2dd8ff7a2437f40c953b118f1d2c47c45db75f399ca2",
+    "bytes": 220356
+   },
+   "picture": {
+    "path": "drift-1.3.0-light.webp",
+    "sha256": "0f51c0bff68cade9a3cc6a9a4b738f2ac72d711b4f48e9129934073b21685fd1",
+    "bytes": 34458
+   },
+   "pictureDark": {
+    "path": "drift-1.3.0-dark.webp",
+    "sha256": "1611dafce1b36581d1663f8c20798b2b819a45b16f0f5011d9633daff5e210ce",
+    "bytes": 33394
+   }
+  },
+  {
+   "name": "etch",
+   "title": "Etch",
+   "look": "Fine lines on a plain page: serif titles and figures, no boxes or shadows, and one deep wine colour kept for what is chosen",
+   "version": "1.0.0",
+   "guide": "1.2.0",
+   "palettes": [
+    {
+     "name": "Wine",
+     "primary": "#7a2540",
+     "accent": "#7a2540"
+    },
+    {
+     "name": "Ink blue",
+     "primary": "#274777",
+     "accent": "#274777"
+    },
+    {
+     "name": "Pine",
+     "primary": "#1f533a",
+     "accent": "#1f533a"
+    },
+    {
+     "name": "Plum",
+     "primary": "#603562",
+     "accent": "#603562"
+    },
+    {
+     "name": "Umber",
+     "primary": "#6a4225",
+     "accent": "#6a4225"
+    },
+    {
+     "name": "Petrol",
+     "primary": "#0d5665",
+     "accent": "#0d5665"
+    },
+    {
+     "name": "Moss",
+     "primary": "#475325",
+     "accent": "#475325"
+    },
+    {
+     "name": "Indigo",
+     "primary": "#403f7b",
+     "accent": "#403f7b"
+    },
+    {
+     "name": "Graphite",
+     "primary": "#3f4347",
+     "accent": "#3f4347"
+    }
+   ],
+   "pack": {
+    "path": "etch-1.0.0.json",
+    "sha256": "36023615f162fa90a20b0c6e3c2c989eb1ba6b5c16ba165cff4eb85940e0ce22",
+    "bytes": 197072
+   },
+   "page": {
+    "path": "etch-1.0.0-page.txt",
+    "sha256": "94be99e48b8496f478cb47cdb2c953097966a55f91123d91ef3b21f0683676e5",
+    "bytes": 214521
+   },
+   "picture": {
+    "path": "etch-1.0.0-light.webp",
+    "sha256": "b86d602ca90bb16056c180fa300678dcce6aa5158123de5d4fa4cc7718980223",
+    "bytes": 40466
+   },
+   "pictureDark": {
+    "path": "etch-1.0.0-dark.webp",
+    "sha256": "a8185cebf6a940b81021fe6faedfefdd11b96c47e89ea52e9efd8f9af7048bc3",
+    "bytes": 40114
+   }
+  },
+  {
+   "name": "fold",
+   "title": "Fold",
+   "look": "Folded paper: crisp sheets, tall condensed titles and figures, and a turned-up corner in the accent on whatever can be tapped or is chosen",
+   "version": "1.2.0",
+   "guide": "1.2.0",
+   "palettes": [
+    {
+     "name": "Green and amber",
+     "primary": "#0a3335",
+     "accent": "#f8b51c"
+    },
+    {
+     "name": "Navy and straw",
+     "primary": "#263b5a",
+     "accent": "#d9bb66"
+    },
+    {
+     "name": "Aubergine and blush",
+     "primary": "#49304a",
+     "accent": "#e9a29c"
+    },
+    {
+     "name": "Umber and sand",
+     "primary": "#503726",
+     "accent": "#dcb77f"
+    },
+    {
+     "name": "Graphite and amber",
+     "primary": "#383b3e",
+     "accent": "#e7af5c"
+    },
+    {
+     "name": "Petrol and apricot",
+     "primary": "#144451",
+     "accent": "#e8ac7c"
+    },
+    {
+     "name": "Moss and honey",
+     "primary": "#364626",
+     "accent": "#dbba66"
+    },
+    {
+     "name": "Burgundy and ochre",
+     "primary": "#592a31",
+     "accent": "#dcaa6a"
+    },
+    {
+     "name": "Indigo and mist",
+     "primary": "#363861",
+     "accent": "#95c1dc"
+    }
+   ],
+   "pack": {
+    "path": "fold-1.2.0.json",
+    "sha256": "c8dbb7e10907c60dd21fece9a6fc18c0d5bf33a543a6679a108438edab7b1ffb",
+    "bytes": 232515
+   },
+   "page": {
+    "path": "fold-1.2.0-page.txt",
+    "sha256": "93ad413900b31cec41a3c83cbf55461393e15719c0214e0b060c991aa8d8d009",
+    "bytes": 249193
+   },
+   "picture": {
+    "path": "fold-1.2.0-light.webp",
+    "sha256": "067d909edbd52a4fcf322ed8d2c7b352a3f0cb81cc7a4f62404830b2a60caaaa",
+    "bytes": 37588
+   },
+   "pictureDark": {
+    "path": "fold-1.2.0-dark.webp",
+    "sha256": "2b64244028237a2dfddc391969f170ffe239c839d3a8d05db5db9d30b2f3447d",
+    "bytes": 36216
+   }
+  }
+ ]
+}
