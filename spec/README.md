@@ -31,6 +31,8 @@ Four of them give an app its colour:
 
 Inlay draws its header, tab bar and other pieces of its frame in the primary colour too, made darker when white text would be hard to read on it. On a dark page the frame is a deep shade of the same colour.
 
+Deck keeps the primary colour for the one plate that is chosen and for main buttons; all other plates are `--ui-surface` with an edge and a side mixed from it. The accent is only on small things and on what you give it to.
+
 Drape shows the primary colour as a light, calm shade of it with dark text, on buttons and switches, so a strong colour gets quieter there. Its layers come from `--ui-surface`: a `ui-card` that fills the width of a page becomes a layer from edge to edge, and each one after it is a tone deeper. The page needs no extra markup for that. A card beside another one, or in a box with a colour of its own, stays an ordinary card.
 
 Fan works the same way: a `ui-card` that fills the width of a page becomes a curved band from edge to edge, the bands take turns between two tones of `--ui-surface`, and the header and the tab bar are a tone deeper than both. In dark, what is chosen is a light shade of the primary colour and main buttons are a deep one.

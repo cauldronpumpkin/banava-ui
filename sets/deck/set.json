@@ -1,0 +1,333 @@
+{
+  "name": "deck",
+  "version": "1.0.0",
+  "status": "complete",
+  "look": "Thin plates in piles: crisp black and white, with no shadows, only edges, and one dark plate for what is chosen",
+  "motion": "Plates are pushed down, taken up, carried over and set down; piles are dealt from above and land one after the other",
+  "components": {
+    "header": {
+      "version": "1.0.0",
+      "line": "The top plate of a pile once you scroll; the title goes under it and comes up small",
+      "bytes": 29484,
+      "sha256": "ddb01ab49c0a8d011932d2c8a158fd83dae45fdf394363735e6e4ce2627e8aa9"
+    },
+    "tab-bar": {
+      "version": "1.0.0",
+      "line": "A small pile whose top plate is carried to the current tab",
+      "bytes": 28661,
+      "sha256": "5ab42b1e5de71a13c59386efb2087e3d3e2ae03e613ec3e6fafa9f237a005f78"
+    },
+    "side-menu": {
+      "version": "1.0.0",
+      "line": "A pile from the left; the dark plate is carried to the place you choose",
+      "bytes": 32509,
+      "sha256": "cacfc31eeb7cb8ec53af37e1d85df0a0a062bb27a33588ea3cbf020bee7af33e"
+    },
+    "screens": {
+      "version": "1.0.0",
+      "line": "A new screen is laid over the one before, which sinks back",
+      "bytes": 22994,
+      "sha256": "2a04c9cc0959ee34f60119066d2da981b19fdc74251460e3f1d1b21ef30cfccf"
+    },
+    "segments": {
+      "version": "1.0.0",
+      "line": "One dark plate, carried along its groove to your choice",
+      "bytes": 28892,
+      "sha256": "85cd616ab3dec25c9694069e8bf9e9ee72a21eddc5f49e0379131109a0cf849a"
+    },
+    "button": {
+      "version": "1.0.0",
+      "line": "A dark plate on a pile; a press pushes it down",
+      "bytes": 33446,
+      "sha256": "b10ec68e21f906f2f305b820bb47c620210dd1e5657f1d80c02bd66e3c369c35"
+    },
+    "icon-button": {
+      "version": "1.0.0",
+      "line": "A small plate; one that stays down turns dark",
+      "bytes": 27161,
+      "sha256": "91bfb62e685351f40c9030ea09b975c8d07a084bc4b6eb8fd76400bb88d12edf"
+    },
+    "fab": {
+      "version": "1.0.0",
+      "line": "A plate whose choices slide out from under it",
+      "bytes": 28113,
+      "sha256": "42d4701981f7cc2dc1f393702f33844d988dd5abbe125a6f8250c7da088f3625"
+    },
+    "menu": {
+      "version": "1.0.0",
+      "line": "A plate that opens out of the corner by its button; its lines are dealt onto it",
+      "bytes": 33860,
+      "sha256": "121a20c9a74a9fece2b05c8d582af9c3f2aad509c9685db837a6a090bbd809ae"
+    },
+    "chip": {
+      "version": "1.0.0",
+      "line": "A light plate that turns dark and stands higher when chosen",
+      "bytes": 27433,
+      "sha256": "830b3c238fbc0fd6a47ae7db6ca45852052f746814f93e75087b938d9b2243e1"
+    },
+    "field": {
+      "version": "1.0.0",
+      "line": "An empty plate whose side shows while you write",
+      "bytes": 38298,
+      "sha256": "d88658a5bf78cc6afacd7887dd5320211ae1940a04625289cb9f1d83562b644c"
+    },
+    "search": {
+      "version": "1.0.0",
+      "line": "The same, with a clear button that drops in",
+      "bytes": 26671,
+      "sha256": "a9c625e18966e2b561ea6741e581237c64b330dc371f2100b7d107aa2f9a1092"
+    },
+    "select": {
+      "version": "1.0.0",
+      "line": "A plate that opens a pile of choices, with one dark plate carried to yours",
+      "bytes": 47639,
+      "sha256": "b4933c136993746a81f2760b3fef95b8727192f3f07d31508983c72626cb23a6"
+    },
+    "date": {
+      "version": "1.0.0",
+      "line": "A month where the dark plate is carried from day to day, and time wheels",
+      "bytes": 61005,
+      "sha256": "5d0b1981b2146f57a4240222ec084b8b022d7f10f3563cb095c07528447a4f75"
+    },
+    "checkbox": {
+      "version": "1.0.0",
+      "line": "A tray the dark plate drops into",
+      "bytes": 21035,
+      "sha256": "95163ad1e6ff785c3d9413168f79cc740b92b24a61b4cb11c0b555bd06bc5bd3"
+    },
+    "radio": {
+      "version": "1.0.0",
+      "line": "Trays with one round plate, moved from one to the other",
+      "bytes": 21337,
+      "sha256": "912e0cd3de07931635661667a422e68d59426751543b803d22f7fcd953efe0f0"
+    },
+    "switch": {
+      "version": "1.0.0",
+      "line": "A small plate taken up and set down on the other side",
+      "bytes": 21577,
+      "sha256": "52f2d77d95f17bb4138f719b0f5f1b14eb7bdaa2a394e259c943e9e6a52b1e33"
+    },
+    "slider": {
+      "version": "1.0.0",
+      "line": "A plate that is lifted while you hold it",
+      "bytes": 29504,
+      "sha256": "14e7bef259699d6354d134947e8b537dc428ce0dcdb10b0e307b3ab8ca574988"
+    },
+    "stepper": {
+      "version": "1.0.0",
+      "line": "Two plates to press and a figure that lands",
+      "bytes": 27709,
+      "sha256": "666a99e3b017b6d8cfd0460e51ca55af17a6bc12486856c549ba029c87f063e0"
+    },
+    "card": {
+      "version": "1.0.0",
+      "line": "The top plate of a small pile; one to press goes down",
+      "bytes": 19760,
+      "sha256": "00f360febb3442cecf8936acd4188940d5d04c2d4a694aa997152df3b8feeda7"
+    },
+    "row": {
+      "version": "1.0.0",
+      "line": "A line whose actions come out from under its edge as plates",
+      "bytes": 38095,
+      "sha256": "9f661b66488c2e11dec11f182363a2922619d38170513bb7368a136b16c9bf9b"
+    },
+    "avatar": {
+      "version": "1.0.0",
+      "line": "A plate with initials or a picture that lands on it",
+      "bytes": 21226,
+      "sha256": "3dab4cf373709a6a54ee85687af9e07a851a5e0c863d7098ece0b5aedcfdffee"
+    },
+    "badge": {
+      "version": "1.0.0",
+      "line": "A small flat plate in its tone that hops when it changes",
+      "bytes": 19754,
+      "sha256": "33573997d1720a812a7705cc935375bd6b62e3ba7bf459266dcc842795970280"
+    },
+    "accordion": {
+      "version": "1.0.0",
+      "line": "A plate with another one that is pulled out from under it",
+      "bytes": 22106,
+      "sha256": "01f069d12c8fa9548756c5ee781cf3960de565a45c8ccf53605ec48016512d46"
+    },
+    "carousel": {
+      "version": "1.0.0",
+      "line": "Slides where the next one lies a little lower and comes up",
+      "bytes": 23415,
+      "sha256": "a321a5d70bfe04f1553fb4a70dac4d12f76727556d86942c0640837c8a765025"
+    },
+    "sheet": {
+      "version": "1.0.0",
+      "line": "A pile from the bottom; its other plates land a moment later",
+      "bytes": 31672,
+      "sha256": "9c6038cb0b80c988175b6f235f9cf0612e17015e6927b4b684b72ee1b9aee882"
+    },
+    "dialog": {
+      "version": "1.0.0",
+      "line": "A plate that comes from where you tapped and lands in the middle",
+      "bytes": 28607,
+      "sha256": "d92a882b2313a91a12ce7388903a98186b28c13736212750653fb32b4e3a5d8f"
+    },
+    "toast": {
+      "version": "1.0.0",
+      "line": "A plate from under the tab bar; new words land on it",
+      "bytes": 25881,
+      "sha256": "3078a781f188f03947ff74515e6415c973b854353125ef1bc64a4c8f3366e7e6"
+    },
+    "loader": {
+      "version": "1.0.0",
+      "line": "Three plates seen from above, whose pile opens and closes",
+      "bytes": 21129,
+      "sha256": "1ab950ad6f756d8699b57f87df459d82a574ce9edafa6a1fc77116e575d19a32"
+    },
+    "skeleton": {
+      "version": "1.0.0",
+      "line": "Blank plates tapped one after the other",
+      "bytes": 20115,
+      "sha256": "8872b116346ad2819f081021dde610f7fb373cc74d0f0b78fc83c6d196dfbf5f"
+    },
+    "progress": {
+      "version": "1.0.0",
+      "line": "Twenty small plates in a row that turn dark, exact to the last one",
+      "bytes": 29485,
+      "sha256": "34b61817063d40163b1b398e81e9418aecf53339fb2d4b0f9f44e2ca0c1a93f8"
+    },
+    "empty": {
+      "version": "1.0.0",
+      "line": "The icon on a pile that is dealt once",
+      "bytes": 26136,
+      "sha256": "3db6811f6ce3e7281ed520b958419900a80b6c621b85d3228c0f9a4f815cd7d5"
+    },
+    "chart": {
+      "version": "1.0.0",
+      "line": "Piles of plates, dealt one by one, whose top lies at the exact value",
+      "bytes": 53567,
+      "sha256": "207f0800fed98dddfeca51898b5a302b709f8fc8d417dc1a0738ec17e0c328cf"
+    },
+    "ring": {
+      "version": "1.0.0",
+      "line": "A flat ring with a side",
+      "bytes": 29898,
+      "sha256": "3cdd3e63854b61c331660dd9b0f444b7eb03e90a37dc19f887cb38d4282cdeec"
+    },
+    "stat": {
+      "version": "1.0.0",
+      "line": "A plate with a figure over a row of small piles",
+      "bytes": 29174,
+      "sha256": "e966f78202072e2900998dfb1536f44fbf4080174c7f2bbd92adc59d7f01dbb1"
+    },
+    "calendar": {
+      "version": "1.0.0",
+      "line": "A month where the dark plate is carried to the chosen day",
+      "bytes": 41448,
+      "sha256": "c9232b2ba73b6d4dd01aa2e43af9beaffcc804c7461171cfc863edb50daca11b"
+    },
+    "table": {
+      "version": "1.0.0",
+      "line": "A plain table; a plate lands on the sorted column",
+      "bytes": 30628,
+      "sha256": "7a76151c44383dee3726b65440902529146ff1cb0674bd0040e3675fa9744381"
+    },
+    "week": {
+      "version": "1.0.0",
+      "line": "Seven days in a groove, with the dark plate carried to yours",
+      "bytes": 32350,
+      "sha256": "66c2db4f6c2c80c72c2d2c82a936aad0581c2ab64e62e1242e359237fd19495d"
+    },
+    "donut": {
+      "version": "1.0.0",
+      "line": "A thick flat ring; the chosen part swells and its line comes up",
+      "bytes": 30708,
+      "sha256": "ef60940a5d5538016bd686c0c38ccb3f794348705e36edbbe5ea69847f60c985"
+    },
+    "timer": {
+      "version": "1.0.0",
+      "line": "A thick ring that runs out, over plates to press",
+      "bytes": 32637,
+      "sha256": "fc73dba20f7562eb8e2203e6382110ec4179155d1ec72264f49fe1aadfde2ea2"
+    },
+    "chat": {
+      "version": "1.0.0",
+      "line": "Messages as plates, light for theirs and dark for yours",
+      "bytes": 32083,
+      "sha256": "995614ed25881857d53afcb28b860b8d4856b5c455026a0aa427606366e0c125"
+    },
+    "message-box": {
+      "version": "1.0.0",
+      "line": "A plate that stands out while you write, with a dark one to send",
+      "bytes": 28737,
+      "sha256": "ede5fbba10865777f2ad88049fbb840209603a4fbdd35d167262f63c54b4221e"
+    },
+    "photo-picker": {
+      "version": "1.0.0",
+      "line": "Plates with pictures; new ones are dealt",
+      "bytes": 32247,
+      "sha256": "77727ac2e7702e2c80c296930d259367e6a7ddfa3a8ca89cf958eb2b57aca124"
+    },
+    "photos": {
+      "version": "1.0.0",
+      "line": "Pictures as plates that go down when pressed",
+      "bytes": 35787,
+      "sha256": "dd8f295f4f6e7b87151a79895505c88400ee15f9435386c1a3b82691998c0639"
+    },
+    "reorder": {
+      "version": "1.0.0",
+      "line": "The row you hold is lifted onto its own pile",
+      "bytes": 30577,
+      "sha256": "51bb490beb216a6f7d4ccc48c9fa6a40c3baff4fccd6f42e6f6f4c9f794994e3"
+    },
+    "suggest": {
+      "version": "1.0.0",
+      "line": "An empty plate, with its suggestions on a pile below",
+      "bytes": 36989,
+      "sha256": "c1f19b5d2d5a7c293a01a3f2c9eaff01de257dcb963590f6b9f787db3bb55c3f"
+    },
+    "day-plan": {
+      "version": "1.0.0",
+      "line": "Plates lying on the hours",
+      "bytes": 32005,
+      "sha256": "0a4805a6069824050be05404377bf81c31c68a0e47cb5258c99ad34c0af34fa7"
+    },
+    "editor": {
+      "version": "1.0.0",
+      "line": "An empty plate under a row of keys; the chosen ones are dark",
+      "bytes": 35872,
+      "sha256": "48543e583c00d49d921e2d07f56a76d968009a2e89c8a29d47ee3dde783e3168"
+    },
+    "notice": {
+      "version": "1.0.0",
+      "line": "A plate on the page",
+      "bytes": 25416,
+      "sha256": "fa2c02133d0266ffd9e23f4655a0db1a1f8f38c8ee8a2281fb9f59bf88f79e9b"
+    },
+    "rating": {
+      "version": "1.0.0",
+      "line": "Stars with a side that hop up to the one you give",
+      "bytes": 26685,
+      "sha256": "5da0edd439839d3ef2503d2ef9bd7bb28e3354220a25ea9433e23a75226eb1c5"
+    },
+    "scale": {
+      "version": "1.0.0",
+      "line": "A plate for each step; the chosen one is dark and stands higher",
+      "bytes": 26781,
+      "sha256": "c64f88a58061c3ed8b7691e6932d1b6efd09537df61b182d7866942d49af1af2"
+    },
+    "steps": {
+      "version": "1.0.0",
+      "line": "Numbered plates on a line; the current one is dark",
+      "bytes": 26989,
+      "sha256": "000973da2ba0edcec6a5269c85083f29521c97eb4c4d6df07e6b21a2ed1e86e8"
+    },
+    "tiles": {
+      "version": "1.0.0",
+      "line": "Large plates; a chosen one is dark and stands higher",
+      "bytes": 26502,
+      "sha256": "6013ff0d995505ea9bf82d41631cca927363da97565322724bcc6016716144cd"
+    },
+    "timeline": {
+      "version": "1.0.0",
+      "line": "Small square plates down a line",
+      "bytes": 24952,
+      "sha256": "e8d45d013c4c52c757cc9aa701f0b612c0da5b794226a09b8f319b0a902d35cf"
+    }
+  }
+}

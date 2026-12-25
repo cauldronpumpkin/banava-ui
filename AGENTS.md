@@ -17,6 +17,8 @@ State on Dec 25, 2026: Fold 1.3.0, Etch 1.1.0, Inlay 1.2.0, Drape 1.1.0 and Fan 
 
 The owner wants looks that are calm and easy to read, never very colourful or cartoony, and wants to see a new one as a picture before it is built.
 
+Deck 1.0.0 is complete as well, with the same tests passed: on its own, half and half with each of Fold, Etch, Inlay, Drape and Fan, and with less motion. It hasn't been on a phone. A plate is one box: the side and the plate below are `box-shadow`s without blur (`sets/deck/parts/look.js`). A thing that moves uses `translate` for its place and `transform` for its hop, or the other way round (`hop` in `parts/motion.js`); on an SVG `<g>` Chrome loses the first while the second runs, so the plates of the chart are two groups, one in the other.
+
 A trap: `--_l`, `--_r`, `--_t` and other names given to `@property` are registered and not inherited, so set them on the element that draws, never on its parent for a `::before`, and don't use such a name for something else: look for it with `grep -r "@property" sets spec` first.
 
 Another: a panel, a month or a flap appears in several components, so its styles hang on an attribute with the set's name (`data-fold-panel`), not on a tag. Without the name, one set's styles land on the other's parts when an app mixes them.
