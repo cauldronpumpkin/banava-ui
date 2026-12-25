@@ -35,6 +35,8 @@ Drape shows the primary colour as a light, calm shade of it with dark text, on b
 
 Fan works the same way: a `ui-card` that fills the width of a page becomes a curved band from edge to edge, the bands take turns between two tones of `--ui-surface`, and the header and the tab bar are a tone deeper than both. In dark, what is chosen is a light shade of the primary colour and main buttons are a deep one.
 
+Reed keeps one plain page and shows the primary colour as bars 6 px apart. A row of short ticks marks what can be chosen or written in, and the ticks rise into a solid face of `--ui-primary` when it is. The paper takes a little of the main colour's hue.
+
 Set all four together, light and dark. Whatever sits on the primary colour takes `--ui-on-primary`, never the page's colour.
 
 ## Palettes

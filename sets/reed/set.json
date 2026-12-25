@@ -1,0 +1,333 @@
+{
+  "name": "reed",
+  "version": "1.0.0",
+  "status": "complete",
+  "look": "Fine upright bars: heavy words on a plain page, square corners, one olive colour, and bars that stand up under whatever is chosen",
+  "motion": "Bars rise, ripple and close up from where the finger is: quick, with a small spring, and gone at once; still when the phone asks for less motion",
+  "components": {
+    "header": {
+      "version": "1.0.0",
+      "line": "A heavy title that hands over to a small one; a swell on the edge shows how far down the page you are",
+      "bytes": 32189,
+      "sha256": "be6b96ce6fc62babac3c6478c76a7cfc61fce0c785de9430c3ec643ffd04e346"
+    },
+    "tab-bar": {
+      "version": "1.0.0",
+      "line": "Icons under a row of ticks; the bars stand up over the current one, and the swell runs to the next",
+      "bytes": 30976,
+      "sha256": "7fd7da7cce3b9e7967364398fea7ff63788b5dd607aba72a96269d1040bb1a48"
+    },
+    "side-menu": {
+      "version": "1.0.0",
+      "line": "A field of bars from the left that closes into a page, with one solid place",
+      "bytes": 34757,
+      "sha256": "0e0fb45681972e8cb7a6f09e0931a8fc100993f7060f0d00cdfdb242f1a16aaa"
+    },
+    "screens": {
+      "version": "1.0.0",
+      "line": "The old screen comes apart into bars, from the side the finger was on",
+      "bytes": 25613,
+      "sha256": "be074f86396e8118853c4660b29f3146eb6c49b6437c5e234df13c588061e902"
+    },
+    "segments": {
+      "version": "1.0.0",
+      "line": "Words over ticks; the bars under the chosen one stand up, and the swell runs along",
+      "bytes": 31318,
+      "sha256": "78bf73d5b6473f39c9c1e794c95d4e0719f5e00ed9d51d1a1fd67ca39fdba809"
+    },
+    "button": {
+      "version": "1.0.0",
+      "line": "A solid face whose ends come apart into bars; they dip under the finger, and a ripple runs out",
+      "bytes": 36282,
+      "sha256": "6983ff7d9ce99c1e0adde515761badc71f4f0c2a5e603f0cedb8e1a7046f3766"
+    },
+    "icon-button": {
+      "version": "1.0.0",
+      "line": "A square on short ticks that fills up as bars when it stays down",
+      "bytes": 29978,
+      "sha256": "74a5d4c084e4a08a3a5a807413ce52724f89f3f9c0cb848d8ac848c6f34e528c"
+    },
+    "fab": {
+      "version": "1.0.0",
+      "line": "A solid square; its choices rise as bars, one after the other",
+      "bytes": 31200,
+      "sha256": "55b8de93b4813d08f05a3304716ecdc69faedcb6dbec4cfecdf8ba80b780583d"
+    },
+    "menu": {
+      "version": "1.0.0",
+      "line": "A list whose bars start at the thing you pressed",
+      "bytes": 36934,
+      "sha256": "1569c2bbf523f01f53da75c2c4c231794df99e0cfa381914c9bbe05fe5124544"
+    },
+    "chip": {
+      "version": "1.0.0",
+      "line": "A small key on ticks; chosen, its bars rise into a solid face",
+      "bytes": 30444,
+      "sha256": "b10892d23b3a7683a30bfb0c576ad5821a362bf3077a73106997646a4019823d"
+    },
+    "field": {
+      "version": "1.0.0",
+      "line": "Its ticks rise while you write",
+      "bytes": 41421,
+      "sha256": "669c356b1dd3240fed3cbacab56dbc35898e509ba05e15102231f12026adc891"
+    },
+    "search": {
+      "version": "1.0.0",
+      "line": "A quiet field on ticks, with a square to clear it",
+      "bytes": 29616,
+      "sha256": "0fb2a11b8acc327138be6669efe92ed2c5d9cf55826d715da124f1d01b0b3453"
+    },
+    "select": {
+      "version": "1.0.0",
+      "line": "A field on ticks; its panel marks the choice with a solid row",
+      "bytes": 49031,
+      "sha256": "f9a65ba64d4da7e3b343a9560dd4307ef745c8d4c205bf0f8814faf7c3381265"
+    },
+    "date": {
+      "version": "1.0.0",
+      "line": "A field on ticks; the month or the time comes in a panel",
+      "bytes": 61260,
+      "sha256": "559337854b1e853019a7f532e951a05d36fd76863de703de6551b388c9c38668"
+    },
+    "checkbox": {
+      "version": "1.0.0",
+      "line": "A square that fills up as bars, then a tick",
+      "bytes": 23874,
+      "sha256": "f87f518a470d6c769fc57dd2777dfb2eaa62fd67a3c51a74fec3686440a6932c"
+    },
+    "radio": {
+      "version": "1.0.0",
+      "line": "Short ticks beside each choice; those of the chosen one stand up as a swell",
+      "bytes": 24146,
+      "sha256": "165507b3709f0d5406a03fa9834a2ffab070c9a3a12f9ad46ee3920912e09e9d"
+    },
+    "switch": {
+      "version": "1.0.0",
+      "line": "A solid block that slides over, with tall bars behind it when on",
+      "bytes": 24618,
+      "sha256": "99b135d05f555c08b55781619d04f4d5398f9a27ba7eb15064bb39b3ee0343b6"
+    },
+    "slider": {
+      "version": "1.0.0",
+      "line": "A ruler of bars that swell under the finger",
+      "bytes": 32860,
+      "sha256": "f70f5ba49ebc15f86a640accf6bb07cbef810c7a6451bd52f6cbe3dd03385aba"
+    },
+    "stepper": {
+      "version": "1.0.0",
+      "line": "Two square keys and a figure that turns like a counter",
+      "bytes": 27800,
+      "sha256": "5ca46d26c93556c8c20b99673bf445b126127c33b0c9a5449ce6df32399df31c"
+    },
+    "card": {
+      "version": "1.0.0",
+      "line": "A plain surface under a row of ticks; one to press answers with bars where you touch it",
+      "bytes": 22498,
+      "sha256": "067fce679a67f50d93c3529ea71a76a196e1b1d69b13b883ada21b35460910a3"
+    },
+    "row": {
+      "version": "1.0.0",
+      "line": "An open row with a quiet line; bars rise where the finger is",
+      "bytes": 40657,
+      "sha256": "84289e59f7273b1bb8b940f2d775b46fbb8dd57b2a7716d46ac7a02a235eff5c"
+    },
+    "avatar": {
+      "version": "1.0.0",
+      "line": "Square initials on ticks, or a picture",
+      "bytes": 24007,
+      "sha256": "983387d3e7c3dfcb1dc119a2565986981f950189d42587cda2bbe6f48a8153c0"
+    },
+    "badge": {
+      "version": "1.0.0",
+      "line": "A small block with bars at its edge in the tone of what it says",
+      "bytes": 22943,
+      "sha256": "ad25384ec34bf25bd8bb57469839298755881b0a0ea2a08f1e346f7d501ea293"
+    },
+    "accordion": {
+      "version": "1.0.0",
+      "line": "Questions on rows of ticks that grow when one is open",
+      "bytes": 24764,
+      "sha256": "910fe658e9fc8fa829090af71e3eac80ca8772a657a133718ab3a8d21f5b3bb7"
+    },
+    "carousel": {
+      "version": "1.0.0",
+      "line": "Slides over a ruler whose tall part follows the finger",
+      "bytes": 26323,
+      "sha256": "656d229f0bbd5867d17c33f38a82ac95b736f4f5ffb3e0f5ff8514f0554d541e"
+    },
+    "sheet": {
+      "version": "1.0.0",
+      "line": "A field of bars that grows from where you touched and closes up into a panel",
+      "bytes": 34089,
+      "sha256": "288177e528411aea56a7026d6217d217380e788f0721233f290e116958643b13"
+    },
+    "dialog": {
+      "version": "1.0.0",
+      "line": "A short question in a panel that closes up out of bars",
+      "bytes": 27439,
+      "sha256": "3cc3ecd6c2dd66807a91118da6315cdc5c951c79a57859f573700f22584713ca"
+    },
+    "toast": {
+      "version": "1.0.0",
+      "line": "A dark strip with ends of bars that rises and falls back",
+      "bytes": 28725,
+      "sha256": "7b82ad6ce9ef631d92566782fa980dff266927439dcffb7646aac2376188421b"
+    },
+    "loader": {
+      "version": "1.0.0",
+      "line": "A swell that runs along a row of ticks and back",
+      "bytes": 23912,
+      "sha256": "45115a39f48dc82d3a83f56c0794973b7b05375691aaeef0c4c9a8c472c56905"
+    },
+    "skeleton": {
+      "version": "1.0.0",
+      "line": "Pale bars where the words will be",
+      "bytes": 23160,
+      "sha256": "d3873177c12e99ae051857891f1b31d422e6ddd490d102c1584d5e7cfbe5f859"
+    },
+    "progress": {
+      "version": "1.0.0",
+      "line": "A ruler whose bars stand up as far as you are",
+      "bytes": 32785,
+      "sha256": "b5d11bcd8ccbf33a68743a0192a42d8290c608b7df974cd03f10cd2e15f4a7f2"
+    },
+    "empty": {
+      "version": "1.0.0",
+      "line": "A swell of bars around a sign, with a few words",
+      "bytes": 29445,
+      "sha256": "3bc16e36d931bd864a3c434bb75c4de9d887aaf174633f0222cfac82f5ca686d"
+    },
+    "chart": {
+      "version": "1.0.0",
+      "line": "Columns of fine bars that walk to their new heights when the view changes",
+      "bytes": 53726,
+      "sha256": "b91742f970545878063b17369abdd70718f21cea4c76c06bcbccc919640ed99d"
+    },
+    "ring": {
+      "version": "1.0.0",
+      "line": "Sixty bars around a figure, tall as far as you are",
+      "bytes": 33693,
+      "sha256": "d40d881e6d021e92fd5ceb912d3d779f72ffa9d6dc4a4622bfa8a318352b4b60"
+    },
+    "stat": {
+      "version": "1.0.0",
+      "line": "A figure over its course, cut out of fine bars",
+      "bytes": 33067,
+      "sha256": "d29b535cc617c21d1de2052d2f0479bf428618eb92ac34004c3165918807b091"
+    },
+    "calendar": {
+      "version": "1.0.0",
+      "line": "A month where the chosen day is a solid block that rises as bars",
+      "bytes": 43552,
+      "sha256": "e58568fffbef71cec6d8bf161d8ee27d4876512a8a11a040fa6cd3879dbe947a"
+    },
+    "table": {
+      "version": "1.0.0",
+      "line": "Columns under ticks that rise over the sorted one",
+      "bytes": 33565,
+      "sha256": "6ace22ca1b86ecfdf3731544c4728764f1d58dac0a0bb98caf9fc5f75216491b"
+    },
+    "week": {
+      "version": "1.0.0",
+      "line": "Seven days on a ruler; the chosen one rises into a solid block",
+      "bytes": 35569,
+      "sha256": "bf702d2ad2a184237e534098c225b73744a23b1f86d7c3ca4ef98a7a4a0b3e81"
+    },
+    "donut": {
+      "version": "1.0.0",
+      "line": "Bars around a ring in calm shades; the chosen part stands out",
+      "bytes": 33837,
+      "sha256": "faf48457a6fc9a020b12d46f9ad9d7edcf082e79b96bda3e1bb9dcc28bac0d6a"
+    },
+    "timer": {
+      "version": "1.0.0",
+      "line": "Sixty bars around the time, one for each second or its share",
+      "bytes": 35671,
+      "sha256": "48112630ebb5a3dbf69d66e126e61c67d2f2aaa8a8ff757fede7e92c6c46f846"
+    },
+    "chat": {
+      "version": "1.0.0",
+      "line": "Square messages, yours solid",
+      "bytes": 35326,
+      "sha256": "f9630019ced467089b810ecb20ca63564ea48d00db98303c77e24bffa6d5f471"
+    },
+    "message-box": {
+      "version": "1.0.0",
+      "line": "A box on ticks that rise while you write",
+      "bytes": 31834,
+      "sha256": "f82f240a0c4fe4bce8bb6bc8f225468047c5dfd35ecc2bbcb826c1efcf233536"
+    },
+    "photo-picker": {
+      "version": "1.0.0",
+      "line": "Pictures with room for the next on ticks",
+      "bytes": 35408,
+      "sha256": "f6db65aeec613cfb7f131e541d98606719212c7c37a8eafcd686b4c1569c36d6"
+    },
+    "photos": {
+      "version": "1.0.0",
+      "line": "Square pictures close together that open over the page",
+      "bytes": 38760,
+      "sha256": "4f7012d6e59c3e51c76df99e86bd62bcff68c46d7ec1c74ccf8254b6bdc7e519"
+    },
+    "reorder": {
+      "version": "1.0.0",
+      "line": "Rows to drag; the held one stands on tall ticks",
+      "bytes": 33899,
+      "sha256": "cc6574b29091ecab38fd06dcb3c975bb664cb474c42534ab40b22cd22006aa55"
+    },
+    "suggest": {
+      "version": "1.0.0",
+      "line": "A field on ticks with answers as you write",
+      "bytes": 40244,
+      "sha256": "c8120ef04b07cccfb77212af58aac9df3a5316698637288c39087382ab9abb3b"
+    },
+    "day-plan": {
+      "version": "1.0.0",
+      "line": "A day with solid entries that carry bars at their edge",
+      "bytes": 35128,
+      "sha256": "9e52b1c9f445a198a20966aad208efb9534cb83e630b0da0ddaeb8eab17dd603"
+    },
+    "editor": {
+      "version": "1.0.0",
+      "line": "Text on ticks with a few square tools",
+      "bytes": 39170,
+      "sha256": "83c4628ac86ebc505053b8de30d61cd0e0427f2606c4eb7136da4ba9ec61baf5"
+    },
+    "notice": {
+      "version": "1.0.0",
+      "line": "A strip with bars of its tone at the edge",
+      "bytes": 29123,
+      "sha256": "ee40a25b500cccf82e0e72908fb7ba5cd670631265db80e77634bcbe461c1ce4"
+    },
+    "rating": {
+      "version": "1.0.0",
+      "line": "Bundles of bars instead of stars; they stand up as far as you say",
+      "bytes": 29973,
+      "sha256": "a1bf23b0fcf210dfca2803bb8ff74c72dd2ae302d47db7902fce6b51b68e2968"
+    },
+    "scale": {
+      "version": "1.0.0",
+      "line": "Steps on ticks; the chosen one rises into a solid face",
+      "bytes": 29912,
+      "sha256": "2ace60491c495707d2c7bdf7e58839df8a9b7fe9bd1c012f5c9f66498034ea02"
+    },
+    "steps": {
+      "version": "1.0.0",
+      "line": "Numbered marks joined by ticks that stand up behind you",
+      "bytes": 30110,
+      "sha256": "f1f082b1ee753f0c73d65df13b022ce596089ffe5902c7e7a91d3a1cf67c9a60"
+    },
+    "tiles": {
+      "version": "1.0.0",
+      "line": "Large keys on ticks that rise into a solid face",
+      "bytes": 29588,
+      "sha256": "c6e3916faad37241728d34b68f0d8eed5b1f18d3ca1e0c10a45b8315bb7efb1f"
+    },
+    "timeline": {
+      "version": "1.0.0",
+      "line": "A ruler running down, with a mark at each moment",
+      "bytes": 28549,
+      "sha256": "26622a16f6c840224890d76ddcb4d31e7586de9ac119332b26f24b586a01d5d9"
+    }
+  }
+}

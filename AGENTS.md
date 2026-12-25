@@ -15,6 +15,8 @@ Read `spec/README.md` first: it holds the rules. `docs/adding-a-set.md` is the w
 
 State on Dec 25, 2026: Fold 1.3.0, Etch 1.1.0, Inlay 1.2.0, Drape 1.1.0 and Fan 1.1.0 are complete, 54 components and 9 palettes each. `tests/behaviour.js` passes in desktop Chrome (289 of 289, light and dark) for all five, for each mixed half and half with another, and for Etch and Fan with less motion. Nothing of the 18 newest components has been tried on a phone, in Android WebView, or inside Banava.
 
+Reed 1.0.0 is complete too, with the same tests passed: on its own, half and half with Fan and with Fold, and with less motion. It has not been on a phone yet either. It moves by `clip-path` polygons worked out for a few moments of each movement (`comb` in `sets/reed/parts/motion.js`), so nothing is laid out again while bars move.
+
 The owner wants looks that are calm and easy to read, never very colourful or cartoony, and wants to see a new one as a picture before it is built.
 
 A trap: `--_l`, `--_r`, `--_t` and other names given to `@property` are registered and not inherited, so set them on the element that draws, never on its parent for a `::before`, and don't use such a name for something else: look for it with `grep -r "@property" sets spec` first.
