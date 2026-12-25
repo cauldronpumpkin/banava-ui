@@ -31,6 +31,80 @@
    "name": "drape",
    "title": "Drape",
    "look": "Soft layers, one tone deeper each time: full-width sheets that lie over each other, with light type, mid-tone buttons and a clear edge on whatever can be tapped",
+   "version": "1.1.1",
+   "guide": "1.3.0",
+   "palettes": [
+    {
+     "name": "Fog and sand",
+     "primary": "#425974",
+     "accent": "#e0c0a2"
+    },
+    {
+     "name": "Sage and clay",
+     "primary": "#435e4c",
+     "accent": "#d3ab95"
+    },
+    {
+     "name": "Heather and oat",
+     "primary": "#5e5170",
+     "accent": "#d0bb98"
+    },
+    {
+     "name": "Rosewood and mist",
+     "primary": "#76484a",
+     "accent": "#a9bfc9"
+    },
+    {
+     "name": "Sea grey and apricot",
+     "primary": "#305d67",
+     "accent": "#dcb08c"
+    },
+    {
+     "name": "Moss and straw",
+     "primary": "#575c32",
+     "accent": "#d1bc84"
+    },
+    {
+     "name": "Cocoa and sky",
+     "primary": "#6a4f40",
+     "accent": "#a4bccf"
+    },
+    {
+     "name": "Dusk and rose",
+     "primary": "#4a5280",
+     "accent": "#d6aba8"
+    },
+    {
+     "name": "Pebble and honey",
+     "primary": "#54595f",
+     "accent": "#d9b982"
+    }
+   ],
+   "pack": {
+    "path": "drape-1.1.1.json",
+    "sha256": "ba984a5a57caa0a04ce99305964b1eb1004a5ff9e1c8ec190e678d9b2f97e918",
+    "bytes": 447231
+   },
+   "page": {
+    "path": "drape-1.1.1-page.txt",
+    "sha256": "95f3331a8471373d435a13fdc6a387a10b0e97642a9d8015c3bc360c2d91ae4a",
+    "bytes": 469908
+   },
+   "picture": {
+    "path": "drape-1.1.1-light.webp",
+    "sha256": "f378e528d4d64a318d6a318e8d38b08155a8fa076cbfbd64bb0730ecba7257d4",
+    "bytes": 43142
+   },
+   "pictureDark": {
+    "path": "drape-1.1.1-dark.webp",
+    "sha256": "86b6907d2a807ec27f18dc12f882696beb1d55d37898201796ece9be09e7fb68",
+    "bytes": 42882
+   }
+  },
+  {
+   "name": "drape",
+   "title": "Drape",
+   "look": "Soft layers, one tone deeper each time: full-width sheets that lie over each other, with light type, mid-tone buttons and a clear edge on whatever can be tapped",
    "version": "1.1.0",
    "guide": "1.3.0",
    "palettes": [
@@ -543,6 +617,80 @@
     "path": "etch-1.0.0-dark.webp",
     "sha256": "a8185cebf6a940b81021fe6faedfefdd11b96c47e89ea52e9efd8f9af7048bc3",
     "bytes": 40114
+   }
+  },
+  {
+   "name": "fan",
+   "title": "Fan",
+   "look": "A hand fan in flat, solid colour: blades and curved bands instead of boxes, bold type, one deep colour for what is chosen",
+   "version": "1.1.1",
+   "guide": "1.3.0",
+   "palettes": [
+    {
+     "name": "Aubergine and apricot",
+     "primary": "#432c4e",
+     "accent": "#deb48f"
+    },
+    {
+     "name": "Pine and clay",
+     "primary": "#2f5145",
+     "accent": "#d3a48a"
+    },
+    {
+     "name": "Ink and straw",
+     "primary": "#2f4460",
+     "accent": "#d3bb89"
+    },
+    {
+     "name": "Rust and mist",
+     "primary": "#7a3a28",
+     "accent": "#a9bfc9"
+    },
+    {
+     "name": "Slate and rose",
+     "primary": "#434c58",
+     "accent": "#d6aba8"
+    },
+    {
+     "name": "Olive and sand",
+     "primary": "#51552c",
+     "accent": "#d0ba98"
+    },
+    {
+     "name": "Mulberry and sage",
+     "primary": "#6d3049",
+     "accent": "#a9bd9f"
+    },
+    {
+     "name": "Umber and sky",
+     "primary": "#5b4333",
+     "accent": "#a4bccf"
+    },
+    {
+     "name": "Petrol and oat",
+     "primary": "#1f4f58",
+     "accent": "#d0bb98"
+    }
+   ],
+   "pack": {
+    "path": "fan-1.1.1.json",
+    "sha256": "624ee18934d01ff610463e249a3c7e57b04d301b5e36eb7a27ab143967fef148",
+    "bytes": 480073
+   },
+   "page": {
+    "path": "fan-1.1.1-page.txt",
+    "sha256": "4c1508b24a7d3b2297b2b80ce4c8224914853335c68ec4ae09296499ca1af04c",
+    "bytes": 501526
+   },
+   "picture": {
+    "path": "fan-1.1.1-light.webp",
+    "sha256": "a017a33740a7069baabfe324294f555e43b5663787bd30a38f96bc5ca8385ca6",
+    "bytes": 51504
+   },
+   "pictureDark": {
+    "path": "fan-1.1.1-dark.webp",
+    "sha256": "55ef1e40eb78f77c584430db100968380fda54254dc7e0635bd176e5914a7827",
+    "bytes": 51676
    }
   },
   {
