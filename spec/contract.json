@@ -1,5 +1,5 @@
 {
- "version": "1.2.0",
+ "version": "1.2.1",
  "theme": ["--ui-bg", "--ui-surface", "--ui-raised", "--ui-fill", "--ui-line", "--ui-ink", "--ui-ink-2", "--ui-ink-3", "--ui-primary", "--ui-on-primary", "--ui-accent", "--ui-on-accent", "--ui-good", "--ui-warn", "--ui-bad", "--ui-shade", "--ui-font", "--ui-text", "--ui-gap"],
  "optional": ["--ui-display", "--ui-round"],
  "published": ["--ui-tab-bar-room", "--ui-chart-height"],

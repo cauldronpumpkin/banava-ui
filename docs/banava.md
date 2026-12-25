@@ -37,7 +37,7 @@ Take nothing else. The first two are made by `node tests/check.mjs --stamp`, whi
 A kit is made by joining text, with nothing to parse:
 
 ```
-first line    /* Banava UI kit: drift 1.3.0: header button card */
+first line    /* Banava UI kit: drift 1.3.1: header button card */
 + pack.open
 + the code of each pack.parts entry that any chosen component lists in its uses, in pack order
 + the code of each chosen component, in pack order
@@ -391,7 +391,7 @@ For an app over 12,000 characters the agent gets a list of controls and what eac
 
 ### 5. Numbers to compare
 
-- `DiagnosticsRecord` in `agent/RequestMetrics.kt`: one more field, `components`: empty with the switch off, `none` when the agent was offered them and used none, or the set and version, such as `drift 1.3.0`. The Firestore rules take new fields up to 60 without a deploy.
+- `DiagnosticsRecord` in `agent/RequestMetrics.kt`: one more field, `components`: empty with the switch off, `none` when the agent was offered them and used none, or the set and version, such as `drift 1.3.1`. The Firestore rules take new fields up to 60 without a deploy.
 - `firebase/hosting/admin/admin.js`: show it in a run's details and in the line under each run. That page needs a hosting deploy, which the owner decides. Until then the field is in the record in Firestore.
 
 ### 6. Small ones, worth doing
@@ -405,7 +405,9 @@ For an app over 12,000 characters the agent gets a list of controls and what eac
 
   The components mark every Close and Back with `data-ui-exit`. In the sample app the test then reached 13 controls in place of 10, the form and Save among them.
 - **Changes screen:** `data/LineDiff.kt` would show the whole kit as added lines. For a locked kit, show one line that says which components were added.
-- **The clock over a dark header:** Inlay's header is dark on a light page too. If the phone's clock and battery are drawn dark in light mode, they can't be seen on it. Give an app a light status bar when its header is this set's (`--inlay-bar` is set on it). How Banava colours the status bar wasn't looked at here.
+- **The clock and the gesture line:** nothing to do for them. Banava draws them dark in light mode and light in dark mode (`AndroidSystemUi.kt`), and every set now keeps the page's colour behind them, Inlay too: its frame starts below the clock and ends above the gesture line. Don't give any set white status bar icons in light mode, as this guide once said for Inlay. Two things to know:
+  - An app reaches behind the bars only with `viewport-fit=cover` in its viewport tag. Without it Banava pads the app, `--safe-top` is `0px`, and the padding is Banava's to colour. The page a build starts from should have it.
+  - The marks follow the phone, not the app. An app with its own light and dark switch has to call `host.screen.setStatusBar`; `spec/start.md` tells the agent so.
 - **`assets/agent/instructions.md`:** leave it alone at first. It is the cached start of every request, and the list in the first message already says to use components first.
 
 ### 7. Choosing a set and its colours, later
@@ -413,6 +415,8 @@ For an app over 12,000 characters the agent gets a list of controls and what eac
 The owner wants people to choose the look of a new app before it is built: see each set, change its colours, and watch the sample change. The library has what that needs. The first six steps don't depend on it.
 
 **The screen.** After the user has described a new app, offer "Choose a look", with a way to skip it. It has one live sample per set, side by side to swipe through, and it fills the screen. The colours go in one slim strip along the bottom: the palettes of the set in view in a row that scrolls, each with its two colours and its name, then "Your own colour". The owner asked for a strip in the gallery, because a panel hid the very things that changed. Give the sample's page the strip's height as `--safe-bottom`, and its tab bar, floating button and sheets keep clear of it. Light and dark follow the phone, with a switch to see the other.
+
+Let the sample reach behind the clock and the gesture line, as the finished app will. When its switch shows the other mode than the phone's, turn the marks round with it, or they get lost.
 
 **The sample** is a WebView with a page Banava makes: a kit of about ten components from the pack, and a short body such as the one in `gallery/scenes/practice.html`. Give each set the same body, so only the look differs. Keep one WebView and load the set in view, because several at once are slow on small phones.
 

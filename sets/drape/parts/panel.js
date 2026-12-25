@@ -1,9 +1,9 @@
   // A panel that comes up from the bottom and lies over the page as its lightest layer. What it holds follows a
   // moment later. A short bar at the top shows that it can be pulled.
   style("drape-panel", `
-[data-drape-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - 28px);max-height:calc(100dvh - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:0;border-radius:34px 34px 0 0;padding:0 22px calc(24px + var(--safe-bottom,env(safe-area-inset-bottom,0px)));overflow:hidden auto;overscroll-behavior:contain;background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:0 60px 0 var(--ui-raised);outline:0}
+[data-drape-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - 28px);max-height:calc(100dvh - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:0 solid transparent;border-bottom-width:var(--safe-bottom,env(safe-area-inset-bottom,0px));border-radius:34px 34px 0 0;padding:0 22px 24px;overflow:hidden auto;overscroll-behavior:contain;background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:0 60px 0 var(--ui-raised);outline:0}
 [data-drape-panel]:not(#_)[data-shown]{display:block}
-[data-drape-panel]:not(#_)::backdrop{background:rgb(12 18 27/.55)}
+${veil("[data-drape-panel]:not(#_)","rgb(12 18 27/.55)")}
 [data-ui="drape-head"]:not(#_){position:sticky;z-index:4;top:0;display:flex;align-items:center;gap:12px;margin:0 -22px 14px;padding:26px 16px 10px 22px;background:var(--ui-raised);touch-action:none;cursor:grab}
 [data-ui="drape-head"]:not(#_)::before{content:"";position:absolute;top:10px;left:calc(50% - 21px);width:42px;height:5px;border-radius:3px;background:var(--drape-edge)}
 [data-ui="drape-title"]:not(#_){flex:1;min-width:0;margin:0;font:480 25px/1.25 var(--ui-font);letter-spacing:-.016em;color:inherit;overflow-wrap:break-word}

@@ -1,4 +1,4 @@
-/* Banava UI, Drift set. <ui-menu> 1.3.0. How to use it: spec/notes/menu.md */
+/* Banava UI, Drift set. <ui-menu> 1.3.1. How to use it: spec/notes/menu.md */
 (() => {
   "use strict";
   /* core */
@@ -32,6 +32,17 @@
   style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
   // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
   style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
+
+  // Android draws its clock, battery and gesture line over the app: dark in light mode, light in dark mode. So
+  // the page keeps a strip of its own colour behind each, and whatever scrolls goes under it. --safe-top and
+  // --safe-bottom are Banava's; without them there is nothing to cover.
+  style("bars", `:where(:root)::before,:where(:root)::after{content:"";position:fixed;z-index:29;inset:0 0 auto;height:var(--safe-top,0px);background:var(--ui-bg);pointer-events:none}
+:where(:root)::after{inset:auto 0 0;height:var(--safe-bottom,env(safe-area-inset-bottom,0px))}`);
+  /** What lies over the page behind a sheet or a dialog. In light mode it is a light one, or the phone's dark clock would be lost on it. (Written out: ::backdrop reads no variables before Chrome 122.) */
+  const LIGHT_VEIL = "rgb(204 205 207/.86)";
+  const veil = (what, dark) => `${what}::backdrop{background:${LIGHT_VEIL}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ${what}::backdrop{background:${dark}}}:root[data-theme="dark"] ${what}::backdrop{background:${dark}}`;
+  /** How much of the screen the phone's bars take, in pixels: what a menu placed by code keeps clear of. */
+  const bar = (side) => parseFloat(getComputedStyle(root).getPropertyValue(`--safe-${side}`)) || 0;
 
   const mender = new MutationObserver((list) => new Set(list.map((change) => change.target)).forEach((el) => el.mend()));
 
@@ -172,15 +183,15 @@
       for (const other of node.parentNode.children) if (other !== node) cover(other);
     }
     const end = step(dismiss, host);
-    let veil = null;
-    if (!host.showPopover && host.getAttribute("role") === "dialog") { // Before Chrome 114 there is no ::backdrop to shade the page.
-      veil = doc.createElement("div");
-      veil.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:rgb(0 0 0/.5)`;
-      doc.body.append(veil);
+    let shade = null;
+    if (!host.showPopover && /dialog$/.test(host.getAttribute("role"))) { // Before Chrome 114 there is no ::backdrop to shade the page.
+      shade = doc.createElement("div");
+      shade.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:${/dark/.test(getComputedStyle(root).colorScheme) ? "rgb(0 0 0/.5)" : LIGHT_VEIL}`;
+      doc.body.append(shade);
     }
     return (byBack) => {
       if (!end(byBack)) return;
-      veil?.remove();
+      shade?.remove();
       covered.forEach((el) => { el.inert = false; });
       if (before?.isConnected) before.focus?.({ preventScroll: true });
     };
@@ -319,7 +330,7 @@
 
   style("drift-menu", `
 ui-menu{position:relative;display:inline-block}
-[data-ui="menu-list"]:not(#_){display:none;position:fixed;z-index:70;inset:auto;margin:0;box-sizing:border-box;min-width:208px;max-width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 48px);overflow:hidden auto;border:0;padding:6px;border-radius:24px;corner-shape:superellipse(1.4);background:var(--ui-raised);color:var(--ui-ink);font:600 var(--ui-text)/1.2 var(--ui-font);letter-spacing:-.01em;box-shadow:0 0 0 1px rgb(var(--ui-shade)/.06),inset 0 1px 0 rgb(255 255 255/.08),0 2px 8px rgb(var(--ui-shade)/.1),0 24px 50px -16px rgb(var(--ui-shade)/.5);outline:0;-webkit-user-select:none;user-select:none}
+[data-ui="menu-list"]:not(#_){display:none;position:fixed;z-index:70;inset:auto;margin:0;box-sizing:border-box;min-width:208px;max-width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 24px - var(--safe-top,0px) - var(--safe-bottom,0px));overflow:hidden auto;border:0;padding:6px;border-radius:24px;corner-shape:superellipse(1.4);background:var(--ui-raised);color:var(--ui-ink);font:600 var(--ui-text)/1.2 var(--ui-font);letter-spacing:-.01em;box-shadow:0 0 0 1px rgb(var(--ui-shade)/.06),inset 0 1px 0 rgb(255 255 255/.08),0 2px 8px rgb(var(--ui-shade)/.1),0 14px 30px -16px rgb(var(--ui-shade)/.26);outline:0;-webkit-user-select:none;user-select:none}
 [data-ui="menu-list"]:not(#_)[data-shown]{display:block}
 [data-ui="menu-list"]:not(#_)::backdrop{background:transparent}
 [data-ui="menu-list"]:not(#_)>button{all:unset;display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border-radius:18px;corner-shape:superellipse(1.4);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .15s}
@@ -365,9 +376,10 @@ ui-menu{position:relative;display:inline-block}
       const at = (this.opener || this).getBoundingClientRect();
       const w = this.box.offsetWidth, h = this.box.offsetHeight;
       const right = at.left + at.width / 2 > innerWidth / 2;
-      const above = at.bottom + 8 + h > innerHeight - 12 && at.top - 8 - h > 12;
+      const top = bar("top") + 12, end = innerHeight - bar("bottom") - 12;
+      const above = at.bottom + 8 + h > end && at.top - 8 - h > top;
       const x = Math.min(innerWidth - w - 12, Math.max(12, right ? at.right - w : at.left));
-      const y = Math.min(innerHeight - h - 12, Math.max(12, above ? at.top - 8 - h : at.bottom + 8));
+      const y = Math.min(end - h, Math.max(top, above ? at.top - 8 - h : at.bottom + 8));
       Object.assign(this.box.style, { left: `${x}px`, top: `${y}px`, transformOrigin: `${at.left + at.width / 2 - x}px ${above ? "100%" : "0%"}` });
     }
     draw() {

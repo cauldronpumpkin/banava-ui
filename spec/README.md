@@ -79,10 +79,22 @@ These come from what Banava accepts and tests (read in its code on Dec 24, 2026)
 - **An app's own CSS can't break the inside.** `style()` in `core.js` gives rules for the inside more weight than an app's `button { … }`. The tag itself is easy to restyle on purpose.
 - **No internet, browser storage, `alert`, or leaving the page.** Banava refuses apps that do these.
 - **Whatever opens over the page uses `layer()` in `core.js`.** It adds one history entry, so Android's Back closes it, keeps the page behind out of reach, and puts focus back.
-- **Clear of the phone's bars:** use `--safe-top` and `--safe-bottom`, which Banava sets, with a fallback.
+- **Clear of the phone's bars:** use `--safe-top` and `--safe-bottom`, which Banava sets, with a fallback. What may be behind them is the next section.
 - **Reduced motion:** no movement, same result.
 - **Nothing runs while nothing moves:** no timers, no endless animation except a loader.
 - **Built for Android WebView 111 or newer.** Anything newer needs a fallback. The sets use `linear()` springs, the popover layer and scroll-driven animation this way.
+
+## The phone's clock and gesture line
+
+Android draws its clock, battery and gesture line over the app: dark in light mode, light in dark mode. **Whatever is behind them must be light in light mode and dark in dark mode, in every set, every palette and every colour a person picks.** The dark ones are black at 60%, so in light mode that means a colour about as light as `#b8b8b8` or lighter.
+
+- **The page takes care of itself.** `core.js` keeps a strip of `--ui-bg` behind each bar, and whatever scrolls goes under it. It covers an app without a header or a tab bar too.
+- **A header, tab bar or side menu that reaches the edge** needs a light colour there in light mode. A set with a dark frame starts it below the clock and ends it above the gesture line, as Inlay does, and gives the frame an end of its own there, so it looks meant.
+- **A panel or menu that scrolls** gives the bars a `border` as wide as `--safe-top` or `--safe-bottom`, not padding: what scrolls passes under padding, and stops at a border.
+- **What dims the page behind a sheet or dialog** comes from `veil(what, dark)` in `core.js`: a light veil in light mode, the set's own dark one in dark mode.
+- **What code puts on the screen**, such as a menu beside its button, keeps `bar("top")` and `bar("bottom")` clear.
+
+`node tests/clock.mjs` opens every complete set in Chrome and measures this: 47 screens, light and dark, in the set's palettes and in hard colours. It asks for a contrast of 4.5 to 1. A pull request that breaks the rule fails.
 
 ## Icons
 

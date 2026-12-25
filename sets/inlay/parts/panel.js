@@ -1,9 +1,9 @@
   // A panel that comes up from the bottom: a frame with the title, and a page let into it. A short bar at the
   // top shows that it can be pulled.
   style("inlay-panel", `
-[data-inlay-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - 28px);max-height:calc(100dvh - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:0;border-radius:18px 18px 0 0;padding:0 20px calc(22px + var(--safe-bottom,env(safe-area-inset-bottom,0px)));overflow:hidden auto;overscroll-behavior:contain;background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:0 60px 0 var(--ui-raised);outline:0}
+[data-inlay-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - 28px);max-height:calc(100dvh - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:0 solid transparent;border-bottom-width:var(--safe-bottom,env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;padding:0 20px 22px;overflow:hidden auto;overscroll-behavior:contain;background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:0 60px 0 var(--ui-raised);outline:0}
 [data-inlay-panel]:not(#_)[data-shown]{display:block}
-[data-inlay-panel]:not(#_)::backdrop{background:rgb(8 10 14/.62)}
+${veil("[data-inlay-panel]:not(#_)","rgb(8 10 14/.62)")}
 [data-ui="inlay-head"]:not(#_){position:sticky;z-index:4;top:0;display:flex;align-items:center;gap:12px;margin:0 -20px 20px;padding:22px 14px 12px 20px;background:var(--inlay-frame);color:var(--inlay-on);touch-action:none;cursor:grab}
 [data-ui="inlay-head"]:not(#_)::before{content:"";position:absolute;top:9px;left:calc(50% - 20px);width:40px;height:4px;border-radius:2px;background:var(--inlay-on);opacity:.6}
 [data-ui="inlay-title"]:not(#_){flex:1;min-width:0;margin:0;font:700 22px/1.25 var(--ui-font);letter-spacing:-.018em;color:inherit;overflow-wrap:break-word}

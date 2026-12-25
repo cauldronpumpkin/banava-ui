@@ -1,8 +1,8 @@
   // A panel that slides up from the bottom, with a title, a close button and a header to pull.
   style("drift-panel", `
-[data-ui-panel]{display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - 28px);max-height:calc(100dvh - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:0;padding:0 20px calc(22px + var(--safe-bottom,env(safe-area-inset-bottom,0px)));overflow:hidden auto;overscroll-behavior:contain;border-radius:34px 34px 0 0;corner-shape:superellipse(1.4) superellipse(1.4) round round;background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:inset 0 1px 0 rgb(255 255 255/.1),0 60px 0 var(--ui-raised),0 -20px 60px -10px rgb(0 0 0/.25);outline:0}
+[data-ui-panel]{display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - 28px);max-height:calc(100dvh - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:0 solid transparent;border-bottom-width:var(--safe-bottom,env(safe-area-inset-bottom,0px));padding:0 20px 22px;overflow:hidden auto;overscroll-behavior:contain;border-radius:34px 34px 0 0;corner-shape:superellipse(1.4) superellipse(1.4) round round;background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:inset 0 1px 0 rgb(255 255 255/.1),0 60px 0 var(--ui-raised),0 -20px 60px -10px rgb(0 0 0/.25);outline:0}
 [data-ui-panel][data-shown]{display:block}
-[data-ui-panel]::backdrop{background:rgb(10 10 9/.46)}
+${veil("[data-ui-panel]","rgb(10 10 9/.46)")}
 [data-ui="panel-head"]:not(#_){position:sticky;z-index:2;top:0;display:flex;align-items:center;gap:12px;margin:0 -20px 6px;padding:26px 16px 10px 24px;background:var(--ui-raised);touch-action:none;cursor:grab}
 [data-ui="panel-head"]:not(#_)::before{content:"";position:absolute;top:10px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--ui-ink);opacity:.18;transition:scale .4s var(--drift-spring)}
 [data-ui="panel-head"]:not(#_):active::before{scale:1.3 1}
