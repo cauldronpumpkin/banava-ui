@@ -12,8 +12,8 @@
 
 ## After the merge
 
-The merge uploads the set to the storage Banava reads ([banava.md](banava.md)). Users only get it after the owner presses **Publish** in Banava's admin page.
+The merge puts the set on the website, where Banava reads it ([banava.md](banava.md)). Users only get it after the owner presses **Publish** on Banava's admin page.
 
-Every change to a released set needs a new `version` in its `set.json`, also when the change is in shared code that goes into its pack or try-out page, such as `gallery/scenes/everything.html` or `spec/colour.mjs`. A change to `spec/start.md`, a note or the list of components needs a new `version` in `spec/contract.json`. Otherwise the upload refuses the file and `main` turns red.
+Every change to a released set needs a new `version` in its `set.json`, also when the change is in shared code that goes into its pack. A change to `spec/start.md`, a note or the list of components needs a new `version` in `spec/contract.json`. Otherwise the pull request's check fails. The pictures and the page to try a set on are made once per version, so a change to `gallery/scenes/` shows in Banava with the set's next version.
 
 The usage notes are in `spec/notes/` and serve every set. Tags, options, events and the names of parts that tests tap (`data-ui="more"`, `"bar"`, `"action"`) stay the same.
