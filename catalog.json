@@ -28,6 +28,80 @@
  ],
  "styles": [
   {
+   "name": "deck",
+   "title": "Deck",
+   "look": "Thin plates in piles: crisp black and white, with no shadows, only edges, and one dark plate for what is chosen",
+   "version": "1.0.0",
+   "guide": "1.3.0",
+   "palettes": [
+    {
+     "name": "Black and white",
+     "primary": "#2b2e34",
+     "accent": "#3b5673"
+    },
+    {
+     "name": "Spruce and sand",
+     "primary": "#24453a",
+     "accent": "#c4a878"
+    },
+    {
+     "name": "Navy and clay",
+     "primary": "#26375a",
+     "accent": "#c08e76"
+    },
+    {
+     "name": "Oxblood and stone",
+     "primary": "#5a2630",
+     "accent": "#bfa998"
+    },
+    {
+     "name": "Slate and moss",
+     "primary": "#33424f",
+     "accent": "#9aab86"
+    },
+    {
+     "name": "Cocoa and mist",
+     "primary": "#4c382d",
+     "accent": "#a3b4bd"
+    },
+    {
+     "name": "Aubergine and wheat",
+     "primary": "#43304f",
+     "accent": "#ccb58a"
+    },
+    {
+     "name": "Teal and terracotta",
+     "primary": "#17464c",
+     "accent": "#c58f74"
+    },
+    {
+     "name": "Olive and sky",
+     "primary": "#41462a",
+     "accent": "#9bb0c2"
+    }
+   ],
+   "pack": {
+    "path": "deck-1.0.0.json",
+    "sha256": "c73c59182fc0bc031bb27e66cbf61ca8fe051e950aee50c83f8162df9156cfc8",
+    "bytes": 449347
+   },
+   "page": {
+    "path": "deck-1.0.0-page.txt",
+    "sha256": "8e1d2684a2ec6c31a53c02112ece454466a9dd3831a78a4ca0dacf11a2f388be",
+    "bytes": 471854
+   },
+   "picture": {
+    "path": "deck-1.0.0-light.webp",
+    "sha256": "8674e926c4bc487c668bdae457368241f2249715035918e7dfbb05bc62151430",
+    "bytes": 57728
+   },
+   "pictureDark": {
+    "path": "deck-1.0.0-dark.webp",
+    "sha256": "994ecce8a7744a4331e8533daa518c159ffa916d9d4dfdbf5c5e1363c6b76c89",
+    "bytes": 55164
+   }
+  },
+  {
    "name": "drape",
    "title": "Drape",
    "look": "Soft layers, one tone deeper each time: full-width sheets that lie over each other, with light type, mid-tone buttons and a clear edge on whatever can be tapped",
