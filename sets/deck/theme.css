@@ -1,0 +1,28 @@
+/* Deck theme 1.0.0. Copy it into the app, then change only what the app needs, usually --ui-primary and --ui-accent. */
+:root {
+  --ui-bg: #e4e5e8;   /* the table everything lies on */
+  --ui-surface: #fbfbfc;   /* cards: the face of a plate */
+  --ui-raised: #fbfbfc;   /* what lies over the page: sheets, dialogs, menus */
+  --ui-fill: rgb(23 24 27 / .08);   /* panels the app draws */
+  --ui-line: #c4c7cd;   /* lines between things */
+  --ui-ink: #17181b;   /* text */
+  --ui-ink-2: #41444b;   /* second text */
+  --ui-ink-3: #6f737c;   /* the edge of a plate */
+  --ui-primary: #2b2e34;   /* main buttons and what is chosen */
+  --ui-on-primary: #fbfbfc;   /* text on the primary colour */
+  --ui-accent: #3b5673;   /* the one thing to look at */
+  --ui-on-accent: #ffffff;   /* text on the accent */
+  --ui-good: #1c6343;
+  --ui-warn: #7c4a00;
+  --ui-bad: #a82a20;
+  --ui-shade: 23 24 27;   /* the shadow colour, as red green blue; Deck draws edges, not shadows */
+  --ui-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-text: 16px;           /* body size; the rest follows it */
+  --ui-gap: 18px;            /* page edge and space between blocks */
+  --ui-round: 13px;          /* corners of panels the app draws itself */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ui-bg: #0f1012; --ui-surface: #1f2125; --ui-raised: #1f2125; --ui-fill: rgb(244 245 247 / .1); --ui-line: #3a3d44; --ui-ink: #f4f5f7; --ui-ink-2: #c3c6cd; --ui-ink-3: #8b8f99; --ui-primary: #eceef1; --ui-on-primary: #17181b; --ui-accent: #a9bfd8; --ui-on-accent: #12202f; --ui-good: #86d1a8; --ui-warn: #e8bd74; --ui-bad: #ff9f94; --ui-shade: 0 0 0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ui-bg: #0f1012; --ui-surface: #1f2125; --ui-raised: #1f2125; --ui-fill: rgb(244 245 247 / .1); --ui-line: #3a3d44; --ui-ink: #f4f5f7; --ui-ink-2: #c3c6cd; --ui-ink-3: #8b8f99; --ui-primary: #eceef1; --ui-on-primary: #17181b; --ui-accent: #a9bfd8; --ui-on-accent: #12202f; --ui-good: #86d1a8; --ui-warn: #e8bd74; --ui-bad: #ff9f94; --ui-shade: 0 0 0; color-scheme: dark; }

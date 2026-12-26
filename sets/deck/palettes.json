@@ -1,0 +1,11 @@
+[
+ { "name": "Black and white" },
+ { "name": "Spruce and sand", "main": "#24453a", "accent": "#c4a878" },
+ { "name": "Navy and clay", "main": "#26375a", "accent": "#c08e76" },
+ { "name": "Oxblood and stone", "main": "#5a2630", "accent": "#bfa998" },
+ { "name": "Slate and moss", "main": "#33424f", "accent": "#9aab86" },
+ { "name": "Cocoa and mist", "main": "#4c382d", "accent": "#a3b4bd" },
+ { "name": "Aubergine and wheat", "main": "#43304f", "accent": "#ccb58a" },
+ { "name": "Teal and terracotta", "main": "#17464c", "accent": "#c58f74" },
+ { "name": "Olive and sky", "main": "#41462a", "accent": "#9bb0c2" }
+]
