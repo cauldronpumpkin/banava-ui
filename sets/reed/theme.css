@@ -1,0 +1,28 @@
+/* Reed theme 1.0.0. Copy it into the app, then change only what the app needs, usually --ui-primary. */
+:root {
+  --ui-bg: #f0efe8;   /* the page */
+  --ui-surface: #f8f7f1;   /* cards on the page */
+  --ui-raised: #fcfbf7;   /* what lies over the page: sheets, dialogs, menus */
+  --ui-fill: rgb(27 29 18 / .08);   /* under a finger, and panels the app draws */
+  --ui-line: rgb(27 29 18 / .17);   /* thin lines between things */
+  --ui-ink: #1b1d12;   /* text */
+  --ui-ink-2: #45473a;   /* second text */
+  --ui-ink-3: #7d7f70;   /* bars and ticks that aren't chosen */
+  --ui-primary: #454d17;   /* main buttons, what is chosen, and every bar that has risen */
+  --ui-on-primary: #ffffff;   /* text on it */
+  --ui-accent: var(--ui-primary);   /* the one thing to look at: the same colour until an app sets another */
+  --ui-on-accent: var(--ui-on-primary);
+  --ui-good: #1c6b46;
+  --ui-warn: #875000;
+  --ui-bad: #b0261e;
+  --ui-shade: 27 29 18;   /* the shadow colour, as red green blue */
+  --ui-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-text: 16px;           /* body size; the rest follows it */
+  --ui-gap: 20px;            /* page edge and space between blocks */
+  --ui-round: 0px;          /* corners of panels the app draws itself */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ui-bg: #12130e; --ui-surface: #1a1b15; --ui-raised: #20211a; --ui-fill: rgb(243 243 233 / .1); --ui-line: rgb(243 243 233 / .2); --ui-ink: #f3f3e9; --ui-ink-2: #c5c6b8; --ui-ink-3: #87897a; --ui-primary: #d5db96; --ui-on-primary: #1b1c12; --ui-good: #7fcfa4; --ui-warn: #e5b567; --ui-bad: #ff9d93; --ui-shade: 0 0 0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ui-bg: #12130e; --ui-surface: #1a1b15; --ui-raised: #20211a; --ui-fill: rgb(243 243 233 / .1); --ui-line: rgb(243 243 233 / .2); --ui-ink: #f3f3e9; --ui-ink-2: #c5c6b8; --ui-ink-3: #87897a; --ui-primary: #d5db96; --ui-on-primary: #1b1c12; --ui-good: #7fcfa4; --ui-warn: #e5b567; --ui-bad: #ff9d93; --ui-shade: 0 0 0; color-scheme: dark; }

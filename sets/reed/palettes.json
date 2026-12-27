@@ -1,0 +1,11 @@
+[
+ { "name": "Lichen" },
+ { "name": "Slate blue", "main": "#2f4766" },
+ { "name": "Rust", "main": "#7a3a22" },
+ { "name": "Spruce", "main": "#1d5147" },
+ { "name": "Umber", "main": "#5f4426" },
+ { "name": "Heather", "main": "#573f5c" },
+ { "name": "Petrol", "main": "#17505c" },
+ { "name": "Berry", "main": "#6d2f41" },
+ { "name": "Graphite", "main": "#3b3f3c" }
+]
