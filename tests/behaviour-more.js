@@ -36,9 +36,30 @@
   /** One component's checks, when the page has it. */
   const of = async (id, check) => { const el = $(id); if (!el) return; try { await check(el); } catch (e) { bad++; count++; out.push(`FAIL ${id} stopped: ${e.message}`); } };
 
+  const near = (...far) => far.every((d) => Math.abs(d) <= 1), mid = (el) => box(el).left + box(el).width / 2, words = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+  /** How far a knob drawn with ::after stands from the left and the right edge of its element. */
+  const drawn = (el) => { const s = getComputedStyle(el, "::after"), left = parseFloat(s.left) + (parseFloat(s.translate) || 0); return [left, box(el).width - left - parseFloat(s.width)]; };
+  /** Whatever slides to a choice has to end exactly on it. */
+  const lands = async (el, choices) => { const patch = q('[data-ui="patch"]', el); if (!patch) return; for (const b of choices) { b.click(); await wait(800); const off = mid(patch) - mid(b); ok(near(off), `${el.localName} ends ${off.toFixed(1)} px beside ${b.value || b.textContent}`); } };
+
   await go("basics");
   await of("m-hint", async (el) => { el.scrollIntoView({ block: "center" }); await wait(200); await tap(q("button", el), 400); const b = q("[data-ui-bubble]"); ok(el.open && b.textContent.includes("ten calm") && box(b).left >= 8 && box(b).right <= innerWidth - 8, "a hint opens on the screen"); if (el.open) history.back(); await wait(400); ok(!el.open, "and Back closes it"); });
   await of("m-slide", async (el) => { const knob = q('[data-ui="knob"]', el); el.scrollIntoView({ block: "center" }); await pull(knob, 120, 0); ok(!el.done, "half a slide does nothing"); await wait(300); await pull(knob, 330, 0); ok(el.done && said.at(-1)[0] === "done" && el.textContent.includes("Ride started"), "the whole way does it"); el.reset(); ok(!el.done, "and it slides back"); });
+  for (const id of ["m-slide", "m-slide-red"]) await of(id, async (el) => {
+    const knob = q('[data-ui="knob"]', el), fill = q('[data-ui="fill"]', el);
+    for (const wide of [240, 0]) {
+      el.style.width = wide ? `${wide}px` : "";
+      for (const at of [0, .5, 1]) {
+        if (at < 1) el.put(at); else el.done = true;
+        await wait(600);
+        const left = box(knob).left - box(el).left, right = box(el).right - box(knob).right, edge = box(knob).top - box(el).top, where = `${id} at ${at}, ${wide || "full"} wide`;
+        ok(near(left - edge - at * (box(el).width - 66)) && near(right - edge - (1 - at) * (box(el).width - 66)), `${where}: the knob stands ${left} and ${right} px from the ends, ${edge} from the top`);
+        ok(near(box(fill).right - box(knob).right), `${where}: the fill ends with the knob`);
+      }
+      const said = words(q('[data-ui="ok"]', el)); ok(near((said.left + said.right) / 2 - mid(el)), `${id}, ${wide || "full"} wide: the words at the end are in the middle`);
+      el.reset(); await wait(600);
+    }
+  });
   await of("m-poll", async (el) => { await tap(q('[value="cafe"]', el), 700); ok(el.value === "cafe" && el.textContent.includes("14 votes") && el.textContent.includes("36 %"), `a vote counts: ${el.textContent}`); await tap(q('[value="cafe"]', el), 300); ok(!el.value && el.textContent.includes("13 votes"), "and can be taken back"); });
   await of("m-answer", async (el) => { ok(q("ol li:nth-child(3)", el) && q("table td", el) && q("blockquote", el) && q("strong", el), "an answer has its list, table and quote"); await tap(q('[data-ui="link"]', el)); ok(last("link", "m-answer")?.href === "app:herbs", "a link is told, not opened"); const was = el.text; el.text = "<img src=x onerror=alert(1)> **b"; await wait(60); ok(!q("img", el), "an answer brings no HTML in"); el.text = was; });
 
@@ -88,6 +109,12 @@
     test.innerHTML = `<ui-${name} label="Tea">${html}</ui-${name}>`; await wait(40); const n = test.querySelectorAll("*").length;
     test.innerHTML += " "; await wait(40); ok(test.querySelectorAll("*").length === n, `${name} added again through innerHTML is drawn once: ${n}, ${test.querySelectorAll("*").length}`);
     test.firstChild.innerHTML = html; await wait(40); ok(test.querySelectorAll("*").length === n, `${name} keeps its parts when its innerHTML changes: ${n}, ${test.querySelectorAll("*").length}`);
+  }
+  test.innerHTML = '<ui-segments value="a"><button value="a">Day</button><button value="b">Week</button><button value="c">Month</button></ui-segments><ui-switch label="Wind"></ui-switch><ui-slider label="Loudness"><input type="range" min="0" max="10" value="0"></ui-slider><ui-week value="2026-12-24"></ui-week>'; await wait(500);
+  if (["segments", "week", "switch", "slider"].every((name) => q(`style[data-ui="bead-${name}"]`))) { // Other sets draw these in ways of their own.
+    await lands(q("ui-segments", test), [...test.querySelectorAll("ui-segments>button")]); await lands(q("ui-week", test), [...test.querySelectorAll('ui-week [data-ui="days"]>button:not(:disabled)')]);
+    const flip = q("ui-switch", test), off = drawn(flip.firstElementChild); flip.checked = true; await wait(500); const on = drawn(flip.firstElementChild); ok(near(off[0] - on[1], off[1] - on[0]), `a switch stands as far from one end as from the other: ${off}, ${on}`);
+    const bar = q("ui-slider", test), track = q('[data-ui="track"]', bar), low = drawn(track); q("input", bar).value = 10; await wait(500); const high = drawn(track); ok(near(low[0], high[1]), `a slider reaches both ends: ${low}, ${high}`);
   }
   test.remove(); await wait(400);
   ok(window.__uiLayers.open.length === 0, "nothing is left open");

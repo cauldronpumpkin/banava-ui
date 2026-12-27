@@ -1,6 +1,6 @@
 {
   "name": "bead",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "guide": "1.4.0",
   "status": "complete",
   "look": "White cards and one gliding bead: a pale page, light figures, a near-black bead for what is chosen and one colour for live data",
@@ -481,10 +481,10 @@
       "sha256": "dc3367751bc5b9c87e28929e1621ee01de8743874ea6df88903c3445470697a3"
     },
     "slide-confirm": {
-      "version": "1.1.0",
+      "version": "1.1.1",
       "line": "The dark bead itself is what you slide",
-      "bytes": 30637,
-      "sha256": "1e2d448f66be6b35c79cc795cfe6fc6988104afe58a1894822abb08c1c72d021"
+      "bytes": 30628,
+      "sha256": "a421bbb4a8fc5704c85f99d0a89b53fdeab9dfadd9216e1b53a81e9510b01ced"
     },
     "ticket": {
       "version": "1.1.0",
