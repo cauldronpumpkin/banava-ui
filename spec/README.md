@@ -2,7 +2,8 @@
 
 ## Names
 
-- A component's tag is `ui-` and its name in `contract.json`: `card` is `<ui-card>`. The list of 54, with attributes, events and what goes inside, is there.
+- A component's tag is `ui-` and its name in `contract.json`: `card` is `<ui-card>`. The list of 54, with attributes, events and what goes inside, is there. After them come the ones marked `"extra": true`, which only some sets have.
+- **An extra component is one that not every set needs to have.** A complete set has the 54; what it has beyond them is up to it. Its tag, attributes, events and note are the same in every set that has it, and a set that gets it later takes it from `spec/shared/` with its own `look.js`. Such a set names a guide of its own in `set.json` (`"guide": "1.4.0"`), because the model must read of just the components that the app's set has.
 - The tag is the same in every set. A component from a certain set is named `<set>/<name>`, with a version when it matters: `etch/card`, `etch/card@1.0.0`. That is the name for a list, a server or an agent. It never appears in an app's HTML.
 - `value`, `checked`, `open`, `disabled` and `selected` are attributes and properties, and so is every other attribute in the contract. A change by the person sends `change`; a change by code sends nothing.
 - `change` bubbles, so one listener on a list hears all of its switches. What holds other components has an event of its own instead: `screen`, `slide` and `section`. `open` and `close` never bubble.
@@ -66,15 +67,16 @@ Light and dark follow the phone. `data-theme="light"` or `"dark"` on `<html>` fi
 - `sets/<set>/theme.css`: the set's colours.
 - `sets/<set>/palettes.json`: other colours that suit the set, by name. `spec/colour.mjs` makes them whole.
 - `sets/<set>/pack.json`: the whole set in one file, for Banava: the shared code once, each component's own code, the theme and the palettes. Made by the check.
-- `spec/agent.json`: `start.md`, the notes and the list in one file, for the model. Made by the check.
+- `spec/agent.json`: `start.md`, the notes and the list in one file, for the model: the 54 every set has. Made by the check. For a set with extra components `makeAgent(set)` in `spec/pack.mjs` makes one with those too, when the set is published.
 - `spec/pack.mjs`, `spec/join.mjs`: make packs and kits. A kit is the one file an app loads. The same set version and names always give the same bytes.
 
 A released version never changes. A fix gets a new number.
 
 ## One drawing for every set
 
-The first 36 components were drawn by hand in every set. The 18 after them, and the options that came with them, are written once, in `spec/shared/`:
+The first 36 components were drawn by hand in every set. The 18 after them, the options that came with them and the extra components are written once, in `spec/shared/`:
 
+- `tools.js` has small helpers the extra components share, and `qr-code.js` draws the code of `qr` and `ticket`.
 - `<name>.js` has the behaviour as `class Shared<Name>` and the common CSS as `<name>Style`. `more-<name>.js` adds an option to one of the first 36: the CSS and the functions that the set's own component calls.
 - `sets/<set>/parts/look.js` is the set's hand. It says what a thing to choose looks like (`key`), a main button (`solid`), a small control (`knob`), a box to write in (`box`), a list over the page (`float`), how something arrives, the points along a ring, and the set's colours and type. The shared CSS asks it for all of those.
 - `sets/<set>/components/<name>.js` puts the two together, and adds what only that set does: a bar that folds, a ring with twelve sides, a band that bends. **A shared drawing that looks like the same component in five colours isn't finished.** Give it something of the set.
@@ -117,7 +119,7 @@ Android draws its clock, battery and gesture line over the app: dark in light mo
 - **What dims the page behind a sheet or dialog** comes from `veil(what, dark)` in `core.js`: a light veil in light mode, the set's own dark one in dark mode.
 - **What code puts on the screen**, such as a menu beside its button, keeps `bar("top")` and `bar("bottom")` clear.
 
-`node tests/clock.mjs` opens every complete set in Chrome and measures this: 54 screens, light and dark, in the set's palettes and in hard colours. It asks for a contrast of 4.5 to 1. A pull request that breaks the rule fails.
+`node tests/clock.mjs` opens every complete set in Chrome and measures this: 54 screens, and 7 more in a set with extra components, light and dark, in the set's palettes and in hard colours. It asks for a contrast of 4.5 to 1. A pull request that breaks the rule fails.
 
 ## Icons
 

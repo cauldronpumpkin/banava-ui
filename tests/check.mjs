@@ -13,6 +13,7 @@ import { kit, kitHeader, packFile, agentFile } from "../spec/pack.mjs";
 const read = (...path) => readFileSync(join(root, ...path), "utf8");
 const stamp = process.argv.includes("--stamp");
 const contract = JSON.parse(read("spec", "contract.json"));
+const every = Object.keys(contract.components).filter((name) => !contract.components[name].extra); // what a complete set has
 const problems = [];
 const bad = (where, what) => problems.push(`${where}: ${what}`);
 
@@ -62,6 +63,9 @@ const made = (path, text) => {
   if (stamp) return writeFileSync(join(root, path), text);
   if (!existsSync(join(root, path)) || read(path) !== text) bad(path, "is behind its sources; run with --stamp");
 };
+
+/** Whether version a comes after b. */
+const later = (a = "", b) => { const [x, y] = [a, b].map((v) => v.split(".").map(Number)); return x.length === 3 && (x[0] - y[0] || x[1] - y[1] || x[2] - y[2]) > 0; };
 
 const bare = (js) => js.replace(/\/\*[\s\S]*?\*\//g, " ").split("\n").filter((line) => !line.trimStart().startsWith("//")).join("\n");
 
@@ -131,8 +135,12 @@ for (const set of readdirSync(join(root, "sets"))) {
     else if (entry.sha256 !== sha256) bad(where, "changed since its hash was written; run with --stamp");
   }
   if (stamp) writeFileSync(at("set.json"), JSON.stringify(info, null, 2) + "\n");
-  const missing = Object.keys(contract.components).filter((name) => !files.includes(`${name}.js`));
-  if (info.status === "complete") missing.forEach((name) => bad(`sets/${set}`, `has no ${name}`));
+  if (info.status === "complete") every.filter((name) => !files.includes(`${name}.js`)).forEach((name) => bad(`sets/${set}`, `has no ${name}`));
+  for (const name in info.components) if (!files.includes(`${name}.js`)) bad(`sets/${set}/set.json`, `lists ${name}, which has no file`);
+  // What the model reads about a set lists just what that set has, so extra components need a guide with a version of its own.
+  const extra = files.length > every.length;
+  if (extra && !later(info.guide, contract.version)) bad(`sets/${set}/set.json`, `has components that other sets lack, so it needs a "guide" version above ${contract.version}`);
+  if (!extra && info.guide) bad(`sets/${set}/set.json`, `has no extra components, so it uses the guide of every set; take "guide" out`);
   // The files Banava takes. They are made last, from what is stamped above.
   if (!problems.length) {
     const file = packFile(set), pack = JSON.parse(file), names = Object.keys(pack.components);
@@ -143,7 +151,8 @@ for (const set of readdirSync(join(root, "sets"))) {
       if (kitHeader(kit(pack, names))?.names.join() !== names.join()) bad(`sets/${set}`, "a kit's first line can't be read back");
     } catch (e) { bad(`sets/${set}`, `doesn't make a kit: ${e.message}`); }
   }
-  console.log(`${set}: ${files.length} of ${Object.keys(contract.components).length} components, ${info.status}`);
+  const more = files.filter((file) => contract.components[file.slice(0, -3)]?.extra).length;
+  console.log(`${set}: ${files.length - more} of ${every.length} components${more ? ` and ${more} extra` : ""}, ${info.status}`);
 }
 if (!problems.length) made("spec/agent.json", agentFile());
 problems.forEach((line) => console.log("  ✗ " + line));

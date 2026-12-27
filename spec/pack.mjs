@@ -66,11 +66,17 @@ export const kitHeader = (text) => {
   return m && { set: m[1], version: m[2], names: m[3].split(" ") };
 };
 
-export const makeAgent = () => {
+/**
+ * What the model reads about a set. Without one, or for a set that has just the components every set has, it is
+ * the guide they share. A set with extra components has its own, under the version in its set.json: the model must
+ * never read of a component that the app's set lacks, nor miss one it has.
+ */
+export const makeAgent = (set) => {
   const contract = JSON.parse(read("spec", "contract.json"));
-  const names = Object.keys(contract.components);
+  const own = set && JSON.parse(read("sets", set, "set.json"));
+  const names = Object.keys(contract.components).filter((name) => own?.guide ? name in own.components : !contract.components[name].extra);
   return {
-    format: 1, version: contract.version,
+    format: 1, version: own?.guide || contract.version,
     list: names.map((name) => `- ${name}: ${contract.components[name].use}`).join("\n"),
     // start.md without its title and first line, which are for people.
     rules: read("spec", "start.md").split("\n\n").slice(2).join("\n\n").trim(),

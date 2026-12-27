@@ -2,7 +2,7 @@
  "version": "1.3.0",
  "theme": ["--ui-bg", "--ui-surface", "--ui-raised", "--ui-fill", "--ui-line", "--ui-ink", "--ui-ink-2", "--ui-ink-3", "--ui-primary", "--ui-on-primary", "--ui-accent", "--ui-on-accent", "--ui-good", "--ui-warn", "--ui-bad", "--ui-shade", "--ui-font", "--ui-text", "--ui-gap"],
  "optional": ["--ui-display", "--ui-round"],
- "published": ["--ui-tab-bar-room", "--ui-chart-height"],
+ "published": ["--ui-tab-bar-room", "--ui-chart-height", "--ui-board-height", "--ui-clock-size", "--ui-crop-height", "--ui-deck-height", "--ui-letters-height", "--ui-list-height", "--ui-qr-size", "--ui-reader-height", "--ui-refresh-height", "--ui-sketch-height", "--ui-story-height", "--ui-welcome-height"],
  "components": {
   "header": {
    "use": "The top of a screen: title, optional back button and actions; stays clear of the status bar",
@@ -346,6 +346,249 @@
    "attributes": ["label"],
    "events": [],
    "children": "<div data-time data-icon data-state=done|now|next>, with any content"
+  },
+  "audio": {
+   "use": "Plays a sound: place, 15 seconds back or on, speed; or a slim bar",
+   "attributes": ["label", "note", "peaks", "mini", "seconds"],
+   "events": ["done"],
+   "children": "The app's own <audio>",
+   "native": true,
+   "extra": true
+  },
+  "recorder": {
+   "use": "Records the microphone, plays the take, then keeps or discards it",
+   "attributes": ["label", "max"],
+   "events": ["change", "error"],
+   "children": "",
+   "extra": true
+  },
+  "sketch": {
+   "use": "A place to draw with a finger, or to sign",
+   "attributes": ["label", "colours", "signature"],
+   "events": ["change"],
+   "children": "",
+   "extra": true
+  },
+  "colour": {
+   "use": "Picks a colour from swatches or freely",
+   "attributes": ["label", "value", "colours", "fixed"],
+   "events": ["change"],
+   "children": "",
+   "extra": true
+  },
+  "hint": {
+   "use": "A small bubble that explains a word or a control",
+   "attributes": ["text", "label", "open"],
+   "events": [],
+   "children": "Nothing for a round i, or one element of the app's own",
+   "extra": true
+  },
+  "long-list": {
+   "use": "Thousands of rows that stay quick, loading more near the end",
+   "attributes": ["label", "size", "more"],
+   "events": ["more"],
+   "children": "",
+   "extra": true
+  },
+  "board": {
+   "use": "Cards in columns that you hold and carry",
+   "attributes": ["label"],
+   "events": ["move"],
+   "children": "<section data-name>, each with elements as cards",
+   "extra": true
+  },
+  "wheel": {
+   "use": "One to three columns that spin to a value",
+   "attributes": ["label"],
+   "events": [],
+   "children": "The app's own <select>, one to three",
+   "native": true,
+   "extra": true
+  },
+  "swipe-deck": {
+   "use": "Cards to throw left or right, one at a time, with undo",
+   "attributes": ["label", "yes", "no", "empty"],
+   "events": ["swipe", "undo", "done"],
+   "children": "One element per card",
+   "extra": true
+  },
+  "crop": {
+   "use": "Frames a picture: move, zoom, turn",
+   "attributes": ["label", "ratio", "round"],
+   "events": ["change"],
+   "children": "The app's own <img>",
+   "native": true,
+   "extra": true
+  },
+  "qr": {
+   "use": "Text or an address as a QR code",
+   "attributes": ["value", "note", "label"],
+   "events": ["ready"],
+   "children": "",
+   "extra": true
+  },
+  "welcome": {
+   "use": "First-run pages with dots, Skip and Start",
+   "attributes": ["value", "label", "start"],
+   "events": ["change", "done"],
+   "children": "<section> per page: an <img>, a heading, a <p>",
+   "extra": true
+  },
+  "year": {
+   "use": "A year of days, stronger the more was done",
+   "attributes": ["label", "values", "to", "unit", "max", "weeks"],
+   "events": ["change"],
+   "children": "",
+   "extra": true
+  },
+  "gauge": {
+   "use": "One value on a dial, with zones that say what it means",
+   "attributes": ["label", "value", "min", "max", "unit", "zones"],
+   "events": [],
+   "children": "",
+   "extra": true
+  },
+  "keypad": {
+   "use": "Large keys for an amount or a code",
+   "attributes": ["label", "value", "unit", "decimals", "length", "max", "done"],
+   "events": ["change", "done"],
+   "children": "",
+   "extra": true
+  },
+  "answer": {
+   "use": "Shows an AI's Markdown as it arrives",
+   "attributes": ["busy"],
+   "events": ["link"],
+   "children": "Optional Markdown as text",
+   "extra": true
+  },
+  "form": {
+   "use": "Round the app's own form: checks it and leads to what is missing",
+   "attributes": ["label", "count"],
+   "events": ["send", "missing"],
+   "children": "The app's own <form> with its fields",
+   "native": true,
+   "extra": true
+  },
+  "selection": {
+   "use": "Hold one thing to select several, with a bar of actions",
+   "attributes": ["label", "selecting", "corner"],
+   "events": ["change", "action", "open", "close"],
+   "children": "<div data-items> with the things, then <button value data-icon data-tone>",
+   "extra": true
+  },
+  "award": {
+   "use": "A shelf of badges, and a calm moment when one is reached",
+   "attributes": ["label"],
+   "events": ["open", "close"],
+   "children": "<button value data-icon data-note data-done data-part>",
+   "extra": true
+  },
+  "tour": {
+   "use": "Points at parts of a screen one after the other",
+   "attributes": ["open", "value"],
+   "events": ["open", "change", "close"],
+   "children": "<div data-for=\"#id\" data-title> with a sentence",
+   "extra": true
+  },
+  "refresh": {
+   "use": "Pull a list down to load it again",
+   "attributes": ["busy", "label"],
+   "events": ["refresh"],
+   "children": "The list",
+   "extra": true
+  },
+  "slots": {
+   "use": "Free and taken times of a day",
+   "attributes": ["label", "value"],
+   "events": ["change"],
+   "children": "<button value=\"09:30\" data-taken>",
+   "extra": true
+  },
+  "letters": {
+   "use": "An A to Z edge beside a long list of names",
+   "attributes": ["label"],
+   "events": [],
+   "children": "One element whose children are the rows",
+   "extra": true
+  },
+  "comments": {
+   "use": "Comments with replies, hearts and times",
+   "attributes": ["label", "fixed"],
+   "events": ["like", "reply"],
+   "children": "<div data-id data-name data-time data-to data-likes data-liked> with the text",
+   "extra": true
+  },
+  "poll": {
+   "use": "A question to vote on, with shares after the vote",
+   "attributes": ["label", "value", "closed"],
+   "events": ["change"],
+   "children": "<button value data-votes>",
+   "extra": true
+  },
+  "slide-confirm": {
+   "use": "A slide for what must not happen by mistake",
+   "attributes": ["label", "after", "done", "tone"],
+   "events": ["done"],
+   "children": "",
+   "extra": true
+  },
+  "ticket": {
+   "use": "A ticket or pass with its facts and a code",
+   "attributes": ["label", "note", "code", "hint", "used"],
+   "events": [],
+   "children": "<span data-name> per fact",
+   "extra": true
+  },
+  "receipt": {
+   "use": "Lines with prices, tax and total, added up",
+   "attributes": ["label", "note", "currency", "tax", "included", "tip", "share"],
+   "events": ["share"],
+   "children": "<span data-price data-count> per line",
+   "extra": true
+  },
+  "story": {
+   "use": "Pages that move on by themselves, for a recap",
+   "attributes": ["value", "seconds", "label", "paused"],
+   "events": ["change", "done"],
+   "children": "<section> per page, a picture first if it has one",
+   "extra": true
+  },
+  "leaderboard": {
+   "use": "Places and scores; rows travel when a score changes",
+   "attributes": ["label", "unit", "low"],
+   "events": [],
+   "children": "<div data-score data-you data-src> with a name",
+   "extra": true
+  },
+  "special-chart": {
+   "use": "Radar, scatter, candles, funnel, treemap or flow",
+   "attributes": ["type", "label", "unit", "x", "y", "max"],
+   "events": ["change"],
+   "children": "",
+   "extra": true
+  },
+  "reader": {
+   "use": "Long text with text size, contents and the place kept",
+   "attributes": ["label", "value", "size"],
+   "events": ["change", "resize"],
+   "children": "One element, such as <article>, with headings",
+   "extra": true
+  },
+  "code-block": {
+   "use": "Code to read and copy",
+   "attributes": ["language", "name", "marks", "wrap"],
+   "events": ["copy"],
+   "children": "The app's own <pre>",
+   "native": true,
+   "extra": true
+  },
+  "clock-face": {
+   "use": "A clock with hands, to read or to turn",
+   "attributes": ["value", "label", "zone", "numbers", "set", "seconds"],
+   "events": ["change"],
+   "children": "",
+   "extra": true
   }
  }
 }

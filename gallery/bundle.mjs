@@ -6,13 +6,36 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { joined } from "../spec/join.mjs";
+import { makePack } from "../spec/pack.mjs";
+
+/**
+ * What only some sets have: gallery/scenes/more.html holds an example of each extra component, and those that this
+ * page's sets do have go to the end of the screen they belong on.
+ */
+const withMore = (page, near, has) => {
+  const more = near("more.html"), names = [];
+  const sections = { basics: "", forms: "", lists: "", popups: "", data: "" };
+  for (const [, name, screen, html] of more.matchAll(/^<template data-of="([a-z-]+)" data-in="([a-z]+)">\n([\s\S]*?)^<\/template>$/gm)) if (has(name)) { names.push(name); sections[screen] += html; }
+  if (!names.length) return page;
+  for (const screen in sections) {
+    const from = page.indexOf(`<section data-screen="${screen}">`), to = page.indexOf("\n    </div>\n  </section>", from);
+    page = `${page.slice(0, to)}\n${sections[screen].trimEnd()}${page.slice(to)}`;
+  }
+  const tail = more.slice(more.indexOf("<!-- after the page -->") + 24);
+  return page.replace("All 54 components", `All ${54 + names.length} components`)
+    .replace("</head>", () => `${/<style>[\s\S]*?<\/style>/.exec(more)[0]}\n</head>`)
+    .replace(/(<script src="[^"]*\/components\/)rating\.js"><\/script>\n/, (line, start) => line + names.map((name) => `${start}${name}.js"></script>\n`).join(""))
+    .replace(/<\/body>\s*<\/html>\s*$/, () => `${tail}</body>\n</html>\n`);
+};
 
 /** A scene as one page, in one set, with single components from others when `others` names them ("fold/card"). */
 export const bundled = (from, set = "etch", others = []) => {
   const near = (path) => readFileSync(resolve(dirname(from), path), "utf8");
   const names = [];
   const pick = (name) => others.find((one) => one.endsWith(`/${name}`)) || name;
-  const page = readFileSync(from, "utf8").replaceAll("sets/etch/", `sets/${set}/`)
+  const pack = makePack(set), scene = readFileSync(from, "utf8");
+  const has = (name) => name in pack.components || others.some((one) => one.endsWith(`/${name}`));
+  const page = (from.endsWith("everything.html") ? withMore(scene, near, has) : scene).replaceAll("sets/etch/", `sets/${set}/`)
     .replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, path) => `<style>\n${near(path)}</style>`)
     // The components go in as one file with the shared code in it once, where the first of them was.
     .replace(/<script src="[^"]*\/components\/([a-z-]+)\.js"><\/script>\n?/g, (_, name) => names.push(pick(name)) === 1 ? "<!-- components -->\n" : "")
