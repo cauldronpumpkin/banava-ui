@@ -1,0 +1,503 @@
+/* Banava UI, Bead set. <ui-field> 1.0.0. How to use it: spec/notes/field.md */
+(() => {
+  "use strict";
+  /* core */
+  // Shared by every component of every set. Edit spec/core.js, then run `node tests/check.mjs --stamp`.
+  const doc = document;
+  const root = doc.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /**
+   * Puts a style sheet on the page once. It goes first in <head>, so an app can restyle a component's
+   * own tag. What is inside a component gets ":not(#_)", which outweighs an app's rules for every
+   * button or input.
+   */
+  const style = (name, text) => {
+    if (doc.querySelector(`style[data-ui="${name}"]`)) return;
+    const el = doc.createElement("style");
+    el.dataset.ui = name;
+    const [, tag] = /^\s*(ui-[a-z-]+)[^{]*\{/m.exec(text) || [];
+    el.textContent = (tag ? `${text}\n${tag}[hidden]{display:none!important}` : text).replace(/(^|[\s,{}(])(ui-[a-z-]+(?:\[[^\]]*\]|:[a-z-]+(?:\([^)]*\))?)*)(?=\s*[>+]|\s+[\w:[.*])/g, "$1$2:not(#_)");
+    (doc.head || root).prepend(el);
+  };
+
+  // Theme defaults, at zero weight: anything the app or a set's theme.css says wins. A kit brings its
+  // set's own as KIT_THEME (spec/pack.mjs).
+  const dark = "--ui-bg:#0e0e0d;--ui-surface:#1a1a19;--ui-raised:#242423;--ui-fill:rgb(255 255 255/.085);--ui-line:rgb(255 255 255/.1);--ui-ink:#f5f5f2;--ui-ink-2:#a3a39d;--ui-ink-3:#6b6b66;--ui-accent:#ff7040;--ui-on-accent:#1c0a03;--ui-good:#4cc38a;--ui-warn:#f0b03f;--ui-bad:#ff6a5e;--ui-shade:0 0 0;color-scheme:dark";
+  style("theme", typeof KIT_THEME === "string" ? KIT_THEME : `
+:where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
+:where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
+  // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
+  style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
+
+  // Android draws its clock, battery and gesture line over the app: dark in light mode, light in dark mode. So
+  // the page keeps a strip of its own colour behind each, and whatever scrolls goes under it. --safe-top and
+  // --safe-bottom are Banava's; without them there is nothing to cover.
+  style("bars", `:where(:root)::before,:where(:root)::after{content:"";position:fixed;z-index:29;inset:0 0 auto;height:var(--safe-top,0px);background:var(--ui-bg);pointer-events:none}
+:where(:root)::after{inset:auto 0 0;height:var(--safe-bottom,env(safe-area-inset-bottom,0px))}`);
+  /** What lies over the page behind a sheet or a dialog. In light mode it is a light one, or the phone's dark clock would be lost on it. (Written out: ::backdrop reads no variables before Chrome 122.) */
+  const LIGHT_VEIL = "rgb(204 205 207/.86)";
+  const veil = (what, dark) => `${what}::backdrop{background:${LIGHT_VEIL}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ${what}::backdrop{background:${dark}}}:root[data-theme="dark"] ${what}::backdrop{background:${dark}}`;
+  /** How much of the screen the phone's bars take, in pixels: what a menu placed by code keeps clear of. */
+  const bar = (side) => parseFloat(getComputedStyle(root).getPropertyValue(`--safe-${side}`)) || 0;
+
+  const mender = new MutationObserver((list) => new Set(list.map((change) => change.target)).forEach((el) => el.mend()));
+
+  class UI extends HTMLElement {
+    connectedCallback() {
+      if (this._ready) return;
+      const go = () => {
+        if (this._ready || !this.isConnected) return;
+        // Without the app's own input there is nothing to show yet. It may be on its way; if not, say what is missing.
+        const { needs } = this.constructor;
+        if (needs && ![...this.children].some((el) => el.matches(needs))) {
+          mender.observe(this, { childList: true });
+          setTimeout(() => { if (!this._ready && this.isConnected) console.error(`<${this.localName}> needs its own <${needs.replace(",", "> or <")}> inside`); });
+          return;
+        }
+        // A property the app set before the browser knew the tag would hide the component's own: set it again.
+        for (const key of Object.keys(this)) if (key in Object.getPrototypeOf(this)) { const value = this[key]; delete this[key]; this[key] = value; }
+        this._ready = true;
+        // A copy (cloneNode, innerHTML +=) brings the parts its original drew; this one draws its own.
+        for (const el of [...this.children]) if (el.dataset.ui) { if (el.hasAttribute("data-ui-holds")) el.before(...el.children); el.remove(); }
+        this.build?.();
+        const all = [...this.children], mine = (el) => el.dataset.ui, first = all.findIndex((el) => !mine(el));
+        this._parts = [first < 0 ? all : all.slice(0, first), first < 0 ? [] : all.slice(first).filter(mine)];
+        if (all.some(mine)) mender.observe(this, { childList: true });
+        this.draw?.();
+      };
+      // The children may not be parsed yet when the script sits in <head>.
+      let node = this;
+      while (node && !node.nextSibling) node = node.parentNode;
+      if (node || doc.readyState !== "loading") go();
+      else doc.addEventListener("DOMContentLoaded", go, { once: true });
+    }
+    attributeChangedCallback(name, was, now) {
+      if (this._ready && was !== now) this.draw?.(name);
+    }
+    /** innerHTML throws the component's own parts out with the rest. They come back before the next frame. */
+    mend() {
+      if (!this._ready) return this.connectedCallback();
+      const [ahead, after] = this._parts;
+      if ([...ahead, ...after].every((el) => el.parentNode === this)) {
+        if (this.constructor.needs) { this.mended?.(); this.draw?.(); } // The app may have swapped its input.
+        return;
+      }
+      this.prepend(...ahead);
+      this.append(...after);
+      this.mended?.();
+      this.draw?.();
+    }
+    /** A part the component draws itself. Parts carry data-ui, so an app's own children stay apart. */
+    part(tag, name, attrs = {}) {
+      const el = doc.createElement(tag);
+      el.dataset.ui = name;
+      if (tag === "button") el.type = "button";
+      for (const key in attrs) el.setAttribute(key, attrs[key]);
+      return el;
+    }
+    num(name, or) {
+      const value = parseFloat(this.getAttribute(name));
+      return Number.isFinite(value) ? value : or;
+    }
+    flag(name, on) { this.toggleAttribute(name, !!on); }
+    /** open and close stay on the element, as with the browser's own dialog; the others bubble. */
+    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: !/^(open|close)$/.test(type), detail })); }
+  }
+
+  /** Attributes that are also properties, so app code can write el.value = "week". */
+  const reflect = (Class, texts = [], flags = []) => {
+    for (const name of texts) Object.defineProperty(Class.prototype, name, {
+      get() { return this.getAttribute(name) ?? ""; },
+      set(value) { this.setAttribute(name, value); },
+      configurable: true,
+    });
+    for (const name of flags) Object.defineProperty(Class.prototype, name, {
+      get() { return this.hasAttribute(name); },
+      set(value) { this.flag(name, value); },
+      configurable: true,
+    });
+  };
+
+  /** One page, one set per tag: the first file wins, and a second one says so. */
+  const define = (tag, Class) => {
+    if (customElements.get(tag)) console.warn(`<${tag}> is already on this page; load one set's ${tag} only`);
+    else customElements.define(tag, Class);
+  };
+
+  // What opens over the page (sheets, dialogs, menus) shares one stack, whichever set drew it: one
+  // Back entry each, the page behind can't be reached, and focus goes back where it was.
+  const stack = (window.__uiLayers ||= { open: [], backs: 0, waiting: [] });
+  if (!stack.ready) {
+    stack.ready = true;
+    addEventListener("popstate", (e) => {
+      if (stack.backs) {
+        e.stopImmediatePropagation();
+        if (!--stack.backs) stack.waiting.splice(0).forEach((push) => push());
+      } else if (stack.open.length) {
+        e.stopImmediatePropagation();
+        stack.open.at(-1).dismiss("back");
+      }
+    });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && stack.open.length) { e.preventDefault(); stack.open.at(-1).dismiss("escape"); }
+    });
+    // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
+    addEventListener("click", (e) => {
+      const top = stack.open.at(-1);
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+    });
+  }
+  /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
+  const step = (dismiss, host = null) => {
+    const me = { host, dismiss, since: performance.now(), pushed: false };
+    const push = () => {
+      if (!stack.open.includes(me)) return;
+      try { history.pushState({ ...history.state, ui: stack.open.length }, ""); me.pushed = true; } catch { /* no history here */ }
+    };
+    stack.open.push(me);
+    if (stack.backs) stack.waiting.push(push); else push();
+    return (byBack) => {
+      const at = stack.open.indexOf(me);
+      if (at < 0) return false;
+      stack.open.splice(at, 1);
+      if (me.pushed && !byBack) { stack.backs++; history.back(); }
+      return true;
+    };
+  };
+  /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
+  const layer = (host, dismiss) => {
+    const before = doc.activeElement;
+    const covered = [];
+    // Something live inside, such as a toast, keeps its box reachable; only what is around it is shut off.
+    const cover = (el) => {
+      if (el.inert || el.matches("script,style,link,[data-ui-live]")) return;
+      if (el.querySelector("[data-ui-live]")) return [...el.children].forEach(cover);
+      el.inert = true;
+      covered.push(el);
+    };
+    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
+      for (const other of node.parentNode.children) if (other !== node) cover(other);
+    }
+    const end = step(dismiss, host);
+    let shade = null;
+    if (!host.showPopover && /dialog$/.test(host.getAttribute("role"))) { // Before Chrome 114 there is no ::backdrop to shade the page.
+      shade = doc.createElement("div");
+      shade.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:${/dark/.test(getComputedStyle(root).colorScheme) ? "rgb(0 0 0/.5)" : LIGHT_VEIL}`;
+      doc.body.append(shade);
+    }
+    return (byBack) => {
+      if (!end(byBack)) return;
+      shade?.remove();
+      covered.forEach((el) => { el.inert = false; });
+      if (before?.isConnected) before.focus?.({ preventScroll: true });
+    };
+  };
+  /* end core */
+  /* motion */
+  // Bead's surfaces and motion. White cards with large corners and a soft shadow lie on a pale page. What is chosen
+  // is a dark bead with a slight sheen (light, at night), and it glides: it starts slowly, ends slowly and never
+  // bounces. Live things and data take the accent.
+  // --bead-page is what a component lies on, --bead-top a piece on it and --bead-sh its shadow: white and lifted on the
+  // page, a flat grey in a card. --bead-slot is a groove, --bead-rest data that isn't chosen, --bead-key the bead,
+  // --bead-pill the white one that glides in a groove in a card.
+  // --bead-live, -strong, -quiet, -edge, -good, -warn and -bad are the theme's own colours, kept dark (at night: light)
+  // enough to be read on all of these. (Mixed in OKLab: in OKLCH a nearly grey colour has no hue, and would turn red.)
+  const nights = (text) => `@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${text}}}:where(:root[data-theme="dark"]){${text}}`;
+  const reads = { live: ["--ui-accent", ".5", ".74"], strong: ["--ui-primary", ".46", ".82"], quiet: ["--ui-ink-2", ".48", ".76"], edge: ["--ui-ink-3", ".61", ".62"], good: ["--ui-good", ".44", ".81"], warn: ["--ui-warn", ".45", ".82"], bad: ["--ui-bad", ".48", ".78"] };
+  const read = (how) => Object.entries(reads).map(([name, from]) => `--bead-${name}:${how(...from)}`).join(";");
+  const FLAT = "0 0 0 0 transparent,0 0 0 0 transparent";
+  style("bead", `
+@property --bead-x{syntax:"<number>";inherits:true;initial-value:0}
+:where(:root){--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 9px 18px -7px rgb(var(--ui-shade)/.17),0 1px 3px rgb(var(--ui-shade)/.09);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 6px 10px -4px rgb(var(--ui-shade)/.38);--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:var(--bead-soft);--bead-key:linear-gradient(color-mix(in srgb,var(--ui-primary) 87%,#fff),color-mix(in srgb,var(--ui-primary) 72%,#000));--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
+${nights("--bead-soft:inset 0 1px 0 rgb(255 255 255/.09),0 10px 18px -8px rgb(0 0 0/.9);--bead-high:inset 0 1px 0 rgb(255 255 255/.11),0 22px 48px -10px #000;--bead-ksh:0 6px 10px -4px rgb(0 0 0/.9);--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface));--bead-key:linear-gradient(color-mix(in srgb,var(--ui-primary) 70%,#fff),color-mix(in srgb,var(--ui-primary) 88%,#000))")}
+@supports (color:oklab(from red l a b)){:where(:root){${read((from, day) => `oklab(from var(${from}) min(l,${day}) a b)`)}}${nights(read((from, day, night) => `oklab(from var(${from}) max(l,${night}) a b)`))}}
+:where(ui-card){--bead-page:var(--ui-surface);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
+:where(ui-sheet,ui-dialog,[data-bead-panel]){--bead-page:var(--ui-raised);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
+:where(ui-card,ui-sheet,ui-dialog,[data-bead-panel]) :where(ui-card){--bead-page:var(--bead-fill);--bead-top:var(--ui-surface)}
+:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) 28%,var(--bead-page))}
+@property --_pull{syntax:"<length>";inherits:true;initial-value:0px}
+@property --_tall{syntax:"<number>";inherits:true;initial-value:0}
+@keyframes bead-breathe{50%{opacity:.4}}
+@keyframes bead-grow{0%{scale:.3;opacity:0}}
+[data-bead-count]{display:inline-block;position:relative;-webkit-text-fill-color:transparent}
+[data-bead-count]::after{content:attr(data-bead-count);position:absolute;inset:0;white-space:nowrap;-webkit-text-fill-color:currentColor}`);
+  const EASE = "cubic-bezier(.2,.7,.2,1)", GLIDE = "cubic-bezier(.37,0,.63,1)";
+  /** Where a finger last came down and on what, so that what it calls up can grow out of that. */
+  const finger = { x: 0, y: 0, time: -1e4, box: null };
+  addEventListener("pointerdown", (e) => Object.assign(finger, { x: e.clientX, y: e.clientY, time: performance.now(), box: e.target.closest?.('button,[role="button"],ui-select,ui-date,ui-row,ui-chip')?.getBoundingClientRect() }), { capture: true, passive: true });
+  const fresh = () => performance.now() - finger.time < 900;
+  /** Sends the bead to one of several equal places. The words there read --bead-x too, so each letter turns as the bead's edge passes it. */
+  const glide = (el, all, at, jump = el._bead === undefined) => {
+    el._bead = at;
+    all.forEach((one, i) => one.style.setProperty("--_i", i));
+    if (jump) el.style.transition = "none";
+    el.style.setProperty("--_wide", 1 / all.length);
+    el.style.setProperty("--bead-x", at);
+    if (jump) { getComputedStyle(el).getPropertyValue("--bead-x"); requestAnimationFrame(() => { el.style.transition = ""; }); }
+  };
+  /** Puts a piece in its place. The first time it is simply there; after that it glides over from where it is. */
+  const settle = (el, place, jump) => {
+    if (jump) el.style.transition = "none";
+    Object.assign(el.style, place);
+    if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
+  };
+  /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
+  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+    if (calm.matches) return;
+    things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
+  };
+  /* end motion */
+  /* icons */
+  // Bead's icons: one fine line with round ends and round corners. What plays, stops or is a shape of its own is filled.
+  const ICONS = {
+    play: '<path fill="#000" d="M8.2 5.6v12.8a.6.6 0 0 0 .9.5l10.3-6.4a.6.6 0 0 0 0-1L9.1 5.1a.6.6 0 0 0-.9.5z"/>',
+    plus: '<path d="M12 5.5v13M5.5 12h13"/>',
+    minus: '<path d="M5.5 12h13"/>',
+    check: '<path d="M5.5 12.7l4.3 4.3L18.5 7.5"/>',
+    close: '<path d="M7 7l10 10M17 7L7 17"/>',
+    right: '<path d="M9.5 5.5L16 12l-6.5 6.5"/>',
+    today: '<rect x="4" y="5.5" width="16" height="15" rx="3.5"/><path d="M4.2 10.5h15.6M8.5 3.5v3.5M15.5 3.5v3.5"/><circle cx="8.5" cy="15.3" r="1.1" fill="#000"/>',
+    list: '<path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.1M4.5 12h.1M4.5 17.5h.1"/>',
+    chart: '<path d="M5.5 20v-5.5M12 20V5M18.5 20v-9.5"/>',
+    settings: '<path d="M3.5 8h8M18.5 8h2M3.5 16h2M12.5 16h8"/><circle cx="15" cy="8" r="3"/><circle cx="9" cy="16" r="3"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.3V12l3.2 2"/>',
+    bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10.3 21h3.4"/>',
+    trash: '<path d="M4.5 6.8h15M9.5 6.5V5a1.2 1.2 0 0 1 1.2-1.2h2.6A1.2 1.2 0 0 1 14.5 5v1.5M6.3 7l.8 11.7a1.8 1.8 0 0 0 1.8 1.7h6.2a1.8 1.8 0 0 0 1.8-1.7L17.7 7M10.2 11v5.3M13.8 11v5.3"/>',
+    edit: '<path d="M4.5 19.5l.9-4L16 4.9a1.8 1.8 0 0 1 2.5 0l.6.6a1.8 1.8 0 0 1 0 2.5L8.5 18.6zM14 7l3 3"/>',
+    music: '<path d="M9.5 17.5V6.2L19 4.3v11.2"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>',
+    book: '<path d="M12 7c-1.8-1.5-4.5-2-8-1.9v13c3.5-.1 6.2.4 8 1.9 1.8-1.5 4.5-2 8-1.9v-13C16.5 5 13.8 5.5 12 7zM12 7v13"/>',
+    beat: '<path d="M3 12h3.5l2.2-6 4 12.5 2.6-8 1.2 1.5H21"/>',
+    eye: '<path d="M2.8 12C5 8 8.2 6 12 6s7 2 9.2 6c-2.2 4-5.4 6-9.2 6s-7-2-9.2-6z"/><circle cx="12" cy="12" r="2.8"/>',
+    left: '<path d="M14.5 5.5L8 12l6.5 6.5"/>',
+    up: '<path d="M5.5 14.5L12 8l6.5 6.5"/>',
+    down: '<path d="M5.5 9.5L12 16l6.5-6.5"/>',
+    more: '<path fill="#000" stroke="none" d="M5.5 10.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM12 10.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM18.5 10.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    search: '<circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5l4.5 4.5"/>',
+    home: '<path d="M4 11.2l7.3-6.5a1 1 0 0 1 1.4 0L20 11.2M5.8 9.8v8.7A1.5 1.5 0 0 0 7.3 20h9.4a1.5 1.5 0 0 0 1.5-1.5V9.8M9.8 20v-5h4.4v5"/>',
+    user: '<circle cx="12" cy="8" r="3.9"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/>',
+    people: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 19.8a6.2 6.2 0 0 1 12.4 0M15.8 5.2a3.5 3.5 0 0 1 0 6.6M18 14.3a6.2 6.2 0 0 1 3.2 5.5"/>',
+    heart: '<path d="M12 20C6.5 16.3 3.5 13 3.5 9.5a4.5 4.5 0 0 1 8.5-2.1 4.5 4.5 0 0 1 8.5 2.1c0 3.5-3 6.8-8.5 10.5z"/>',
+    star: '<path d="M12 4l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.6-5 2.6.9-5.6-4-4 5.6-.8z"/>',
+    flag: '<path d="M6 20.5V4M6 4.8c4-2 7.5 2 12.5 0v8.7c-5 2-8.5-2-12.5 0"/>',
+    tag: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h6l8 8a1.6 1.6 0 0 1 0 2.3l-5.2 5.2a1.6 1.6 0 0 1-2.3 0l-8-8z"/><circle cx="8.3" cy="8.3" r="1.1" fill="#000"/>',
+    folder: '<path d="M3.5 17.5v-10A1.9 1.9 0 0 1 5.4 5.6h3.4l2.2 2.6h7.6a1.9 1.9 0 0 1 1.9 1.9v7.4a1.9 1.9 0 0 1-1.9 1.9H5.4a1.9 1.9 0 0 1-1.9-1.9z"/>',
+    file: '<path d="M13.5 3.8H8A2 2 0 0 0 6 5.8v12.4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8.3zM13.5 3.8v4.5H18M9.3 13h5.4M9.3 16.3h5.4"/>',
+    image: '<rect x="3.8" y="4.8" width="16.4" height="14.4" rx="3.5"/><path d="M4.2 16.3l4-4a1.5 1.5 0 0 1 2.1 0l3 3 1.3-1.3a1.5 1.5 0 0 1 2.1 0l3 3"/><circle cx="15.2" cy="9" r="1.2" fill="#000"/>',
+    camera: '<path d="M3.5 17v-7.6a2 2 0 0 1 2-2h2.3l1.4-2.2h5.6l1.4 2.2h2.3a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.3"/>',
+    mic: '<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.8"/>',
+    phone: '<rect x="7" y="3" width="10" height="18" rx="2.8"/><path d="M11 18h2"/>',
+    mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M4.5 7.5l6.5 5a1.6 1.6 0 0 0 2 0l6.5-5"/>',
+    chat: '<path d="M4 7.5a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 7.5v6.8a2.5 2.5 0 0 1-2.5 2.5h-6L7.5 20v-3.2h-1A2.5 2.5 0 0 1 4 14.3z"/>',
+    send: '<path d="M12 19.5V5M6 11l6-6 6 6"/>',
+    share: '<path d="M12 15V4M8 7.8L12 3.8l4 4M4.5 14v4A1.8 1.8 0 0 0 6.3 19.8h11.4A1.8 1.8 0 0 0 19.5 18v-4"/>',
+    download: '<path d="M12 4v11M8 11.2l4 4 4-4M4.5 14.5V18a1.8 1.8 0 0 0 1.8 1.8h11.4A1.8 1.8 0 0 0 19.5 18v-3.5"/>',
+    link: '<path d="M9.8 14.2l4.4-4.4M11.2 7l1.6-1.6a4 4 0 0 1 5.8 5.8L17 12.8M12.8 17l-1.6 1.6a4 4 0 0 1-5.8-5.8L7 11.2"/>',
+    copy: '<rect x="8.8" y="8.8" width="11.2" height="11.2" rx="2.8"/><path d="M15.2 5.5A1.9 1.9 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5a1.9 1.9 0 0 0 1.5 1.7"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11.3v4.7M12 8h.1"/>',
+    warn: '<path d="M10.6 4.8L3.4 17.4A1.6 1.6 0 0 0 4.8 19.8h14.4a1.6 1.6 0 0 0 1.4-2.4L13.4 4.8a1.6 1.6 0 0 0-2.8 0zM12 9.5v4M12 16.7h.1"/>',
+    refresh: '<path d="M19.5 12.5a7.5 7.5 0 1 1-2.3-5.9L19.5 9M19.7 4.5V9h-4.5"/>',
+    filter: '<path d="M4 7h16M7 12h10M10 17h4"/>',
+    pin: '<path d="M12 21c-4.3-4.3-6.5-7.7-6.5-10.7a6.5 6.5 0 0 1 13 0c0 3-2.2 6.4-6.5 10.7z"/><circle cx="12" cy="10.3" r="2.3"/>',
+    cart: '<path d="M3 4.5h1.7a1 1 0 0 1 1 .8L7.6 15a1.3 1.3 0 0 0 1.3 1h8.3a1.3 1.3 0 0 0 1.3-1L20 8H6.3"/><circle cx="9.5" cy="19.5" r="1.2" fill="#000"/><circle cx="16.5" cy="19.5" r="1.2" fill="#000"/>',
+    money: '<rect x="3" y="6.5" width="18" height="11" rx="2.8"/><circle cx="12" cy="12" r="2.4"/><path d="M6.5 12h.1M17.4 12h.1"/>',
+    bolt: '<path d="M13 3L5.5 13.5H12L11 21l7.5-10.5H12z"/>',
+    drop: '<path d="M12 3.5c4 4.2 6 7.5 6 10.5a6 6 0 0 1-12 0c0-3 2-6.3 6-10.5z"/>',
+    fire: '<path d="M12 3.5c1 3.5 5.8 5.5 5.8 10.7a5.8 5.8 0 0 1-11.6 0c0-2 1-3.5 2-4.5.5 1.5 1.2 2 2 2.5-.5-3 .3-6.2 1.8-8.7z"/>',
+    moon: '<path fill="#000" d="M19.5 14.3A8 8 0 0 1 9.7 4.5a8 8 0 1 0 9.8 9.8z"/>',
+    sun: '<circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+    pause: '<path stroke-width="3" d="M8.8 7v10M15.2 7v10"/>',
+    stop: '<rect x="7" y="7" width="10" height="10" rx="2" fill="#000"/>',
+    undo: '<path d="M8.5 5L4.5 9l4 4M4.8 9h9.7a5 5 0 0 1 0 10H10"/>',
+  };
+  /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
+  const icon = (name, weight = 1.8, solid = false) => ICONS[name]
+    ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight + (solid ? .3 : 0)}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
+    : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
+  const setIcon = (el, name, weight, solid) => name ? el.style.setProperty("--_icon", icon(name, weight, solid)) : el.style.removeProperty("--_icon");
+  /* end icons */
+  /* look */
+  // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
+  const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
+  const GIVE = "transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s", SHOWN = "outline:3px solid var(--bead-live);outline-offset:3px";
+  const look = {
+    ac: "var(--bead-live)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--bead-edge)", line: "var(--ui-line)", quiet: "var(--bead-quiet)",
+    slot: "var(--bead-slot)", well: "var(--bead-top)", page: "var(--bead-page)", mid: "var(--bead-edge)", good: "var(--bead-good)", warn: "var(--bead-warn)", bad: "var(--bead-bad)",
+    ease: "var(--bead-ease)", time: ".5s", round: "17px", small: "12px", strong: 600, plain: 400,
+    title: (px) => `font:400 ${px}px/1.2 var(--ui-font);letter-spacing:-.01em`,
+    figure: (px) => `font:400 ${px}px/1 var(--ui-font);letter-spacing:-.03em`,
+    focus: SHOWN,
+    /** Something to tap that can be chosen: a plain piece; chosen, it is the dark bead. */
+    key: (s, on) => `${s}{border-radius:17px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    /** The main thing to press. */
+    solid: (s) => `${s}{border-radius:17px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:400;${GIVE}}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    /** A small control beside other things: a round piece. */
+    knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    /** An icon to tap without a face of its own. */
+    bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
+    /** The frame of something you write in: white on the page, grey in a card. While you write, a line of the accent goes round it. */
+    box: (s, busy, wrong) => `${s}{border-radius:17px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .24s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
+    /** A surface of its own on the page. */
+    group: (s) => `${s}{border-radius:24px;background:var(--bead-top);box-shadow:var(--bead-sh)}`,
+    /** A list that lies over the page for a moment. */
+    float: (s) => `${s}{border:0;border-radius:22px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:var(--bead-high)}`,
+    /** Something new comes in: it grows a little as it rises. */
+    arrive: (el, time = 420, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(14px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
+    ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 17, thick: 23,
+  };
+  /* end look */
+  /* more-field */
+  // reveal: an eye that shows a password. format: phone numbers in groups, money with its separators, as somebody types.
+  const revealStyle = `
+ui-field>button[data-ui="reveal"]{appearance:none;border:0;padding:0;background:none;color:inherit;position:relative;box-sizing:border-box;display:grid;place-items:center;width:46px;height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-field>[data-ui="reveal"]::before{content:"";width:24px;height:24px;${SIGN}}
+ui-field>[data-ui="reveal"][aria-pressed="true"]::after{content:"";position:absolute;left:calc(50% - 14px);top:calc(50% - 1px);width:28px;height:2px;rotate:-45deg;background:currentColor;box-shadow:0 2px 0 ${look.well}}
+${look.bare('ui-field>button[data-ui="reveal"]')}`;
+  const drawReveal = (el) => {
+    const input = el.input;
+    if (!el.reveal || !input) { el._eye?.remove(); return; }
+    if (!el._eye) {
+      const eye = el._eye = el.part("button", "reveal", { "data-end": "", "aria-label": "Show password", "aria-pressed": "false" });
+      setIcon(eye, "eye", 1.9);
+      eye.addEventListener("pointerdown", (e) => e.preventDefault()); // The keyboard stays.
+      eye.addEventListener("click", () => {
+        const input = el.input, show = input.type === "password", at = input.selectionStart;
+        input.type = show ? "text" : "password";
+        eye.setAttribute("aria-pressed", show);
+        if (doc.activeElement === input) input.setSelectionRange(at, at);
+      });
+    }
+    if (el._eye.parentNode !== el) el.append(el._eye);
+  };
+  const signs = () => { const parts = new Intl.NumberFormat().formatToParts(-12345.6), get = (type, or) => parts.find((one) => one.type === type)?.value || or; return { group: get("group", ","), point: get("decimal", ".") }; };
+  const TWO = /^(2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58])/;
+  const formats = {
+    phone(text) {
+      const plus = text.trim().startsWith("+"), all = text.replace(/\D/g, "").slice(0, 15);
+      if (!plus) return /-(US|CA)$/.test(navigator.language) && all.length <= 10 ? all.length < 4 ? all : all.length < 7 ? `(${all.slice(0, 3)}) ${all.slice(3)}` : `(${all.slice(0, 3)}) ${all.slice(3, 6)}-${all.slice(6)}` : all.replace(/(\d{3})(?=\d)/g, "$1 ");
+      const code = /^[17]/.test(all) ? 1 : TWO.test(all) ? 2 : 3;
+      return `+${all.slice(0, code)}${all.length > code ? ` ${all.slice(code).replace(/(\d{3})(?=\d)/g, "$1 ")}` : ""}`;
+    },
+    money(text) {
+      const { group, point } = signs(), minus = /^\s*-/.test(text) ? "-" : "", at = text.indexOf(point), whole = (at < 0 ? text : text.slice(0, at)).replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 15), part = at < 0 ? "" : point + text.slice(at + 1).replace(/\D/g, "").slice(0, 2);
+      return minus + (whole || (part ? "0" : "")).replace(/\B(?=(\d{3})+$)/g, group) + part;
+    },
+  };
+  /** The number in a text as formatted above, or NaN. */
+  const numberIn = (text) => { const { point } = signs(), clean = text.replace(new RegExp(`[^\\d\\-\\${point}]`, "g"), "").replace(point, "."); return /\d/.test(clean) ? parseFloat(clean) : NaN; };
+  /** Writes the field's text anew and leaves the caret where it was among the digits. */
+  const reformat = (el, real) => {
+    const input = el.input, make = formats[el.format];
+    if (!make || !input || input.localName !== "input") return;
+    if (!input.inputMode) input.inputMode = el.format === "phone" ? "tel" : "decimal";
+    const was = real ?? input.value, now = make(was);
+    if (now === input.value) return;
+    const caret = input.selectionStart ?? was.length, before = was.slice(0, caret).replace(/[^\d+\-.,]/g, "").replace(new RegExp(`\\${signs().group}`, "g"), "").length;
+    input.value = now;
+    if (doc.activeElement !== input) return;
+    let at = 0, seen = 0;
+    const own = el.format === "money" ? signs().group : " ()-";
+    while (at < now.length && seen < before) { if (!own.includes(now[at])) seen++; at++; }
+    try { input.setSelectionRange(at, at); } catch { /* not a kind with a caret */ }
+  };
+  /** A text or number set by code, as the format shows it. A number is written as code writes it: 1234.5 */
+  const formatted = (format, value) => { const text = String(value ?? ""); return format === "money" && /^-?\d+(\.\d+)?$/.test(text) ? formats.money(text.replace(".", signs().point)) : format === "phone" ? formats.phone(text) : text; };
+  /* end more-field */
+  /* component */
+
+  // White on the page, grey in a card. While you write, a fine line of the accent goes round it.
+  style("bead-field", `
+ui-field{--_strip:26px;position:relative;display:grid;grid-template:var(--_strip) auto auto/auto minmax(0,1fr) auto;box-sizing:border-box;color:var(--ui-ink);font:400 var(--ui-text)/1.35 var(--ui-font)}
+ui-field:not([label]),ui-field[label=""]{--_strip:0px}
+ui-field>[data-ui="box"]{position:relative;grid-area:2/1/3/4}
+${look.box('ui-field>[data-ui="box"]','ui-field:focus-within>[data-ui="box"]','ui-field[error]:not([error=""])>[data-ui="box"]')}
+ui-field>[data-ui="icon"]{grid-area:2/1;z-index:1;align-self:start;width:22px;height:22px;margin:15px 0 0 16px;background:var(--bead-quiet);pointer-events:none;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
+ui-field:focus-within>[data-ui="icon"]{background:var(--ui-ink)}
+ui-field:not([icon])>[data-ui="icon"]{display:none}
+ui-field>input,ui-field>textarea{all:unset;grid-area:2/2;z-index:1;box-sizing:border-box;width:100%;min-width:0;height:52px;padding:0 17px 1px;color:var(--ui-ink);caret-color:var(--bead-live);font:400 max(16px,calc(var(--ui-text)*1.0625))/1.35 var(--ui-font);text-align:start;overflow:hidden;text-overflow:ellipsis}
+ui-field[icon]>input,ui-field[icon]>textarea{padding-left:11px}
+ui-field>textarea{height:auto;min-height:88px;padding-top:14px;padding-bottom:14px;field-sizing:content;white-space:pre-wrap;overflow-wrap:break-word;overflow:auto}
+ui-field>input::placeholder,ui-field>textarea::placeholder{color:var(--bead-quiet);opacity:1}
+ui-field>label{grid-area:1/1/2/4;z-index:2;justify-self:start;max-width:100%;box-sizing:border-box;padding:0 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--bead-quiet);font:400 max(14px,calc(var(--ui-text)*.9375))/20px var(--ui-font);cursor:text;transition:color .16s;-webkit-user-select:none;user-select:none}
+ui-field:focus-within>label{color:var(--ui-ink)}
+ui-field>[data-end]{grid-area:2/3;z-index:2;align-self:start;margin:4px 5px 0 0}
+ui-field>[data-ui="help"]{grid-column:1/4;margin:7px 5px 0;color:var(--bead-quiet);font-size:max(14px,calc(var(--ui-text)*.9375))}
+ui-field>[data-ui="help"]:empty{display:none}
+ui-field[error]:not([error=""])>[data-ui="help"]{color:var(--bead-bad)}
+ui-field[error]:not([error=""])>[data-ui="help"]::before{content:"";display:inline-block;width:1.25em;height:1.25em;margin-right:6px;vertical-align:-.27em;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
+ui-field>input:disabled,ui-field>textarea:disabled{opacity:.45}
+ui-field>input[type="number"]{appearance:textfield;-moz-appearance:textfield}
+ui-field>input::-webkit-inner-spin-button{display:none}
+${revealStyle}
+@media (prefers-reduced-motion:reduce){ui-field>[data-ui="box"],ui-field>label{transition:none}}`);
+
+  let count = 0;
+  class Field extends UI {
+    static needs = "input,textarea";
+    static observedAttributes = ["label", "hint", "error", "icon", "reveal", "format"];
+    get input() { return this.querySelector(":scope>input,:scope>textarea"); }
+    build() {
+      this.box = this.part("span", "box", { "aria-hidden": "true" });
+      this.tile = this.part("span", "icon", { "aria-hidden": "true" });
+      this.labelText = this.part("label", "label");
+      this.help = this.part("div", "help", { "aria-live": "polite" });
+      this.prepend(this.box, this.tile);
+      this.append(this.labelText, this.help);
+      this.wire();
+      // Before the app hears of it, so it reads the text as it stands.
+      this.addEventListener("input", () => reformat(this), true);
+      for (const type of ["input", "change", "focusin", "focusout"]) this.addEventListener(type, () => this.fill());
+    }
+    mended() { this.wire(); }
+    /** The number in a field with format="money". */
+    get number() { return numberIn(this.input?.value || ""); }
+    set number(value) { this.input.value = value === null || Number.isNaN(+value) ? "" : String(+value); }
+    /** Ties the label and hint to the app's input, once for each input it is given. */
+    wire() {
+      const input = this.input;
+      if (input === this._wired) return;
+      this._wired = input;
+      if (input) {
+        if (!input.id || input.id.startsWith("ui-field-")) input.id = `ui-field-${++count}`; // A copy gets its own.
+        this.labelText.htmlFor = input.id;
+        this.help.id = `${input.id}-help`;
+        input.setAttribute("aria-describedby", this.help.id);
+      }
+      // form.reset() and input.value = "" send no event, so look again when they could have happened.
+      input?.form?.addEventListener("reset", () => setTimeout(() => this.fill()));
+      if (input) {
+        const real = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), "value");
+        Object.defineProperty(input, "value", { configurable: true, get() { return real.get.call(this); }, set: (text) => { real.set.call(input, formatted(this.format, text)); this.fill(); } });
+      }
+    }
+    fill() {
+      const input = this.input;
+      if (!input) return;
+      this.toggleAttribute("data-full", !!input.value || /^(date|time|datetime-local|month|week|color)$/.test(input.type));
+      if (input.localName === "textarea" && !CSS.supports("field-sizing", "content")) { input.style.height = "auto"; input.style.height = `${input.scrollHeight}px`; }
+    }
+    draw(name) {
+      this.labelText.textContent = this.label;
+      setIcon(this.tile, this.icon);
+      const wrong = this.error;
+      setIcon(this.help, wrong && "warn", 2.2);
+      this.help.textContent = wrong || this.hint;
+      this.input?.setAttribute("aria-invalid", !!wrong);
+      if (name === "error" && wrong && !calm.matches && this.animate) {
+        this.help.animate([{ transform: "translateY(-12px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: EASE });
+        this.box.animate([{ transform: "none" }, { transform: "translateX(5px)" }, { transform: "translateX(-3px)" }, { transform: "none" }], { duration: 380, easing: "ease-in-out" });
+      }
+      drawReveal(this);
+      if (name === undefined || name === "format") reformat(this);
+      this.fill();
+    }
+  }
+  reflect(Field, ["label", "hint", "error", "icon", "format"], ["reveal"]);
+  define("ui-field", Field);
+})();

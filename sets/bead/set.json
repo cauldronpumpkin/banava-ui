@@ -1,0 +1,333 @@
+{
+  "name": "bead",
+  "version": "1.0.0",
+  "status": "complete",
+  "look": "White cards and one gliding bead: a pale page, light figures, a near-black bead for what is chosen and one colour for live data",
+  "motion": "The bead glides from choice to choice, slow at both ends and with no bounce; surfaces grow out of what was tapped and dots regroup",
+  "components": {
+    "header": {
+      "version": "1.0.0",
+      "line": "A large light title that comes up small under a card with round corners once you scroll",
+      "bytes": 29776,
+      "sha256": "eb6ed98773f952d7259c85a17435312666f07be05d7ebd285ffdc5070ef60016"
+    },
+    "tab-bar": {
+      "version": "1.0.0",
+      "line": "A white card above the edge; the dark bead glides to the tab, and its icon and word turn light",
+      "bytes": 29407,
+      "sha256": "7fa2d05e589c6370e8de36053fa3c44888318aae020c7f2105b0717b8b905aba"
+    },
+    "side-menu": {
+      "version": "1.0.0",
+      "line": "A white card from the left; the dark bead glides to the place you choose",
+      "bytes": 33467,
+      "sha256": "e5c20c7acf5e7aaf30213341430a0d2012a4aa209a936d57935af490b7da0307"
+    },
+    "screens": {
+      "version": "1.0.0",
+      "line": "The old screen fades to one side and the new one comes the rest of the way",
+      "bytes": 22122,
+      "sha256": "779dab7e3962e2ed67721e5ad291702e84c8ed78074fbcefe14754ea4bafbed4"
+    },
+    "segments": {
+      "version": "1.0.0",
+      "line": "One dark bead that glides to your choice; each letter turns light as it passes",
+      "bytes": 27881,
+      "sha256": "d7683e721c29d5e4c63325dd1d49b1f7e9e2664532c94c6990b619b54f9cbeb6"
+    },
+    "button": {
+      "version": "1.0.0",
+      "line": "The dark bead to press; voice bars play on it while it loads",
+      "bytes": 33470,
+      "sha256": "affadf5a49a56ff2d8531613f8dec0e77d8f508dcb0b3e2eb46066937707f382"
+    },
+    "icon-button": {
+      "version": "1.0.0",
+      "line": "A round white piece; one that stays down turns dark",
+      "bytes": 27414,
+      "sha256": "9b36e6fb6108e8098167ec133b5e5f09d7418cd3a95a9ddd97f39bfff73212ee"
+    },
+    "fab": {
+      "version": "1.0.0",
+      "line": "A round button whose choices open from circles to capsules",
+      "bytes": 28783,
+      "sha256": "575f244a53f0f9bd47f607350eefcc0ca2da7fa792b2d809bb0139b0c40b67c8"
+    },
+    "menu": {
+      "version": "1.0.0",
+      "line": "A white card that opens out of its button",
+      "bytes": 35279,
+      "sha256": "6ee113cfa266e8c00020701ff37488ceb2a3f011857037c85a375cd12baaf7b4"
+    },
+    "chip": {
+      "version": "1.0.0",
+      "line": "A white capsule that turns dark, with a tick, when chosen",
+      "bytes": 27827,
+      "sha256": "72c65390784cade35e4736d96910347910fcf4b9a40e9865dd4364f6da134487"
+    },
+    "field": {
+      "version": "1.0.0",
+      "line": "A white field; a fine line of the accent goes round it while you write",
+      "bytes": 38535,
+      "sha256": "c8a9524a546db519d4be9f09b4ca0eb6f7ff71270634c9353126afd43b464c1a"
+    },
+    "search": {
+      "version": "1.0.0",
+      "line": "A white capsule with a clear button that grows in",
+      "bytes": 25497,
+      "sha256": "5ec75b9487ac0f941aa92383c8459b2c2ea91a6156048b9b95c2274244b59de0"
+    },
+    "select": {
+      "version": "1.0.0",
+      "line": "A field that opens a card of choices; the dark bead glides to yours",
+      "bytes": 46587,
+      "sha256": "1ae788fcffb5ffdbf334d1dcc5e61a3f5978035bbf815c0bf783694b5492d9b9"
+    },
+    "date": {
+      "version": "1.0.0",
+      "line": "A month where the dark bead glides from day to day, and time wheels",
+      "bytes": 59704,
+      "sha256": "243f899001d3b672ea406b510954f28420b7d10a0d76bad21ab9a7fe3ccb864f"
+    },
+    "checkbox": {
+      "version": "1.0.0",
+      "line": "A round square the bead grows in, with a tick that is drawn",
+      "bytes": 20007,
+      "sha256": "af09487e2bdf4b7b347c2e14694bcdb1439b295e7c7ea14913c37a1b7785e88c"
+    },
+    "radio": {
+      "version": "1.0.0",
+      "line": "Rings with one dark bead that glides from one to the other",
+      "bytes": 20469,
+      "sha256": "d123c02fe6116e098562c13b883ff92965eaa38cd6e92aea37340d91ff453356"
+    },
+    "switch": {
+      "version": "1.0.0",
+      "line": "A capsule that turns dark as its bead glides over",
+      "bytes": 20102,
+      "sha256": "d2fec4dedb2224ae7843d2f2e967e44705e7e351353cc2a3cd2a32b9dc85bc5b"
+    },
+    "slider": {
+      "version": "1.0.0",
+      "line": "A thick capsule filled up to a light bead",
+      "bytes": 28286,
+      "sha256": "4a6fc7a97d0fd9c91b286c62d8191aaf90d9b8cba9eea57b4e1962715c8e653b"
+    },
+    "stepper": {
+      "version": "1.0.0",
+      "line": "Two round pieces and a light figure that counts",
+      "bytes": 27700,
+      "sha256": "6c01d0b2b9ca2c8efed6732cc2b4653ba64a61f51af2a18c34f4bf9531c8208b"
+    },
+    "card": {
+      "version": "1.0.0",
+      "line": "A white card with large corners and a soft shadow; one inside another is grey",
+      "bytes": 18926,
+      "sha256": "648531f968abfbcda008b44ad0b189ca26d974b3e3b27fe994b56a7491de8b36"
+    },
+    "row": {
+      "version": "1.0.0",
+      "line": "A line whose actions open beside it as round fields",
+      "bytes": 38239,
+      "sha256": "fa69e12d0b22092974d476e584ce03e026cd46f473efeca5ad928d8595fc3782"
+    },
+    "avatar": {
+      "version": "1.0.0",
+      "line": "A round picture, or initials on a grey tone",
+      "bytes": 20241,
+      "sha256": "cfeb1906dde2ee9f654515ae50f2c62b8a1bfe1805281d1cd0cea6818ece20ba"
+    },
+    "badge": {
+      "version": "1.0.0",
+      "line": "A small capsule in its tone",
+      "bytes": 18927,
+      "sha256": "f9434e56d0a09ff1f4d636253a1068da23658e3f842b6f076dda0a2bbb79bbf4"
+    },
+    "accordion": {
+      "version": "1.0.0",
+      "line": "A white card that opens; its plus turns into a minus",
+      "bytes": 20548,
+      "sha256": "946034f66e3ece36f4868679e35a1648e420bb973769253a215f0552d6f25b4a"
+    },
+    "carousel": {
+      "version": "1.0.0",
+      "line": "Cards that lean a little at the sides and stand straight in the middle, over a bead on dots",
+      "bytes": 22744,
+      "sha256": "54c341cef5ef560fc5b64ce9f8b82d080771d8a777be41d3cfc700619cc52596"
+    },
+    "sheet": {
+      "version": "1.0.0",
+      "line": "A white card that grows out of what you tapped, clear of the screen's edges",
+      "bytes": 30948,
+      "sha256": "026bfacbbd9295a65f8618eaeb69adcffcfcced8bf20b2b76aef1b780824f63a"
+    },
+    "dialog": {
+      "version": "1.0.0",
+      "line": "A white card that grows out of what you tapped",
+      "bytes": 27601,
+      "sha256": "05edddd766e7d083ac58bf2c6e18274c110cb219b555d6512d6c2bf4e4d76236"
+    },
+    "toast": {
+      "version": "1.0.0",
+      "line": "A dark dot that opens into a capsule with the words",
+      "bytes": 25421,
+      "sha256": "61a0a007f0b7252a9c89688567f5a526c568e3d5b19f9559a1f14ba2439a815e"
+    },
+    "loader": {
+      "version": "1.0.0",
+      "line": "Five bars of a voice note with a wave going through",
+      "bytes": 19861,
+      "sha256": "788f885b9b929f0fcb4901e60668dfca5c3c6a8eeeadd3f0993ea5697be344e3"
+    },
+    "skeleton": {
+      "version": "1.0.0",
+      "line": "Round grey shapes that take turns getting darker",
+      "bytes": 19116,
+      "sha256": "57b43a8492b598b922e9a0bd43e09625e4c4373187e7a0db7f56ddac19d4fd24"
+    },
+    "progress": {
+      "version": "1.0.0",
+      "line": "A round bar that turns to the accent, with a tick, when it is full",
+      "bytes": 30622,
+      "sha256": "2c16993a05fb34b6ba9acf2ba0f0cd64b15ed22621ffc9ac9f2d098e1ab48a13"
+    },
+    "empty": {
+      "version": "1.0.0",
+      "line": "The icon on the first of three cards in a fan",
+      "bytes": 26823,
+      "sha256": "61480012e2435689335de0aa509bba0d83ba5c4e2456d9df302bab272caa9703"
+    },
+    "chart": {
+      "version": "1.0.0",
+      "line": "Round bars, or columns of dots that regroup from left to right when the values change",
+      "bytes": 50921,
+      "sha256": "61a4f847cc28c6591a0dac7388d51ce2c612ef6d30f28b50a1c28d88c99f66f0"
+    },
+    "ring": {
+      "version": "1.0.0",
+      "line": "A fine round line that turns to the accent when it is full",
+      "bytes": 30017,
+      "sha256": "0b61a384643466709c12dcb78719ead254d77dc79c42df1143761da31a2a9667"
+    },
+    "stat": {
+      "version": "1.0.0",
+      "line": "A white card with a light figure and the bars of a voice note",
+      "bytes": 30956,
+      "sha256": "8bc73fcde2a20064d7db49fe53a68c988bf4d5e08d83fda35ce842166143e3d7"
+    },
+    "calendar": {
+      "version": "1.0.0",
+      "line": "A month where the dark bead glides to the chosen day",
+      "bytes": 40325,
+      "sha256": "0e6ce91e57510f55bb98eff5128671c0744abf7a93519e55cf811bebb04f2c3d"
+    },
+    "table": {
+      "version": "1.0.0",
+      "line": "A plain table with a grey capsule on the sorted column",
+      "bytes": 29385,
+      "sha256": "534c8c039081745dd070f70bdc41f58735db57636bc1bcd874766fe378eff62e"
+    },
+    "week": {
+      "version": "1.0.0",
+      "line": "Seven days on a white card with one tall bead that glides to yours",
+      "bytes": 31994,
+      "sha256": "a315ca2929e00674d2484eee0ad55716da98befd800c36b8157bc81385fdba09"
+    },
+    "donut": {
+      "version": "1.0.0",
+      "line": "A ring in parts; the chosen part swells and its line comes up",
+      "bytes": 29506,
+      "sha256": "47b8e75faedf76c34cd82f49297763f846b47efb98e0b676e3f6dc75adf1aecc"
+    },
+    "timer": {
+      "version": "1.0.0",
+      "line": "A ring of fine lines that go out one by one, over round pieces to press",
+      "bytes": 31925,
+      "sha256": "f6fe12a180be5ea3982a99e57ca6ffea46eaacbd495e760d322d6cc8b071b1a9"
+    },
+    "chat": {
+      "version": "1.0.0",
+      "line": "Round messages, white for theirs and dark for yours",
+      "bytes": 31134,
+      "sha256": "a7787fbd988d8f8fa2c6162785891f5a7be0079aace46a398a7789d8b7229f53"
+    },
+    "message-box": {
+      "version": "1.0.0",
+      "line": "A white capsule with a round dark bead to send",
+      "bytes": 27638,
+      "sha256": "51377a7bb535a8e0325732d1b1f0c6dfa11f074a20c10893a6c62f9456742b77"
+    },
+    "photo-picker": {
+      "version": "1.0.0",
+      "line": "Pictures that fly out of the plus, small and tilted, into their places",
+      "bytes": 31955,
+      "sha256": "39f598fbbdb75245643c63bd3969a8382a69813c9a2fe297bd31e3248ee33fa2"
+    },
+    "photos": {
+      "version": "1.0.0",
+      "line": "Pictures with round corners that open to the whole screen",
+      "bytes": 34667,
+      "sha256": "c74099c6590425f3565590d2cf910251ccaec0f0c7001163495858aae0d0a8f5"
+    },
+    "reorder": {
+      "version": "1.0.0",
+      "line": "The row you hold is lifted as a card of its own",
+      "bytes": 29463,
+      "sha256": "aef166424450c9cb1ff741fc487a8e5bcf7768da9b5492b0fcbf65b5b565ce90"
+    },
+    "suggest": {
+      "version": "1.0.0",
+      "line": "A white field with grey capsules in it and its suggestions on a card below",
+      "bytes": 36442,
+      "sha256": "978c2a28385c0a128716f08a1f619e8e6c32070b9c8a3838fb91a2d237719b54"
+    },
+    "day-plan": {
+      "version": "1.0.0",
+      "line": "White cards lying on the hours, with a line for now",
+      "bytes": 31015,
+      "sha256": "a461c85ece7b62a0dc57259f80f41650d9e5ce551388a352dc1520db0928e96b"
+    },
+    "editor": {
+      "version": "1.0.0",
+      "line": "A white field under a row of keys; the chosen ones are dark",
+      "bytes": 34931,
+      "sha256": "e533ba53cea5e4c23924416782342c5d0ea3acca9b792af6d095eba029004a4d"
+    },
+    "notice": {
+      "version": "1.0.0",
+      "line": "A white card on the page with a sign in its tone",
+      "bytes": 24559,
+      "sha256": "59ca44f1b84439dbf08364c553384c9124bf41983ab0e45097343785182053a3"
+    },
+    "rating": {
+      "version": "1.0.0",
+      "line": "Stars that fill and swell from left to right",
+      "bytes": 25601,
+      "sha256": "bfcdc07782036675c94981282d45c2688378919422631524f1132618b3ff0e5e"
+    },
+    "scale": {
+      "version": "1.0.0",
+      "line": "A white piece for each step; the chosen one is dark",
+      "bytes": 25970,
+      "sha256": "d962f009a560a2f411e9a2d3c8ba9ca2a46931e87a6100803ae1c276d214427a"
+    },
+    "steps": {
+      "version": "1.0.0",
+      "line": "Round numbered pieces on a line that fills behind you",
+      "bytes": 26176,
+      "sha256": "926a26244e14b6d40fd4d14efaf3c15ff62016ce25bafb82cab7f895b56dab93"
+    },
+    "tiles": {
+      "version": "1.0.0",
+      "line": "Large white cards; a chosen one is dark",
+      "bytes": 25367,
+      "sha256": "f094d8d1dc8e0b0f3f199db612a09c7b18e9d184409f9841135e23b8515a0003"
+    },
+    "timeline": {
+      "version": "1.0.0",
+      "line": "Small rings down a fine line",
+      "bytes": 24049,
+      "sha256": "f643173f19b155cca22cbd99cef6bf2b1df30c1086a461602ed724c37df7a1cb"
+    }
+  }
+}

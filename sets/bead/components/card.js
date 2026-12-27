@@ -1,0 +1,283 @@
+/* Banava UI, Bead set. <ui-card> 1.0.0. How to use it: spec/notes/card.md */
+(() => {
+  "use strict";
+  /* core */
+  // Shared by every component of every set. Edit spec/core.js, then run `node tests/check.mjs --stamp`.
+  const doc = document;
+  const root = doc.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /**
+   * Puts a style sheet on the page once. It goes first in <head>, so an app can restyle a component's
+   * own tag. What is inside a component gets ":not(#_)", which outweighs an app's rules for every
+   * button or input.
+   */
+  const style = (name, text) => {
+    if (doc.querySelector(`style[data-ui="${name}"]`)) return;
+    const el = doc.createElement("style");
+    el.dataset.ui = name;
+    const [, tag] = /^\s*(ui-[a-z-]+)[^{]*\{/m.exec(text) || [];
+    el.textContent = (tag ? `${text}\n${tag}[hidden]{display:none!important}` : text).replace(/(^|[\s,{}(])(ui-[a-z-]+(?:\[[^\]]*\]|:[a-z-]+(?:\([^)]*\))?)*)(?=\s*[>+]|\s+[\w:[.*])/g, "$1$2:not(#_)");
+    (doc.head || root).prepend(el);
+  };
+
+  // Theme defaults, at zero weight: anything the app or a set's theme.css says wins. A kit brings its
+  // set's own as KIT_THEME (spec/pack.mjs).
+  const dark = "--ui-bg:#0e0e0d;--ui-surface:#1a1a19;--ui-raised:#242423;--ui-fill:rgb(255 255 255/.085);--ui-line:rgb(255 255 255/.1);--ui-ink:#f5f5f2;--ui-ink-2:#a3a39d;--ui-ink-3:#6b6b66;--ui-accent:#ff7040;--ui-on-accent:#1c0a03;--ui-good:#4cc38a;--ui-warn:#f0b03f;--ui-bad:#ff6a5e;--ui-shade:0 0 0;color-scheme:dark";
+  style("theme", typeof KIT_THEME === "string" ? KIT_THEME : `
+:where(:root){--ui-bg:#f1f1ef;--ui-surface:#fff;--ui-raised:#fff;--ui-fill:rgb(23 23 22/.06);--ui-line:rgb(23 23 22/.1);--ui-ink:#171716;--ui-ink-2:#686864;--ui-ink-3:#a2a29d;--ui-accent:#ff5b2e;--ui-on-accent:#1c0a03;--ui-good:#1b8556;--ui-warn:#a96a00;--ui-bad:#d0342b;--ui-shade:23 23 22;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-text:16px;--ui-gap:16px;color-scheme:light}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${dark}}}
+:where(:root[data-theme="dark"]){${dark}}`);
+  // Main buttons and what is chosen: the text colour until a theme or the app says otherwise.
+  style("primary", ":where(:root){--ui-primary:var(--ui-ink);--ui-on-primary:var(--ui-bg)}");
+  // The page itself, so an app that forgets still matches. Any rule of its own for body wins.
+  style("page", ":where(body){margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font)}");
+
+  // Android draws its clock, battery and gesture line over the app: dark in light mode, light in dark mode. So
+  // the page keeps a strip of its own colour behind each, and whatever scrolls goes under it. --safe-top and
+  // --safe-bottom are Banava's; without them there is nothing to cover.
+  style("bars", `:where(:root)::before,:where(:root)::after{content:"";position:fixed;z-index:29;inset:0 0 auto;height:var(--safe-top,0px);background:var(--ui-bg);pointer-events:none}
+:where(:root)::after{inset:auto 0 0;height:var(--safe-bottom,env(safe-area-inset-bottom,0px))}`);
+  /** What lies over the page behind a sheet or a dialog. In light mode it is a light one, or the phone's dark clock would be lost on it. (Written out: ::backdrop reads no variables before Chrome 122.) */
+  const LIGHT_VEIL = "rgb(204 205 207/.86)";
+  const veil = (what, dark) => `${what}::backdrop{background:${LIGHT_VEIL}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ${what}::backdrop{background:${dark}}}:root[data-theme="dark"] ${what}::backdrop{background:${dark}}`;
+  /** How much of the screen the phone's bars take, in pixels: what a menu placed by code keeps clear of. */
+  const bar = (side) => parseFloat(getComputedStyle(root).getPropertyValue(`--safe-${side}`)) || 0;
+
+  const mender = new MutationObserver((list) => new Set(list.map((change) => change.target)).forEach((el) => el.mend()));
+
+  class UI extends HTMLElement {
+    connectedCallback() {
+      if (this._ready) return;
+      const go = () => {
+        if (this._ready || !this.isConnected) return;
+        // Without the app's own input there is nothing to show yet. It may be on its way; if not, say what is missing.
+        const { needs } = this.constructor;
+        if (needs && ![...this.children].some((el) => el.matches(needs))) {
+          mender.observe(this, { childList: true });
+          setTimeout(() => { if (!this._ready && this.isConnected) console.error(`<${this.localName}> needs its own <${needs.replace(",", "> or <")}> inside`); });
+          return;
+        }
+        // A property the app set before the browser knew the tag would hide the component's own: set it again.
+        for (const key of Object.keys(this)) if (key in Object.getPrototypeOf(this)) { const value = this[key]; delete this[key]; this[key] = value; }
+        this._ready = true;
+        // A copy (cloneNode, innerHTML +=) brings the parts its original drew; this one draws its own.
+        for (const el of [...this.children]) if (el.dataset.ui) { if (el.hasAttribute("data-ui-holds")) el.before(...el.children); el.remove(); }
+        this.build?.();
+        const all = [...this.children], mine = (el) => el.dataset.ui, first = all.findIndex((el) => !mine(el));
+        this._parts = [first < 0 ? all : all.slice(0, first), first < 0 ? [] : all.slice(first).filter(mine)];
+        if (all.some(mine)) mender.observe(this, { childList: true });
+        this.draw?.();
+      };
+      // The children may not be parsed yet when the script sits in <head>.
+      let node = this;
+      while (node && !node.nextSibling) node = node.parentNode;
+      if (node || doc.readyState !== "loading") go();
+      else doc.addEventListener("DOMContentLoaded", go, { once: true });
+    }
+    attributeChangedCallback(name, was, now) {
+      if (this._ready && was !== now) this.draw?.(name);
+    }
+    /** innerHTML throws the component's own parts out with the rest. They come back before the next frame. */
+    mend() {
+      if (!this._ready) return this.connectedCallback();
+      const [ahead, after] = this._parts;
+      if ([...ahead, ...after].every((el) => el.parentNode === this)) {
+        if (this.constructor.needs) { this.mended?.(); this.draw?.(); } // The app may have swapped its input.
+        return;
+      }
+      this.prepend(...ahead);
+      this.append(...after);
+      this.mended?.();
+      this.draw?.();
+    }
+    /** A part the component draws itself. Parts carry data-ui, so an app's own children stay apart. */
+    part(tag, name, attrs = {}) {
+      const el = doc.createElement(tag);
+      el.dataset.ui = name;
+      if (tag === "button") el.type = "button";
+      for (const key in attrs) el.setAttribute(key, attrs[key]);
+      return el;
+    }
+    num(name, or) {
+      const value = parseFloat(this.getAttribute(name));
+      return Number.isFinite(value) ? value : or;
+    }
+    flag(name, on) { this.toggleAttribute(name, !!on); }
+    /** open and close stay on the element, as with the browser's own dialog; the others bubble. */
+    tell(type, detail) { this.dispatchEvent(new CustomEvent(type, { bubbles: !/^(open|close)$/.test(type), detail })); }
+  }
+
+  /** Attributes that are also properties, so app code can write el.value = "week". */
+  const reflect = (Class, texts = [], flags = []) => {
+    for (const name of texts) Object.defineProperty(Class.prototype, name, {
+      get() { return this.getAttribute(name) ?? ""; },
+      set(value) { this.setAttribute(name, value); },
+      configurable: true,
+    });
+    for (const name of flags) Object.defineProperty(Class.prototype, name, {
+      get() { return this.hasAttribute(name); },
+      set(value) { this.flag(name, value); },
+      configurable: true,
+    });
+  };
+
+  /** One page, one set per tag: the first file wins, and a second one says so. */
+  const define = (tag, Class) => {
+    if (customElements.get(tag)) console.warn(`<${tag}> is already on this page; load one set's ${tag} only`);
+    else customElements.define(tag, Class);
+  };
+
+  // What opens over the page (sheets, dialogs, menus) shares one stack, whichever set drew it: one
+  // Back entry each, the page behind can't be reached, and focus goes back where it was.
+  const stack = (window.__uiLayers ||= { open: [], backs: 0, waiting: [] });
+  if (!stack.ready) {
+    stack.ready = true;
+    addEventListener("popstate", (e) => {
+      if (stack.backs) {
+        e.stopImmediatePropagation();
+        if (!--stack.backs) stack.waiting.splice(0).forEach((push) => push());
+      } else if (stack.open.length) {
+        e.stopImmediatePropagation();
+        stack.open.at(-1).dismiss("back");
+      }
+    });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && stack.open.length) { e.preventDefault(); stack.open.at(-1).dismiss("escape"); }
+    });
+    // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
+    addEventListener("click", (e) => {
+      const top = stack.open.at(-1);
+      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+    });
+  }
+  /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
+  const step = (dismiss, host = null) => {
+    const me = { host, dismiss, since: performance.now(), pushed: false };
+    const push = () => {
+      if (!stack.open.includes(me)) return;
+      try { history.pushState({ ...history.state, ui: stack.open.length }, ""); me.pushed = true; } catch { /* no history here */ }
+    };
+    stack.open.push(me);
+    if (stack.backs) stack.waiting.push(push); else push();
+    return (byBack) => {
+      const at = stack.open.indexOf(me);
+      if (at < 0) return false;
+      stack.open.splice(at, 1);
+      if (me.pushed && !byBack) { stack.backs++; history.back(); }
+      return true;
+    };
+  };
+  /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
+  const layer = (host, dismiss) => {
+    const before = doc.activeElement;
+    const covered = [];
+    // Something live inside, such as a toast, keeps its box reachable; only what is around it is shut off.
+    const cover = (el) => {
+      if (el.inert || el.matches("script,style,link,[data-ui-live]")) return;
+      if (el.querySelector("[data-ui-live]")) return [...el.children].forEach(cover);
+      el.inert = true;
+      covered.push(el);
+    };
+    for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
+      for (const other of node.parentNode.children) if (other !== node) cover(other);
+    }
+    const end = step(dismiss, host);
+    let shade = null;
+    if (!host.showPopover && /dialog$/.test(host.getAttribute("role"))) { // Before Chrome 114 there is no ::backdrop to shade the page.
+      shade = doc.createElement("div");
+      shade.style.cssText = `position:fixed;inset:0;z-index:${(getComputedStyle(host).zIndex | 0) - 1};background:${/dark/.test(getComputedStyle(root).colorScheme) ? "rgb(0 0 0/.5)" : LIGHT_VEIL}`;
+      doc.body.append(shade);
+    }
+    return (byBack) => {
+      if (!end(byBack)) return;
+      shade?.remove();
+      covered.forEach((el) => { el.inert = false; });
+      if (before?.isConnected) before.focus?.({ preventScroll: true });
+    };
+  };
+  /* end core */
+  /* motion */
+  // Bead's surfaces and motion. White cards with large corners and a soft shadow lie on a pale page. What is chosen
+  // is a dark bead with a slight sheen (light, at night), and it glides: it starts slowly, ends slowly and never
+  // bounces. Live things and data take the accent.
+  // --bead-page is what a component lies on, --bead-top a piece on it and --bead-sh its shadow: white and lifted on the
+  // page, a flat grey in a card. --bead-slot is a groove, --bead-rest data that isn't chosen, --bead-key the bead,
+  // --bead-pill the white one that glides in a groove in a card.
+  // --bead-live, -strong, -quiet, -edge, -good, -warn and -bad are the theme's own colours, kept dark (at night: light)
+  // enough to be read on all of these. (Mixed in OKLab: in OKLCH a nearly grey colour has no hue, and would turn red.)
+  const nights = (text) => `@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){${text}}}:where(:root[data-theme="dark"]){${text}}`;
+  const reads = { live: ["--ui-accent", ".5", ".74"], strong: ["--ui-primary", ".46", ".82"], quiet: ["--ui-ink-2", ".48", ".76"], edge: ["--ui-ink-3", ".61", ".62"], good: ["--ui-good", ".44", ".81"], warn: ["--ui-warn", ".45", ".82"], bad: ["--ui-bad", ".48", ".78"] };
+  const read = (how) => Object.entries(reads).map(([name, from]) => `--bead-${name}:${how(...from)}`).join(";");
+  const FLAT = "0 0 0 0 transparent,0 0 0 0 transparent";
+  style("bead", `
+@property --bead-x{syntax:"<number>";inherits:true;initial-value:0}
+:where(:root){--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 9px 18px -7px rgb(var(--ui-shade)/.17),0 1px 3px rgb(var(--ui-shade)/.09);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 6px 10px -4px rgb(var(--ui-shade)/.38);--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:var(--bead-soft);--bead-key:linear-gradient(color-mix(in srgb,var(--ui-primary) 87%,#fff),color-mix(in srgb,var(--ui-primary) 72%,#000));--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
+${nights("--bead-soft:inset 0 1px 0 rgb(255 255 255/.09),0 10px 18px -8px rgb(0 0 0/.9);--bead-high:inset 0 1px 0 rgb(255 255 255/.11),0 22px 48px -10px #000;--bead-ksh:0 6px 10px -4px rgb(0 0 0/.9);--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface));--bead-key:linear-gradient(color-mix(in srgb,var(--ui-primary) 70%,#fff),color-mix(in srgb,var(--ui-primary) 88%,#000))")}
+@supports (color:oklab(from red l a b)){:where(:root){${read((from, day) => `oklab(from var(${from}) min(l,${day}) a b)`)}}${nights(read((from, day, night) => `oklab(from var(${from}) max(l,${night}) a b)`))}}
+:where(ui-card){--bead-page:var(--ui-surface);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
+:where(ui-sheet,ui-dialog,[data-bead-panel]){--bead-page:var(--ui-raised);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
+:where(ui-card,ui-sheet,ui-dialog,[data-bead-panel]) :where(ui-card){--bead-page:var(--bead-fill);--bead-top:var(--ui-surface)}
+:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) 28%,var(--bead-page))}
+@property --_pull{syntax:"<length>";inherits:true;initial-value:0px}
+@property --_tall{syntax:"<number>";inherits:true;initial-value:0}
+@keyframes bead-breathe{50%{opacity:.4}}
+@keyframes bead-grow{0%{scale:.3;opacity:0}}
+[data-bead-count]{display:inline-block;position:relative;-webkit-text-fill-color:transparent}
+[data-bead-count]::after{content:attr(data-bead-count);position:absolute;inset:0;white-space:nowrap;-webkit-text-fill-color:currentColor}`);
+  const EASE = "cubic-bezier(.2,.7,.2,1)", GLIDE = "cubic-bezier(.37,0,.63,1)";
+  /** Where a finger last came down and on what, so that what it calls up can grow out of that. */
+  const finger = { x: 0, y: 0, time: -1e4, box: null };
+  addEventListener("pointerdown", (e) => Object.assign(finger, { x: e.clientX, y: e.clientY, time: performance.now(), box: e.target.closest?.('button,[role="button"],ui-select,ui-date,ui-row,ui-chip')?.getBoundingClientRect() }), { capture: true, passive: true });
+  const fresh = () => performance.now() - finger.time < 900;
+  /** Sends the bead to one of several equal places. The words there read --bead-x too, so each letter turns as the bead's edge passes it. */
+  const glide = (el, all, at, jump = el._bead === undefined) => {
+    el._bead = at;
+    all.forEach((one, i) => one.style.setProperty("--_i", i));
+    if (jump) el.style.transition = "none";
+    el.style.setProperty("--_wide", 1 / all.length);
+    el.style.setProperty("--bead-x", at);
+    if (jump) { getComputedStyle(el).getPropertyValue("--bead-x"); requestAnimationFrame(() => { el.style.transition = ""; }); }
+  };
+  /** Puts a piece in its place. The first time it is simply there; after that it glides over from where it is. */
+  const settle = (el, place, jump) => {
+    if (jump) el.style.transition = "none";
+    Object.assign(el.style, place);
+    if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
+  };
+  /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
+  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+    if (calm.matches) return;
+    things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
+  };
+  /* end motion */
+  /* component */
+
+  // A white card with large corners and a soft shadow. One inside another is a grey field.
+  style("bead-card", `
+ui-card{position:relative;isolation:isolate;display:block;box-sizing:border-box;padding:18px;border-radius:26px;background:var(--ui-surface);box-shadow:var(--bead-soft);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s}
+:where(ui-card,ui-sheet,ui-dialog,[data-bead-panel]) ui-card{border-radius:20px;background:var(--bead-fill);box-shadow:none}
+ui-card[flush]{padding:0;overflow:hidden}
+ui-card[pressable]{padding-right:46px;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-card[pressable]::after{content:"";position:absolute;right:21px;top:calc(50% - 5px);width:9px;height:9px;box-sizing:border-box;border:solid var(--bead-edge);border-width:1.75px 1.75px 0 0;border-radius:1px;transform:rotate(45deg)}
+ui-card[pressable]:active{scale:.98;transition-duration:.08s}
+ui-card[pressable]:focus-visible{outline:3px solid var(--bead-live);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){ui-card{transition:none}ui-card[pressable]:active{scale:none}}`);
+
+  class Card extends UI {
+    static observedAttributes = ["pressable"];
+    build() {
+      this.addEventListener("keydown", (e) => {
+        if (!this.pressable || e.target !== this || (e.key !== "Enter" && e.key !== " ")) return;
+        e.preventDefault();
+        if (!e.repeat) this.click();
+      });
+    }
+    draw() {
+      if (this.pressable) { this.setAttribute("role", "button"); this.tabIndex = 0; }
+      else if (this.getAttribute("role") === "button") { this.removeAttribute("role"); this.removeAttribute("tabindex"); }
+    }
+  }
+  reflect(Card, [], ["flush", "pressable"]);
+  define("ui-card", Card);
+})();

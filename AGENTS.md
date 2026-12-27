@@ -17,6 +17,8 @@ State on Dec 25, 2026: Fold 1.3.0, Etch 1.1.0, Inlay 1.2.0, Drape 1.1.1 and Fan 
 
 The owner wants looks that are calm and easy to read, never very colourful or cartoony, and wants to see a new one as a picture before it is built.
 
+Bead 1.0.0 is complete too, with the same tests passed: on its own, half and half with each of Fold, Etch, Inlay, Drape, Fan and Deck, and with less motion. It hasn't been on a phone. Its bead is placed by one registered number, `--bead-x`, on the row it glides along (`glide` in `sets/bead/parts/motion.js`); the words there read the same number, so each letter changes colour as the bead's edge passes it. It is the only set that carries a font: Arimo, as data in `theme.css`, for Latin letters, with its licence in `sets/bead/OFL.txt`. `publish/build.mjs` lets the page to try a style on load such a font, and leaves the policy of every other set's page as it was released.
+
 Deck 1.0.0 is complete as well, with the same tests passed: on its own, half and half with each of Fold, Etch, Inlay, Drape and Fan, and with less motion. It hasn't been on a phone. A plate is one box: the side and the plate below are `box-shadow`s without blur (`sets/deck/parts/look.js`). A thing that moves uses `translate` for its place and `transform` for its hop, or the other way round (`hop` in `parts/motion.js`); on an SVG `<g>` Chrome loses the first while the second runs, so the plates of the chart are two groups, one in the other.
 
 A trap: `--_l`, `--_r`, `--_t` and other names given to `@property` are registered and not inherited, so set them on the element that draws, never on its parent for a `::before`, and don't use such a name for something else: look for it with `grep -r "@property" sets spec` first.

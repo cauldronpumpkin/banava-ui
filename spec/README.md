@@ -33,6 +33,8 @@ Inlay draws its header, tab bar and other pieces of its frame in the primary col
 
 Deck keeps the primary colour for the one plate that is chosen and for main buttons; all other plates are `--ui-surface` with an edge and a side mixed from it. The accent is only on small things and on what you give it to.
 
+Bead uses the primary colour for the bead, which marks what is chosen, and for main buttons, with a slight sheen from lighter to darker. The accent is for live things: the chosen value of a chart, a goal that is reached, a ring round what you write in. It is made darker on a light page, and lighter on a dark one, where it would be hard to see.
+
 Drape shows the primary colour as a light, calm shade of it with dark text, on buttons and switches, so a strong colour gets quieter there. Its layers come from `--ui-surface`: a `ui-card` that fills the width of a page becomes a layer from edge to edge, and each one after it is a tone deeper. The page needs no extra markup for that. A card beside another one, or in a box with a colour of its own, stays an ordinary card.
 
 Fan works the same way: a `ui-card` that fills the width of a page becomes a curved band from edge to edge, the bands take turns between two tones of `--ui-surface`, and the header and the tab bar are a tone deeper than both. In dark, what is chosen is a light shade of the primary colour and main buttons are a deep one.
@@ -48,6 +50,8 @@ Every set comes with 8 or more palettes. `sets/<set>/palettes.json` names them a
 Palettes are calm: one deep colour and one soft one, never two loud ones.
 
 `--ui-display` is optional: a font for titles and large figures. A set that doesn't use it needs no change, and a component that does falls back to `--ui-font`. `--ui-round` is optional too: the corner radius for panels the app draws itself, so they match the set. Components don't read it.
+
+A set may bring its own font: an `@font-face` in `theme.css` with the file inside it as `data:`, never an address. Keep it to the letters it needs (Bead's is 29 KB before it is written as text) and end `--ui-font` with ordinary fonts for the rest. An app whose Content-Security-Policy has a `font-src` needs `data:` in it; without that, the app shows the next font in the list.
 
 Light and dark follow the phone. `data-theme="light"` or `"dark"` on `<html>` fixes one.
 
