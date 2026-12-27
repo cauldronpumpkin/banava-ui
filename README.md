@@ -2,11 +2,11 @@
 
 Ready-made interface components for the small web apps that Banava builds. The aim is faster builds and better-looking apps: Banava's agent writes one tag, and the finished component comes with it.
 
-A **set** is a complete family of the same 54 components in one design. Every set has the same tags, options and events, so changing the set changes an app's look and nothing else.
+A **set** is a complete family of the same 54 components in one design. Every set has the same tags, options and events, so changing the set changes an app's look and nothing else. A set may have extra components on top of the 54; only [Bead](sets/bead) has some now, 34 of them.
 
 | Set | Look | State |
 | --- | --- | --- |
-| [Bead](sets/bead) | White cards with large corners on a pale page, light figures, and one near-black bead that glides to what is chosen | Complete, 1.0.0 |
+| [Bead](sets/bead) | White cards with large corners on a pale page, light figures, and one near-black bead that glides to what is chosen | Complete, 1.1.0, with 34 extra components |
 | [Fold](sets/fold) | Folded paper: crisp sheets with a turned-up corner, and choices that turn over | Complete, 1.3.0 |
 | [Etch](sets/etch) | Fine lines on a plain page, serif titles, one deep colour for what is chosen | Complete, 1.1.0 |
 | [Inlay](sets/inlay) | A deep frame with a warm page let into it; what is chosen opens into the page | Complete, 1.2.0 |
@@ -33,7 +33,7 @@ Every set can be recoloured: it comes with 9 palettes, and `spec/colour.mjs` mak
 ## Where things are
 
 ```
-spec/      what every set has to follow: rules, the list of 54, usage notes, shared code
+spec/      what every set has to follow: rules, the list of 54 and the extra ones, usage notes, shared code
 sets/      one folder per design; a new set adds a folder here and nothing else
 gallery/   example screens to try a set on a phone, and the website made from them
 publish/   makes the files Banava reads from the website, and names the sets that were taken out
@@ -68,7 +68,7 @@ Banava has this built in. [docs/banava.md](docs/banava.md) says how a style gets
 
 ## Try it
 
-`gallery/scenes/everything.html` shows all 54, live. The magnifier at the top lists them and goes to the one you tap. `practice.html` is a small example app. Make either one file for a phone:
+`gallery/scenes/everything.html` shows all 54, live, and the extra ones of a set that has them (`more.html` beside it holds those). The magnifier at the top lists them and goes to the one you tap. `practice.html` is a small example app. Make either one file for a phone:
 
 ```
 node gallery/bundle.mjs gallery/scenes/everything.html out.html
@@ -76,7 +76,7 @@ node gallery/bundle.mjs gallery/scenes/everything.html out.html
 
 ### The gallery website
 
-`gallery/site.mjs` makes a small website: a first page with a live preview of every set, and a page per set with all 54 components and a strip on top to change sets and colours. **Colours** opens a second strip along the bottom, with the set's palettes in a row and a pencil for a colour of your own. The page changes at once, and all of it stays in view, also with a sheet or a menu open. The tab, the light or dark choice, the open strip and your own colour stay when you change sets. It reads `sets/`, so a new set appears by itself once its `set.json` says `"complete"`.
+`gallery/site.mjs` makes a small website: a first page with a live preview of every set, and a page per set with all of its components and a strip on top to change sets and colours. **Colours** opens a second strip along the bottom, with the set's palettes in a row and a pencil for a colour of your own. The page changes at once, and all of it stays in view, also with a sheet or a menu open. The tab, the light or dark choice, the open strip and your own colour stay when you change sets. It reads `sets/`, so a new set appears by itself once its `set.json` says `"complete"`.
 
 ```
 node gallery/site.mjs out-folder
@@ -95,4 +95,4 @@ node tests/check.mjs            # rules, without a browser
 node tests/check.mjs --stamp    # after a change to shared code: copies it in, updates sizes, hashes, packs and spec/agent.json
 ```
 
-`tests/behaviour.js` taps through the gallery's page in a browser and checks all 54. Its first lines say how to run it.
+`tests/behaviour.js` taps through the gallery's page in a browser and checks all 54; `tests/behaviour-more.js` does the same for the extra ones. Their first lines say how to run them.

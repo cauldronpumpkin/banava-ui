@@ -1,0 +1,214 @@
+<!-- Examples of the components that only some sets have. gallery/bundle.mjs puts those of a page's set at the end of
+     their screen in everything.html. This file is not a page of its own. -->
+<style>
+  /* Only the page around the extra components. */
+  .m-word { margin: 0; font-size: 34px; line-height: 1.2; }
+  .m-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .m-grid > div { aspect-ratio: 1; overflow: hidden; border-radius: 16px; }
+  .m-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .m-middle { display: grid; justify-items: center; }
+</style>
+<template data-of="hint" data-in="basics">
+      <h2>Hint bubble <code>ui-hint</code></h2>
+      <ui-card><div class="spread"><span>Resting heart rate <ui-hint id="m-hint" label="Resting heart rate" text="Beats per minute after ten calm minutes. Lower is usually fitter."></ui-hint></span><span>58</span></div></ui-card>
+</template>
+<template data-of="slide-confirm" data-in="basics">
+      <h2>Slide to confirm <code>ui-slide-confirm</code></h2>
+      <ui-slide-confirm id="m-slide" label="Slide to start the ride" after="Ride started"></ui-slide-confirm>
+      <ui-slide-confirm id="m-slide-red" tone="danger" label="Slide to delete 214 notes" after="Deleted"></ui-slide-confirm>
+</template>
+<template data-of="poll" data-in="basics">
+      <h2>Poll <code>ui-poll</code></h2>
+      <ui-card><ui-poll id="m-poll" label="Where shall we meet?"><button value="park" data-votes="7">In the park</button><button value="cafe" data-votes="4">Garden cafe</button><button value="home" data-votes="2">At Theo's place</button></ui-poll></ui-card>
+</template>
+<template data-of="answer" data-in="basics">
+      <h2>Formatted answer <code>ui-answer</code></h2>
+      <ui-card><ui-answer id="m-answer"></ui-answer><ui-button id="m-write" size="small" kind="quiet" icon="refresh" style="margin-top:14px">Write it again</ui-button></ui-card>
+</template>
+<template data-of="form" data-in="forms">
+      <h2>Form <code>ui-form</code></h2>
+      <ui-form id="m-form" count label="Booking"><form class="stack"><ui-field label="Name"><input id="m-name" name="name" autocomplete="off" required></ui-field><ui-field label="Email"><input id="m-mail" name="mail" type="email" autocomplete="off" required></ui-field><ui-button id="m-send" type="submit" wide>Send</ui-button></form></ui-form>
+</template>
+<template data-of="keypad" data-in="forms">
+      <h2>Number keypad <code>ui-keypad</code></h2>
+      <ui-keypad id="m-amount" label="Amount to split" unit="€" decimals="2" done="Split it"></ui-keypad>
+      <ui-keypad id="m-code" label="Your code" length="4"></ui-keypad>
+</template>
+<template data-of="wheel" data-in="forms">
+      <h2>Wheel picker <code>ui-wheel</code></h2>
+      <ui-wheel id="m-wheel" label="Weight"><select id="m-kilos" aria-label="Kilos"></select><select id="m-tenths" aria-label="Tenths"><option>.0</option><option>.5</option></select><select aria-label="Unit"><option>kg</option><option>lb</option></select></ui-wheel>
+</template>
+<template data-of="slots" data-in="forms">
+      <h2>Time slots <code>ui-slots</code></h2>
+      <ui-slots id="m-slots" label="Times on Friday" value="10:30"><button value="09:00" data-taken></button><button value="09:30"></button><button value="10:00" data-taken></button><button value="10:30"></button><button value="13:00"></button><button value="14:30" data-taken></button><button value="18:30"></button></ui-slots>
+</template>
+<template data-of="colour" data-in="forms">
+      <h2>Colour picker <code>ui-colour</code></h2>
+      <ui-card><ui-colour id="m-colour" label="Label colour" value="#2f6f6b"></ui-colour></ui-card>
+</template>
+<template data-of="sketch" data-in="forms">
+      <h2>Drawing and signature <code>ui-sketch</code></h2>
+      <ui-sketch id="m-sketch" label="Drawing"></ui-sketch>
+      <ui-sketch id="m-sign" signature label="Sign here"></ui-sketch>
+</template>
+<template data-of="recorder" data-in="forms">
+      <h2>Voice recorder <code>ui-recorder</code></h2>
+      <ui-card><ui-recorder id="m-recorder" label="Tap to record a note" max="60"></ui-recorder></ui-card>
+</template>
+<template data-of="crop" data-in="forms">
+      <h2>Picture crop <code>ui-crop</code></h2>
+      <ui-crop id="m-crop" ratio="4/3" label="Cover picture"><img data-pic="2" alt="Orchard"></ui-crop>
+</template>
+<template data-of="long-list" data-in="lists">
+      <h2>Long list <code>ui-long-list</code></h2>
+      <ui-long-list id="m-long" label="Word list" style="--ui-list-height:330px"></ui-long-list>
+</template>
+<template data-of="letters" data-in="lists">
+      <h2>A to Z index <code>ui-letters</code></h2>
+      <ui-letters id="m-letters" label="Plants" style="--ui-letters-height:380px"><div id="m-plants"></div></ui-letters>
+</template>
+<template data-of="board" data-in="lists">
+      <h2>Board with columns <code>ui-board</code></h2>
+      <ui-board id="m-board" label="Kitchen works"><section data-name="To do"><div>Order tiles<small>By Friday</small></div><div>Call the plumber</div><div>Choose a tap</div></section><section data-name="Doing"><div>Paint the ceiling<small>Two coats</small></div></section><section data-name="Done"><div>Measure the room</div></section></ui-board>
+</template>
+<template data-of="swipe-deck" data-in="lists">
+      <h2>Swipe deck <code>ui-swipe-deck</code></h2>
+      <ui-swipe-deck id="m-deck" label="Names" yes="Keep" no="Pass"><div><p class="m-word">Isla</p><p class="quiet">Scottish, an island</p></div><div><p class="m-word">Mira</p><p class="quiet">Latin, wonder</p></div><div><p class="m-word">Noor</p><p class="quiet">Arabic, light</p></div></ui-swipe-deck>
+</template>
+<template data-of="selection" data-in="lists">
+      <h2>Selection <code>ui-selection</code></h2>
+      <p class="quiet">Hold a picture to select several.</p>
+      <ui-selection id="m-select" label="Pictures" corner><div data-items class="m-grid"><div><img data-pic="0" alt=""></div><div><img data-pic="1" alt=""></div><div><img data-pic="2" alt=""></div><div><img data-pic="3" alt=""></div><div><img data-pic="4" alt=""></div><div><img data-pic="5" alt=""></div></div><button value="share" data-icon="share">Share</button><button value="move" data-icon="folder">Move</button><button value="delete" data-icon="trash" data-tone="danger">Delete</button></ui-selection>
+</template>
+<template data-of="comments" data-in="lists">
+      <h2>Comments <code>ui-comments</code></h2>
+      <ui-card><ui-comments id="m-comments" label="Comments"><div data-id="1" data-name="Mara Lund" data-time="2026-12-24T09:12" data-likes="4"><p>I used oat milk and it still set well.</p></div><div data-id="2" data-to="1" data-name="Theo Brandt" data-time="2026-12-24T10:05" data-likes="1" data-liked><p>Good to know. Same amount?</p></div><div data-id="3" data-name="Ines Prado" data-time="2026-12-25T18:40"><p>Mine took ten minutes longer in a small oven.</p></div></ui-comments></ui-card>
+</template>
+<template data-of="leaderboard" data-in="lists">
+      <h2>Leaderboard <code>ui-leaderboard</code></h2>
+      <ui-card><ui-leaderboard id="m-leaders" label="This week" unit="points"><div data-score="1840">Mara Lund</div><div data-score="1715">Theo Brandt</div><div data-score="1690" data-you>You</div><div data-score="1320">Ines Prado</div></ui-leaderboard><ui-button id="m-score" size="small" kind="quiet" icon="plus" style="margin-top:12px">100 points</ui-button></ui-card>
+</template>
+<template data-of="refresh" data-in="lists">
+      <h2>Pull to refresh <code>ui-refresh</code></h2>
+      <ui-refresh id="m-refresh" style="--ui-refresh-height:220px"><ui-card flush><ui-row label="Lisbon" note="Clear, light wind" icon="sun" value="19°"></ui-row><ui-row label="Bergen" note="Rain until noon" icon="drop" value="6°"></ui-row><ui-row label="Graz" note="Fog" icon="eye" value="3°"></ui-row></ui-card></ui-refresh>
+</template>
+<template data-of="tour" data-in="popups">
+      <h2>Guided tour <code>ui-tour</code></h2>
+      <ui-button id="m-tour-open" wide kind="quiet" icon="flag">Show me round</ui-button>
+      <ui-tour id="m-tour"><div data-for="#openSheet" data-title="Slide something up">A sheet holds a detail or a short form.</div><div data-for="#openDialog" data-title="Ask first">A dialog asks one question.</div></ui-tour>
+</template>
+<template data-of="award" data-in="popups">
+      <h2>Award <code>ui-award</code></h2>
+      <ui-card><ui-award id="m-award" label="Badges"><button value="week" data-icon="fire" data-done data-note="Seven days">Warm week</button><button value="early" data-icon="sun" data-done data-note="Before 8">Early start</button><button value="far" data-icon="flag" data-part=".62" data-note="62 of 100 km">Long way</button></ui-award><ui-button id="m-reach" size="small" kind="quiet" style="margin-top:14px">Reach the last one</ui-button></ui-card>
+</template>
+<template data-of="welcome" data-in="popups">
+      <h2>Welcome pages <code>ui-welcome</code></h2>
+      <ui-welcome id="m-welcome" start="Start walking" style="--ui-welcome-height:520px"><section><img data-pic="0" alt=""><h2>Find a quiet way</h2><p>Paths near you, sorted by how few people walk them.</p></section><section><img data-pic="2" alt=""><h2>Works off the grid</h2><p>Every path you open stays on this phone.</p></section></ui-welcome>
+</template>
+<template data-of="story" data-in="popups">
+      <h2>Story viewer <code>ui-story</code></h2>
+      <ui-story id="m-story" label="Your year" seconds="5" style="--ui-story-height:500px"><section><img data-pic="1" alt=""><h2>412 km on foot</h2><p>That is Lisbon to the border, and most of the way back.</p></section><section><img data-pic="3" alt=""><h2>June was the big one</h2><p>Nineteen walks, eleven of them before breakfast.</p></section><section><h2>Your longest streak: 23 days</h2><p>From 2 to 24 October.</p></section></ui-story>
+</template>
+<template data-of="year" data-in="data">
+      <h2>Year of days <code>ui-year</code></h2>
+      <ui-card><ui-year id="m-year" label="Practice" unit="min" to="2026-12-27"></ui-year></ui-card>
+</template>
+<template data-of="gauge" data-in="data">
+      <h2>Gauge <code>ui-gauge</code></h2>
+      <ui-card><ui-gauge id="m-gauge" label="Noise in the room" value="54" min="20" max="110" unit="dB" zones="50 good Quiet, 80 warn Busy, 110 bad Harmful"></ui-gauge></ui-card>
+</template>
+<template data-of="special-chart" data-in="data">
+      <h2>Special charts <code>ui-special-chart</code></h2>
+      <ui-card><ui-special-chart id="m-radar" type="radar" label="Skills"></ui-special-chart></ui-card>
+      <ui-card><ui-special-chart id="m-scatter" type="scatter" label="Sleep and runs" x="h slept" y="km run"></ui-special-chart></ui-card>
+      <ui-card><ui-special-chart id="m-candles" type="candles" label="Share price"></ui-special-chart></ui-card>
+      <ui-card><ui-special-chart id="m-funnel" type="funnel" label="From visit to order"></ui-special-chart></ui-card>
+      <ui-card><ui-special-chart id="m-treemap" type="treemap" label="Where the money went" unit="€"></ui-special-chart></ui-card>
+      <ui-card><ui-special-chart id="m-flow" type="flow" label="Energy at home" unit="kWh"></ui-special-chart></ui-card>
+</template>
+<template data-of="audio" data-in="data">
+      <h2>Audio player <code>ui-audio</code></h2>
+      <ui-card><ui-audio id="m-audio" label="Three notes" note="Made by this page" peaks="18,63,89,95,78,45,28,58,58,43,26,25,28,48,79,82,63,28,53,77,92,74,45,27,32,22,30,49,39,37,65,85,85,75,38,50,67,65,47,26,29,34,49,63"><audio></audio></ui-audio></ui-card>
+      <ui-audio id="m-audio-mini" mini label="Three notes"><audio></audio></ui-audio>
+</template>
+<template data-of="clock-face" data-in="data">
+      <h2>Clock face <code>ui-clock-face</code></h2>
+      <ui-card><div class="two"><ui-clock-face id="m-clock" set numbers value="10:08" label="Turn the hands"></ui-clock-face><ui-clock-face label="Tokyo" zone="Asia/Tokyo"></ui-clock-face></div></ui-card>
+</template>
+<template data-of="ticket" data-in="data">
+      <h2>Ticket <code>ui-ticket</code></h2>
+      <ui-ticket id="m-ticket" label="Night train to Vienna" note="Sleeper, one way" code="NX-4471-0928"><span data-name="Leaves">Fri, 21:40</span><span data-name="Platform">7</span><span data-name="Coach">23</span><span data-name="Bed">41, lower</span></ui-ticket>
+</template>
+<template data-of="receipt" data-in="data">
+      <h2>Receipt <code>ui-receipt</code></h2>
+      <ui-receipt id="m-receipt" label="Corner cafe" note="27 Dec, 10:12" currency="EUR" tax="10" included share><span data-price="3.2" data-count="2">Flat white</span><span data-price="6.5">Mushroom toast</span><span data-price="2.8">Lemon cake</span></ui-receipt>
+</template>
+<template data-of="qr" data-in="data">
+      <h2>QR code <code>ui-qr</code></h2>
+      <ui-card><div class="m-middle"><ui-qr id="m-qr" value="WIFI:T:WPA;S:Garden Guest;P:example-only;;" note="Garden Guest Wi-Fi"></ui-qr></div></ui-card>
+</template>
+<template data-of="reader" data-in="data">
+      <h2>Reading view <code>ui-reader</code></h2>
+      <ui-reader id="m-reader" label="Field guide" style="--ui-reader-height:430px"><article><h2>The shore</h2><p>The sea leaves twice a day, and what it leaves behind is worth the walk. Go two hours before the lowest water, follow it out, and turn back when it does. Wet sand is firm, dry sand is slow.</p><p>The sea leaves twice a day, and what it leaves behind is worth the walk. Go two hours before the lowest water, follow it out, and turn back when it does. Wet sand is firm, dry sand is slow.</p><p>The sea leaves twice a day, and what it leaves behind is worth the walk. Go two hours before the lowest water, follow it out, and turn back when it does. Wet sand is firm, dry sand is slow.</p><h2>Reading the tide</h2><p>The sea leaves twice a day, and what it leaves behind is worth the walk. Go two hours before the lowest water, follow it out, and turn back when it does. Wet sand is firm, dry sand is slow.</p><p>The sea leaves twice a day, and what it leaves behind is worth the walk. Go two hours before the lowest water, follow it out, and turn back when it does. Wet sand is firm, dry sand is slow.</p><p>The sea leaves twice a day, and what it leaves behind is worth the walk. Go two hours before the lowest water, follow it out, and turn back when it does. Wet sand is firm, dry sand is slow.</p><h2>Birds at low water</h2><p>The sea leaves twice a day, and what it leaves behind is worth the walk. Go two hours before the lowest water, follow it out, and turn back when it does. Wet sand is firm, dry sand is slow.</p><p>The sea leaves twice a day, and what it leaves behind is worth the walk. Go two hours before the lowest water, follow it out, and turn back when it does. Wet sand is firm, dry sand is slow.</p><p>The sea leaves twice a day, and what it leaves behind is worth the walk. Go two hours before the lowest water, follow it out, and turn back when it does. Wet sand is firm, dry sand is slow.</p></article></ui-reader>
+</template>
+<template data-of="code-block" data-in="data">
+      <h2>Code block <code>ui-code-block</code></h2>
+      <ui-code-block id="m-block" language="js" name="timer.js" marks="3"><pre>// Seconds left, never below zero
+const left = (end) =&gt; {
+  const s = (end - Date.now()) / 1000;
+  return Math.max(0, Math.round(s));
+};</pre></ui-code-block>
+</template>
+<!-- after the page -->
+<script>
+  /* What the extra components show. Each part runs only when the set has that component. */
+  const more = (id, go) => { const el = $(id); if (el) go(el); };
+  more("m-answer", (el) => {
+    const text = "## Keep basil alive\n\nBasil likes **light, warmth and steady water**. Most plants from the shop are *twenty* in one pot.\n\n1. Split the pot into three\n2. Water from below, about `100 ml`\n3. Pinch the top leaves every week\n\n| Place | Light | Lasts |\n| --- | --- | --- |\n| Sill | 6 h | 3 months |\n| Shelf | 2 h | 3 weeks |\n\n> Yellow leaves mean too much water.\n\nMore on [herbs indoors](app:herbs).";
+    el.text = text;
+    el.addEventListener("link", (e) => $("toast").show(`${e.detail.href} would open here`));
+    $("m-write").addEventListener("click", async () => {
+      if (el.busy) return;
+      el.text = ""; el.busy = true;
+      for (let i = 0; i < text.length; i += 6) { el.add(text.slice(i, i + 6)); await new Promise((done) => setTimeout(done, 30)); }
+      el.busy = false;
+    });
+  });
+  more("m-form", (el) => el.addEventListener("send", (e) => $("toast").show(`Booked for ${e.detail.values.name}`, { tone: "good" })));
+  more("m-amount", (el) => el.addEventListener("done", (e) => $("toast").show(`€${e.detail.value} split`)));
+  more("m-code", (el) => el.addEventListener("done", (e) => { if (e.detail.value === "2580") $("toast").show("Open", { tone: "good" }); else el.wrong(); }));
+  more("m-kilos", (el) => { el.innerHTML = Array.from({ length: 120 }, (_, i) => `<option${i === 42 ? " selected" : ""}>${i + 30}</option>`).join(""); });
+  more("m-long", (el) => { el.items = Array.from({ length: 12480 }, (_, i) => ({ label: ["Harbour", "Lantern", "Meadow", "Orchard", "Pebble", "Quarry", "River", "Saddle", "Thimble", "Willow"][i % 10], note: `Word ${i + 1}`, value: ["noun", "noun", "verb"][i % 3] })); });
+  more("m-plants", (el) => { el.innerHTML = "Agave Aloe Anthurium Basil Begonia Cactus Calathea Clivia Dahlia Dracaena Echeveria Fern Fig Geranium Hoya Iris Ivy Jade Kalanchoe Lavender Lily Maranta Mint Monstera Neem Orchid Palm Pilea Pothos Rosemary Sage Thyme Tulip Violet Yucca Zinnia".split(" ").map((name) => `<ui-row label="${name}"></ui-row>`).join(""); });
+  more("m-select", (el) => el.addEventListener("action", (e) => { $("toast").show(`${e.detail.value}: ${e.detail.items.length}`); el.selecting = false; }));
+  more("m-comments", (el) => el.addEventListener("reply", (e) => el.add({ id: `r${Date.now()}`, name: "You", text: `Thank you, ${e.detail.name.split(" ")[0]}.`, to: e.detail.id })));
+  more("m-score", (el) => el.addEventListener("click", () => { const you = document.querySelector("#m-leaders [data-you]"); you.dataset.score = +you.dataset.score + 100; }));
+  more("m-refresh", (el) => el.addEventListener("refresh", () => setTimeout(() => { el.busy = false; }, 1400)));
+  more("m-tour", (el) => $("m-tour-open").addEventListener("click", () => el.show()));
+  more("m-reach", (el) => el.addEventListener("click", () => $("m-award").celebrate("far", "You walked 100 km this month.")));
+  more("m-welcome", (el) => el.addEventListener("done", () => { el.value = 0; $("toast").show("The app would start here"); }));
+  more("m-story", (el) => el.addEventListener("done", (e) => { if (e.detail.why === "close") $("toast").show("The story would close here"); }));
+  more("m-year", (el) => {
+    const days = {};
+    for (let i = 0; i < 371; i++) { const day = new Date(Date.UTC(2026, 11, 27 - i)).toISOString().slice(0, 10), v = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1; if (v > .34) days[day] = Math.round((v - .3) * 70 * (1.1 - i / 600)); }
+    el.days = days;
+  });
+  more("m-radar", (el) => {
+    const named = (list) => list.map(([name, value, second]) => ({ name, value, second }));
+    el.data = named([["Rhythm", 8, 5], ["Reading", 5, 4], ["Ear", 7, 6], ["Tone", 6, 3], ["Tempo", 9, 7], ["Memory", 4, 4]]);
+    $("m-scatter").data = [[5.5, 2.1], [6, 3.4], [6.2, 2.6], [6.8, 4.8], [7, 4.1], [7.4, 6.2], [7.5, 5], [7.9, 7.1], [8.2, 6], [8.4, 8.3], [6.5, 3.1], [8, 7.8]].map(([x, y], i) => ({ name: `Day ${i + 1}`, x, y }));
+    $("m-candles").data = Array.from({ length: 14 }, (_, i) => { const open = 42 + 6 * Math.sin(i * .7) + i * .5, close = open + 3.4 * Math.sin(i * 2.1 + 1), at = (v) => +v.toFixed(1); return { name: `${i + 3} Mar`, open: at(open), close: at(close), high: at(Math.max(open, close) + 1.4), low: at(Math.min(open, close) - 1.2) }; });
+    $("m-funnel").data = named([["Visits", 4200], ["Looked at a plan", 2600], ["Started", 980], ["Ordered", 610]]);
+    $("m-treemap").data = named([["Rent", 940], ["Food", 410], ["Travel", 260], ["Music", 120], ["Garden", 95], ["Books", 60], ["Gifts", 45]]);
+    $("m-flow").data = [["Roof", "House", 9], ["Roof", "Car", 4], ["Grid", "House", 6], ["Grid", "Heating", 8], ["Battery", "House", 3]].map(([from, to, value]) => ({ from, to, value }));
+  });
+  more("m-audio", (el) => {
+    /* Three soft notes again and again for 24 seconds, worked out here, so the page needs no file. */
+    const rate = 8000, long = 24 * rate, bytes = new DataView(new ArrayBuffer(44 + long)), word = (at, text) => [...text].forEach((c, i) => bytes.setUint8(at + i, c.charCodeAt()));
+    word(0, "RIFF"); bytes.setUint32(4, 36 + long, true); word(8, "WAVEfmt "); bytes.setUint32(16, 16, true); bytes.setUint16(20, 1, true); bytes.setUint16(22, 1, true);
+    bytes.setUint32(24, rate, true); bytes.setUint32(28, rate, true); bytes.setUint16(32, 1, true); bytes.setUint16(34, 8, true); word(36, "data"); bytes.setUint32(40, long, true);
+    for (let i = 0; i < long; i++) { const t = i / rate, note = Math.floor(t / .8) % 4, part = t / .8 % 1; bytes.setUint8(44 + i, 128 + 34 * Math.sin(t * 2 * Math.PI * [262, 330, 392, 330][note]) * Math.min(1, part * 20) * (1 - part)); }
+    const src = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
+    for (const id of ["m-audio", "m-audio-mini"]) $(id).querySelector("audio").src = src;
+  });
+</script>

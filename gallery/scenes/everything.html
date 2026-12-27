@@ -329,7 +329,7 @@
     }
   });
   /* The list of all components, from the titles on the pages. */
-  for (const title of document.querySelectorAll("section h2")) {
+  for (const title of document.querySelectorAll("section > .page > h2")) {
     const tab = title.closest("section").dataset.screen, tag = title.querySelector("code")?.textContent;
     title.id = "at-" + (tag || "ui-screens");
     const row = Object.assign(document.createElement("ui-row"), { label: title.firstChild.data.trim(), value: tab === "popups" ? "Pop-ups" : tab[0].toUpperCase() + tab.slice(1), pressable: true });

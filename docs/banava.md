@@ -1,6 +1,6 @@
 # How Banava uses the components
 
-For a coding agent, or a person, who has not seen the two repos together. It says how a style from here reaches an app that Banava builds, in what order to release one, what has to stay as it is, and which small changes in Banava are still open. Checked against Banava's `main` at `9bf2d89` (Dec 25, 2026).
+For a coding agent, or a person, who has not seen the two repos together. It says how a style from here reaches an app that Banava builds, in what order to release one, what has to stay as it is, and which small changes in Banava are still open. Checked against Banava's `main` at `9bf2d89` (Dec 25, 2026), and what is said of extra components at `0e72552` (Dec 27, 2026).
 
 Banava has this built in: pull requests 69, 72, 73, 74 and 75. Its own notes are decision 0077 and the "App styles" line in its `docs/ARCHITECTURE.md`. **Change nothing in Banava from here**; its owner asked for that, and does those changes on their own.
 
@@ -26,13 +26,13 @@ Banava reads `https://cauldronpumpkin.github.io/banava-ui/styles/`. `.github/wor
 | `<set>-<version>.json` | The pack: shared code once, each component's own code, the theme, 9 palettes |
 | `<set>-<version>-page.txt` | The page to try the style on: the gallery with all components, and `window.look.pick` for its colours |
 | `<set>-<version>-light.webp`, `-dark.webp` | Its pictures |
-| `guide-<version>.json` | `spec/agent.json`: the list, the rules and a note for each component |
+| `guide-<version>.json` | The list, the rules and a note for each component: `spec/agent.json` for sets with the 54, and a version of its own for a set with more |
 | `catalog.json` | Every version released so far |
 
 ```json
 {
   "format": 1,
-  "guides": [ { "version": "1.3.0", "file": FILE } ],
+  "guides": [ { "version": "1.4.0", "file": FILE }, { "version": "1.3.0", "file": FILE } ],
   "styles": [ {
     "name": "etch", "title": "Etch", "look": "...", "version": "1.1.0",
     "guide": "1.3.0",
@@ -61,6 +61,8 @@ The same pack and names always give the same bytes, whatever order they were ask
 
 **A set gets a new version for every change, and the guide gets one whenever the list, a note or `spec/start.md` changes.** The check on a pull request says when one is missing. Each style is published with its own guide, so an app built with an older version keeps the list and notes that fit it.
 
+**A set may have components that others lack.** Bead 1.1.0 has 88, the others 54, and its entry names guide 1.4.0 while theirs name 1.3.0. The model of a Bead app reads of all 88. In an app of another style it never reads of the 34, and if it asks for one all the same, `ui_components` answers that there is none by that name and to build it.
+
 **A change that adds a component needs this order:**
 
 1. Banava's hosting has the admin page from pull request 74, and the owner's phone has an app version with it. Before that, every phone reads one guide for all styles, the oldest one, and the model never hears of the new components.
@@ -77,7 +79,7 @@ Apps that exist keep the version they were built with. Nothing moves them to a n
 Banava checks these, and refuses a style or a kit that breaks one:
 
 - `format` is 1 in the pack, the guide and the catalog.
-- Every file is at most 2,000,000 bytes. The largest pack is 0.5 MB now, the largest try-out page 0.6 MB.
+- Every file is at most 2,000,000 bytes. The largest pack is 0.7 MB now, the largest try-out page 0.8 MB, both of Bead.
 - File names: `[a-z0-9][a-z0-9.-]{0,80}`. Set names: small letters, digits and dashes. Component names: small letters and dashes.
 - A palette's two colours are six-digit hex.
 - The text checks Banava runs on every app also run on the kit, in its own tests with all components of every set. So no component may use `fetch`, `XMLHttpRequest`, `WebSocket`, `localStorage` or other storage, `window.open`, an address to load something from, `alert`, `confirm` or `prompt`, or call `host` itself. A component tells the app what happened, and the app calls `host`; the note says which part of `host` that is.
@@ -87,6 +89,7 @@ Banava checks these, and refuses a style or a kit that breaks one:
 What components meet inside an app, so nobody has to look it up again:
 
 - `<input type="file">` opens the phone's picker, with `accept` and `multiple`. `capture` does nothing, so a photo comes from `host.camera.takePhoto()`.
+- `getUserMedia` for sound works once the app declares `microphone`; `ui-recorder` needs it, and its note says so. Sound from `data:`, `blob:` and the app's own files plays.
 - Pictures may come from the app's own files, `data:` and `blob:` addresses.
 - Android draws its clock and gesture line over an app that has `viewport-fit=cover`, dark in light mode and light in dark mode. Every set keeps the page's colour behind them. They follow the phone, not the app: an app with its own light and dark switch has to call `host.screen.setStatusBar`, and `spec/start.md` tells the model so.
 
@@ -94,7 +97,7 @@ What components meet inside an app, so nobody has to look it up again:
 
 Small, and nothing depends on them. Each needs its owner's yes first.
 
-- **The contents list of a large app.** For an app too large to send whole, the model gets a list of controls. `KIT_CONTROLS` and `KIT_FIELDS` in `agent/contents/ContentsParsers.kt` name the components from before Dec 26, so the newer ones are missing from it. Controls to add: `chat`, `day-plan`, `donut`, `editor`, `message-box`, `photos`, `rating`, `reorder`, `scale`, `steps`, `table`, `tiles`, `timer`, `week`. Fields to add: `suggest`, `photo-picker`.
+- **The contents list of a large app.** For an app too large to send whole, the model gets a list of controls. `KIT_CONTROLS` and `KIT_FIELDS` in `agent/contents/ContentsParsers.kt` name the 54 but not the extra components of Bead 1.1.0, so those with an `id` show there without being called controls. Controls to add: `audio`, `award`, `board`, `clock-face`, `colour`, `comments`, `crop`, `hint`, `keypad`, `letters`, `long-list`, `poll`, `reader`, `receipt`, `recorder`, `refresh`, `selection`, `sketch`, `slide-confirm`, `slots`, `special-chart`, `story`, `swipe-deck`, `tour`, `welcome`, `year`. Fields to add: `wheel`. Its test reads the published packs, so add them once Bead 1.1.0 is published.
 - **The tap test.** It taps a sheet's Close button before what is inside. Every Close and Back here carries `data-ui-exit`; sorting those last lets the test reach the form.
 
 ## Keep the repo public

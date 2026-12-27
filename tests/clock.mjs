@@ -144,6 +144,17 @@ const inPage = () => {
     "time picker": () => { tab("forms"); $("at").click(); },
     "writing in a search box": () => { tab("forms"); $("find").focus(); },
   };
+  // What only some sets have (gallery/scenes/more.html).
+  const more = {
+    "guided tour": () => { tab("popups"); $("m-tour").show(); },
+    "an award": () => { tab("popups"); $("m-award").celebrate("far"); },
+    "hint bubble": () => { $("m-hint").open = true; },
+    "selecting pictures": () => { tab("lists"); $("m-select").selecting = true; $("m-select").scrollIntoView({ block: "center" }); },
+    "a story behind the bars": () => { tab("popups"); $("m-story").paused = true; down($("m-story").getBoundingClientRect().top + scrollY + 60); },
+    "crop, page scrolled": () => { tab("forms"); down($("m-crop").getBoundingClientRect().top + scrollY + 40); },
+    "a long list behind the bars": () => { tab("lists"); down($("m-long").getBoundingClientRect().top + scrollY + 50); },
+  };
+  if ($("m-tour")) Object.assign(over, more);
   for (const name in over) states[name] = () => { tab("basics"); over[name](); };
   for (const name of ["side menu", "sheet", "dialog", "date picker"]) states[`${name}, page scrolled`] = () => { over[name](); down(330); };
   // An app without a header or a tab bar.

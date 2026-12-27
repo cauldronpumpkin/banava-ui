@@ -29,7 +29,7 @@ const put = (path, data) => {
 /** The page a person tries a style on: the gallery's page with every component, without their code names, and `look`, which Banava calls. */
 const page = (name, pack) => {
   const colour = readFileSync(join(root, "spec/colour.mjs"), "utf8").replace(/^\/\/.*\n/gm, "").replaceAll("export const", "const");
-  const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:" + (JSON.stringify(pack).includes("@font-face") ? "; font-src data:" : "");
+  const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:" + (JSON.stringify(pack).includes("@font-face") ? "; font-src data:" : "") + ("audio" in pack.components ? "; media-src data: blob:" : "");
   const look = `<style>h2 code { display: none }</style>
 <style id="chosen"></style>
 <script>
@@ -116,18 +116,20 @@ const newer = (a, b) => {
   return two[0] - one[0] || two[1] - one[1] || two[2] - one[2];
 };
 
-const guide = makeAgent(), guideText = JSON.stringify(guide);
 const added = [];
 const retired = JSON.parse(readFileSync(join(root, "publish/retired.json"), "utf8"));
 if (JSON.stringify(catalog.retired || []) !== JSON.stringify(retired)) {
   catalog.retired = retired;
   added.push(`the list of retired sets: ${retired.join(", ") || "none"}`);
 }
-if (!released(catalog.guides.find((one) => one.version === guide.version)?.file, guideText)) {
-  catalog.guides.push({ version: guide.version, file: put(`guide-${guide.version}.json`, guideText) });
+const sets = setNames().filter((name) => JSON.parse(readFileSync(join(root, "sets", name, "set.json"), "utf8")).status === "complete");
+// The guide every set shares, and one for each set that has more than the others.
+for (const guide of [makeAgent(), ...sets.map(makeAgent)]) {
+  const text = JSON.stringify(guide);
+  if (released(catalog.guides.find((one) => one.version === guide.version)?.file, text)) continue;
+  catalog.guides.push({ version: guide.version, file: put(`guide-${guide.version}.json`, text) });
   added.push(`guide ${guide.version}`);
 }
-const sets = setNames().filter((name) => JSON.parse(readFileSync(join(root, "sets", name, "set.json"), "utf8")).status === "complete");
 const fresh = sets.map(makePack).filter((pack) => !released(catalog.styles.find((one) => one.name === pack.set && one.version === pack.version)?.pack, JSON.stringify(pack)));
 if (fresh.length) {
   const lens = await camera();
@@ -136,7 +138,7 @@ if (fresh.length) {
       const name = pack.set, at = `${name}-${pack.version}`;
       const scene = bundled(join(root, "gallery/scenes/practice.html"), name).page;
       catalog.styles.push({
-        name, title: name[0].toUpperCase() + name.slice(1), look: pack.look, version: pack.version, guide: guide.version,
+        name, title: name[0].toUpperCase() + name.slice(1), look: pack.look, version: pack.version, guide: makeAgent(name).version,
         palettes: pack.palettes.map((one) => ({ name: one.name, primary: one.light["--ui-primary"], accent: one.light["--ui-accent"] })),
         pack: put(`${at}.json`, JSON.stringify(pack)),
         // Not .html: nobody should open it from the website as a page.

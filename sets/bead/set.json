@@ -1,6 +1,7 @@
 {
   "name": "bead",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "guide": "1.4.0",
   "status": "complete",
   "look": "White cards and one gliding bead: a pale page, light figures, a near-black bead for what is chosen and one colour for live data",
   "motion": "The bead glides from choice to choice, slow at both ends and with no bounce; surfaces grow out of what was tapped and dots regroup",
@@ -328,6 +329,210 @@
       "line": "Small rings down a fine line",
       "bytes": 24049,
       "sha256": "f643173f19b155cca22cbd99cef6bf2b1df30c1086a461602ed724c37df7a1cb"
+    },
+    "audio": {
+      "version": "1.1.0",
+      "line": "A white card with the bars of a voice note, live up to where you are",
+      "bytes": 35616,
+      "sha256": "f75098fa41c9b5c822560712670845fa7fdda009f8083b7f6c9227ecaaa50981"
+    },
+    "recorder": {
+      "version": "1.1.0",
+      "line": "Live bars come in from the right while you speak",
+      "bytes": 35626,
+      "sha256": "538c679e37ab6c31364c970dc1885d02f0f95211609134eba76780946d0901ab"
+    },
+    "sketch": {
+      "version": "1.1.0",
+      "line": "A white sheet with round tools under it",
+      "bytes": 34755,
+      "sha256": "4cbd53aa8a0689d254f92be8331ee8cc01e58aa008e3bc1e6cc554b91329ecc8"
+    },
+    "colour": {
+      "version": "1.1.0",
+      "line": "Round corners on every swatch; a free choice opens under them",
+      "bytes": 34803,
+      "sha256": "ba84335455c474ec3dc685a79206e39a36b0677ea4a4e05162e510dfb0b4a2da"
+    },
+    "hint": {
+      "version": "1.1.0",
+      "line": "A dark bubble that grows out of its sign",
+      "bytes": 30732,
+      "sha256": "3dac1b3ccc9d204702f8c064768b0c15cd8147d4d815cc290e722d7a0a7bda5d"
+    },
+    "long-list": {
+      "version": "1.1.0",
+      "line": "Plain rows, and a dark bead that says where you are while it moves",
+      "bytes": 32078,
+      "sha256": "09734f608d764ce6d0a26a3b2139be8362c3ef36773f7bea8e6c174cddf5a161"
+    },
+    "board": {
+      "version": "1.1.0",
+      "line": "Grey columns; a white card tilts a little while you carry it",
+      "bytes": 34197,
+      "sha256": "f42d6b2783543905954885a3e6fc7272d3a0718405d534e80774079c59d5bcf6"
+    },
+    "wheel": {
+      "version": "1.1.0",
+      "line": "The dark bead lies still and the numbers run through it",
+      "bytes": 32036,
+      "sha256": "3f1b96a0c1985c6b4615ff3f2e71d13105c283838cf04298089a898ac75452f8"
+    },
+    "swipe-deck": {
+      "version": "1.1.0",
+      "line": "A stack of white cards with the dark bead for yes",
+      "bytes": 32566,
+      "sha256": "05992490d54d7514f51de860c9a4beedd08012f66de29646e130c4e8e1d2a5be"
+    },
+    "crop": {
+      "version": "1.1.0",
+      "line": "A clear frame with a dark bead to zoom",
+      "bytes": 34100,
+      "sha256": "20ca6444fbe3e7a315d9c43d5ba10b0cb924339f6895d3305d5bc6259756df17"
+    },
+    "qr": {
+      "version": "1.1.0",
+      "line": "Always dark on a white card, so every scanner reads it",
+      "bytes": 34524,
+      "sha256": "a189c25bc8920e09ac0fe2864150f46f2de33a44f60bd85c3a0fb120b71f5eed"
+    },
+    "welcome": {
+      "version": "1.1.0",
+      "line": "Pictures and words slide past each other; the dot stretches into a bead",
+      "bytes": 31960,
+      "sha256": "9a356aa57631cbd1f777e48daabe43d8c2f841d1d81d453788a52f4a7db00f42"
+    },
+    "year": {
+      "version": "1.1.0",
+      "line": "A dot for each day, larger the more was done",
+      "bytes": 33684,
+      "sha256": "51ad58f3bf45914eaa5c91a8f0ad15207967db08edeb985d87425c298bcea353"
+    },
+    "gauge": {
+      "version": "1.1.0",
+      "line": "Fine lines round a half dial, as on the timer",
+      "bytes": 33953,
+      "sha256": "30f80d3641ec3ac184de0d5fbe95f9136967929f61e573d061ba1a98999d817b"
+    },
+    "keypad": {
+      "version": "1.1.0",
+      "line": "White keys with round corners under one light figure",
+      "bytes": 33310,
+      "sha256": "b01ced30b6f2979fb0ca602dca04000381cf5fe0e05a82aadf4d455bf7e66b52"
+    },
+    "answer": {
+      "version": "1.1.0",
+      "line": "Calm text; what is new fades in",
+      "bytes": 33564,
+      "sha256": "446c2330068f4fe0a9413e68c88e3e51f4d59c6d3eea650bea9bd67fb0ef1c05"
+    },
+    "form": {
+      "version": "1.1.0",
+      "line": "A list of what is missing on top, and a fine line for how far you are",
+      "bytes": 32662,
+      "sha256": "59c5fc93d95375ba2a4352371bad6619fcb11ac07d9439e25d4d038397c3509f"
+    },
+    "selection": {
+      "version": "1.1.0",
+      "line": "A white bar of actions; what you pick gets the dark bead",
+      "bytes": 39795,
+      "sha256": "adec64203d3953dc2a6c13c81059cd25e022ea38aab915e777395f32115599d9"
+    },
+    "award": {
+      "version": "1.1.0",
+      "line": "A ring closes round a dark bead with its sign",
+      "bytes": 40824,
+      "sha256": "bd1237a7c5cb2cb9f48cb1029efffe427bc0fde942c7172543d4da1ede48e288"
+    },
+    "tour": {
+      "version": "1.1.0",
+      "line": "The page steps back round a clear frame that travels",
+      "bytes": 32907,
+      "sha256": "44af3895c657128128bc37682791f1b36dbcb7733329ffe577d6cc12fb745776"
+    },
+    "refresh": {
+      "version": "1.1.0",
+      "line": "A ring fills on a white bead as you pull",
+      "bytes": 30871,
+      "sha256": "8037755138ef270e568b28366cbef04b6f1a45fa7d7d027dcd36bc25e27f4de2"
+    },
+    "slots": {
+      "version": "1.1.0",
+      "line": "White capsules by part of the day; the chosen one is the dark bead",
+      "bytes": 30255,
+      "sha256": "03a7f7e025dde6f632065be5cc9bf48c70f99cf780c528e91350e605e863506b"
+    },
+    "letters": {
+      "version": "1.1.0",
+      "line": "Slide along the edge and a dark bead shows the letter",
+      "bytes": 32773,
+      "sha256": "fb04cacc6b5ec94016dda509acdf2c5259911705b42fd445324e33525b16a103"
+    },
+    "comments": {
+      "version": "1.1.0",
+      "line": "Quiet lines and round faces; answers hang on a fine line",
+      "bytes": 32694,
+      "sha256": "1f161ac504ed85e73955ec7ba2ce24402ea1f86138fe1588ea6bb39944d62b13"
+    },
+    "poll": {
+      "version": "1.1.0",
+      "line": "Each answer fills up to its share",
+      "bytes": 32063,
+      "sha256": "dc3367751bc5b9c87e28929e1621ee01de8743874ea6df88903c3445470697a3"
+    },
+    "slide-confirm": {
+      "version": "1.1.0",
+      "line": "The dark bead itself is what you slide",
+      "bytes": 30637,
+      "sha256": "1e2d448f66be6b35c79cc795cfe6fc6988104afe58a1894822abb08c1c72d021"
+    },
+    "ticket": {
+      "version": "1.1.0",
+      "line": "A white card with a tear line, its code under it",
+      "bytes": 37458,
+      "sha256": "ff8c19c45e6d6b111cf0dcf2b6dfd018355e9e086e2df48c4e5357952c03c7ea"
+    },
+    "receipt": {
+      "version": "1.1.0",
+      "line": "A white slip with a torn edge; the total counts up",
+      "bytes": 33697,
+      "sha256": "f7e6998a0faee30d6b6bb5717ccf12ee64ec5eedf1ecbcd96e1985cc1f362e6f"
+    },
+    "story": {
+      "version": "1.1.0",
+      "line": "Large round corners and light words over the picture",
+      "bytes": 32640,
+      "sha256": "bb544d0c187eccb75c40a65b5f100885ddc698748207e3973ac721d369bfe48d"
+    },
+    "leaderboard": {
+      "version": "1.1.0",
+      "line": "Your own row is the dark bead",
+      "bytes": 32809,
+      "sha256": "764c1750845cd7d16b67581113f5204e28dbe2ef35d9ec0a48653e665a42b440"
+    },
+    "special-chart": {
+      "version": "1.1.0",
+      "line": "Six charts in one live colour and its shades",
+      "bytes": 39034,
+      "sha256": "62a501aa751a86803a35f81a3bd924174b31701b2829d469bc86a72bcdb326cd"
+    },
+    "reader": {
+      "version": "1.1.0",
+      "line": "A white page with a slim bar and a live line for the place",
+      "bytes": 33456,
+      "sha256": "c9db58923d515c89df89b1a970aab9289f8bade6498c8609e54f7b8a4cc9ab57"
+    },
+    "code-block": {
+      "version": "1.1.0",
+      "line": "A white card, line numbers and one live colour",
+      "bytes": 32593,
+      "sha256": "70516529d48d63506a631729037dd39a476239521adaa541310663d62b596c7e"
+    },
+    "clock-face": {
+      "version": "1.1.0",
+      "line": "Fine marks and dark hands on a white face",
+      "bytes": 33490,
+      "sha256": "7f54968065264bfc73c676f5a7fc87a94b5ab3fbef31182b00e62ccee4abc5aa"
     }
   }
 }
