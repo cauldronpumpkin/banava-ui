@@ -1,0 +1,11 @@
+[
+ { "name": "Black and blue" },
+ { "name": "Ink and teal", "main": "#1f2a30", "accent": "#2f8f8a" },
+ { "name": "Graphite and rust", "main": "#2b2b2e", "accent": "#b4643c" },
+ { "name": "Pine and moss", "main": "#1f3a31", "accent": "#6f9a5b" },
+ { "name": "Navy and sky", "main": "#1f2c4d", "accent": "#5b8fc4" },
+ { "name": "Espresso and ochre", "main": "#382c26", "accent": "#b98a3e" },
+ { "name": "Plum and rose", "main": "#3a2738", "accent": "#b56a83" },
+ { "name": "Slate and violet", "main": "#2c3340", "accent": "#7f79c4" },
+ { "name": "Bordeaux and stone", "main": "#4a2029", "accent": "#a08b7a" }
+]
