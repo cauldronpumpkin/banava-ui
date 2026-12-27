@@ -39,6 +39,80 @@
    "name": "bead",
    "title": "Bead",
    "look": "White cards and one gliding bead: a pale page, light figures, a near-black bead for what is chosen and one colour for live data",
+   "version": "1.1.1",
+   "guide": "1.4.0",
+   "palettes": [
+    {
+     "name": "Black and blue",
+     "primary": "#1a1b1b",
+     "accent": "#1645f7"
+    },
+    {
+     "name": "Ink and teal",
+     "primary": "#1f2a30",
+     "accent": "#4aa7a1"
+    },
+    {
+     "name": "Graphite and rust",
+     "primary": "#2b2b2e",
+     "accent": "#d6835b"
+    },
+    {
+     "name": "Pine and moss",
+     "primary": "#1f3a31",
+     "accent": "#78a464"
+    },
+    {
+     "name": "Navy and sky",
+     "primary": "#1f2c4d",
+     "accent": "#689dd3"
+    },
+    {
+     "name": "Espresso and ochre",
+     "primary": "#382c26",
+     "accent": "#bf9045"
+    },
+    {
+     "name": "Plum and rose",
+     "primary": "#3a2738",
+     "accent": "#ce819a"
+    },
+    {
+     "name": "Slate and violet",
+     "primary": "#2c3340",
+     "accent": "#9690dd"
+    },
+    {
+     "name": "Bordeaux and stone",
+     "primary": "#4a2029",
+     "accent": "#a99483"
+    }
+   ],
+   "pack": {
+    "path": "bead-1.1.1.json",
+    "sha256": "741d00febd2df1b0a16c78df99a73ef0567792d1062644307a744b700903d9f3",
+    "bytes": 704927
+   },
+   "page": {
+    "path": "bead-1.1.1-page.txt",
+    "sha256": "ad8df76052267279e7f65a7fce988023c8bd58b87e66cf963dc66b6e122f79a9",
+    "bytes": 773252
+   },
+   "picture": {
+    "path": "bead-1.1.1-light.webp",
+    "sha256": "bb3f4c3bb464cfb4210991ad6e00b5c1e730ff110a98197668a0deb9d2b33f9f",
+    "bytes": 40740
+   },
+   "pictureDark": {
+    "path": "bead-1.1.1-dark.webp",
+    "sha256": "8ae3bc93f7052db9a3c2bb711dfdd886a84571e215f8dda7a527dab2261cfc5a",
+    "bytes": 39634
+   }
+  },
+  {
+   "name": "bead",
+   "title": "Bead",
+   "look": "White cards and one gliding bead: a pale page, light figures, a near-black bead for what is chosen and one colour for live data",
    "version": "1.1.0",
    "guide": "1.4.0",
    "palettes": [
