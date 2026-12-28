@@ -92,7 +92,7 @@ const worst = (png, mode) => {
   let least = [99, ""];
   for (let y = 0; y < tall; y++) {
     const at = (x) => (y * WIDE + x) * step;
-    // A single thin line across the strip (the side of a panel in Etch, a blade of Fan) doesn't hide a clock:
+    // A single thin line across the strip (such as the side of a panel in Etch) doesn't hide a clock:
     // up to 3 pixels, with 12 clear ones on both sides. Words and pictures are never that thin. The phone draws
     // nothing on the outermost 2 pixels, where a sheet has its outline.
     const lost = [];
