@@ -2,6 +2,14 @@
  "format": 1,
  "guides": [
   {
+   "version": "1.5.0",
+   "file": {
+    "path": "guide-1.5.0.json",
+    "sha256": "5cb2fcdbbd00bcd9e0643d03f50e2e61c87fcad126152435a04214341e4d8f14",
+    "bytes": 87655
+   }
+  },
+  {
    "version": "1.4.0",
    "file": {
     "path": "guide-1.4.0.json",
@@ -329,6 +337,80 @@
     "path": "bead-1.0.0-dark.webp",
     "sha256": "8ae3bc93f7052db9a3c2bb711dfdd886a84571e215f8dda7a527dab2261cfc5a",
     "bytes": 39634
+   }
+  },
+  {
+   "name": "cove",
+   "title": "Cove",
+   "look": "Flat greys with cut-out corners: a pale page, white circles and capsules, large titles in two tones, black for what is chosen and one accent for the main action",
+   "version": "1.0.0",
+   "guide": "1.5.0",
+   "palettes": [
+    {
+     "name": "Black and orange",
+     "primary": "#141414",
+     "accent": "#f4601f"
+    },
+    {
+     "name": "Ink and amber",
+     "primary": "#22303a",
+     "accent": "#d79a3c"
+    },
+    {
+     "name": "Graphite and coral",
+     "primary": "#2d2d30",
+     "accent": "#e17b68"
+    },
+    {
+     "name": "Pine and brass",
+     "primary": "#1f3a31",
+     "accent": "#b99448"
+    },
+    {
+     "name": "Navy and apricot",
+     "primary": "#1f2c4d",
+     "accent": "#dd8f5a"
+    },
+    {
+     "name": "Espresso and sage",
+     "primary": "#382c26",
+     "accent": "#8aa06a"
+    },
+    {
+     "name": "Plum and rose",
+     "primary": "#3a2738",
+     "accent": "#d08093"
+    },
+    {
+     "name": "Slate and sky",
+     "primary": "#2c3340",
+     "accent": "#6f9fc4"
+    },
+    {
+     "name": "Bordeaux and sand",
+     "primary": "#4a2029",
+     "accent": "#c09a72"
+    }
+   ],
+   "pack": {
+    "path": "cove-1.0.0.json",
+    "sha256": "5242813c09b6729674f7238af9efbf70b10758cfc500dedaa7d7c56be10e4582",
+    "bytes": 751520
+   },
+   "page": {
+    "path": "cove-1.0.0-page.txt",
+    "sha256": "9f5ea12392e351265e5bdbd1b9fb0a3d7aa85faca6c6e50cfd5edcd76a135668",
+    "bytes": 831397
+   },
+   "picture": {
+    "path": "cove-1.0.0-light.webp",
+    "sha256": "9754b53249d466b621e5f592d79e9036f2585f2e4b0e87f5e2f13b43872b835e",
+    "bytes": 39260
+   },
+   "pictureDark": {
+    "path": "cove-1.0.0-dark.webp",
+    "sha256": "0dc346468d529ff7d7087810ee75d7a9f2d310a19c1c7823ad1ca52fa5bfef52",
+    "bytes": 39920
    }
   },
   {
