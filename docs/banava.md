@@ -63,6 +63,8 @@ The same pack and names always give the same bytes, whatever order they were ask
 
 **A set may have components that others lack.** Bead 1.1.0 has 88, the others 54, and its entry names guide 1.4.0 while theirs name 1.3.0. The model of a Bead app reads of all 88. In an app of another style it never reads of the 34, and if it asks for one all the same, `ui_components` answers that there is none by that name and to build it.
 
+Cove 1.0.0 has 90, Bead's 88 and `cover` and `action-bar`, and names guide 1.5.0. The rules in that guide end with `sets/cove/guide.md`, a page on how a Cove screen is put together. `ui_components` hands it over with the rules, so nothing in Banava has to change for it.
+
 **A change that adds a component needs this order:**
 
 1. Banava's hosting has the admin page from pull request 74, and the owner's phone has an app version with it. Before that, every phone reads one guide for all styles, the oldest one, and the model never hears of the new components.
@@ -79,7 +81,7 @@ Apps that exist keep the version they were built with. Nothing moves them to a n
 Banava checks these, and refuses a style or a kit that breaks one:
 
 - `format` is 1 in the pack, the guide and the catalog.
-- Every file is at most 2,000,000 bytes. The largest pack is 0.7 MB now, the largest try-out page 0.8 MB, both of Bead.
+- Every file is at most 2,000,000 bytes. The largest pack is 0.7 MB now, the largest try-out page 0.8 MB, both of Bead and Cove.
 - File names: `[a-z0-9][a-z0-9.-]{0,80}`. Set names: small letters, digits and dashes. Component names: small letters and dashes.
 - A palette's two colours are six-digit hex.
 - The text checks Banava runs on every app also run on the kit, in its own tests with all components of every set. So no component may use `fetch`, `XMLHttpRequest`, `WebSocket`, `localStorage` or other storage, `window.open`, an address to load something from, `alert`, `confirm` or `prompt`, or call `host` itself. A component tells the app what happened, and the app calls `host`; the note says which part of `host` that is.
@@ -95,8 +97,9 @@ What components meet inside an app, so nobody has to look it up again:
 
 ## Open in Banava
 
-Small, and nothing depends on it. It needs the owner's yes first.
+Small, and nothing depends on them. Each needs the owner's yes first.
 
+- **Two names for the contents list.** `KIT_CONTROLS` in `agent/contents/ContentsParsers.kt` has the extra components of Bead but not `action-bar` and `cover`, which only Cove has. It matters only for an app too large to send whole. Its test reads the published packs, so add them once Cove is published.
 - **The tap test.** It taps a sheet's Close button before what is inside. Every Close and Back here carries `data-ui-exit`; sorting those last lets the test reach the form.
 
 ## Keep the repo public
