@@ -6,7 +6,7 @@ A **set** is a complete family of the same 54 components in one design. Every se
 
 | Set | Look | State |
 | --- | --- | --- |
-| [Bead](sets/bead) | White cards with large corners on a pale page, light figures, and one near-black bead that glides to what is chosen | Complete, 1.1.1, with 34 extra components |
+| [Bead](sets/bead) | White cards with large corners on a pale page, light figures, and one near-black bead that glides to what is chosen | Complete, 1.2.0, with 34 extra components |
 | [Fold](sets/fold) | Folded paper: crisp sheets with a turned-up corner, and choices that turn over | Complete, 1.3.0 |
 | [Etch](sets/etch) | Fine lines on a plain page, serif titles, one deep colour for what is chosen | Complete, 1.1.0 |
 | [Inlay](sets/inlay) | A deep frame with a warm page let into it; what is chosen opens into the page | Complete, 1.2.0 |

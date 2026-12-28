@@ -28,3 +28,5 @@ Another: `--_l`, `--_r`, `--_t` and other names given to `@property` are registe
 Another: a panel, a month or a flap appears in several components, so its styles hang on an attribute with the set's name (`data-fold-panel`), not on a tag. Without the name, one set's styles land on the other's parts when an app mixes them.
 
 And one on colour: `oklch(from grey … c h)` turns a nearly grey colour red, because the browser gives it no hue. Work such colours out with `oklab(from …)`, as `sets/inlay/parts/motion.js` does.
+
+Bead 1.2.0 made every button and bead one flat colour, with a thin shadow. The owner had found the gradient, the bright top edge at night and the glow below too glassy (Dec 28, 2026). Keep buttons solid in new sets too.
