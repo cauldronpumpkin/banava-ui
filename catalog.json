@@ -1517,6 +1517,9 @@
   }
  ],
  "retired": [
-  "drift"
+  "drift",
+  "drape",
+  "deck",
+  "fan"
  ]
 }
