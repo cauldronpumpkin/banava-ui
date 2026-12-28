@@ -398,7 +398,8 @@ ui-stat[data-wide]:has(>svg)>[data-ui="top"]>span{white-space:normal}
 ui-stat[data-wide]:has(>svg)>[data-ui="figure"]{grid-row:3}
 ui-stat[data-wide]:has(>svg)>[data-ui="change"]{grid-row:4;margin-bottom:6px}
 ui-stat[data-wide]>svg{grid-area:1/2/-1/3;box-sizing:border-box;height:100%;margin:0;padding:22px 16px 14px;border-radius:28px;background:var(--cove-up)}
-ui-stat[data-wide]:not([data-many]) path{stroke-width:11px}`);
+ui-stat[data-wide]:not([data-many]) path{stroke-width:11px}
+ui-stat[data-wide]>svg path:not(:last-child){stroke:color-mix(in srgb,var(--ui-ink) 32%,var(--cove-up))}`);
 
   class Stat extends UI {
     static observedAttributes = ["label", "value", "unit", "change", "icon", "values", "tone"];

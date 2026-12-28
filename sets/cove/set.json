@@ -213,8 +213,8 @@
     "stat": {
       "version": "1.0.0",
       "line": "A flat card with a large figure, its unit in grey at the same height, and for some values a row of capsules, on a white field beside it where the card is wide; the last one is in the accent",
-      "bytes": 33430,
-      "sha256": "940b5afbe8b7f12de0e2a60c3e5a9f89204f83d4899d895b0015d084efccf331"
+      "bytes": 33535,
+      "sha256": "69e1822aae46eccef311a807c95717552eb2a18c5854e50dc5e468ec33518f24"
     },
     "calendar": {
       "version": "1.0.0",
