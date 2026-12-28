@@ -2,7 +2,7 @@
  "version": "1.3.0",
  "theme": ["--ui-bg", "--ui-surface", "--ui-raised", "--ui-fill", "--ui-line", "--ui-ink", "--ui-ink-2", "--ui-ink-3", "--ui-primary", "--ui-on-primary", "--ui-accent", "--ui-on-accent", "--ui-good", "--ui-warn", "--ui-bad", "--ui-shade", "--ui-font", "--ui-text", "--ui-gap"],
  "optional": ["--ui-display", "--ui-round"],
- "published": ["--ui-tab-bar-room", "--ui-chart-height", "--ui-board-height", "--ui-clock-size", "--ui-crop-height", "--ui-deck-height", "--ui-letters-height", "--ui-list-height", "--ui-qr-size", "--ui-reader-height", "--ui-refresh-height", "--ui-sketch-height", "--ui-story-height", "--ui-welcome-height"],
+ "published": ["--ui-tab-bar-room", "--ui-chart-height", "--ui-board-height", "--ui-clock-size", "--ui-cover-height", "--ui-crop-height", "--ui-deck-height", "--ui-letters-height", "--ui-list-height", "--ui-qr-size", "--ui-reader-height", "--ui-refresh-height", "--ui-sketch-height", "--ui-story-height", "--ui-welcome-height"],
  "components": {
   "header": {
    "use": "The top of a screen: title, optional back button and actions; stays clear of the status bar",
@@ -587,6 +587,21 @@
    "use": "A clock with hands, to read or to turn",
    "attributes": ["value", "label", "zone", "numbers", "set", "seconds"],
    "events": ["change"],
+   "children": "",
+   "extra": true
+  },
+  "cover": {
+   "use": "A picture at the top of a screen, with Back, round buttons and the title set into its corners",
+   "attributes": ["label", "note", "back"],
+   "events": ["back"],
+   "children": "The app's own <img>, then up to two ui-icon-button",
+   "native": true,
+   "extra": true
+  },
+  "action-bar": {
+   "use": "The step that finishes a screen, with its price or time: book, order, send",
+   "attributes": ["label", "note", "icon", "after", "done", "disabled", "loading"],
+   "events": [],
    "children": "",
    "extra": true
   }

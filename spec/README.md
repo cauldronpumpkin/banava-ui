@@ -34,6 +34,8 @@ Inlay draws its header, tab bar and other pieces of its frame in the primary col
 
 Bead uses the primary colour for the bead, which marks what is chosen, and for main buttons. The accent is for live things: the chosen value of a chart, a goal that is reached, a ring round what you write in. It is made darker on a light page, and lighter on a dark one, where it would be hard to see.
 
+Cove uses the primary colour for what is chosen and for main buttons, and the accent as a full, flat colour for one thing on a screen: the round button, the circle in a main button, the chosen value of a chart, a dot for what is new. On its grey cards the accent alone is not strong enough to read, so words and signs on it take `--ui-on-accent`, and it is never the only sign. Lines and shares of a chart have a calm colour worked out from the accent, on the far side of the wheel.
+
 Set all four together, light and dark. Whatever sits on the primary colour takes `--ui-on-primary`, never the page's colour.
 
 ## Palettes
@@ -62,6 +64,7 @@ Light and dark follow the phone. `data-theme="light"` or `"dark"` on `<html>` fi
 - `sets/<set>/palettes.json`: other colours that suit the set, by name. `spec/colour.mjs` makes them whole.
 - `sets/<set>/pack.json`: the whole set in one file, for Banava: the shared code once, each component's own code, the theme and the palettes. Made by the check.
 - `spec/agent.json`: `start.md`, the notes and the list in one file, for the model: the 54 every set has. Made by the check. For a set with extra components `makeAgent(set)` in `spec/pack.mjs` makes one with those too, when the set is published.
+- `sets/<set>/guide.md`: only for a set with a guide version of its own, and optional: how to put a screen together so that it has the look of this set. The model reads it after `start.md`.
 - `spec/pack.mjs`, `spec/join.mjs`: make packs and kits. A kit is the one file an app loads. The same set version and names always give the same bytes.
 
 A released version never changes. A fix gets a new number.

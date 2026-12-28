@@ -2,7 +2,7 @@
 //   sets/<set>/pack.json   one set in one file: its shared code once, and each component's own code
 //   spec/agent.json        what an AI model reads: the list, the rules for using a kit, the notes
 // `node tests/check.mjs --stamp` writes both. docs/banava.md says how Banava uses them.
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { root, partsOf, split } from "./parts.mjs";
 import { palettesOf, themeOf } from "./colour.mjs";
@@ -69,7 +69,8 @@ export const kitHeader = (text) => {
 /**
  * What the model reads about a set. Without one, or for a set that has just the components every set has, it is
  * the guide they share. A set with extra components has its own, under the version in its set.json: the model must
- * never read of a component that the app's set lacks, nor miss one it has.
+ * never read of a component that the app's set lacks, nor miss one it has. Such a set may also say, in a guide.md of
+ * its own, how to put a screen together in its style; that goes at the end of the rules.
  */
 export const makeAgent = (set) => {
   const contract = JSON.parse(read("spec", "contract.json"));
@@ -79,7 +80,7 @@ export const makeAgent = (set) => {
     format: 1, version: own?.guide || contract.version,
     list: names.map((name) => `- ${name}: ${contract.components[name].use}`).join("\n"),
     // start.md without its title and first line, which are for people.
-    rules: read("spec", "start.md").split("\n\n").slice(2).join("\n\n").trim(),
+    rules: read("spec", "start.md").split("\n\n").slice(2).join("\n\n").trim() + (own?.guide && existsSync(join(root, "sets", set, "guide.md")) ? `\n\n${read("sets", set, "guide.md").trim()}` : ""),
     notes: Object.fromEntries(names.map((name) => [name, read("spec", "notes", `${name}.md`).trim()])),
   };
 };
