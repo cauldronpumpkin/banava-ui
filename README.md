@@ -10,9 +10,6 @@ A **set** is a complete family of the same 54 components in one design. Every se
 | [Fold](sets/fold) | Folded paper: crisp sheets with a turned-up corner, and choices that turn over | Complete, 1.3.0 |
 | [Etch](sets/etch) | Fine lines on a plain page, serif titles, one deep colour for what is chosen | Complete, 1.1.0 |
 | [Inlay](sets/inlay) | A deep frame with a warm page let into it; what is chosen opens into the page | Complete, 1.2.0 |
-| [Drape](sets/drape) | Soft fog-blue layers that lie over each other, with a light piece that glides to what is chosen | Complete, 1.1.1 |
-| [Deck](sets/deck) | Thin plates in stacks, near black and white, and movement as the main thing: what is chosen is lifted, carried and set down | Complete, 1.0.0 |
-| [Fan](sets/fan) | A hand fan: blades and curved bands instead of boxes, one deep colour, and a blade that swings to what is chosen | Complete, 1.1.1 |
 
 ![Bead in light and dark: the basics, a day plan, a table and a date picker](gallery/bead.png)
 
@@ -21,12 +18,6 @@ A **set** is a complete family of the same 54 components in one design. Every se
 ![Etch in light and dark: the basics, a day plan, a table and a date picker](gallery/etch.png)
 
 ![Inlay in light and dark: the basics, a day plan, a table and a date picker](gallery/inlay.png)
-
-![Drape in light and dark: the basics, a day plan, a table and a date picker](gallery/drape.png)
-
-![Deck in light and dark: the basics, a day plan, a table and a date picker](gallery/deck.png)
-
-![Fan in light and dark: the basics, a day plan, a table and a date picker](gallery/fan.png)
 
 Every set can be recoloured: it comes with 9 palettes, and `spec/colour.mjs` makes one from any colour, light and dark, with text that stays readable.
 

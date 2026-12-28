@@ -32,13 +32,7 @@ Four of them give an app its colour:
 
 Inlay draws its header, tab bar and other pieces of its frame in the primary colour too, made darker when white text would be hard to read on it. On a dark page the frame is a deep shade of the same colour.
 
-Deck keeps the primary colour for the one plate that is chosen and for main buttons; all other plates are `--ui-surface` with an edge and a side mixed from it. The accent is only on small things and on what you give it to.
-
-Bead uses the primary colour for the bead, which marks what is chosen, and for main buttons, with a slight sheen from lighter to darker. The accent is for live things: the chosen value of a chart, a goal that is reached, a ring round what you write in. It is made darker on a light page, and lighter on a dark one, where it would be hard to see.
-
-Drape shows the primary colour as a light, calm shade of it with dark text, on buttons and switches, so a strong colour gets quieter there. Its layers come from `--ui-surface`: a `ui-card` that fills the width of a page becomes a layer from edge to edge, and each one after it is a tone deeper. The page needs no extra markup for that. A card beside another one, or in a box with a colour of its own, stays an ordinary card.
-
-Fan works the same way: a `ui-card` that fills the width of a page becomes a curved band from edge to edge, the bands take turns between two tones of `--ui-surface`, and the header and the tab bar are a tone deeper than both. In dark, what is chosen is a light shade of the primary colour and main buttons are a deep one.
+Bead uses the primary colour for the bead, which marks what is chosen, and for main buttons. The accent is for live things: the chosen value of a chart, a goal that is reached, a ring round what you write in. It is made darker on a light page, and lighter on a dark one, where it would be hard to see.
 
 Set all four together, light and dark. Whatever sits on the primary colour takes `--ui-on-primary`, never the page's colour.
 
@@ -79,7 +73,7 @@ The first 36 components were drawn by hand in every set. The 18 after them, the 
 - `tools.js` has small helpers the extra components share, and `qr-code.js` draws the code of `qr` and `ticket`.
 - `<name>.js` has the behaviour as `class Shared<Name>` and the common CSS as `<name>Style`. `more-<name>.js` adds an option to one of the first 36: the CSS and the functions that the set's own component calls.
 - `sets/<set>/parts/look.js` is the set's hand. It says what a thing to choose looks like (`key`), a main button (`solid`), a small control (`knob`), a box to write in (`box`), a list over the page (`float`), how something arrives, the points along a ring, and the set's colours and type. The shared CSS asks it for all of those.
-- `sets/<set>/components/<name>.js` puts the two together, and adds what only that set does: a bar that folds, a ring with twelve sides, a band that bends. **A shared drawing that looks like the same component in five colours isn't finished.** Give it something of the set.
+- `sets/<set>/components/<name>.js` puts the two together, and adds what only that set does: a bar that folds, a ring with twelve sides, a bead that glides. **A shared drawing that looks like the same component in five colours isn't finished.** Give it something of the set.
 
 A mark such as `/* week */` takes the text from the set's `parts/` first and from `spec/shared/` otherwise.
 

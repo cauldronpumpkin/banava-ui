@@ -39,7 +39,7 @@ Banava reads `https://cauldronpumpkin.github.io/banava-ui/styles/`. `.github/wor
     "palettes": [ { "name": "Wine", "primary": "#7a2540", "accent": "#7a2540" } ],
     "pack": FILE, "page": FILE, "picture": FILE, "pictureDark": FILE
   } ],
-  "retired": [ "drift" ]
+  "retired": [ "drift", "drape", "deck", "fan" ]
 }
 ```
 
@@ -72,7 +72,7 @@ The same pack and names always give the same bytes, whatever order they were ask
 
 Apps that exist keep the version they were built with. Nothing moves them to a newer one.
 
-**A set that is taken out** stands in `publish/retired.json`. Its entries and files stay in the catalog, because apps built with it need its pack, and the admin page looks every version up there. The admin page leaves a retired set out of its list once it is unpublished; while it is published it still shows, so it can be unpublished. Drift is one, since Dec 25, 2026.
+**A set that is taken out** stands in `publish/retired.json`. Its entries and files stay in the catalog, because apps built with it need its pack, and the admin page looks every version up there. The admin page leaves a retired set out of its list once it is unpublished; while it is published it still shows, so it can be unpublished. Drift is one, since Dec 25, 2026, and so are Fan, Drape and Deck, since Dec 28.
 
 ## What has to stay as it is
 
@@ -95,9 +95,8 @@ What components meet inside an app, so nobody has to look it up again:
 
 ## Open in Banava
 
-Small, and nothing depends on them. Each needs its owner's yes first.
+Small, and nothing depends on it. It needs the owner's yes first.
 
-- **The contents list of a large app.** For an app too large to send whole, the model gets a list of controls. `KIT_CONTROLS` and `KIT_FIELDS` in `agent/contents/ContentsParsers.kt` name the 54 but not the extra components of Bead 1.1.0, so those with an `id` show there without being called controls. Controls to add: `audio`, `award`, `board`, `clock-face`, `colour`, `comments`, `crop`, `hint`, `keypad`, `letters`, `long-list`, `poll`, `reader`, `receipt`, `recorder`, `refresh`, `selection`, `sketch`, `slide-confirm`, `slots`, `special-chart`, `story`, `swipe-deck`, `tour`, `welcome`, `year`. Fields to add: `wheel`. Its test reads the published packs, so add them once Bead 1.1.0 is published.
 - **The tap test.** It taps a sheet's Close button before what is inside. Every Close and Back here carries `data-ui-exit`; sorting those last lets the test reach the form.
 
 ## Keep the repo public
