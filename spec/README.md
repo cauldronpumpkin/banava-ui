@@ -100,7 +100,10 @@ These come from what Banava accepts and tests (read in its code on Dec 24, 2026)
 - **Parts outside the tag carry the set's name.** A panel or a month appears in several components, and two sets can be on one page, so their styles hang on an attribute like `data-fold-panel`.
 - **An app's own CSS can't break the inside.** `style()` in `core.js` gives rules for the inside more weight than an app's `button { … }`. The tag itself is easy to restyle on purpose.
 - **No internet, browser storage, `alert`, or leaving the page.** Banava refuses apps that do these.
-- **Whatever opens over the page uses `layer()` in `core.js`.** It adds one history entry, so Android's Back closes it, keeps the page behind out of reach, and puts focus back.
+- **Whatever opens over the page uses `layer()` in `core.js`.** It adds one history entry, so Android's Back closes it, keeps the page behind out of reach, and puts focus back. Never write your own version of this in a set or a component: every set shares this code, so a fault in it is a fault in all of them, as in Dec 2026, and is fixed once, in `core.js`. What has to keep working:
+  - A list or date panel stays in the page after it closes. It must still take taps when its form is closed and opened again.
+  - Done, ✕, Back or a tap outside closes only what is on top. The form below stays open, with what was typed.
+  - On a touch screen, focus never goes back to a date or time input: iPhone opens Apple's own picker on focus, also on a read-only one. No desktop browser shows this.
 - **Clear of the phone's bars:** use `--safe-top` and `--safe-bottom`, which Banava sets, with a fallback. What may be behind them is the next section.
 - **Reduced motion:** no movement, same result.
 - **Nothing runs while nothing moves:** no timers, no endless animation except a loader.
