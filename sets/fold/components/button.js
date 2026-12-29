@@ -389,8 +389,11 @@ ui-button[loading]>[data-ui="side"]{visibility:hidden}`;
   /* end more-button */
   /* fit */
   // Text that doesn't fit gets smaller, goes to more lines or ends in "…". It is never cut without a sign.
-  const buttonFit = `ui-button{max-width:100%;white-space:normal;text-align:center;overflow-wrap:break-word}
-ui-button>[data-words]{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;pointer-events:none}
+  const buttonFit = `ui-button{flex-shrink:0;max-width:100%;white-space:normal;text-align:center;overflow-wrap:break-word}
+/* A wide one makes room for its neighbours; a short label stays on one line however the app sizes it. */
+ui-button[wide]{flex-shrink:1}
+ui-button[data-short]{min-width:fit-content}
+ui-button>[data-words]{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35;pointer-events:none}
 /* In a narrow box the words take the room that balances the side part. */
 ui-button[side][wide]{padding-left:clamp(8px,calc(50% - 40px),calc(var(--_side,54px) + 16px))}`;
   const chipFit = `ui-chip{max-width:100%;flex-shrink:0;white-space:normal;overflow-wrap:break-word}
@@ -471,7 +474,7 @@ ${buttonFit}`);
       this.addEventListener("click", (e) => { if (this.disabled || this.loading) e.stopImmediatePropagation(); }, true);
     }
     build() {
-      refit(this, () => clampWords(this, 2));
+      refit(this, () => { this.toggleAttribute("data-short", this.textContent.trim().length <= 14); clampWords(this, 2); });
       if (!this.hasAttribute("role")) this.setAttribute("role", "button");
       dips(this);
       this.addEventListener("keydown", (e) => {

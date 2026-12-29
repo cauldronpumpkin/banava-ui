@@ -380,8 +380,11 @@ ${nights("--cove-high:0 24px 60px -16px #000;--cove-up:color-mix(in srgb,var(--u
   /* end roll */
   /* fit */
   // Text that doesn't fit gets smaller, goes to more lines or ends in "…". It is never cut without a sign.
-  const buttonFit = `ui-button{max-width:100%;white-space:normal;text-align:center;overflow-wrap:break-word}
-ui-button>[data-words]{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;pointer-events:none}
+  const buttonFit = `ui-button{flex-shrink:0;max-width:100%;white-space:normal;text-align:center;overflow-wrap:break-word}
+/* A wide one makes room for its neighbours; a short label stays on one line however the app sizes it. */
+ui-button[wide]{flex-shrink:1}
+ui-button[data-short]{min-width:fit-content}
+ui-button>[data-words]{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35;pointer-events:none}
 /* In a narrow box the words take the room that balances the side part. */
 ui-button[side][wide]{padding-left:clamp(8px,calc(50% - 40px),calc(var(--_side,54px) + 16px))}`;
   const chipFit = `ui-chip{max-width:100%;flex-shrink:0;white-space:normal;overflow-wrap:break-word}
@@ -464,6 +467,7 @@ ui-stat path:last-child{stroke:var(--ui-accent)}
 ui-stat[data-many] path{stroke-width:3.5px}
 ui-stat:not([icon],[change],[values]){justify-items:center;align-content:center;gap:0;min-height:84px;padding:12px 14px;border-radius:42px;text-align:center}
 ui-stat:not([icon],[change],[values])>[data-ui="top"]{order:2;max-width:100%;font-size:15px;color:var(--cove-quiet)}
+ui-stat:not([icon],[change],[values])>[data-ui="figure"]{justify-content:center}
 ui-stat:not([icon],[change],[values]) [data-ui="value"]{font-size:32px}
 ui-stat:not([icon],[change],[values]) [data-ui="unit"]{font-size:21px}
 ui-stat[data-wide]:has(>svg){grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:14px;grid-template-rows:auto 1fr auto auto;min-height:168px;padding:12px 12px 12px 20px;border-radius:36px}

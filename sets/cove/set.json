@@ -39,8 +39,8 @@
     "button": {
       "version": "1.0.2",
       "line": "A black capsule. The one that finishes something carries a circle in the accent with its icon, or an arrow when it is as wide as the page. The quiet one is an outline. While it loads, three dots take turns",
-      "bytes": 39001,
-      "sha256": "de9bbf74e510a3a45a1e45f550e7d32928fa57267a4a21c48b5db2bfb2a7691c"
+      "bytes": 39293,
+      "sha256": "4108203be74b53fea7baa163682500946c922de8cc66e2745f144ea9ed5ef914"
     },
     "icon-button": {
       "version": "1.0.1",
@@ -63,8 +63,8 @@
     "chip": {
       "version": "1.0.2",
       "line": "An outline. Chosen, it is black, and a tick grows in it",
-      "bytes": 33021,
-      "sha256": "86e83c86452decb0c0752590ac66a650cb92ea33b1c2d1a17d84076b0cbd806c"
+      "bytes": 33234,
+      "sha256": "f90c7c38055d17068bcddff2749014e560c4e16d029be931c769e8e8f3cd7bd0"
     },
     "field": {
       "version": "1.0.1",
@@ -129,8 +129,8 @@
     "row": {
       "version": "1.0.2",
       "line": "A line of a list. Its icon stands in a white circle, and one that opens something ends in a round arrow. Pull it to the left and its actions open beside it as circles and capsules",
-      "bytes": 41673,
-      "sha256": "56b3221a1bc1ad8a4aca5d2ffc43ba536461e7c61b74fb4fbbc675c9514fbb43"
+      "bytes": 41713,
+      "sha256": "3d7bccd67551181ce1650169f47bf32bf61458e1b27881cd788bbbbd91c59dc4"
     },
     "avatar": {
       "version": "1.0.1",
@@ -213,8 +213,8 @@
     "stat": {
       "version": "1.0.2",
       "line": "A flat card with a large figure, its unit in grey at the same height, and for some values a row of capsules, on a white field beside it where the card is wide; the last one is in the accent",
-      "bytes": 38104,
-      "sha256": "59b7727f665318079e396842384b56853076836d3e1f2a5e6b03728fd00f7558"
+      "bytes": 38398,
+      "sha256": "3134003c4511287bf811a3f7de8c4f6f2a5fb45c0abc69f00482b004fe25ea3e"
     },
     "calendar": {
       "version": "1.0.1",

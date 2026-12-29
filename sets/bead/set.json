@@ -39,8 +39,8 @@
     "button": {
       "version": "1.0.3",
       "line": "The dark bead to press; voice bars play on it while it loads",
-      "bytes": 37901,
-      "sha256": "a4edb7d48eef8ac5ca1dc07d69e562d0ec75ad52e374451d5d4c775d74904ae4"
+      "bytes": 38193,
+      "sha256": "cac2bb598ef812ece4b3dffb3de2f50614a095665b65e14a41e718f3e220c6f9"
     },
     "icon-button": {
       "version": "1.0.2",
@@ -63,8 +63,8 @@
     "chip": {
       "version": "1.0.3",
       "line": "A white capsule that turns dark, with a tick, when chosen",
-      "bytes": 32346,
-      "sha256": "13ca88002e899da6ee20a5cf20911569921c436876f81efcf74e73b171ca3fbe"
+      "bytes": 32559,
+      "sha256": "f4d605beb58ed6a49d171eb6b643d54b68049607930ad49e2517777006464d52"
     },
     "field": {
       "version": "1.0.2",
@@ -129,8 +129,8 @@
     "row": {
       "version": "1.0.3",
       "line": "A line whose actions open beside it as round fields",
-      "bytes": 39862,
-      "sha256": "a0c74ef447c71f165c89315b4b38c0e681d9d556cab028229c83253b242bf569"
+      "bytes": 39902,
+      "sha256": "78b041293d4abd2cf16db76cc22a4f5d0e70e9c23ce55c6eb081fd4337942f93"
     },
     "avatar": {
       "version": "1.0.2",
@@ -213,8 +213,8 @@
     "stat": {
       "version": "1.0.3",
       "line": "A white card with a light figure and the bars of a voice note",
-      "bytes": 35459,
-      "sha256": "37b5fc1ca14d203442ec209b0aa9454e87dd2be36cbfb66250cf2a3b231d5614"
+      "bytes": 35672,
+      "sha256": "ee6c3db299b40383c3b81fc885910b6d2054399a0e1d55e900c66ec544b33827"
     },
     "calendar": {
       "version": "1.0.2",

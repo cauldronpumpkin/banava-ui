@@ -202,6 +202,32 @@
       ok([...grid.children].every((el) => el.offsetWidth <= width + 1), `a grid at ${width} is not pushed wider: ${[...grid.children].map((el) => el.offsetWidth)}`);
       for (const el of grid.querySelectorAll("ui-stat,ui-button,ui-chip,ui-row")) inside(el, `${el.localName} in a grid at ${width}`);
     }
+    // A short button keeps one line beside text that wants the room, also in pairs and with flex:1.
+    for (const extra of ["", "flex:1"]) {
+      tight.style.cssText = "width:358px"; tight.innerHTML = `<div style="display:flex;gap:12px;align-items:center"><p style="margin:0">Asha owes you 1,250 for dinner and the cab home</p><ui-button size="small" style="${extra}">Settle up</ui-button></div><div style="display:flex;gap:8px"><ui-button style="${extra}">Add expense</ui-button><ui-button style="${extra}">Settle up</ui-button><ui-button style="${extra}">Cancel</ui-button></div>`; await wait(400);
+      const lined = [...tight.querySelectorAll("ui-button")].filter((el) => el.offsetHeight > 58 || el.querySelector("[data-words]"));
+      const words = [...tight.querySelectorAll("ui-button")].map((el) => { const range = document.createRange(); range.selectNodeContents(el); return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size; });
+      ok(!lined.length && words[0] === 1 && (extra ? true : words.every((n) => n === 1)), `a short button keeps one line ${extra}: ${words}`);
+    }
+    tight.style.cssText = "width:358px"; tight.innerHTML = '<div style="display:flex;gap:8px"><ui-button kind="quiet">Cancel</ui-button><ui-button wide>Save</ui-button></div>'; await wait(400);
+    ok(tight.firstElementChild.scrollWidth <= 359, `a wide button makes room for its neighbour: ${tight.firstElementChild.scrollWidth}`);
+    // Nothing that hides what passes its box cuts the tails off letters.
+    tight.innerHTML = '<ui-row label="Gypsy jogging plan, paying quickly by the grey quay, typing yoga" value="Monthly gym, Çay"></ui-row><ui-button>Paying quickly by the grey quay, jogging gypsy yoga typing, buying shaggy grey puppies happily by day</ui-button><ui-chip>Gypsy jogging quay, paying quickly by the grey yoga studio every single joyful Friday</ui-chip>'; await wait(400);
+    for (const [css, lines] of [["ui-row [data-ui=label]", 2], ["ui-row>[data-ui=value]", 1], ["ui-button>[data-words]", 2], ["ui-chip>[data-words]", 1]]) {
+      const box = tight.querySelector(css), range = document.createRange(), edge = box.getBoundingClientRect(); range.selectNodeContents(box);
+      const seen = [...range.getClientRects()].filter((r) => r.width).sort((a, b) => a.top - b.top).filter((r) => r.top < edge.bottom - r.height / 2);
+      const cut = Math.max(...seen.map((r) => Math.max(r.bottom - edge.bottom, edge.top - r.top)));
+      ok(cut <= 1.5, `${css} shows the whole of its letters: ${cut.toFixed(1)} cut`);
+    }
+    // A short figure stays in the middle wherever its label does.
+    tight.style.cssText = "width:358px"; tight.innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><ui-stat label="Owed" value="950"></ui-stat><ui-stat label="Ridden" value="12.4" unit="km"></ui-stat></div>'; await wait(400);
+    for (const el of tight.firstElementChild.children) {
+      if (getComputedStyle(el).textAlign !== "center") continue;
+      const range = document.createRange(), box = el.getBoundingClientRect(); range.selectNodeContents(q('[data-ui="figure"]', el));
+      const all = [...el.querySelectorAll('[data-ui="value"],[data-ui="unit"]')].map((one) => one.getBoundingClientRect()).filter((r) => r.width);
+      const off = (Math.min(...all.map((r) => r.left)) + Math.max(...all.map((r) => r.right))) / 2 - (box.left + box.width / 2);
+      ok(Math.abs(off) < 3, `a short figure is centred on its label: ${Math.round(off)}`);
+    }
     tight.style.cssText = "width:200px"; tight.innerHTML = '<div style="display:flex;gap:8px;overflow:auto"><ui-chip>This week</ui-chip><ui-chip>Next week</ui-chip><ui-chip>Some time later</ui-chip></div>'; await wait(400);
     ok(!tight.querySelector("[data-words]") && tight.firstElementChild.scrollWidth > 200, "chips in a row that scrolls sideways keep their words");
     tight.style.cssText = "width:358px"; tight.innerHTML = '<ui-row label="Tea"></ui-row><ui-row label="A very long name of an expense that goes on and on and on for ever"></ui-row><ui-button>Go</ui-button><ui-chip>Go</ui-chip><ui-stat label="Spent" value="12"></ui-stat>'; await wait(400);

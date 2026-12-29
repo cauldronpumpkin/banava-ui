@@ -38,8 +38,8 @@
     "button": {
       "version": "1.1.2",
       "line": "A solid block that sinks when pressed",
-      "bytes": 36322,
-      "sha256": "83434ba8f8e2f91c9bd8b9f42cd1fd502896c44fd065dcf5b6e6ff0663333485"
+      "bytes": 36614,
+      "sha256": "1590d62588828313120f9fa11cf27485f499d4beb674985ae133594dd478b508"
     },
     "icon-button": {
       "version": "1.0.2",
@@ -62,8 +62,8 @@
     "chip": {
       "version": "1.0.3",
       "line": "A small tile that turns solid, with a tick, when chosen",
-      "bytes": 30780,
-      "sha256": "7a150e765061cbba7b9544c425e8973fd7f2a44d74710f1bc2461badf9bfa0c2"
+      "bytes": 30993,
+      "sha256": "51c89fbddb674126d8d0cb042de573960e4e174750db89ccd96e8a0b6ac90ce5"
     },
     "field": {
       "version": "1.1.1",
@@ -128,8 +128,8 @@
     "row": {
       "version": "1.1.2",
       "line": "A line with an icon; its actions come in from the right on the frame",
-      "bytes": 37924,
-      "sha256": "b44159d303bfc07752a07d2bbf6702846ef6c0edb5b846f178f644589fe89fe6"
+      "bytes": 37964,
+      "sha256": "9c6de385436b7fe62bd7763f4eb6b812f6adf1d21a8c088460f810e6e2fe7c57"
     },
     "avatar": {
       "version": "1.0.2",
@@ -212,8 +212,8 @@
     "stat": {
       "version": "1.0.3",
       "line": "A bold figure over a row of small bars",
-      "bytes": 32604,
-      "sha256": "adb83ca8f40bf610883a0cc859d846beabb74e507063d63d956c73612f3c3611"
+      "bytes": 32817,
+      "sha256": "eeda7a05529acd9cf8c0cc65803530233345ebd02c05a7cc21e58571f78ae868"
     },
     "calendar": {
       "version": "1.1.1",

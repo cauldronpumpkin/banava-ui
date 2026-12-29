@@ -38,8 +38,8 @@
     "button": {
       "version": "1.1.2",
       "line": "A solid pill for the main action, outlines for the rest",
-      "bytes": 31935,
-      "sha256": "a8ce814386c395af4a95faec952bb06ea0aee062e06d16c211832fbe355bc7e3"
+      "bytes": 32227,
+      "sha256": "292062e0449d5f756ae9f32f293c4269a951b97aef070da3c773f48c92b3b19a"
     },
     "icon-button": {
       "version": "1.0.2",
@@ -62,8 +62,8 @@
     "chip": {
       "version": "1.0.3",
       "line": "An outline that turns heavy, with a tick, when chosen",
-      "bytes": 26801,
-      "sha256": "e42fe32f2880e623f87bb82bc1aa3b2eaea14b04e0dcdaec20782f08cfb1dd90"
+      "bytes": 27014,
+      "sha256": "86022abdac43aaadb06302ca7c779eec06f66317833c2d5a727e4bcea6276716"
     },
     "field": {
       "version": "1.1.1",
@@ -128,8 +128,8 @@
     "row": {
       "version": "1.1.2",
       "line": "A ruled line with a fine icon and outlined actions",
-      "bytes": 33816,
-      "sha256": "f0b94f4f041290cf5ec2de42fc12b34ca79785a2f37fe8fffc0b5c5e27a782db"
+      "bytes": 33856,
+      "sha256": "8238dc1d920791151a24b824e0f913ca86b8a4acab0aed234ed34d6a601bc018"
     },
     "avatar": {
       "version": "1.0.2",
@@ -212,8 +212,8 @@
     "stat": {
       "version": "1.0.3",
       "line": "A serif figure under a line, with a fine curve",
-      "bytes": 28416,
-      "sha256": "42b9454a5e976af3f39747c5c3e0f2dfa6c6046781ecc4aa83dbacf4b2fdc6ce"
+      "bytes": 28629,
+      "sha256": "8a285f231a9f2570607f5454d4e9a459c14563e327a2150fb5b0b4f8fc31451a"
     },
     "calendar": {
       "version": "1.1.1",
