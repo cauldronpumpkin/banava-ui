@@ -126,6 +126,33 @@
     await tap($("openDialog"), 600); measure(); await tap(q('[value="delete"]', $("sure")), 500); ok($("toast").textContent.includes("List deleted"), "dialog answers");
     await tap($("openToast"), 600); const t = $("toast").getBoundingClientRect(), bar = $("tabs").getBoundingClientRect(); ok(t.bottom < bar.top && t.left >= 12 && t.right <= innerWidth - 12, "toast sits above the tab bar"); $("toast").close(); await wait(300); ok(!shown($("toast")), "toast goes");
     await tap($("openMenu"), 700); measure(); await tap(q('[value="light"]', $("look")), 900); ok(document.documentElement.dataset.theme === "light" && !shown($("look")), "side menu picks and closes");
+    // A sheet opened again, with lists that stayed in the page from the first time. A scripted click() passes
+    // through what is inert, so these look at what is really on top.
+    const again = document.createElement("div"); again.innerHTML = '<ui-sheet id="againSheet" label="Again"><ui-select label="Tea"><select id="againTea"><option value="a">Assam</option><option value="b">Oolong</option></select></ui-select><ui-date label="Day"><input id="againDay" type="date" value="2027-01-12"></ui-date><button id="againAsk">Ask</button></ui-sheet><div id="againPage"><p>Behind</p><ui-dialog id="againDialog" label="Sure?"><button value="yes">Yes</button></ui-dialog></div>'; document.body.append(again); await wait(50);
+    const panel = (name) => [...document.querySelectorAll(name)].find((el) => el.offsetWidth), reach = (el, what) => { const b = el.getBoundingClientRect(); ok(!el.closest("[inert]") && el.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)), what); };
+    for (const time of [1, 2, 3]) {
+      $("againSheet").show(); await wait(700);
+      await tap($("againTea"), 700); const choice = panel('[data-ui="choices"]').children[time % 2]; reach(choice, `a list in a sheet can be tapped, time ${time}`); await tap(choice, 700);
+      await tap($("againDay"), 700); const day = panel('[data-ui="month-days"]').querySelector(`[data-day="2027-01-2${time}"]`); reach(day, `a month in a sheet can be tapped, time ${time}`); await tap(day, 300); await tap(panel('[data-ui="done"]'), 600);
+      ok($("againSheet").open, `Done closes the date and not the sheet, time ${time}`);
+      ok($("againDay").value === `2027-01-2${time}`, `and picks: ${$("againDay").value}`);
+      $("againAsk").onclick = () => $("againDialog").show(); await tap($("againAsk"), 700); const yes = q('[value="yes"]', $("againDialog")); reach(yes, `a dialog that stands in the page opens over a sheet, time ${time}`); await tap(yes, 700);
+      ok($("againPage").inert && $("screens").inert, "and the page is shut off again behind the sheet");
+      $("againSheet").close(); await wait(600);
+      ok(!$("againPage").inert && !$("screens").inert && !$("againDialog").inert, "closing the sheet leaves nothing shut off");
+    }
+    // Each other way out of a list and a date inside a sheet closes only that.
+    $("againSheet").show(); await wait(700);
+    for (const [from, name] of [["againTea", '[data-ui="choices"]'], ["againDay", '[data-ui="month-days"]']]) for (const way of ["cross", "outside", "Back"]) {
+      await tap($(from), 700); const open = panel(name), cross = [...document.querySelectorAll('[data-ui-exit]')].findLast((el) => el.offsetWidth && !$("againSheet").contains(el));
+      if (way === "cross") await tap(cross, 700); else { way === "outside" ? document.body.click() : history.back(); await wait(700); }
+      ok(!open.checkVisibility({ visibilityProperty: true }) && $("againSheet").open && window.__uiLayers.open.length === 1, `${from}: ${way} closes it and not the sheet`); reach($(from), `and the form works after ${way}`);
+    }
+    $("againSheet").close(); await wait(600);
+    // The layer below ends first: nothing may stay shut off.
+    $("againSheet").show(); await wait(500); $("againDialog").show(); await wait(500); $("againSheet").close(); await wait(500); $("againDialog").close(); await wait(600);
+    ok(!document.querySelector("body > [inert], #againPage[inert], #againDialog[inert]") && !window.__uiLayers.open.length, "closed in the other order, nothing stays shut off");
+    again.remove();
     // data
     await go("data"); await wait(900); measure();
     await tap(q('[data-ui="bar"]', $("bars")), 500); ok($("bars").selected === 0 && q('[data-ui="number"]', $("bars")).textContent === "32", "bar picks");

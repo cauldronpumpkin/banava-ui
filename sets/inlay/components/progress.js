@@ -1,4 +1,4 @@
-/* Banava UI, Inlay set. <ui-progress> 1.1.0. How to use it: spec/notes/progress.md */
+/* Banava UI, Inlay set. <ui-progress> 1.1.1. How to use it: spec/notes/progress.md */
 (() => {
   "use strict";
   /* core */
@@ -146,9 +146,11 @@
       if (e.key === "Escape" && stack.open.length) { e.preventDefault(); stack.open.at(-1).dismiss("escape"); }
     });
     // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
+    // What was on top when the tap began: a tap that closes it, such as Done, isn't also outside the one below.
+    addEventListener("click", (e) => { e.__uiTop = stack.open.at(-1); }, true);
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+      if (top?.host && top === e.__uiTop && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
     });
   }
   /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
@@ -171,15 +173,19 @@
   /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
   const layer = (host, dismiss) => {
     const before = doc.activeElement;
-    const covered = [];
+    const covered = [], lifted = [], mine = { open: true };
     // Something live inside, such as a toast, keeps its box reachable; only what is around it is shut off.
     const cover = (el) => {
       if (el.inert || el.matches("script,style,link,[data-ui-live]")) return;
       if (el.querySelector("[data-ui-live]")) return [...el.children].forEach(cover);
       el.inert = true;
+      el.__uiBy = mine;
       covered.push(el);
     };
     for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
+      // A layer below may have shut off what now opens: a panel kept in the page since it last closed, or a
+      // dialog inside the page. It is let go while this layer is up.
+      if (node.inert && node.__uiBy?.open) { node.inert = false; lifted.push(node); }
       for (const other of node.parentNode.children) if (other !== node) cover(other);
     }
     const end = step(dismiss, host);
@@ -192,7 +198,9 @@
     return (byBack) => {
       if (!end(byBack)) return;
       shade?.remove();
+      mine.open = false;
       covered.forEach((el) => { el.inert = false; });
+      lifted.forEach((el) => { if (el.__uiBy.open) el.inert = true; }); // still behind the layer that shut it off
       if (before?.isConnected) before.focus?.({ preventScroll: true });
     };
   };
