@@ -9,5 +9,6 @@ One figure on its own small tile.
 - `tone`: `good`, `bad` or `none`, when less is better
 - `values`: draws a small line under it
 - `icon`
+- A long figure or unit gets smaller to fit the tile
 
 Put two side by side: `display:grid; grid-template-columns:1fr 1fr; gap:12px`. It has its own surface, so don't put it in a card.

@@ -1,4 +1,4 @@
-/* Banava UI, Cove set. <ui-button> 1.0.1. How to use it: spec/notes/button.md */
+/* Banava UI, Cove set. <ui-button> 1.0.2. How to use it: spec/notes/button.md */
 (() => {
   "use strict";
   /* core */
@@ -409,6 +409,59 @@ ui-button[loading]>[data-ui="side"]{visibility:hidden}`;
     side.tabIndex = el.disabled || el.loading ? -1 : 0;
   };
   /* end more-button */
+  /* fit */
+  // Text that doesn't fit gets smaller, goes to more lines or ends in "…". It is never cut without a sign.
+  const buttonFit = `ui-button{max-width:100%;white-space:normal;text-align:center;overflow-wrap:break-word}
+ui-button>[data-words]{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;pointer-events:none}
+/* In a narrow box the words take the room that balances the side part. */
+ui-button[side][wide]{padding-left:clamp(8px,calc(50% - 40px),calc(var(--_side,54px) + 16px))}`;
+  const chipFit = `ui-chip{max-width:100%;flex-shrink:0;white-space:normal;overflow-wrap:break-word}
+ui-chip>[data-words]{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow-wrap:anywhere;line-height:1.35;pointer-events:none}
+ui-chip>[data-ui="remove"]{flex:none}`;
+  // A tile's figure, and its unit, shrink to the tile's width; at the smallest size they go on to a next line.
+  const statFit = `ui-stat{min-width:0}
+ui-stat>[data-ui="figure"]{justify-self:stretch;min-width:0;flex-wrap:wrap}
+ui-stat [data-long]{min-width:0;white-space:normal;overflow-wrap:anywhere}`;
+
+  /** Calls again, before the next frame, when what el shows or the room it has may have changed. */
+  const refit = (el, again) => {
+    let waiting = false;
+    const later = () => { if (waiting) return; waiting = true; requestAnimationFrame(() => { waiting = false; again(el); }); };
+    new ResizeObserver(later).observe(el);
+    new MutationObserver(later).observe(el, { childList: true, characterData: true, subtree: true });
+    doc.fonts?.ready.then(later);
+  };
+  /**
+   * Puts the app's words in a box of their own, which can end in "…", once they need more than so many
+   * lines. Words that fit are left as they are. A tap still arrives at el itself.
+   */
+  const clampWords = (el, lines) => {
+    if (el.querySelector(":scope>[data-words]")) return;
+    const own = [...el.childNodes].filter((node) => !node.dataset?.ui), range = doc.createRange(), rects = [];
+    for (const node of own) { if (!node.textContent.trim()) continue; range.selectNodeContents(node); rects.push(...[...range.getClientRects()].filter((r) => r.width)); }
+    if (!rects.length) return;
+    let count = 0, below = -Infinity;
+    for (const r of rects.sort((a, b) => a.top - b.top)) if (r.top > below) { count++; below = r.top + r.height / 2; }
+    if (count <= lines) return;
+    const box = doc.createElement("span");
+    box.setAttribute("data-words", "");
+    own[0].before(box);
+    box.append(...own);
+  };
+  const fitFigure = (el) => {
+    const figure = el.querySelector(':scope>[data-ui="figure"]');
+    for (const one of figure.children) {
+      one.style.fontSize = "";
+      one.removeAttribute("data-long");
+      const room = figure.clientWidth;
+      for (let i = 0; room && i < 2 && one.offsetWidth > room; i++) {
+        const size = parseFloat(getComputedStyle(one).fontSize);
+        one.style.fontSize = `${Math.max(14, Math.floor(size * room / one.offsetWidth * 10) / 10)}px`;
+      }
+      if (room && one.offsetWidth > room) one.setAttribute("data-long", "");
+    }
+  };
+  /* end fit */
   /* component */
 
   // A black capsule. The one that finishes something carries a circle in the accent with its icon, or an arrow when it is as wide
@@ -436,7 +489,8 @@ ui-button[loading]::before{opacity:0}
 ui-button[loading]::after{content:"";position:absolute;left:calc(50% - 21px);top:calc(50% - 5px);width:42px;height:10px;color:var(--_text);background:radial-gradient(circle,currentColor 4.5px,transparent 5px) 0 0/16px 10px;animation:cove-dots 1s var(--cove-even) infinite}
 @keyframes cove-dots{0%{clip-path:inset(0 100% 0 0)}60%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
 ${sideStyle}
-@media (prefers-reduced-motion:reduce){ui-button,ui-button::before{transition:none!important}ui-button:active{scale:none}ui-button[loading]::after{animation:cove-breathe 2.4s infinite}}`);
+@media (prefers-reduced-motion:reduce){ui-button,ui-button::before{transition:none!important}ui-button:active{scale:none}ui-button[loading]::after{animation:cove-breathe 2.4s infinite}}
+${buttonFit}`);
 
   class Button extends UI {
     static observedAttributes = ["icon", "disabled", "loading", "side", "more"];
@@ -446,6 +500,7 @@ ${sideStyle}
       this.addEventListener("click", (e) => { if (this.disabled || this.loading) e.stopImmediatePropagation(); }, true);
     }
     build() {
+      refit(this, () => clampWords(this, 2));
       if (!this.hasAttribute("role")) this.setAttribute("role", "button");
       this.addEventListener("keydown", (e) => {
         if (e.target !== this || e.key !== "Enter" && e.key !== " ") return;

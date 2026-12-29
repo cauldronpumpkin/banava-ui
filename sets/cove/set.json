@@ -1,7 +1,7 @@
 {
   "name": "cove",
-  "version": "1.0.1",
-  "guide": "1.5.0",
+  "version": "1.0.2",
+  "guide": "1.5.1",
   "status": "complete",
   "look": "Flat greys with cut-out corners: a pale page, white circles and capsules, large titles in two tones, black for what is chosen and one accent for the main action",
   "motion": "Nothing glides: a circle swells into a capsule where it is, lines grow out of their ring, and the main action opens until it fills its place",
@@ -37,10 +37,10 @@
       "sha256": "6641a82674de358cf01d9cc42c6c9e2a1c17841948bb38cc8bc849e8772d8e37"
     },
     "button": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "line": "A black capsule. The one that finishes something carries a circle in the accent with its icon, or an arrow when it is as wide as the page. The quiet one is an outline. While it loads, three dots take turns",
-      "bytes": 35770,
-      "sha256": "b2f71b66093e4fd26592f721c4eedad90c1940c910075b0e6e9c3af5ea034b2a"
+      "bytes": 39001,
+      "sha256": "de9bbf74e510a3a45a1e45f550e7d32928fa57267a4a21c48b5db2bfb2a7691c"
     },
     "icon-button": {
       "version": "1.0.1",
@@ -61,10 +61,10 @@
       "sha256": "6c18136e3397de4931dc7854bc998222dc756d5d520c85e83666b61fa8e5bd29"
     },
     "chip": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "line": "An outline. Chosen, it is black, and a tick grows in it",
-      "bytes": 29792,
-      "sha256": "03095f380bc940e002264e6d14f7477d4056252387e2fdd3a6d15f42f427120d"
+      "bytes": 33021,
+      "sha256": "86e83c86452decb0c0752590ac66a650cb92ea33b1c2d1a17d84076b0cbd806c"
     },
     "field": {
       "version": "1.0.1",
@@ -127,10 +127,10 @@
       "sha256": "35d521d4439f8736e663d6d0c31331ee57c1cd3e076d16a3f81b4062af7f87af"
     },
     "row": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "line": "A line of a list. Its icon stands in a white circle, and one that opens something ends in a round arrow. Pull it to the left and its actions open beside it as circles and capsules",
-      "bytes": 41340,
-      "sha256": "4eabd4795a3726466c108a2cdcd50468f193cfcab78d415ab20625fef9f1880d"
+      "bytes": 41673,
+      "sha256": "56b3221a1bc1ad8a4aca5d2ffc43ba536461e7c61b74fb4fbbc675c9514fbb43"
     },
     "avatar": {
       "version": "1.0.1",
@@ -211,10 +211,10 @@
       "sha256": "52a9665aaca658daeaccfd559cf9a91c981944efade23bc3f0f0efd9823cbd73"
     },
     "stat": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "line": "A flat card with a large figure, its unit in grey at the same height, and for some values a row of capsules, on a white field beside it where the card is wide; the last one is in the accent",
-      "bytes": 34891,
-      "sha256": "2be00cc7d14bd6b1a3a942ce671d2e2f6b30a51a8bfabb980be0cdcd967ad6d4"
+      "bytes": 38104,
+      "sha256": "59b7727f665318079e396842384b56853076836d3e1f2a5e6b03728fd00f7558"
     },
     "calendar": {
       "version": "1.0.1",
@@ -451,10 +451,10 @@
       "sha256": "0d813a1801053675add264003cb75e4b0dfbe2b4abf8023000de44ced089dea0"
     },
     "refresh": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "line": "The ring fills in a circle that comes down with the list",
-      "bytes": 32704,
-      "sha256": "43e17f7acf252defcd5073dd4fca7dc91f7e5966cb57a7cd3dabce039695e99d"
+      "bytes": 33274,
+      "sha256": "4f64fa66b07c657fce758373a57da6699a100b5ca918bd9a9bd4cca75ee8b108"
     },
     "slots": {
       "version": "1.0.1",

@@ -1,4 +1,4 @@
-/* Banava UI, Fold set. <ui-button> 1.3.1. How to use it: spec/notes/button.md */
+/* Banava UI, Fold set. <ui-button> 1.3.2. How to use it: spec/notes/button.md */
 (() => {
   "use strict";
   /* core */
@@ -387,6 +387,59 @@ ui-button[loading]>[data-ui="side"]{visibility:hidden}`;
     side.tabIndex = el.disabled || el.loading ? -1 : 0;
   };
   /* end more-button */
+  /* fit */
+  // Text that doesn't fit gets smaller, goes to more lines or ends in "…". It is never cut without a sign.
+  const buttonFit = `ui-button{max-width:100%;white-space:normal;text-align:center;overflow-wrap:break-word}
+ui-button>[data-words]{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;pointer-events:none}
+/* In a narrow box the words take the room that balances the side part. */
+ui-button[side][wide]{padding-left:clamp(8px,calc(50% - 40px),calc(var(--_side,54px) + 16px))}`;
+  const chipFit = `ui-chip{max-width:100%;flex-shrink:0;white-space:normal;overflow-wrap:break-word}
+ui-chip>[data-words]{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow-wrap:anywhere;line-height:1.35;pointer-events:none}
+ui-chip>[data-ui="remove"]{flex:none}`;
+  // A tile's figure, and its unit, shrink to the tile's width; at the smallest size they go on to a next line.
+  const statFit = `ui-stat{min-width:0}
+ui-stat>[data-ui="figure"]{justify-self:stretch;min-width:0;flex-wrap:wrap}
+ui-stat [data-long]{min-width:0;white-space:normal;overflow-wrap:anywhere}`;
+
+  /** Calls again, before the next frame, when what el shows or the room it has may have changed. */
+  const refit = (el, again) => {
+    let waiting = false;
+    const later = () => { if (waiting) return; waiting = true; requestAnimationFrame(() => { waiting = false; again(el); }); };
+    new ResizeObserver(later).observe(el);
+    new MutationObserver(later).observe(el, { childList: true, characterData: true, subtree: true });
+    doc.fonts?.ready.then(later);
+  };
+  /**
+   * Puts the app's words in a box of their own, which can end in "…", once they need more than so many
+   * lines. Words that fit are left as they are. A tap still arrives at el itself.
+   */
+  const clampWords = (el, lines) => {
+    if (el.querySelector(":scope>[data-words]")) return;
+    const own = [...el.childNodes].filter((node) => !node.dataset?.ui), range = doc.createRange(), rects = [];
+    for (const node of own) { if (!node.textContent.trim()) continue; range.selectNodeContents(node); rects.push(...[...range.getClientRects()].filter((r) => r.width)); }
+    if (!rects.length) return;
+    let count = 0, below = -Infinity;
+    for (const r of rects.sort((a, b) => a.top - b.top)) if (r.top > below) { count++; below = r.top + r.height / 2; }
+    if (count <= lines) return;
+    const box = doc.createElement("span");
+    box.setAttribute("data-words", "");
+    own[0].before(box);
+    box.append(...own);
+  };
+  const fitFigure = (el) => {
+    const figure = el.querySelector(':scope>[data-ui="figure"]');
+    for (const one of figure.children) {
+      one.style.fontSize = "";
+      one.removeAttribute("data-long");
+      const room = figure.clientWidth;
+      for (let i = 0; room && i < 2 && one.offsetWidth > room; i++) {
+        const size = parseFloat(getComputedStyle(one).fontSize);
+        one.style.fontSize = `${Math.max(14, Math.floor(size * room / one.offsetWidth * 10) / 10)}px`;
+      }
+      if (room && one.offsetWidth > room) one.setAttribute("data-long", "");
+    }
+  };
+  /* end fit */
   /* component */
   // Paper with its corner folded over. A press folds the corner further and dips the sheet where you touch.
   style("fold-button", `
@@ -407,7 +460,8 @@ ui-button[loading]{--_f:0px;color:transparent;pointer-events:none}
 ui-button[loading]::before{content:"";position:absolute;width:17px;height:17px;margin:0;background:var(--_text);-webkit-mask:none;mask:none;animation:fold-over 1.2s cubic-bezier(.5,.1,.3,1) infinite}
 ${sideStyle}
 ui-button[side]{--_f:0px}
-@media (prefers-reduced-motion:reduce){ui-button{transition:none}ui-button:active{transform:none}ui-button[loading]::before{animation:fold-breathe 2s ease-in-out infinite}}`);
+@media (prefers-reduced-motion:reduce){ui-button{transition:none}ui-button:active{transform:none}ui-button[loading]::before{animation:fold-breathe 2s ease-in-out infinite}}
+${buttonFit}`);
 
   class Button extends UI {
     static observedAttributes = ["icon", "disabled", "loading", "side", "more"];
@@ -417,6 +471,7 @@ ui-button[side]{--_f:0px}
       this.addEventListener("click", (e) => { if (this.disabled || this.loading) e.stopImmediatePropagation(); }, true);
     }
     build() {
+      refit(this, () => clampWords(this, 2));
       if (!this.hasAttribute("role")) this.setAttribute("role", "button");
       dips(this);
       this.addEventListener("keydown", (e) => {

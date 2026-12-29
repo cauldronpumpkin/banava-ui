@@ -175,6 +175,48 @@
     }
     $("againSheet").close(); await wait(600);
     $("againSheet").remove(); $("againPage").remove();
+    // Long text stays inside its box: it gets smaller, goes to two lines or ends in "…".
+    const tight = document.createElement("div"); document.body.append(tight);
+    const inside = (el, what) => {
+      const host = el.getBoundingClientRect(), words = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
+      let out = el.offsetWidth > tight.clientWidth + 1 ? `is ${el.offsetWidth} wide in ${tight.clientWidth}` : "";
+      for (let node; (node = words.nextNode());) {
+        if (!node.textContent.trim() || !node.parentElement.checkVisibility() || node.parentElement.getBoundingClientRect().width < 2) continue;
+        let cut = node.parentElement; while (cut !== el && getComputedStyle(cut).textOverflow !== "ellipsis" && getComputedStyle(cut).webkitLineClamp === "none") cut = cut.parentElement;
+        range.selectNodeContents(node);
+        for (const r of cut === el ? range.getClientRects() : [cut.getBoundingClientRect()]) if (r.width && (r.right > host.right + 1 || r.left < host.left - 1)) out ||= `"${node.textContent.slice(0, 20)}" passes the edge by ${Math.round(Math.max(r.right - host.right, host.left - r.left))}`;
+      }
+      ok(!out, `${what}: ${out}`);
+    };
+    const long = '<ui-stat label="Spent" value="₹1,24,500.50"></ui-stat><ui-stat label="Ridden" value="12450" unit="kilometres"></ui-stat><ui-button>Settle up with everyone now</ui-button><ui-button size="small" icon="star">Settle up with everyone in the group now and then some more words</ui-button><ui-button wide side="more">Settle up with everyone now</ui-button><ui-chip>Settle up with everyone in the group</ui-chip><ui-chip removable>Settle up with everyone in the group</ui-chip><ui-row label="A very long name of an expense that goes on and on and on for ever" note="A note that is long too, and stays on one line" value="₹1,000.00"></ui-row>';
+    for (const size of ["", "22px"]) for (const width of [130, 173, 358]) {
+      tight.style.cssText = `width:${width}px;${size && `--ui-text:${size};`}`; tight.innerHTML = long; await wait(400);
+      for (const el of tight.children) inside(el, `${el.localName} at ${width}${size && " with large text"}`);
+      for (const el of tight.querySelectorAll("ui-button,ui-chip")) ok(el.offsetHeight >= 36, `${el.localName} at ${width} keeps its height: ${el.offsetHeight}`);
+      ok([...tight.querySelectorAll("ui-stat [data-ui=value],ui-stat [data-ui=unit]")].every((el) => parseFloat(getComputedStyle(el).fontSize) >= 14), `no figure is under 14px at ${width}`);
+    }
+    // Also inside an app's own grid, which widens to whatever its content insists on.
+    for (const width of [173, 358]) {
+      tight.style.cssText = `width:${width}px`; tight.innerHTML = `<div style="display:grid;gap:4px">${long}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><ui-stat label="Spent" value="₹1,24,500.50"></ui-stat><ui-stat label="Owed" value="₹1,24,500.50"></ui-stat></div></div>`; await wait(400);
+      const grid = tight.firstElementChild;
+      ok([...grid.children].every((el) => el.offsetWidth <= width + 1), `a grid at ${width} is not pushed wider: ${[...grid.children].map((el) => el.offsetWidth)}`);
+      for (const el of grid.querySelectorAll("ui-stat,ui-button,ui-chip,ui-row")) inside(el, `${el.localName} in a grid at ${width}`);
+    }
+    tight.style.cssText = "width:200px"; tight.innerHTML = '<div style="display:flex;gap:8px;overflow:auto"><ui-chip>This week</ui-chip><ui-chip>Next week</ui-chip><ui-chip>Some time later</ui-chip></div>'; await wait(400);
+    ok(!tight.querySelector("[data-words]") && tight.firstElementChild.scrollWidth > 200, "chips in a row that scrolls sideways keep their words");
+    tight.style.cssText = "width:358px"; tight.innerHTML = '<ui-row label="Tea"></ui-row><ui-row label="A very long name of an expense that goes on and on and on for ever"></ui-row><ui-button>Go</ui-button><ui-chip>Go</ui-chip><ui-stat label="Spent" value="12"></ui-stat>'; await wait(400);
+    const [short, tall] = tight.querySelectorAll("ui-row"), lines = (el) => Math.round(el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight));
+    ok(lines(q('[data-ui="label"]', tall)) === 2 && lines(q('[data-ui="label"]', short)) === 1, "a long label takes two lines");
+    ok(!tight.querySelector("[data-words]") && !q("[data-ui=value]", tight.querySelector("ui-stat")).style.fontSize, "short words are left as they are");
+    const press = tight.querySelector("ui-button"); let from; press.addEventListener("click", (e) => { from = e.target; });
+    press.textContent = "Settle up with everyone in the group now and then some more words, and after that still more of them"; await wait(200); await tap(press); ok(from === press && !!press.querySelector("[data-words]"), "new long words are fitted, and a tap still arrives at the button");
+    // A box that doesn't scroll itself lets the page scroll under a finger.
+    tight.innerHTML = '<ui-refresh><p>One</p></ui-refresh><ui-refresh style="--ui-refresh-height:200px"><p>One</p></ui-refresh><ui-refresh style="height:100px"><p style="height:300px">One</p></ui-refresh>'; await wait(300);
+    if (customElements.get("ui-refresh")) {
+    const keeps = [...tight.children].map((el) => getComputedStyle(el).overscrollBehaviorY);
+    ok(keeps.join() === "auto,contain,contain", `only a box that scrolls keeps the swipe: ${keeps}`);
+    }
+    tight.remove();
     // data
     await go("data"); await wait(900); measure();
     await tap(q('[data-ui="bar"]', $("bars")), 500); ok($("bars").selected === 0 && q('[data-ui="number"]', $("bars")).textContent === "32", "bar picks");

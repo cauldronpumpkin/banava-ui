@@ -10,4 +10,4 @@ A main action. Listen for `click`, as on any button.
 - `side="down"`: a second, smaller key at its right end with that icon, for other ways to do the same; it sends `side`, and `click` stays the main action. `more`: what it does, read aloud.
 - Change the words with `save.textContent = "Saved"`.
 
-One main button per screen. Keep the words to one to three.
+One main button per screen. Keep the words to one to three; longer ones take two lines, then end in "…".

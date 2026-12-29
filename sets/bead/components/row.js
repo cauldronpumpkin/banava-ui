@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-row> 1.0.2. How to use it: spec/notes/row.md */
+/* Banava UI, Bead set. <ui-row> 1.0.3. How to use it: spec/notes/row.md */
 (() => {
   "use strict";
   /* core */
@@ -379,7 +379,11 @@ ${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--be
   const pictureStyle = `
 ui-row[src]:not([src=""])>[data-ui="icon"]{width:46px;height:46px;margin-right:14px;border-radius:${look.small};background:${look.slot} var(--_picture) center/cover no-repeat;-webkit-mask:none;mask:none}
 ui-row>[data-start]{grid-area:1/1;margin-right:14px}
-ui-row:has(>[data-start])>[data-ui="icon"]{display:none!important}`;
+ui-row:has(>[data-start])>[data-ui="icon"]{display:none!important}
+ui-row [data-ui="label"]{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:break-word}
+ui-row>[data-ui="value"]{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* A long list's rows are all one height. */
+ui-long-list ui-row [data-ui="label"]{display:block;white-space:nowrap}`;
   /* end more-row */
   /* component */
 

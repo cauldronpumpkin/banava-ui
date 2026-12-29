@@ -1,6 +1,6 @@
 {
   "name": "etch",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "status": "complete",
   "look": "Fine lines on a plain page: serif titles and figures, no boxes or shadows, and one deep wine colour kept for what is chosen",
   "motion": "Lines are drawn, slide and turn heavy; short, with one crisp edge and no bounce",
@@ -36,10 +36,10 @@
       "sha256": "8ce077b423a5132da388054b7db7f4d3bf390d15b902e8df81feb3ad1c77dd4e"
     },
     "button": {
-      "version": "1.1.1",
+      "version": "1.1.2",
       "line": "A solid pill for the main action, outlines for the rest",
-      "bytes": 28704,
-      "sha256": "3cc138df849678005d1db7ccb94045cc5b9661c3ae1a4c92596844f4894edd99"
+      "bytes": 31935,
+      "sha256": "a8ce814386c395af4a95faec952bb06ea0aee062e06d16c211832fbe355bc7e3"
     },
     "icon-button": {
       "version": "1.0.2",
@@ -60,10 +60,10 @@
       "sha256": "c713e01e006e13c8565ff3d6658fd3f589cc7a6dd53133be38a3a3147952b11a"
     },
     "chip": {
-      "version": "1.0.2",
+      "version": "1.0.3",
       "line": "An outline that turns heavy, with a tick, when chosen",
-      "bytes": 23572,
-      "sha256": "7a4589aa654b0585476cf374ad58e295e4583c9561fc6cbbaec8e7f292f25c23"
+      "bytes": 26801,
+      "sha256": "e42fe32f2880e623f87bb82bc1aa3b2eaea14b04e0dcdaec20782f08cfb1dd90"
     },
     "field": {
       "version": "1.1.1",
@@ -126,10 +126,10 @@
       "sha256": "37a6461744200981da365b90a68fc1ec5c791c18f77ff9fc11def36dc8189436"
     },
     "row": {
-      "version": "1.1.1",
+      "version": "1.1.2",
       "line": "A ruled line with a fine icon and outlined actions",
-      "bytes": 33483,
-      "sha256": "4f7c90e92a678931bff8c5f5b9dae528a05bfbec4e3fe52dc4955dbf0af81d98"
+      "bytes": 33816,
+      "sha256": "f0b94f4f041290cf5ec2de42fc12b34ca79785a2f37fe8fffc0b5c5e27a782db"
     },
     "avatar": {
       "version": "1.0.2",
@@ -210,10 +210,10 @@
       "sha256": "7cd33e6a12a6263feff021195576bee7a7662b0f5f5b26d6595e10139d06b1d5"
     },
     "stat": {
-      "version": "1.0.2",
+      "version": "1.0.3",
       "line": "A serif figure under a line, with a fine curve",
-      "bytes": 25203,
-      "sha256": "4a71c9124aae72bd08d9aacafae7203f5923524e096c8a419f1a0e782004a0fe"
+      "bytes": 28416,
+      "sha256": "42b9454a5e976af3f39747c5c3e0f2dfa6c6046781ecc4aa83dbacf4b2fdc6ce"
     },
     "calendar": {
       "version": "1.1.1",
