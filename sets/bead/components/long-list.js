@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-long-list> 1.1.1. How to use it: spec/notes/long-list.md */
+/* Banava UI, Bead set. <ui-long-list> 1.1.2. How to use it: spec/notes/long-list.md */
 (() => {
   "use strict";
   /* core */
@@ -146,9 +146,11 @@
       if (e.key === "Escape" && stack.open.length) { e.preventDefault(); stack.open.at(-1).dismiss("escape"); }
     });
     // A finger can't reach what is inert behind a layer; a test's click() can, and mustn't close it.
+    // What was on top when the tap began: a tap that closes it, such as Done, isn't also outside the one below.
+    addEventListener("click", (e) => { e.__uiTop = stack.open.at(-1); }, true);
     addEventListener("click", (e) => {
       const top = stack.open.at(-1);
-      if (top?.host && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
+      if (top?.host && top === e.__uiTop && e.timeStamp > top.since && !e.composedPath().includes(top.host) && !e.target.closest?.("[data-ui-live],[inert]")) top.dismiss("outside");
     });
   }
   /** Adds one step for Back. Returns a function that takes it out; pass true when Back did it already. */
@@ -168,18 +170,35 @@
       return true;
     };
   };
+  // Focus goes back where it was. Not to a date or time input on a touch screen: iOS opens its own picker on
+  // focus, even over a read-only one. A ui-date takes the focus itself; a finger never tabs to it, so no ring.
+  const giveBack = (before) => {
+    if (!before?.isConnected) return;
+    let to = before;
+    if (before.matches?.('input:is([type="date"],[type="time"],[type="datetime-local"],[type="month"],[type="week"])') && matchMedia("(pointer:coarse)").matches) {
+      to = before.closest("ui-date");
+      if (!to) return;
+      style("back", "ui-date[tabindex]:focus{outline:none}");
+      to.tabIndex = -1;
+    }
+    to.focus?.({ preventScroll: true });
+  };
   /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
   const layer = (host, dismiss) => {
     const before = doc.activeElement;
-    const covered = [];
+    const covered = [], lifted = [], mine = { open: true };
     // Something live inside, such as a toast, keeps its box reachable; only what is around it is shut off.
     const cover = (el) => {
       if (el.inert || el.matches("script,style,link,[data-ui-live]")) return;
       if (el.querySelector("[data-ui-live]")) return [...el.children].forEach(cover);
       el.inert = true;
+      el.__uiBy = mine;
       covered.push(el);
     };
     for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
+      // A layer below may have shut off what now opens: a panel kept in the page since it last closed, or a
+      // dialog inside the page. It is let go while this layer is up.
+      if (node.inert && node.__uiBy?.open) { node.inert = false; lifted.push([node, node.__uiBy]); }
       for (const other of node.parentNode.children) if (other !== node) cover(other);
     }
     const end = step(dismiss, host);
@@ -192,8 +211,10 @@
     return (byBack) => {
       if (!end(byBack)) return;
       shade?.remove();
-      covered.forEach((el) => { el.inert = false; });
-      if (before?.isConnected) before.focus?.({ preventScroll: true });
+      mine.open = false;
+      covered.forEach((el) => { if (el.__uiBy === mine) el.inert = false; });
+      lifted.forEach(([el, by]) => { if (by.open) { el.inert = true; el.__uiBy = by; } }); // still behind what shut it off
+      giveBack(before);
     };
   };
   /* end core */

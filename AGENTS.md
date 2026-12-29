@@ -4,6 +4,7 @@ Read `spec/README.md` first: it holds the rules. `docs/adding-a-set.md` is the w
 
 - **The root is fixed.** New work goes in `sets/<name>/`, or in the folder it already belongs to.
 - **Never edit above `/* component */`** in a component. The marked blocks there come from `spec/core.js`, the set's `parts/` and `spec/shared/`, which draws 18 components, several options and the extra components once for all sets. Change them there and run `node tests/check.mjs --stamp`. `/* icons: plus minus */` copies only those two icons.
+- **Forms, lists, dates and dialogs open and close through `layer()` in `spec/core.js`, never through code of a set's own.** `spec/README.md` lists what must keep working. A branch older than `main` has an old copy: merge `main` and stamp again before you finish a set.
 - **Tags, attributes and events come from `spec/contract.json`.** Changing one means changing every set, so ask the owner first.
 - **Design from scratch.** The owner asked not to take ideas from their animations repo.
 - **Keep the phone's clock readable.** Behind the clock and the gesture line it is light in light mode and dark in dark mode, in every set and palette. The owner asked for this in every set. `spec/README.md` says how; `node tests/clock.mjs` measures it in Chrome.
