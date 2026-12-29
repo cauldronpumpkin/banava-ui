@@ -9,542 +9,542 @@
     "header": {
       "version": "1.0.1",
       "line": "A title in two tones: the label in black and the note as a second line of the same size, in grey. Round actions stand beside it. On scroll it goes up, and the label comes up small. Back is a capsule",
-      "bytes": 32147,
-      "sha256": "3780c0df58d8ed05a2dca30e8c592ee5616cda38a9eca91699e2fe7e90983cd2"
+      "bytes": 32824,
+      "sha256": "ebd2b7628a60db540bfb4b8ccf0087d406309944a26bae3cbc20336fc507c26b"
     },
     "tab-bar": {
       "version": "1.0.1",
       "line": "Circles in a capsule. The current one has swollen into a black capsule with its name; the names of the others are there for screen readers. The capsule floats, and the page fades out under it",
-      "bytes": 29871,
-      "sha256": "07e1ddb45a9bd3c0c61434ba84199bf30a607852522d980c284516ca715b8839"
+      "bytes": 30548,
+      "sha256": "f620080693c36302deda4d1e8882025077fa3249fced6605c8b87870b46b8dd8"
     },
     "side-menu": {
       "version": "1.0.1",
       "line": "A grey card from the left with large corners. The place you choose swells black before the menu goes",
-      "bytes": 35524,
-      "sha256": "0c7ecc723d68f9533d646a895b198ca06bb07645eab0527a56c79281cecfb4cc"
+      "bytes": 36201,
+      "sha256": "4c2bafa03790a99662c3ffca0322c9831ad19584cbb1a65b142492b335df98d9"
     },
     "screens": {
       "version": "1.0.1",
       "line": "The old screen fades and the new one comes a short way in from its side. One that opens on top opens as a circle from where you tapped, until it fills the page; Back closes it again",
-      "bytes": 23759,
-      "sha256": "8a9a7576c1a399cd4c5ea9e28ebc21db565f4b24b49e91f886376dade4d453ba"
+      "bytes": 24436,
+      "sha256": "cb97bab56c4573bf40e326162a9c51776caecceaad87c439209159e0d4881c96"
     },
     "segments": {
       "version": "1.0.1",
       "line": "The choice takes more room than the others and turns black where it is. With data-icon the choices are circles, and the chosen one swells into a capsule with a black line and its name",
-      "bytes": 29753,
-      "sha256": "b51db30ab674d8b6b6655514212db0eb3b857079baa78f1e45ada37d7bfd631e"
+      "bytes": 30430,
+      "sha256": "6641a82674de358cf01d9cc42c6c9e2a1c17841948bb38cc8bc849e8772d8e37"
     },
     "button": {
       "version": "1.0.1",
       "line": "A black capsule. The one that finishes something carries a circle in the accent with its icon, or an arrow when it is as wide as the page. The quiet one is an outline. While it loads, three dots take turns",
-      "bytes": 35093,
-      "sha256": "3737949e9679adce9858352ea5e5ea9eaf9d5a51034c90ccd544ace38e3949e4"
+      "bytes": 35770,
+      "sha256": "b2f71b66093e4fd26592f721c4eedad90c1940c910075b0e6e9c3af5ea034b2a"
     },
     "icon-button": {
       "version": "1.0.1",
       "line": "A flat circle. One that stays down turns black, and what is new sits on its edge as a dot of the accent",
-      "bytes": 28625,
-      "sha256": "d357aff495e970cf971e7e99ddbdf55b6b19644ff881213b8cf7d4aeb44e32c9"
+      "bytes": 29302,
+      "sha256": "bebd85d1a1d5135f858a9064f8111e79ce9a60e55d3377a11c924d9e27021d2d"
     },
     "fab": {
       "version": "1.0.1",
       "line": "The large circle in the accent: the one main action of a screen. Its choices open out of circles",
-      "bytes": 30250,
-      "sha256": "0d4723a1b39bad32c29ebc2e77b57f377e51b3a9ca32c12e9debdaefe93123b3"
+      "bytes": 30927,
+      "sha256": "701c88bd5b89182a1917f76611483289d76be06ead9901c3a50101aa89e05714"
     },
     "menu": {
       "version": "1.0.1",
       "line": "A grey card that opens out of its button, with a line of the page's own colour round it",
-      "bytes": 36648,
-      "sha256": "726405c2f86d988626adab237580ccf8bd0228bfb7cfb42affa99ae364092cc3"
+      "bytes": 37325,
+      "sha256": "6c18136e3397de4931dc7854bc998222dc756d5d520c85e83666b61fa8e5bd29"
     },
     "chip": {
       "version": "1.0.1",
       "line": "An outline. Chosen, it is black, and a tick grows in it",
-      "bytes": 29115,
-      "sha256": "900594e39af1e66181b3c834eb7194dd8ee8e8a28371525dca445f4f4cbbd907"
+      "bytes": 29792,
+      "sha256": "03095f380bc940e002264e6d14f7477d4056252387e2fdd3a6d15f42f427120d"
     },
     "field": {
       "version": "1.0.1",
       "line": "A tall capsule with its name inside it, over what you write. While you write, it has a black line round it",
-      "bytes": 40077,
-      "sha256": "8179ec812d107352bdc9dba76a44a49a58fe4325b7b70b3bcba2fc5492a69b89"
+      "bytes": 40754,
+      "sha256": "c589c0f23c9d21658350e334d54c004fb53660c9e4f4f38fe81f40a0eaa4b0c8"
     },
     "search": {
       "version": "1.0.1",
       "line": "A capsule with a clear button that grows in as a circle",
-      "bytes": 27066,
-      "sha256": "c1f2d987652485ecf87dc63dee5356d7ba9da3b9a1aaa27cf44da7d8e9969b77"
+      "bytes": 27743,
+      "sha256": "e7663da4040c66daf83aa156964d67b93e1f2fe9b3ca6da16e9d4a8bc6a2893b"
     },
     "select": {
       "version": "1.0.1",
       "line": "A capsule with its name inside it. Its choices are capsules on a grey card: the one you pick swells black from its start, and then the card goes",
-      "bytes": 49013,
-      "sha256": "86475970a95142a0ee0c6afa18e4cb0c82ea96e532cb943001bf1c3381039414"
+      "bytes": 49690,
+      "sha256": "61c795daa9e47b757121b85fe799a7c1ff7de9d87275f51bedb4f8970c164ede"
     },
     "date": {
       "version": "1.0.1",
       "line": "A capsule with its name inside it. Its month is made of circles; its time wheels run through a white capsule",
-      "bytes": 62240,
-      "sha256": "41558246c7e49d3dff66afcdbad78d1e4ff032df38bb312e6107bf4df9e17e22"
+      "bytes": 62917,
+      "sha256": "0abdfe216ddbf58a126880f2a6a3ca98f83877c3dea0b6ad497fa8e0d0d79de4"
     },
     "checkbox": {
       "version": "1.0.1",
       "line": "A ring that fills with black from its middle, with a tick that is drawn",
-      "bytes": 21369,
-      "sha256": "3a624d8e332c744299d9c0d51d8bf75f381631f8795262af1c6034d7f211cf77"
+      "bytes": 22046,
+      "sha256": "4c2dad47c1ec2ffde5b03455a8fb6c91188e18a53ec6494974c5f35e93bea57d"
     },
     "radio": {
       "version": "1.0.1",
       "line": "Rings. The chosen one closes to a thick black band, where it is",
-      "bytes": 21010,
-      "sha256": "de5e098c21eb4ccc35b31faa0c01afe002fb0f4194f00f8e62ebfcfb5e113cbd"
+      "bytes": 21687,
+      "sha256": "b410ad3bfdda43a9eb5bc1e821893080331c170f78ddbf6deb1f18073c3a7398"
     },
     "switch": {
       "version": "1.0.1",
       "line": "An outline with a circle in it. Turned on, it fills with black, and the circle turns light",
-      "bytes": 21332,
-      "sha256": "ccb2e707fd2c0e0c5228b97a26df4d96de303fd8b70960eb9e100fcb443ba6fe"
+      "bytes": 22009,
+      "sha256": "c3ea5aa387803efa512e5cd3ae56d001012059d941f5974c7851a45c0b6d489f"
     },
     "slider": {
       "version": "1.0.1",
       "line": "A thick capsule, black up to a light circle that carries a short figure",
-      "bytes": 29997,
-      "sha256": "c569a3c9c213d21953eca907452c6f99c6d44f55a4edc0066a2b955b90803dd9"
+      "bytes": 30674,
+      "sha256": "fc641e84ef127db8fd12cd96c055dca41dcef0cacb6117076b17886f56da5f6f"
     },
     "stepper": {
       "version": "1.0.1",
       "line": "Two circles and a large figure that counts",
-      "bytes": 29274,
-      "sha256": "66cb3ae18b4ca4978720854d75e157c5b8079638e7a4fa3b0afd196c0df7e0f7"
+      "bytes": 29951,
+      "sha256": "2931dcd6cb629eea6ef5680e9d8a5b57fde5f4fcabc992fd41d29951e0c718cc"
     },
     "card": {
       "version": "1.0.1",
       "line": "A flat grey card with large corners; one inside another is white. One that can be pressed has a bay cut out of its corner, with a round arrow in it. A low one has the arrow at its end",
-      "bytes": 21893,
-      "sha256": "716bb18643bee25071b2bd4c02f4c4cd0155a730872dfb11349db41a88f258d1"
+      "bytes": 22570,
+      "sha256": "35d521d4439f8736e663d6d0c31331ee57c1cd3e076d16a3f81b4062af7f87af"
     },
     "row": {
       "version": "1.0.1",
       "line": "A line of a list. Its icon stands in a white circle, and one that opens something ends in a round arrow. Pull it to the left and its actions open beside it as circles and capsules",
-      "bytes": 40663,
-      "sha256": "8d6a5b8900cb488c2bb1ce9e50f8c3e73af7f920d01de436f45b8c4e7ca7acec"
+      "bytes": 41340,
+      "sha256": "4eabd4795a3726466c108a2cdcd50468f193cfcab78d415ab20625fef9f1880d"
     },
     "avatar": {
       "version": "1.0.1",
       "line": "A circle: a picture, or initials on one of three calm tones",
-      "bytes": 21991,
-      "sha256": "dc541eae96beb253c7ee380b2c9d7281d446660f6a3b387d2ad6941da7eeeebc"
+      "bytes": 22668,
+      "sha256": "43ac6dde1b6446c9f8fe2b1feaa190b851d0f7e54ba27c4deb5de9bc3632d179"
     },
     "badge": {
       "version": "1.0.1",
       "line": "A small capsule: an outline, or black, or the accent for what is new",
-      "bytes": 20484,
-      "sha256": "385bd19d362aabca9f26f9f82b2543ccba4298cf349c2f4e492d4cf7811868ce"
+      "bytes": 21161,
+      "sha256": "057658a24d50d9f8f7d9b67853368ed7ff85de3bde495a04534d4f809152b3f2"
     },
     "accordion": {
       "version": "1.0.1",
       "line": "A grey card that opens. Its plus stands in a white circle, which turns black with a minus in it",
-      "bytes": 22647,
-      "sha256": "2cecb233ed0dc7aad90f3591a44e7d5389cedc2221a77a1acb44022fde303ab4"
+      "bytes": 23324,
+      "sha256": "df26032c38bc2277e64b24dd564b2b7c39497399d8f682e6f23dcc84ce6136b7"
     },
     "carousel": {
       "version": "1.0.1",
       "line": "Cards beside each other, the next one looking in from the edge. Under them a row of dots; the one of the card in view swells to a short line as your finger moves",
-      "bytes": 23428,
-      "sha256": "e27864a7e54845a8970b8d8a019d1ec1ede058f22ec27b4efdd4487edd3041a7"
+      "bytes": 24105,
+      "sha256": "888fa55da7e0d7c0c81ee00818692d0dfcd6a348e10963c47c57a7ec3a532d95"
     },
     "sheet": {
       "version": "1.0.1",
       "line": "A grey surface from the lower edge up, with a large name and a white round Close",
-      "bytes": 32272,
-      "sha256": "841297b4ad34c8789848f13ced1abe668005e30f186523e750b48c61bd932b9d"
+      "bytes": 32949,
+      "sha256": "f7ae6028805e2185ceec2a643eabf45ef0952ed068a8e93119b526ccf75a643d"
     },
     "dialog": {
       "version": "1.0.1",
       "line": "A grey card with large corners that grows out of what you tapped. Its answers are capsules",
-      "bytes": 29084,
-      "sha256": "9e1bd5077444e98d646ec0b3ab57bcce64222f8cded07c93bcc6aae580a0419e"
+      "bytes": 29761,
+      "sha256": "67e6d18d4bb0c7bb5b7bcb40b563ee622afb495a6e4c62c1377ef4f379291129"
     },
     "toast": {
       "version": "1.0.1",
       "line": "A black dot that opens into a capsule with the words. Its action is a white capsule",
-      "bytes": 26792,
-      "sha256": "1f22bd924318d5ab5dcdc68241060a0cc4a2f9f367d5de2bac7f831fea3f2a66"
+      "bytes": 27469,
+      "sha256": "f92a1b0136da6d30a9ba496e26721523d9054f64f6f1b6f7ef40e1055f791db0"
     },
     "loader": {
       "version": "1.0.1",
       "line": "A ring of short lines that turn from grey to black one after the other, with the dot of the accent going round inside",
-      "bytes": 21458,
-      "sha256": "9ad2c0b0547084df7302a719cad932e9abafc61284757caebabb3445be297100"
+      "bytes": 22135,
+      "sha256": "c046ad2b223a67a983081322f401fd9b2102f6805dbc18695003dfe86329c5e4"
     },
     "skeleton": {
       "version": "1.0.1",
       "line": "Circles and capsules that take turns getting darker while they wait",
-      "bytes": 20517,
-      "sha256": "a456fb37e62a01db0eebb6f80fc7986992ede535922b53d0c234eb3845906bad"
+      "bytes": 21194,
+      "sha256": "02faa4f4c188cd01a313a64998c38d02ca27834f2b2e0bc8b7110c7e1f7475d4"
     },
     "progress": {
       "version": "1.0.1",
       "line": "A thick capsule filled with black. When it is full it turns to the accent, and a tick grows beside the figure",
-      "bytes": 32202,
-      "sha256": "a05dbacb002262faaab30b14f436d729144aff9a6c71012b1b92912892ea4556"
+      "bytes": 32879,
+      "sha256": "445aa091df1ab49370d644640eb41188c3cbdfc2aa2dbac62bedb55f774a154f"
     },
     "empty": {
       "version": "1.0.1",
       "line": "The icon in a large flat circle with a dot of the accent on its edge, and a title in two tones",
-      "bytes": 27492,
-      "sha256": "e0b17d2673a2447e908ed5ad393ef94325d95c8f79da48efe38431773abed957"
+      "bytes": 28169,
+      "sha256": "1e64d0551e3e0c2faa023a005f4bdff20c1dfd03bd88fff3ded611f5acbaabc1"
     },
     "chart": {
       "version": "1.0.1",
       "line": "Capsules that stand beside each other and grow one after the other; the chosen one is in the accent, one that reached its goal in the calm colour. Many values are thin lines, like the marks of a gauge",
-      "bytes": 49777,
-      "sha256": "a5ae63fb5a9ba58b4fc59097b2bc5996c0f96e9daefba8ab018820e668d845af"
+      "bytes": 50454,
+      "sha256": "1fe0ee26a77518ca396d5517320e59c544db2dcc9f769b56cf46726b2171d321"
     },
     "ring": {
       "version": "1.0.1",
       "line": "A thin round line, with the dot of the accent inside it at the place it has reached",
-      "bytes": 31738,
-      "sha256": "c5530e7b9faed3b57dbc4c1a77b5a89573044699204f16699b8ca5546d823fc4"
+      "bytes": 32415,
+      "sha256": "52a9665aaca658daeaccfd559cf9a91c981944efade23bc3f0f0efd9823cbd73"
     },
     "stat": {
       "version": "1.0.1",
       "line": "A flat card with a large figure, its unit in grey at the same height, and for some values a row of capsules, on a white field beside it where the card is wide; the last one is in the accent",
-      "bytes": 34214,
-      "sha256": "65045ec25a988b178a51be5abea2c6165a242bcbc6027da7352856d10e8de0d2"
+      "bytes": 34891,
+      "sha256": "2be00cc7d14bd6b1a3a942ce671d2e2f6b30a51a8bfabb980be0cdcd967ad6d4"
     },
     "calendar": {
       "version": "1.0.1",
       "line": "A month of circles",
-      "bytes": 41729,
-      "sha256": "b80fbfd00523c4ae269567892e305ae789f62f6569a30ad941f94707d5ebb75a"
+      "bytes": 42406,
+      "sha256": "f3819b80f099841b0a035e933aee74917fda11b804f01836ae96224280a5388e"
     },
     "table": {
       "version": "1.0.1",
       "line": "A plain table; the sorted column stands in a capsule",
-      "bytes": 30808,
-      "sha256": "63b1724394acffa06dafa46659404c0ca108b9c634b965083589d5ccfe04133a"
+      "bytes": 31485,
+      "sha256": "b4b36d87e96165e8d79c02006fb3423741edbcc5585fc35c69a4d2a544d69ff1"
     },
     "week": {
       "version": "1.0.1",
       "line": "Seven tall capsules. The day you tap swells and turns black",
-      "bytes": 32501,
-      "sha256": "f25655f12cf52433a66ebfcb23a14cee6f3a7d97f59ad8fbe5eb9dd72b3f00a0"
+      "bytes": 33178,
+      "sha256": "9f075a733f20a96b16bfbe38e905c89479ff17225ee85717e6c6887f489fe504"
     },
     "donut": {
       "version": "1.0.1",
       "line": "A ring in parts of one calm colour; the chosen part swells and its line comes up white",
-      "bytes": 30851,
-      "sha256": "a6db681d7a290af6dd5527f7c91a039036044b876e188001b850fa795ff571c5"
+      "bytes": 31528,
+      "sha256": "95b6b31d6ef84cc25107d1fed4b7c0b46873ac153ec1ef3a4e039270e3b890a6"
     },
     "timer": {
       "version": "1.0.1",
       "line": "The dial is a ring of fine lines, and the dot of the accent runs round inside it. When the time is up all lines are live",
-      "bytes": 34216,
-      "sha256": "d73354409f43c50fde798feeba807ae2811880688fdad17c0e9dd84469c99471"
+      "bytes": 34893,
+      "sha256": "06434f4609a56c2fdb4061e8298c422931e3aac00ffd548e7ae80bb219252893"
     },
     "chat": {
       "version": "1.0.1",
       "line": "Round messages: flat grey for theirs, black for yours",
-      "bytes": 32532,
-      "sha256": "b6db17fff057dbd244a4a40aad82468768432505295ef210c1c20eb9b6a7be3d"
+      "bytes": 33209,
+      "sha256": "f7db732c035dbe871fb99b7a02ae64e06278eb88578cef7c654b645188da9203"
     },
     "message-box": {
       "version": "1.0.1",
       "line": "A capsule with a round black Send in it",
-      "bytes": 29169,
-      "sha256": "9bca62c30990a0a9f136d0c4e4b9cdac8e92a0870140883dfed54cf041b7439b"
+      "bytes": 29846,
+      "sha256": "15d459b9ac65b1cf425b83fdb16c3ba7e9626eb4a9a09e17cedfd9f5e0ddd2f1"
     },
     "photo-picker": {
       "version": "1.0.1",
       "line": "Pictures with large corners; each has a round cross in a bay of its own, and new ones open from a circle",
-      "bytes": 33394,
-      "sha256": "e30f895f16fd63fbb567614588356e5865076eb6645b744254f23dd23e588cde"
+      "bytes": 34071,
+      "sha256": "27d797f7fffb88d7349ee1f815984a5061f3fa08fd681910b81104949a0c47ca"
     },
     "photos": {
       "version": "1.0.1",
       "line": "Pictures with large corners that open to the whole screen",
-      "bytes": 35925,
-      "sha256": "e99a8115b3574013dcb15ff86598e6cd4d01c7030694b3ff81c262cf3976f20e"
+      "bytes": 36602,
+      "sha256": "07b8637bd67c3683474df1917da662c10c025f5503c0c3310be92e47686a2b5e"
     },
     "reorder": {
       "version": "1.0.1",
       "line": "The row you hold is lifted as a card with a line of the page's colour round it",
-      "bytes": 30820,
-      "sha256": "115d83eb8056ee043ecd57c59e49cf8000babf1562d5bf5185c8d52ad2f49731"
+      "bytes": 31497,
+      "sha256": "d66d7aaa67ad6138d0841cbebc8337e03a2c744bc2ff4ac30db5dcbcbed77d5e"
     },
     "suggest": {
       "version": "1.0.1",
       "line": "A capsule that grows with black tags, and its suggestions on a grey card below",
-      "bytes": 38003,
-      "sha256": "7cb46baceaa6e5b8056475148ab96885f7546fe36b471578ef8024853c6b5400"
+      "bytes": 38680,
+      "sha256": "ff3a022f580538a4e3661f79d43d35cf3d48183e86c5857517d5861b1f5c4017"
     },
     "day-plan": {
       "version": "1.0.1",
       "line": "Flat cards lying on the hours, the main one black, with a line in the accent for now",
-      "bytes": 32600,
-      "sha256": "33192248ec7c40b3287d2779916fb712c2c44a339b075d6ea64bc5ee54f7d041"
+      "bytes": 33277,
+      "sha256": "9b33ddb855c7597e482fdc5994f3afb490a7d9bd6c8103d886e61968477eec0d"
     },
     "editor": {
       "version": "1.0.1",
       "line": "A field with large corners under a row of circles; the ones that are on are black",
-      "bytes": 36365,
-      "sha256": "902beb3b88fab791964bbdee3f851c2a73106b8b6f06e63156a78b8a740708e4"
+      "bytes": 37042,
+      "sha256": "bd0d792b811c6c8b6853f8c9c1b5425e09fdad65843d6f643885392180dc3823"
     },
     "notice": {
       "version": "1.0.1",
       "line": "A flat card with its sign in a white circle",
-      "bytes": 26523,
-      "sha256": "063a79707132fb21be1f32091333e36678b19cf1c0444b3e9c016f96d90b43a8"
+      "bytes": 27200,
+      "sha256": "68ff81824fe6d4f53fd4cc10a2625470e6dd89802d9ae25071fa12e1a8c12a5a"
     },
     "rating": {
       "version": "1.0.1",
       "line": "Stars that fill and swell from left to right",
-      "bytes": 26844,
-      "sha256": "44b22181629442e87e3c179cb714b1f7f25cbcfc72fb951f69bfb777b26c3a55"
+      "bytes": 27521,
+      "sha256": "e29d93fc482ee0ebcde8ed43a48dc30f76b6f1c275006d1432abe70e23296f11"
     },
     "scale": {
       "version": "1.0.1",
       "line": "A circle for each step; the chosen one is black",
-      "bytes": 27290,
-      "sha256": "9a451b14b21476022673e1b9a5c666227d929911a495d3794471d99805141d25"
+      "bytes": 27967,
+      "sha256": "d93f1797a71a50bdc36901efb412c4cb17ce4c62585cbfd93b2a92498eba7773"
     },
     "steps": {
       "version": "1.0.1",
       "line": "Circles with thin lines between them: black where you are, a tick where you have been",
-      "bytes": 27970,
-      "sha256": "7c9cdab15b4fddf018ae14f54235a1013683482765be535f93bdef9ceb94fe2e"
+      "bytes": 28647,
+      "sha256": "b48e5ba3cded6c220389a4c6d85289c24e2e88b758ee351dba69e521ac3e92c0"
     },
     "tiles": {
       "version": "1.0.1",
       "line": "Large flat tiles; a chosen one is black",
-      "bytes": 26800,
-      "sha256": "3edb019b976e120d44cf51d5500f72bf85ba876cf6559be9faacc3e42748a0af"
+      "bytes": 27477,
+      "sha256": "9eb86c86cdeddb4469b5d07d9fdf231435dc311e080aff51086536f104e90590"
     },
     "timeline": {
       "version": "1.0.1",
       "line": "Small rings down a thin line; the one of now has the dot of the accent in it",
-      "bytes": 25534,
-      "sha256": "3717d4aa3c8c203f076a64921ccea0e00507987778469155edda6ae5e6e8c618"
+      "bytes": 26211,
+      "sha256": "b9eda3008ef5e233b024b007c67ab99822c0922b8958dad13577921d7abf6e14"
     },
     "audio": {
       "version": "1.0.1",
       "line": "The lines of a sound, in the calm colour up to where you are, and Play as the circle of the main action",
-      "bytes": 36989,
-      "sha256": "af269b8d96b3b720c3684c90460200c6b8e0f4b69107ae76e22f199177847c3d"
+      "bytes": 37666,
+      "sha256": "c252b7a8ebb6524d8586c91bac83bfbf1973a94e7644bba3dd79d89b1e65276e"
     },
     "recorder": {
       "version": "1.0.1",
       "line": "The circle of the main action records; the lines of your voice come in beside it",
-      "bytes": 37169,
-      "sha256": "adbf2ab201eadf13de29dc75208af650261c76acfbcee12a5a755c9e9ed1adef"
+      "bytes": 37846,
+      "sha256": "536e9fdd5e874700a3a3ab532f85a490f492f106e10335b9bda8b09a51ff4a61"
     },
     "sketch": {
       "version": "1.0.1",
       "line": "A flat sheet; the tools lie under it as circles",
-      "bytes": 35909,
-      "sha256": "2c8eb1e58291e15146180b13fee6bd0ccec52d7e9cce6d4ffeecc75cf945288a"
+      "bytes": 36586,
+      "sha256": "2709777c6f59cd0e131cc62ae84db742f0ca8e5981fa17dfd045212762288686"
     },
     "colour": {
       "version": "1.0.1",
       "line": "Soft swatches; the free choice grows out under them",
-      "bytes": 35949,
-      "sha256": "f33579be26b83727a0abeb75a6ac59c35c24fe7f76a743642f8d1d6c28db8ed8"
+      "bytes": 36626,
+      "sha256": "d1807c48887ca2ba35432b6c6a1a70d39ca0cd0a34bf1ae5932303775e1aa078"
     },
     "hint": {
       "version": "1.0.1",
       "line": "The bubble is black and opens out of what it explains",
-      "bytes": 31913,
-      "sha256": "efaa25c4b92340f3a327fd4bbd506ba2ae34ea2a30e46ea1b92d3b8150a6cbb2"
+      "bytes": 32590,
+      "sha256": "ee1a9c2830cbda91b8e97c865060cb97c79f5740405f4c2f54382ca094f7956b"
     },
     "long-list": {
       "version": "1.0.1",
       "line": "While it moves, a black capsule says where you are",
-      "bytes": 33242,
-      "sha256": "5892e2be2d86cafff4057d68b4832cb0805901300d06dd9bdf02089c6ab33900"
+      "bytes": 33919,
+      "sha256": "0f49f0fd5aff38c1f80185b507d435b68e84a44cde0ed38ab1e56bea459472e8"
     },
     "board": {
       "version": "1.0.1",
       "line": "Flat columns with white cards in them",
-      "bytes": 35545,
-      "sha256": "c213b71026bef8cc5d900445be290548e7b4e104dbd4e7f07051e73e4ccfd908"
+      "bytes": 36222,
+      "sha256": "350fabc9630a205d9141e01d395756706c7d568c5ff052bdfa0acefc615cc3c4"
     },
     "wheel": {
       "version": "1.0.1",
       "line": "A white capsule lies still; the numbers run through it",
-      "bytes": 33269,
-      "sha256": "86d1cd137c2005e513f8685b0479aeb8f23d739aaf4ef411e581143ce6c258e3"
+      "bytes": 33946,
+      "sha256": "9cff759f0f880194f95d0aecf32102e364f9b3304b183c5c76207e5d68c1f730"
     },
     "swipe-deck": {
       "version": "1.0.1",
       "line": "A stack of flat cards; the yes is in the accent",
-      "bytes": 33985,
-      "sha256": "cf403ba5b0f7b65f4fa12788a78d33dd3e45c85632a309774fd01761f8423ccc"
+      "bytes": 34662,
+      "sha256": "775c89d1f83256ff966b4d65efda963414c316831cb232ed7153b37499d44a94"
     },
     "crop": {
       "version": "1.0.1",
       "line": "A black circle runs along the zoom",
-      "bytes": 35242,
-      "sha256": "4816bef6e80ef2fdef9617d1ce925aa8d49bd10e36f3fefa51dc49d97161f4e3"
+      "bytes": 35919,
+      "sha256": "7386c8e006bf2ba35452bcba6bf4d1912fc1358114e0f873344f2f8748b55db0"
     },
     "qr": {
       "version": "1.0.1",
       "line": "Dark on white in dark mode too, or scanners fail",
-      "bytes": 35684,
-      "sha256": "154ad04767acb80b257901e1ac944e2cf33e21ab62bf02c102892785d267499a"
+      "bytes": 36361,
+      "sha256": "74ee186af6669e8a9cbbb6f5502bee4ea4abc1ad607659c57b3a4fe76b93dc79"
     },
     "welcome": {
       "version": "1.0.1",
       "line": "The dot of the page you are on swells to a short line",
-      "bytes": 33131,
-      "sha256": "aca156c222350a771aab68baa68869e8dfa574012cfb1d8fa5cd21176c036d8c"
+      "bytes": 33808,
+      "sha256": "9c956d51db6c574aac53081771f16e5e8f6b8dbedef9ca598cdd4d0f0925bfac"
     },
     "year": {
       "version": "1.0.1",
       "line": "A capsule for each day, longer the more was done",
-      "bytes": 34887,
-      "sha256": "c285d2e677305e41bf0bb04a17e8c10c13ac486e025b5e2320e1b548856b9997"
+      "bytes": 35564,
+      "sha256": "b847a6a62bfaafcfd67da5b1ebdf03022fd01b39950783d6ebf600729af0426b"
     },
     "gauge": {
       "version": "1.0.1",
       "line": "Fifty-six lines round a half circle, long and short as in a sound. Those up to the value are in the calm colour, or in the zone's; the dot of the accent stands where it is, and the figure in the middle",
-      "bytes": 36687,
-      "sha256": "09c0ef89175ecfdd6e4a437a17de705e56b39976384cb812b8c177c20ca8b681"
+      "bytes": 37364,
+      "sha256": "636fecca16b8b5e305a86af7d8c2423f62bec7739bd0bbad570619703573007c"
     },
     "keypad": {
       "version": "1.0.1",
       "line": "Flat round keys under one large figure",
-      "bytes": 34608,
-      "sha256": "8d4ab21d1d4e23a06d9b23a9eeb2e34d8252270a9a8d9195b708cfe6f380297f"
+      "bytes": 35285,
+      "sha256": "4d40dabfcda2e3d05d22fc2a0799efc8afd325605ccc1a28e02eed048558dd5e"
     },
     "answer": {
       "version": "1.0.1",
       "line": "Text as the rest of the set writes it",
-      "bytes": 34724,
-      "sha256": "945f097f9841fc193a291bd18fafb09951d031c83104502355cd7e46ddc1ed07"
+      "bytes": 35401,
+      "sha256": "5f6ecd16c09d88f070df4e635247b171ff3393d9e9f3f91692adffca4ed68757"
     },
     "form": {
       "version": "1.0.1",
       "line": "The line for how far you are is the calm colour",
-      "bytes": 33816,
-      "sha256": "ff379f88b25825d651a560346639567c6ac7062b87b1ae073234ad36b9ce63b2"
+      "bytes": 34493,
+      "sha256": "f6b6cf0afdad85034a7546efee840ab7f7593b0122fd365634f2015f7d8dfac4"
     },
     "selection": {
       "version": "1.0.1",
       "line": "What you pick gets a black tick",
-      "bytes": 40889,
-      "sha256": "a17f0ca90f6c2a9ba05c3f2bc95f2f71d0b4e613fd57bf2674e974c8e3ac4d43"
+      "bytes": 41566,
+      "sha256": "1301f14adeb0b7bde798e47676ea8f1f912140ddfa08c89e614fbb231159116a"
     },
     "award": {
       "version": "1.0.1",
       "line": "A ring that fills, round a black circle with the sign once it is reached",
-      "bytes": 41893,
-      "sha256": "ed25793c5e932c33addc9b35581d9684471643674fe737f92ee25e5ce845195b"
+      "bytes": 42570,
+      "sha256": "9b0d423773d386d0aece2581fd307e5b16ea60c233e393d3d095c53e3d3a6cf4"
     },
     "tour": {
       "version": "1.0.1",
       "line": "A black line goes round one part after the other",
-      "bytes": 34073,
-      "sha256": "3f218fa2c2eddb08dfd543ddb0468bfa018376364ad4bbc2bf1bccecf855a23b"
+      "bytes": 34750,
+      "sha256": "0d813a1801053675add264003cb75e4b0dfbe2b4abf8023000de44ced089dea0"
     },
     "refresh": {
       "version": "1.0.1",
       "line": "The ring fills in a circle that comes down with the list",
-      "bytes": 32027,
-      "sha256": "42b606f296332ea082b067965a550a3dbfe0d120d667d3fef7229077ec3b4cd4"
+      "bytes": 32704,
+      "sha256": "43e17f7acf252defcd5073dd4fca7dc91f7e5966cb57a7cd3dabce039695e99d"
     },
     "slots": {
       "version": "1.0.1",
       "line": "Capsules; the chosen one is black",
-      "bytes": 31544,
-      "sha256": "26ce7b74dad80c7644d91f07ac20720ee8511c646cf02c43d6a4185d6e9d0790"
+      "bytes": 32221,
+      "sha256": "658abe74a90ee75af8d046ba7ec74a14df2af23d48f5ec57bcf64712a3ac3dd0"
     },
     "letters": {
       "version": "1.0.1",
       "line": "The letter you are at is a black circle, on the edge and beside your finger",
-      "bytes": 33936,
-      "sha256": "0c5c0f4847ed7f1eec546e9b5cf17a689f2de949040b3bda3d17d154a6f8242d"
+      "bytes": 34613,
+      "sha256": "8a220b3db4518727c66aa74f31a6007fbf03befa5fdead1c417a0fbb2b67b2f9"
     },
     "comments": {
       "version": "1.0.1",
       "line": "Names are strong, and the rest is plain",
-      "bytes": 33894,
-      "sha256": "b5c9c09b410a8c0fa71255df39a6cb602f4cb1732a86f408b4c5af5ed4411fbe"
+      "bytes": 34571,
+      "sha256": "0598c712ad5e3c995108c90c69831cf3220541c02eeb0a19648a724944c23bdc"
     },
     "poll": {
       "version": "1.0.1",
       "line": "The answers fill up in the calm colour",
-      "bytes": 33223,
-      "sha256": "9463250e78758795b9560b614dae8435e427f572a2f74847a86c907b5a896d17"
+      "bytes": 33900,
+      "sha256": "d8080136b3832539158abce71ba8ff782ba04d03792802fd675cb1aabe8bf2bf"
     },
     "slide-confirm": {
       "version": "1.0.1",
       "line": "What you slide is the circle of the main action",
-      "bytes": 32040,
-      "sha256": "e4904249bfc77dd44a13636a6266df377fad07c72cf97e146d56fb9a033c67da"
+      "bytes": 32717,
+      "sha256": "0b9d74673d3b72fb8ecf00180f01152e8a9ebc307edfcd6e729715097cd54f6f"
     },
     "ticket": {
       "version": "1.0.1",
       "line": "A flat card with a tear line; the code stays dark on white",
-      "bytes": 38645,
-      "sha256": "52b894c17fd4fe46784a96aabde64c1e290689d8b4dbbdab54e504274d12594d"
+      "bytes": 39322,
+      "sha256": "1502317abe333f2427f537174c94297c06c85260b7e3d9a816b072d74ce8c555"
     },
     "receipt": {
       "version": "1.0.1",
       "line": "A flat slip",
-      "bytes": 34895,
-      "sha256": "582a383c4d1295654b640c4c2cbae8cdff0902ebb2b940abb3ceaec19c9eeccc"
+      "bytes": 35572,
+      "sha256": "28288e821c9b3e0a8c010fdbd06b43df13d431a0ecb36030e7f674d91dfbb0da"
     },
     "story": {
       "version": "1.0.1",
       "line": "The corners of the set's largest cards",
-      "bytes": 33829,
-      "sha256": "2631d3fe2804d6960b39cdf809affaecd87c9c9d680ba6dd927f641786e200f2"
+      "bytes": 34506,
+      "sha256": "597ec8df6fca4ce28c581c2493aa13bb5e634c94242d2440f73c309e599ff091"
     },
     "leaderboard": {
       "version": "1.0.1",
       "line": "Your own row is black",
-      "bytes": 34003,
-      "sha256": "d182749a61c20b7180d189687880613293e69bf035120c51c41f664cc4bd278b"
+      "bytes": 34680,
+      "sha256": "9fc14c7f91327908f3a9191fc2ba55e775cfa70414fa8ccc215293a4bb0dff29"
     },
     "special-chart": {
       "version": "1.0.1",
       "line": "One calm colour and its shades, never a rainbow",
-      "bytes": 40194,
-      "sha256": "0984061ff68ea311a72b7f85e5452d8312868fabfd52ed6fd3bedab55c2f4ef5"
+      "bytes": 40871,
+      "sha256": "f4d5f5bed06587891f0adc2fddf3c4ad45085b63268e9bfb28a5cf0cc63a28d1"
     },
     "reader": {
       "version": "1.0.1",
       "line": "Lines a little further apart, for long reading",
-      "bytes": 34616,
-      "sha256": "4913984dd1ffb6417a9207f63756cdfa52aefdc646a60035903bd34e2d5f0557"
+      "bytes": 35293,
+      "sha256": "fc92cb9a5123a337aec72e2364723ad188dba4db5500f468f6e4470191e29e59"
     },
     "code-block": {
       "version": "1.0.1",
       "line": "One calm colour for the words of the language; the rest is grey",
-      "bytes": 33811,
-      "sha256": "779ab04a4d2b07eaf406abc1c861b4152c73e71a4ddd7eafe39b1bb5f3a24def"
+      "bytes": 34488,
+      "sha256": "e368c5be969fb2b807d4ba4f1cf3af6afbbface771ea6d97c665c36c08018b25"
     },
     "clock-face": {
       "version": "1.0.1",
       "line": "Fine marks, as on the gauge, and a dot in the calm colour",
-      "bytes": 34662,
-      "sha256": "be6dc647b29f7a10bb571fc0bfa355ad2f48ecce5cc1363ead91c880d4e4c523"
+      "bytes": 35339,
+      "sha256": "1278b423bfa6c185d4ce9f3dd8d5847d17fa1399d60f653c2c1e75a80052d800"
     },
     "cover": {
       "version": "1.0.1",
       "line": "A picture with bays cut out of its corners: for a capsule that goes back, for one or two round buttons, and for a title in two tones. The picture is the app's own, cut to shape; nothing lies on it",
-      "bytes": 24356,
-      "sha256": "f4b34507d1a5bae45d2d3c724ed84ea42f5f290a3b027c9e8617f307932012cb"
+      "bytes": 25033,
+      "sha256": "740954ba39d4d0140ea2a074cc9a261eb1920919f1258ef022025abcbf863452"
     },
     "action-bar": {
       "version": "1.0.1",
       "line": "The step that finishes a screen: a white capsule in a black band, with what it does, what it costs, and the circle of the main action. Once it is done the circle has filled the capsule",
-      "bytes": 29849,
-      "sha256": "848f14f983d04f011202f3a248421229f50173ae09f7c8142f27f41852d992ac"
+      "bytes": 30526,
+      "sha256": "2c02d4919229df52ff53e208409041e66bbf6af03ac15cbf7fff6676687033f6"
     }
   }
 }

@@ -8,326 +8,326 @@
     "header": {
       "version": "1.1.1",
       "line": "The top of the frame; its large title goes up behind the bar as you scroll",
-      "bytes": 29169,
-      "sha256": "09b0c6588da2138b8e68ccafd28813a9da65decee36e5a85e4296f8fffc716ec"
+      "bytes": 29846,
+      "sha256": "59ffd55a1583fd89d703638b4ab1dfa52540bf22656c3ccb06adbc59fa1505a7"
     },
     "tab-bar": {
       "version": "1.1.1",
       "line": "The lower edge of the frame, with the page reaching into it at the current tab",
-      "bytes": 28595,
-      "sha256": "3df3127418de8e914aca8f973fbbdb7c0822cb98e09237ace5f57567a5bdcad0"
+      "bytes": 29272,
+      "sha256": "e7aad664de5383428f8d7c02106f18815c8fca6a8cbfae8b06dff6b985540ed2"
     },
     "side-menu": {
       "version": "1.1.1",
       "line": "A side of the frame, open to the page at the current place",
-      "bytes": 30758,
-      "sha256": "a3d1013b20964687c47be1882558e58d507f5c41a88935d42214726feff9ec93"
+      "bytes": 31435,
+      "sha256": "e13849394769dc7f66d8d91731f891c241f1d05bf0a6468c82620303110772cd"
     },
     "screens": {
       "version": "1.0.2",
       "line": "Screens side by side that slide past behind the frame",
-      "bytes": 18570,
-      "sha256": "5e8a1c7b10bcca0ca944a3cf9629724453680d39e53c60bbdfe8782be49b8665"
+      "bytes": 19247,
+      "sha256": "848f22939dc7c2bc28dcad8627a820c651a5e0232fa2bbb495055d8192cf3cde"
     },
     "segments": {
       "version": "1.1.1",
       "line": "A strip of the frame with one opening that slides to your choice; under the header it becomes part of it",
-      "bytes": 28011,
-      "sha256": "8fe852bd2adf668d7fd85dcfcd10724ee9f31adb7bdce943a064e7cce3009897"
+      "bytes": 28688,
+      "sha256": "8fe8df833bee20d7dbfdc600188c9cf26ec76da93da47e3214ca337ae1a5e07f"
     },
     "button": {
       "version": "1.1.1",
       "line": "A solid block that sinks when pressed",
-      "bytes": 32414,
-      "sha256": "0db3712ea5b6148f7d99d583ec41f1e7c045e0ea975cba4dbd0d1be8077d31af"
+      "bytes": 33091,
+      "sha256": "3c8a936bcdf82c4df33a3dcba606ca18d6ebeec91a557529e30afb94b330d07f"
     },
     "icon-button": {
       "version": "1.0.2",
       "line": "A solid icon on a small tile",
-      "bytes": 26105,
-      "sha256": "3c2cd593d8af1bd1637f3496b2add58d1cb5845006555d75dab651b22a8bc5d4"
+      "bytes": 26782,
+      "sha256": "feba6a046bb487f72a7317e15e003f1171fbaa064cf5b1de31c8631253e31b4b"
     },
     "fab": {
       "version": "1.0.2",
       "line": "A tile whose choices slide up from behind it",
-      "bytes": 27614,
-      "sha256": "b6f54371ed9c11ea373820c4012f0f51665991a0c850814fbf342a93d51899e3"
+      "bytes": 28291,
+      "sha256": "f45eecc9cd65dba7b8e246069521a6b1bd913d15f482001316d19eab3a3e691c"
     },
     "menu": {
       "version": "1.1.1",
       "line": "A piece of the frame that slides out from its button",
-      "bytes": 32892,
-      "sha256": "6e2dee5d8186a66288e8bf12161ff54e69b2ec923f88b1da6f23dd4de362c23c"
+      "bytes": 33569,
+      "sha256": "6914c7245882006d7dff5ab3337c389e4b55ca579697bfb68b9ae38327a2395a"
     },
     "chip": {
       "version": "1.0.2",
       "line": "A small tile that turns solid, with a tick, when chosen",
-      "bytes": 26874,
-      "sha256": "38324f909f6d121b36c2b623cf95aafc8d46dabd5b8d295fe5782d5ec0c06473"
+      "bytes": 27551,
+      "sha256": "af319005b9f36ff21185d2a1acefe799be4859384b206669e8fd5035941db9c9"
     },
     "field": {
       "version": "1.1.1",
       "line": "The label on a strip of its own, which takes the frame's colour while you write",
-      "bytes": 37732,
-      "sha256": "e833e8c52fb4a68121a0f41651a9fce5df4d072ded0126bd21b4d75ad545b0d8"
+      "bytes": 38409,
+      "sha256": "852bf4ba2cd4fffc01204aae9339d8d61340d4be79fe9c142015b9192e852145"
     },
     "search": {
       "version": "1.0.2",
       "line": "An outlined box with a glass and a clear button",
-      "bytes": 19778,
-      "sha256": "001a51e1db559702cc5be8bfbaad3d3a2afa9aa8bd79fbf1dba6b889addc61e9"
+      "bytes": 20455,
+      "sha256": "99dd2ef8ef1efd57ad6114c8bd9de1667a77f37f8eea07c182a3011a4d0cc40e"
     },
     "select": {
       "version": "1.1.1",
       "line": "The same labelled box; the chosen line in the list is solid",
-      "bytes": 42378,
-      "sha256": "c96371252273e8c6ab1a178d03d14dd029d163dace1401d7daac4a8ec1682bc4"
+      "bytes": 43055,
+      "sha256": "480974865ca748cd76e21c674737f2ac22df45e402383cbdaa3dcacce7b7eca5"
     },
     "date": {
       "version": "1.1.1",
       "line": "A month with a solid tile on the day, and time wheels behind a window",
-      "bytes": 55580,
-      "sha256": "527258d785821f7cb82ea2f377969d83e3892842b3d07e0caed3176788ec6608"
+      "bytes": 56257,
+      "sha256": "4ecf39497cec4829c76d0889544a3d2d32d382089b7a0595a36bffcef6d153bf"
     },
     "checkbox": {
       "version": "1.0.2",
       "line": "A square that fills, then draws its tick",
-      "bytes": 17209,
-      "sha256": "c3ec23305e212900eba8c4e00ce54e1fa28ba319413923f2f72d434476d966a0"
+      "bytes": 17886,
+      "sha256": "e58cbc42956475c62396a50e86926317bd3fe3f42fa1abaf48e7c49da40b4cc3"
     },
     "radio": {
       "version": "1.0.2",
       "line": "Rings, one of them closed in to a small opening",
-      "bytes": 17180,
-      "sha256": "df60333e2dfddc8c9034d1e2cdf093525e1d9d74f4f5dfa522e2ddc1134449b5"
+      "bytes": 17857,
+      "sha256": "8ce1ceba6dfc9fd54e6604aec7e2b9590c7f90174cf876f928fef6f75f63c48d"
     },
     "switch": {
       "version": "1.0.2",
       "line": "A ticked tile in a solid track when on, a grey one in an outline when off",
-      "bytes": 18413,
-      "sha256": "501d8c163e990f34ac0b19a3347186845d49669726f765a0433b3c8c63e5ec22"
+      "bytes": 19090,
+      "sha256": "a77c00167b5bb346d233cb841a27d30637d893479efe178e5f931fd9ff028a78"
     },
     "slider": {
       "version": "1.1.1",
       "line": "A tile that runs in a track and leaves it solid behind",
-      "bytes": 25927,
-      "sha256": "4678f28889afa725a683e5e9aa7924fee931fe4ce19511ffca514f47dc5bc1ae"
+      "bytes": 26604,
+      "sha256": "328cf7aec2e84bb1248a326a30aecfe92d00269460dec350f9675e70b08bbcd1"
     },
     "stepper": {
       "version": "1.0.2",
       "line": "Two tiles around a figure; the large one is a tray",
-      "bytes": 21136,
-      "sha256": "09470a4e092ec99d2b206916ddb9f113442fb18719539f9dd453e495bc93f92f"
+      "bytes": 21813,
+      "sha256": "05bc72fbd82f54a43f438041b3e2dc368f102e994ce14eb02d3bcb64cad8d206"
     },
     "card": {
       "version": "1.0.2",
       "line": "A flat panel a shade deeper than the page",
-      "bytes": 16274,
-      "sha256": "09a7a2d96286d4ac0b1ac865e039d508399a2560bd3a624c7957c88f85c7adfe"
+      "bytes": 16951,
+      "sha256": "a59a41aba91969e87baaa635498b411e59bd5c86d4bf37ed129657b34718f2ba"
     },
     "row": {
       "version": "1.1.1",
       "line": "A line with an icon; its actions come in from the right on the frame",
-      "bytes": 36914,
-      "sha256": "5add41fd1180a446d18bdd1cd30414d177e5631e8783b27e53b686921bad3826"
+      "bytes": 37591,
+      "sha256": "74d357928fd6aaffaaf5a9d87e6eede29934bdec0ed071cc949854f9e6db4783"
     },
     "avatar": {
       "version": "1.0.2",
       "line": "Initials on a rounded square",
-      "bytes": 17491,
-      "sha256": "d380fa2249dde0f7ebb09e811f026b7c21ff6c467aa70f000fdb1539f349a7ab"
+      "bytes": 18168,
+      "sha256": "0ac82ee9bbd4e1b49b2deaace2f334feb844a9669c6585bffcac309cc3ea52bd"
     },
     "badge": {
       "version": "1.0.2",
       "line": "A tinted label in its tone",
-      "bytes": 16227,
-      "sha256": "b984f8c010e090da98017bcb3cf76d994a0a9de64e4eac083db10b554be03e81"
+      "bytes": 16904,
+      "sha256": "4c133fd88f9c6c690c8e52ef9ca9a776cc970baae7bd36f97c2408a6d8eb39de"
     },
     "accordion": {
       "version": "1.0.2",
       "line": "Grooves in the page; an open one has a solid heading",
-      "bytes": 18183,
-      "sha256": "c35f606bc3afac1248633e5a957f21aefdd1ad7925ceca9561d88a5c8b3578a0"
+      "bytes": 18860,
+      "sha256": "55ba08f14511bab3d2ee5d9e88d6ccaaff53663e1bd1b943e260269666699e86"
     },
     "carousel": {
       "version": "1.0.2",
       "line": "Slides over a groove with a tile that follows your finger",
-      "bytes": 19591,
-      "sha256": "5b6c91ed781a01a2f36b9ba73e4692d9f61f98c770810b39d765dc91800b3908"
+      "bytes": 20268,
+      "sha256": "9e8e7cfb5fadfed2e1bc4e904cf9d0bea574b0aa072f7707867fe786ff72e787"
     },
     "sheet": {
       "version": "1.1.1",
       "line": "A page let into a frame that carries the title",
-      "bytes": 27601,
-      "sha256": "830961c41e8034d86bc98deb832a63fbe03dda7f6895a4c75fd3210ca28fec9c"
+      "bytes": 28278,
+      "sha256": "5c901925beac38ab105d6051633eccd8957eca25955e16f3852e258f9d3862c5"
     },
     "dialog": {
       "version": "1.0.2",
       "line": "A short question on the frame, its answers on the page",
-      "bytes": 20532,
-      "sha256": "66c513b8f95b055d07307e379870372ec458ebaba723aaea725bf164d09d156a"
+      "bytes": 21209,
+      "sha256": "999fc6747c3cd6394f04ff36917fa06f587c32867582d2d059a009d72f5f489a"
     },
     "toast": {
       "version": "1.0.2",
       "line": "A strip of the frame that comes up out of a groove",
-      "bytes": 22828,
-      "sha256": "08f05e3818e48e26f536a31a148673dfcd5c586572f7805c5ac20bbd7b5ccee0"
+      "bytes": 23505,
+      "sha256": "eab9403cc583c92e2d5583b9e150bf2e77061971ca83ab3b6c648575c3727e84"
     },
     "loader": {
       "version": "1.1.1",
       "line": "One tile that goes round the corners of its tray",
-      "bytes": 17311,
-      "sha256": "cc8981993ccd230566a25554fb62f2f5309d733b0764933b1373d967670279c9"
+      "bytes": 17988,
+      "sha256": "b4a2e5175400e530974f143947b94e3426eb113116856774f1f8c3798eb578a4"
     },
     "skeleton": {
       "version": "1.0.2",
       "line": "Quiet blocks that breathe",
-      "bytes": 16382,
-      "sha256": "7d3fbf6aac28e8076ce513cb64f22c5aba61b4e1cd56920cef3facccd0ca08c1"
+      "bytes": 17059,
+      "sha256": "657dddf669d2eb83e115ddd63ac74c4503dd6c8867efed7081ed53b10437c4bf"
     },
     "progress": {
       "version": "1.1.1",
       "line": "A groove that fills",
-      "bytes": 25364,
-      "sha256": "3d538db5f557112bedd62ec1570dd13b1c97918ba91ff9be064e77fea78da706"
+      "bytes": 26041,
+      "sha256": "92f98d6feb3d89a78231b555af733a1fcb906f44086461ac3cb19adea680e708"
     },
     "empty": {
       "version": "1.1.1",
       "line": "The icon on a solid tile, which it slides into",
-      "bytes": 25167,
-      "sha256": "15524e92a5afc9ae947ea6b0bdd9fd78a92f9dc5cc9cf0da6d68b15f4050d1b4"
+      "bytes": 25844,
+      "sha256": "113f0fcee9cdec8775ef289962feb77488c306e458bddf726864a091523be0a4"
     },
     "chart": {
       "version": "1.1.1",
       "line": "A groove for every bar, the chosen one solid; or a line through one wide groove",
-      "bytes": 42476,
-      "sha256": "a2c89b56818ce0e3a2f3b372043600ccd87e9ecff84e5ed50bf72e30173e7e97"
+      "bytes": 43153,
+      "sha256": "b4f551e75cbc31d036982d6dbe3d8812a5f07077af49987e71322ae42a715c19"
     },
     "ring": {
       "version": "1.1.1",
       "line": "A rounded square that fills clockwise",
-      "bytes": 26426,
-      "sha256": "3b9eff174cfba0c0be5ab0043fc7fcd9b0a098ed913c8c6158db8dbe1adf5186"
+      "bytes": 27103,
+      "sha256": "c39a2d099c8369073e273b66bec60f27edc8456f58f86d2bb4d7547096d6939a"
     },
     "stat": {
       "version": "1.0.2",
       "line": "A bold figure over a row of small bars",
-      "bytes": 28714,
-      "sha256": "e3da39b7523f121c9ac101e46af61396e823a6e4d738289c8bc94dfd360affc3"
+      "bytes": 29391,
+      "sha256": "69ad3b8dd4b71842a485bb1231988d017e42a6023b11a950bf1ca455d11983a2"
     },
     "calendar": {
       "version": "1.1.1",
       "line": "A month with a solid tile on the chosen day",
-      "bytes": 37482,
-      "sha256": "bd5c3b83bc6333ef4723fd7e981d4b47eec2cc607864f857d98d4f2866855e27"
+      "bytes": 38159,
+      "sha256": "3afe7698d62267471e308df2c2aa065daf93c95c0f4539df91fcdb5c265904bf"
     },
     "table": {
       "version": "1.0.1",
       "line": "A piece of the frame on top, open to the page above the sorted column",
-      "bytes": 27793,
-      "sha256": "f473b288785fab316f2b679c4158c9c00b0a75dbf767264152d485568583efa8"
+      "bytes": 28470,
+      "sha256": "c57963b4636b0b03756529ec76a6f8a5e48fe9839514439477c2c2f4fcc30b3b"
     },
     "week": {
       "version": "1.0.1",
       "line": "A strip of the frame, with an opening at the chosen day",
-      "bytes": 29629,
-      "sha256": "a2e72c43e698d2910baa8a6db2dd6a113deb31ad04078d05b762762035af0ffc"
+      "bytes": 30306,
+      "sha256": "c46afb3d5a39e2bb5aca6843fcc444f47d0b5dc9eb79e5f24825e1bc6d089bda"
     },
     "donut": {
       "version": "1.0.1",
       "line": "A groove around a square, cut into its parts",
-      "bytes": 27031,
-      "sha256": "3d0c7455193dbe4c53a9d47443f69e93dcc7b146f4e2fcbb4a96595725d7b5b1"
+      "bytes": 27708,
+      "sha256": "50eeaa5e63ecf8e8686bcbc26d32abe50b9d92ab01ea0fd67ebb9199299ef32c"
     },
     "timer": {
       "version": "1.0.1",
       "line": "A groove around a square that empties",
-      "bytes": 29797,
-      "sha256": "52c6fa4125bfee12c352af88da03e3a151ec7675d0edfc65d329d4e00055253d"
+      "bytes": 30474,
+      "sha256": "dc8fe9733021cffdad023739aa24655ebb65e958f6dcef75dcca8c9ceb3f1c2b"
     },
     "chat": {
       "version": "1.0.1",
       "line": "Tiles in the page; yours are pieces of the frame",
-      "bytes": 29146,
-      "sha256": "7e244a4dc04514648405900aea927017c08a1896689ef71fe5af72332c280c7a"
+      "bytes": 29823,
+      "sha256": "f4cb9a37cd933c3a343cc5261d9ce1e5d4749e629449d6b622a607d105745cbd"
     },
     "message-box": {
       "version": "1.0.1",
       "line": "An outlined box with a piece of the frame to send",
-      "bytes": 25741,
-      "sha256": "be68d570ca4304c14ade58359dfcb2422fa844c81424e79afd4a578ad41580e6"
+      "bytes": 26418,
+      "sha256": "fbe761f34cc9a141d057cf9d831b249e7e20a8519ed519b839301b478f3dad80"
     },
     "photo-picker": {
       "version": "1.0.1",
       "line": "Tiles let into the page",
-      "bytes": 29134,
-      "sha256": "036593ceeb170f67d52b39f589cece97d8a60c16ab05b708291d3feadd0b0252"
+      "bytes": 29811,
+      "sha256": "8dedb29823a8aeaf6f14385764b0d992f05cfd910d15ee9f7f4718008f3c83c6"
     },
     "photos": {
       "version": "1.0.1",
       "line": "Pictures let into the page like tiles",
-      "bytes": 32655,
-      "sha256": "872e2160f8ed4d3d44b1b2ee30899535d92b2045568edda932faae161b71e65e"
+      "bytes": 33332,
+      "sha256": "7460371a3a555027b270dfc4e00f64955e2abd6c54afd525f3feeb7b2efb8b66"
     },
     "reorder": {
       "version": "1.0.1",
       "line": "The row you hold becomes a tile above its groove",
-      "bytes": 27611,
-      "sha256": "c0d4afa8c8f1309c731acfa0a1c3109462363c7a0cbdd84d506a202b77925d7b"
+      "bytes": 28288,
+      "sha256": "5828df9c4d5112b502597acecfaaa8b72d43a3e1f02873ed64acddf80449da2c"
     },
     "suggest": {
       "version": "1.0.1",
       "line": "An outlined box; the list slides out as a piece of the frame",
-      "bytes": 34452,
-      "sha256": "9d225b81d8114ccf1e316cb7947adbef49474fd7942a074011e61e943a2f4e9a"
+      "bytes": 35129,
+      "sha256": "d0b814cbed7acd4542e0cf559e527a1101a1c841e26d7f5933975fa59153c63f"
     },
     "day-plan": {
       "version": "1.0.1",
       "line": "Tiles set into the hours",
-      "bytes": 28083,
-      "sha256": "3430dc2ebcbe7d42409ded3b563742e8b561615e07bd0ca155a2bc3f8a286e8b"
+      "bytes": 28760,
+      "sha256": "6334fd503a35a41247b3ec98ca3e36095c9055222b0451b24f10b59884015979"
     },
     "editor": {
       "version": "1.0.1",
       "line": "A framed page; the tools are tiles in a groove",
-      "bytes": 33056,
-      "sha256": "07892cbeca82ea1b31a5f2f77a1882b089ce5cc2087a2ba0f6885e2fce8239db"
+      "bytes": 33733,
+      "sha256": "a0dec522fb13adeb64cc7dd8c5abf53f775fa2bd078b22fc2936e481193fcc75"
     },
     "notice": {
       "version": "1.0.1",
       "line": "A strip let into the page",
-      "bytes": 22226,
-      "sha256": "28dad6520b72c3beb056947f5ae0424a7a495eeb75f97bab7eba9293ce929455"
+      "bytes": 22903,
+      "sha256": "f810ea35b6edba63cbf11ec14ce16875f678a37d7f45d61a8f162b4636f98875"
     },
     "rating": {
       "version": "1.0.1",
       "line": "Stars with soft corners",
-      "bytes": 22818,
-      "sha256": "c8b21bcbfd9a97ce48f05e7339af43f8827b6628026465ba846e6bb7e03402ef"
+      "bytes": 23495,
+      "sha256": "309ee1d1d55b75b263480f6f0bc2f2433cca305815604ca2bb9c29c761f89a90"
     },
     "scale": {
       "version": "1.0.1",
       "line": "Faces on tiles",
-      "bytes": 23070,
-      "sha256": "a08e861c59f57de5e81dba7ce20ceb68a62ec41e81516a8573c7df517a775216"
+      "bytes": 23747,
+      "sha256": "93cf9aa7cdd28f1ec7f80615046bec1cda546dbba4c54af2cb7ca796fde82f29"
     },
     "steps": {
       "version": "1.0.1",
       "line": "Numbered studs on a groove",
-      "bytes": 23851,
-      "sha256": "e506d1b099ff6958ad0b7434ccd44df46029fbff7600271a25199a45e753d895"
+      "bytes": 24528,
+      "sha256": "5a581c62c924edc460646fe18e13c34b28d1b26b82e860294a08d2b5a427d3e1"
     },
     "tiles": {
       "version": "1.0.1",
       "line": "Tiles let into the page; the chosen one is solid",
-      "bytes": 22787,
-      "sha256": "054ed9e01c1d11b0f0f6059cfb36933e83b282c4146801ad702c3e346480c441"
+      "bytes": 23464,
+      "sha256": "fd6246b4374fa8d2750b8d0fae31e6b84da7bb35f2031f043a2a4061bbda8244"
     },
     "timeline": {
       "version": "1.0.1",
       "line": "Square studs on a groove",
-      "bytes": 21428,
-      "sha256": "555217f8be990c3e9b6f61560122c4afa3a920f41322945f0eaecca677c1a39e"
+      "bytes": 22105,
+      "sha256": "c9c051e5f09c5cef4ef2b8ae8ea15db9e2042ddc399a8b50189024f3791d2958"
     }
   }
 }

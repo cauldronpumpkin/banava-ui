@@ -128,7 +128,7 @@
     await tap($("openMenu"), 700); measure(); await tap(q('[value="light"]', $("look")), 900); ok(document.documentElement.dataset.theme === "light" && !shown($("look")), "side menu picks and closes");
     // A sheet opened again, with lists that stayed in the page from the first time. A scripted click() passes
     // through what is inert, so these look at what is really on top.
-    const again = document.createElement("div"); again.innerHTML = '<ui-sheet id="againSheet" label="Again"><ui-select label="Tea"><select id="againTea"><option value="a">Assam</option><option value="b">Oolong</option></select></ui-select><ui-date label="Day"><input id="againDay" type="date" value="2027-01-12"></ui-date><button id="againAsk">Ask</button></ui-sheet><div id="againPage"><p>Behind</p><ui-dialog id="againDialog" label="Sure?"><button value="yes">Yes</button></ui-dialog></div>'; document.body.append(again); await wait(50);
+    const again = document.createElement("div"); again.innerHTML = '<ui-sheet id="againSheet" label="Again"><ui-select label="Tea"><select id="againTea"><option value="a">Assam</option><option value="b">Oolong</option></select></ui-select><ui-date label="Day"><input id="againDay" type="date" value="2027-01-12"></ui-date><button id="againAsk">Ask</button></ui-sheet><div id="againPage"><p>Behind</p><ui-dialog id="againDialog" label="Sure?"><button value="yes">Yes</button></ui-dialog></div>'; document.body.append(...again.childNodes); await wait(50);
     const panel = (name) => [...document.querySelectorAll(name)].find((el) => el.offsetWidth), reach = (el, what) => { const b = el.getBoundingClientRect(); ok(!el.closest("[inert]") && el.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)), what); };
     for (const time of [1, 2, 3]) {
       $("againSheet").show(); await wait(700);
@@ -152,7 +152,29 @@
     // The layer below ends first: nothing may stay shut off.
     $("againSheet").show(); await wait(500); $("againDialog").show(); await wait(500); $("againSheet").close(); await wait(500); $("againDialog").close(); await wait(600);
     ok(!document.querySelector("body > [inert], #againPage[inert], #againDialog[inert]") && !window.__uiLayers.open.length, "closed in the other order, nothing stays shut off");
-    again.remove();
+    // Three deep: the page stays shut off behind the sheet when the list and then the dialog close.
+    const deep = document.createElement("ui-select"); deep.setAttribute("label", "Milk"); deep.innerHTML = '<select id="againMilk"><option>Oat</option><option>Soy</option></select>'; $("againDialog").prepend(deep); await wait(50);
+    for (const first of ["list", "dialog"]) {
+      $("againSheet").show(); await wait(700); $("againDialog").show(); await wait(700); await tap($("againMilk"), 700);
+      if (first === "list") { await tap(panel('[data-ui="choices"]').children[1], 700); $("againDialog").close(); await wait(600); }
+      else { $("againDialog").close(); await wait(600); history.back(); await wait(700); }
+      ok($("againSheet").open && $("againPage").inert && $("screens").inert, `three deep, the ${first} closed first: the page stays shut off behind the sheet`);
+      $("againSheet").close(); await wait(600); ok(!$("againPage").inert && !$("screens").inert && !window.__uiLayers.open.length, "and is let go with it");
+    }
+    // On a touch screen focus never goes back to a date or time input: iOS opens its own picker on it.
+    const extra = document.createElement("div"); extra.innerHTML = '<ui-date label="Time"><input id="againAt" type="time" value="09:30"></ui-date><ui-date label="Stay"><input id="againFrom" type="date" value="2027-01-12"><input type="date" value="2027-01-14"></ui-date>'; $("againSheet").querySelector("#againAsk").before(...extra.childNodes); await wait(50);
+    $("againSheet").show(); await wait(700);
+    const coarse = matchMedia("(pointer:coarse)").matches;
+    for (const [id, way] of [["againDay", "Done"], ["againDay", "Clear"], ["againDay", "Cancel"], ["againDay", "cross"], ["againDay", "outside"], ["againDay", "Back"], ["againAt", "Done"], ["againFrom", "Done"]]) {
+      const input = $(id); input.required = way === "Cancel"; input.focus(); await tap(input, 900);
+      ok(window.__uiLayers.open.length === 2, `${id} opens for ${way}`);
+      const button = [...document.querySelectorAll(way === "cross" ? "[data-ui-exit]" : way === "Done" ? '[data-ui="done"]' : '[data-ui="clear"]')].findLast((el) => el.offsetWidth && !$("againSheet").contains(el));
+      if (way === "outside") document.body.click(); else if (way === "Back") history.back(); else await tap(button, 0);
+      await wait(700); const now = document.activeElement;
+      ok(window.__uiLayers.open.length === 1 && (coarse ? !now.matches("input") && getComputedStyle(now).outlineStyle === "none" : now === input), `${id}, ${way}, ${coarse ? "touch" : "mouse"}: focus is on ${now.localName}#${now.id}`);
+    }
+    $("againSheet").close(); await wait(600);
+    $("againSheet").remove(); $("againPage").remove();
     // data
     await go("data"); await wait(900); measure();
     await tap(q('[data-ui="bar"]', $("bars")), 500); ok($("bars").selected === 0 && q('[data-ui="number"]', $("bars")).textContent === "32", "bar picks");

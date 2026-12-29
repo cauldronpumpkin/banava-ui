@@ -170,6 +170,19 @@
       return true;
     };
   };
+  // Focus goes back where it was. Not to a date or time input on a touch screen: iOS opens its own picker on
+  // focus, even over a read-only one. A ui-date takes the focus itself; a finger never tabs to it, so no ring.
+  const giveBack = (before) => {
+    if (!before?.isConnected) return;
+    let to = before;
+    if (before.matches?.('input:is([type="date"],[type="time"],[type="datetime-local"],[type="month"],[type="week"])') && matchMedia("(pointer:coarse)").matches) {
+      to = before.closest("ui-date");
+      if (!to) return;
+      style("back", "ui-date[tabindex]:focus{outline:none}");
+      to.tabIndex = -1;
+    }
+    to.focus?.({ preventScroll: true });
+  };
   /** Opens a layer over the page: a step for Back, and nothing behind it can be reached until it ends. */
   const layer = (host, dismiss) => {
     const before = doc.activeElement;
@@ -185,7 +198,7 @@
     for (let node = host; node && node !== doc.body && node.parentNode; node = node.parentNode) {
       // A layer below may have shut off what now opens: a panel kept in the page since it last closed, or a
       // dialog inside the page. It is let go while this layer is up.
-      if (node.inert && node.__uiBy?.open) { node.inert = false; lifted.push(node); }
+      if (node.inert && node.__uiBy?.open) { node.inert = false; lifted.push([node, node.__uiBy]); }
       for (const other of node.parentNode.children) if (other !== node) cover(other);
     }
     const end = step(dismiss, host);
@@ -199,9 +212,9 @@
       if (!end(byBack)) return;
       shade?.remove();
       mine.open = false;
-      covered.forEach((el) => { el.inert = false; });
-      lifted.forEach((el) => { if (el.__uiBy.open) el.inert = true; }); // still behind the layer that shut it off
-      if (before?.isConnected) before.focus?.({ preventScroll: true });
+      covered.forEach((el) => { if (el.__uiBy === mine) el.inert = false; });
+      lifted.forEach(([el, by]) => { if (by.open) { el.inert = true; el.__uiBy = by; } }); // still behind what shut it off
+      giveBack(before);
     };
   };
   /* end core */
