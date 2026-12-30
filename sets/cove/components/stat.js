@@ -1,4 +1,4 @@
-/* Banava UI, Cove set. <ui-stat> 1.0.1. How to use it: spec/notes/stat.md */
+/* Banava UI, Cove set. <ui-stat> 1.0.2. How to use it: spec/notes/stat.md */
 (() => {
   "use strict";
   /* core */
@@ -378,6 +378,62 @@ ${nights("--cove-high:0 24px 60px -16px #000;--cove-up:color-mix(in srgb,var(--u
     step(start);
   };
   /* end roll */
+  /* fit */
+  // Text that doesn't fit gets smaller, goes to more lines or ends in "…". It is never cut without a sign.
+  const buttonFit = `ui-button{flex-shrink:0;max-width:100%;white-space:normal;text-align:center;overflow-wrap:break-word}
+/* A wide one makes room for its neighbours; a short label stays on one line however the app sizes it. */
+ui-button[wide]{flex-shrink:1}
+ui-button[data-short]{min-width:fit-content}
+ui-button>[data-words]{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35;pointer-events:none}
+/* In a narrow box the words take the room that balances the side part. */
+ui-button[side][wide]{padding-left:clamp(8px,calc(50% - 40px),calc(var(--_side,54px) + 16px))}`;
+  const chipFit = `ui-chip{max-width:100%;flex-shrink:0;white-space:normal;overflow-wrap:break-word}
+ui-chip>[data-words]{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow-wrap:anywhere;line-height:1.35;pointer-events:none}
+ui-chip>[data-ui="remove"]{flex:none}`;
+  // A tile's figure, and its unit, shrink to the tile's width; at the smallest size they go on to a next line.
+  const statFit = `ui-stat{min-width:0}
+ui-stat>[data-ui="figure"]{justify-self:stretch;min-width:0;flex-wrap:wrap}
+ui-stat [data-long]{min-width:0;white-space:normal;overflow-wrap:anywhere}`;
+
+  /** Calls again, before the next frame, when what el shows or the room it has may have changed. */
+  const refit = (el, again) => {
+    let waiting = false;
+    const later = () => { if (waiting) return; waiting = true; requestAnimationFrame(() => { waiting = false; again(el); }); };
+    new ResizeObserver(later).observe(el);
+    new MutationObserver(later).observe(el, { childList: true, characterData: true, subtree: true });
+    doc.fonts?.ready.then(later);
+  };
+  /**
+   * Puts the app's words in a box of their own, which can end in "…", once they need more than so many
+   * lines. Words that fit are left as they are. A tap still arrives at el itself.
+   */
+  const clampWords = (el, lines) => {
+    if (el.querySelector(":scope>[data-words]")) return;
+    const own = [...el.childNodes].filter((node) => !node.dataset?.ui), range = doc.createRange(), rects = [];
+    for (const node of own) { if (!node.textContent.trim()) continue; range.selectNodeContents(node); rects.push(...[...range.getClientRects()].filter((r) => r.width)); }
+    if (!rects.length) return;
+    let count = 0, below = -Infinity;
+    for (const r of rects.sort((a, b) => a.top - b.top)) if (r.top > below) { count++; below = r.top + r.height / 2; }
+    if (count <= lines) return;
+    const box = doc.createElement("span");
+    box.setAttribute("data-words", "");
+    own[0].before(box);
+    box.append(...own);
+  };
+  const fitFigure = (el) => {
+    const figure = el.querySelector(':scope>[data-ui="figure"]');
+    for (const one of figure.children) {
+      one.style.fontSize = "";
+      one.removeAttribute("data-long");
+      const room = figure.clientWidth;
+      for (let i = 0; room && i < 2 && one.offsetWidth > room; i++) {
+        const size = parseFloat(getComputedStyle(one).fontSize);
+        one.style.fontSize = `${Math.max(14, Math.floor(size * room / one.offsetWidth * 10) / 10)}px`;
+      }
+      if (room && one.offsetWidth > room) one.setAttribute("data-long", "");
+    }
+  };
+  /* end fit */
   /* component */
 
   // A flat card with a large figure, its unit in grey at the same height, and for some values a row of capsules, on a white field beside it where the card is wide; the last one is in
@@ -411,6 +467,7 @@ ui-stat path:last-child{stroke:var(--ui-accent)}
 ui-stat[data-many] path{stroke-width:3.5px}
 ui-stat:not([icon],[change],[values]){justify-items:center;align-content:center;gap:0;min-height:84px;padding:12px 14px;border-radius:42px;text-align:center}
 ui-stat:not([icon],[change],[values])>[data-ui="top"]{order:2;max-width:100%;font-size:15px;color:var(--cove-quiet)}
+ui-stat:not([icon],[change],[values])>[data-ui="figure"]{justify-content:center}
 ui-stat:not([icon],[change],[values]) [data-ui="value"]{font-size:32px}
 ui-stat:not([icon],[change],[values]) [data-ui="unit"]{font-size:21px}
 ui-stat[data-wide]:has(>svg){grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:14px;grid-template-rows:auto 1fr auto auto;min-height:168px;padding:12px 12px 12px 20px;border-radius:36px}
@@ -420,7 +477,8 @@ ui-stat[data-wide]:has(>svg)>[data-ui="figure"]{grid-row:3}
 ui-stat[data-wide]:has(>svg)>[data-ui="change"]{grid-row:4;margin-bottom:6px}
 ui-stat[data-wide]>svg{grid-area:1/2/-1/3;box-sizing:border-box;height:100%;margin:0;padding:22px 16px 14px;border-radius:28px;background:var(--cove-up)}
 ui-stat[data-wide]:not([data-many]) path{stroke-width:11px}
-ui-stat[data-wide]>svg path:not(:last-child){stroke:color-mix(in srgb,var(--ui-ink) 32%,var(--cove-up))}`);
+ui-stat[data-wide]>svg path:not(:last-child){stroke:color-mix(in srgb,var(--ui-ink) 32%,var(--cove-up))}
+${statFit}`);
 
   class Stat extends UI {
     static observedAttributes = ["label", "value", "unit", "change", "icon", "values", "tone"];
@@ -429,6 +487,7 @@ ui-stat[data-wide]>svg path:not(:last-child){stroke:color-mix(in srgb,var(--ui-i
     get values() { return this.hasAttribute("values") ? this.getAttribute("values").split(",").map((v) => Number(v) || 0) : []; }
     set values(values) { this.setAttribute("values", values.join(",")); }
     build() {
+      refit(this, fitFigure);
       this.setAttribute("role", "group");
       this.top = this.part("div", "top");
       this.labelText = doc.createElement("span");

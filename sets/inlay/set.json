@@ -1,6 +1,6 @@
 {
   "name": "inlay",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "status": "complete",
   "look": "Two solid tones: a deep frame with a warm page let into it and around its ends, bold plain type, and what is chosen opens into the page",
   "motion": "Openings and tiles slide along their grooves and stop flush, without a bounce",
@@ -36,10 +36,10 @@
       "sha256": "8fe8df833bee20d7dbfdc600188c9cf26ec76da93da47e3214ca337ae1a5e07f"
     },
     "button": {
-      "version": "1.1.1",
+      "version": "1.1.2",
       "line": "A solid block that sinks when pressed",
-      "bytes": 33091,
-      "sha256": "3c8a936bcdf82c4df33a3dcba606ca18d6ebeec91a557529e30afb94b330d07f"
+      "bytes": 36614,
+      "sha256": "1590d62588828313120f9fa11cf27485f499d4beb674985ae133594dd478b508"
     },
     "icon-button": {
       "version": "1.0.2",
@@ -60,10 +60,10 @@
       "sha256": "6914c7245882006d7dff5ab3337c389e4b55ca579697bfb68b9ae38327a2395a"
     },
     "chip": {
-      "version": "1.0.2",
+      "version": "1.0.3",
       "line": "A small tile that turns solid, with a tick, when chosen",
-      "bytes": 27551,
-      "sha256": "af319005b9f36ff21185d2a1acefe799be4859384b206669e8fd5035941db9c9"
+      "bytes": 30993,
+      "sha256": "51c89fbddb674126d8d0cb042de573960e4e174750db89ccd96e8a0b6ac90ce5"
     },
     "field": {
       "version": "1.1.1",
@@ -126,10 +126,10 @@
       "sha256": "a59a41aba91969e87baaa635498b411e59bd5c86d4bf37ed129657b34718f2ba"
     },
     "row": {
-      "version": "1.1.1",
+      "version": "1.1.2",
       "line": "A line with an icon; its actions come in from the right on the frame",
-      "bytes": 37591,
-      "sha256": "74d357928fd6aaffaaf5a9d87e6eede29934bdec0ed071cc949854f9e6db4783"
+      "bytes": 37964,
+      "sha256": "9c6de385436b7fe62bd7763f4eb6b812f6adf1d21a8c088460f810e6e2fe7c57"
     },
     "avatar": {
       "version": "1.0.2",
@@ -210,10 +210,10 @@
       "sha256": "c39a2d099c8369073e273b66bec60f27edc8456f58f86d2bb4d7547096d6939a"
     },
     "stat": {
-      "version": "1.0.2",
+      "version": "1.0.3",
       "line": "A bold figure over a row of small bars",
-      "bytes": 29391,
-      "sha256": "69ad3b8dd4b71842a485bb1231988d017e42a6023b11a950bf1ca455d11983a2"
+      "bytes": 32817,
+      "sha256": "eeda7a05529acd9cf8c0cc65803530233345ebd02c05a7cc21e58571f78ae868"
     },
     "calendar": {
       "version": "1.1.1",
