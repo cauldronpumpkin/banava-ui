@@ -9,15 +9,12 @@ A **set** is a complete family of the same 54 components in one design. Every se
 | [Bead](sets/bead) | Amounts as beads to count, in charts, rings and sliders; white cards, large bold figures, and one round dark bead on what is chosen | Complete, 2.0.0, with 36 extra components |
 | [Cove](sets/cove) | Pale grey cards with corners cut out for a round arrow, titles in two tones, black for what is chosen and one orange thing to do | Complete, 1.0.0, with 36 extra components |
 | [Etch](sets/etch) | One line down the screen that becomes each chart, slider and list on its way, heavy where something is chosen; slab titles and figures | Complete, 2.0.0, with 36 extra components |
-| [Inlay](sets/inlay) | A deep frame with a warm page let into it; what is chosen opens into the page | Complete, 1.2.0 |
 
 ![Bead in light and dark: the basics, a chart of beads, a leaderboard and a date picker](gallery/bead.png)
 
 ![Cove in light and dark: the basics, a day plan, a table and a date picker](gallery/cove.png)
 
 ![Etch in light and dark: four screens that one line runs through](gallery/etch.png)
-
-![Inlay in light and dark: the basics, a day plan, a table and a date picker](gallery/inlay.png)
 
 Every set can be recoloured: it comes with 9 palettes, and `spec/colour.mjs` makes one from any colour, light and dark, with text that stays readable.
 
