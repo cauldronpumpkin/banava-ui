@@ -2,6 +2,22 @@
  "format": 1,
  "guides": [
   {
+   "version": "1.8.0",
+   "file": {
+    "path": "guide-1.8.0.json",
+    "sha256": "daf04b3e1c2613440240a6b6d77a1f2a3077752294133a27331a2f60672e52f8",
+    "bytes": 87686
+   }
+  },
+  {
+   "version": "1.7.0",
+   "file": {
+    "path": "guide-1.7.0.json",
+    "sha256": "7ad36841eb84c34dbf236590ab2ac576c65dcb4eed6460a4207328b39f398183",
+    "bytes": 87791
+   }
+  },
+  {
    "version": "1.6.0",
    "file": {
     "path": "guide-1.6.0.json",
@@ -75,6 +91,80 @@
   }
  ],
  "styles": [
+  {
+   "name": "bead",
+   "title": "Bead",
+   "look": "Counted beads: white cards on a pale page, amounts as beads you can count, a round near-black bead for what is chosen and one colour for where you are",
+   "version": "2.1.0",
+   "guide": "1.8.0",
+   "palettes": [
+    {
+     "name": "Black and blue",
+     "primary": "#12151a",
+     "accent": "#1a43e8"
+    },
+    {
+     "name": "Ink and teal",
+     "primary": "#1f2a30",
+     "accent": "#4aa7a1"
+    },
+    {
+     "name": "Graphite and rust",
+     "primary": "#2b2b2e",
+     "accent": "#d6835b"
+    },
+    {
+     "name": "Pine and moss",
+     "primary": "#1f3a31",
+     "accent": "#78a464"
+    },
+    {
+     "name": "Navy and sky",
+     "primary": "#1f2c4d",
+     "accent": "#689dd3"
+    },
+    {
+     "name": "Espresso and ochre",
+     "primary": "#382c26",
+     "accent": "#bf9045"
+    },
+    {
+     "name": "Plum and rose",
+     "primary": "#3a2738",
+     "accent": "#ce819a"
+    },
+    {
+     "name": "Slate and violet",
+     "primary": "#2c3340",
+     "accent": "#9690dd"
+    },
+    {
+     "name": "Bordeaux and stone",
+     "primary": "#4a2029",
+     "accent": "#a99483"
+    }
+   ],
+   "pack": {
+    "path": "bead-2.1.0.json",
+    "sha256": "2c3148d23a6be3bd96598ee8b1aa5f9669d85d5df8e2d0cc4754e05b982fe7f4",
+    "bytes": 792339
+   },
+   "page": {
+    "path": "bead-2.1.0-page.txt",
+    "sha256": "6045e646fd72846525b65df820e699191c62354530dc8f826457f55f91c98ed9",
+    "bytes": 909799
+   },
+   "picture": {
+    "path": "bead-2.1.0-light.webp",
+    "sha256": "c60f3f7942a3e9ba97620be4a2c1a0376aa08efe23fd91ef7748bf07a3aaf61c",
+    "bytes": 54790
+   },
+   "pictureDark": {
+    "path": "bead-2.1.0-dark.webp",
+    "sha256": "0173a28ed52d2f54e4053df40f9233540dbd356343ee6adc567fc2fb1721375c",
+    "bytes": 50920
+   }
+  },
   {
    "name": "bead",
    "title": "Bead",
@@ -1257,6 +1347,80 @@
     "path": "drift-1.3.0-dark.webp",
     "sha256": "1611dafce1b36581d1663f8c20798b2b819a45b16f0f5011d9633daff5e210ce",
     "bytes": 33394
+   }
+  },
+  {
+   "name": "etch",
+   "title": "Etch",
+   "look": "One line: it runs down the screen and becomes each chart, slider and list on its way, thin and dark, heavy where something is chosen or has come so far; slab titles and figures on a plain warm page",
+   "version": "2.0.0",
+   "guide": "1.7.0",
+   "palettes": [
+    {
+     "name": "Wine",
+     "primary": "#8a1f42",
+     "accent": "#8a1f42"
+    },
+    {
+     "name": "Ink blue",
+     "primary": "#274777",
+     "accent": "#274777"
+    },
+    {
+     "name": "Pine",
+     "primary": "#1f533a",
+     "accent": "#1f533a"
+    },
+    {
+     "name": "Plum",
+     "primary": "#603562",
+     "accent": "#603562"
+    },
+    {
+     "name": "Umber",
+     "primary": "#6a4225",
+     "accent": "#6a4225"
+    },
+    {
+     "name": "Petrol",
+     "primary": "#0d5665",
+     "accent": "#0d5665"
+    },
+    {
+     "name": "Moss",
+     "primary": "#475325",
+     "accent": "#475325"
+    },
+    {
+     "name": "Indigo",
+     "primary": "#403f7b",
+     "accent": "#403f7b"
+    },
+    {
+     "name": "Graphite",
+     "primary": "#3f4347",
+     "accent": "#3f4347"
+    }
+   ],
+   "pack": {
+    "path": "etch-2.0.0.json",
+    "sha256": "a6a1f2990e22af6e53dcde80a12c647c9ab903adc0c7cf1db38fefade128c95f",
+    "bytes": 797577
+   },
+   "page": {
+    "path": "etch-2.0.0-page.txt",
+    "sha256": "6541d5993132cd55d1049384bd5949ffded963ea1a7b50e41d82b1e6886ee4df",
+    "bytes": 928722
+   },
+   "picture": {
+    "path": "etch-2.0.0-light.webp",
+    "sha256": "a97431278a042a3a280eb46c4234a3cabee058f875ce73be5938e3830204389a",
+    "bytes": 46100
+   },
+   "pictureDark": {
+    "path": "etch-2.0.0-dark.webp",
+    "sha256": "5eec86f5b90c7038e868ee785a39c61abd3e3b1acae9b96c6bfda7c3c9a8a87e",
+    "bytes": 45658
    }
   },
   {
