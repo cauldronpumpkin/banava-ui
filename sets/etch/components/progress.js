@@ -325,7 +325,7 @@ ui-progress [data-ui="names"] b{font-weight:${look.strong};font-variant-numeric:
   style("etch-line", `
 svg[data-ui="line"]:not(#_){position:absolute;top:0;left:0;width:1px;height:1px;margin:0;overflow:visible;pointer-events:none;rotate:none}
 svg[data-ui="line"]:not(#_) path{fill:none;stroke:var(--ui-ink-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;opacity:1}
-svg[data-ui="line"]:not(#_) circle{fill:var(--ui-bg);stroke:var(--ui-ink-3);stroke-width:2.25}`);
+svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var(--ui-ink-3);stroke-width:2.25}`);
   const n1 = (v) => Math.round(v * 10) / 10;
   /** A path through [x, y] points with round turns; a third number is the radius of that turn. */
   const bend = (all, r = TURN) => {
@@ -439,7 +439,7 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--ui-bg);stroke:var(--ui-ink-3);stro
       });
       if (ring) { const over = points.at(-1), before = points.at(-2), long = Math.hypot(over[0] - before[0], over[1] - before[1]) || 1; points[points.length - 1] = [over[0] - (over[0] - before[0]) / long * 5, over[1] - (over[1] - before[1]) / long * 5]; }
       const svg = host._line ||= (() => { const art = stroke(null, "line"); art.append(doc.createElementNS("http://www.w3.org/2000/svg", "circle")); return art; })();
-      if (svg.parentNode !== host) host.prepend(svg); // Under what the component draws itself.
+      if (svg.parentNode !== host) host.append(svg); // Last, so that the app finds its own children first; what is heavy lies over it by z-index.
       svg.style.display = "";
       const fresh = !svg._once;
       svg._once = true;
@@ -500,7 +500,7 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--ui-bg);stroke:var(--ui-ink-3);stro
     return [...(l ? [[EDGE, y - 13]] : []), [EDGE, y], [w - EDGE, y], ...(r ? [[w - EDGE, y - 13]] : [])];
   };
   /** The heavy line of a tray: it runs out while you write, and stays red while something is wrong. */
-  const trayStyle = (box, busy, wrong) => `${box}{border-radius:0;box-shadow:none;background:none}${box}::after{content:"";position:absolute;left:0;right:0;bottom:-1.5px;height:5px;border-radius:3px;background:var(--etch-ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--etch-ease)}${busy}::after{transform:none}${wrong}::after{transform:none;background:var(--ui-bad)}@media (prefers-reduced-motion:reduce){${box}::after{transition:none}}`;
+  const trayStyle = (box, busy, wrong) => `${box}{border-radius:0;box-shadow:none;background:none}${box}::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:-1.5px;height:5px;border-radius:3px;background:var(--etch-ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--etch-ease)}${busy}::after{transform:none}${wrong}::after{transform:none;background:var(--ui-bad)}@media (prefers-reduced-motion:reduce){${box}::after{transition:none}}`;
   /* end line */
   /* component */
 
@@ -509,7 +509,7 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--ui-bg);stroke:var(--ui-ink-3);stro
 ui-progress{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 12px;color:var(--ui-ink);font:500 var(--ui-text)/1.25 var(--ui-font)}
 ui-progress>[data-ui="label"]{padding-left:var(--etch-al,0px)}
 ui-progress>[data-ui="value"]{grid-column:2;padding-right:var(--etch-ar,0px);font:450 20px/1.25 ${big};letter-spacing:-.02em}
-ui-progress>[data-ui="track"]{grid-area:2/1/3/3;position:relative;height:18px}
+ui-progress>[data-ui="track"]{grid-area:2/1/3/3;position:relative;z-index:1;height:18px}
 ui-progress:not([label])>[data-ui="label"],ui-progress:not([label])>[data-ui="value"]{display:none}
 ui-progress [data-ui="fill"]{position:absolute;top:4.5px;left:0;right:0;height:9px;background:linear-gradient(var(--etch-ac) 0 0);clip-path:inset(0 var(--_r) 0 0 round 5px);transition:--_r .5s var(--etch-ease)}
 ui-progress[data-none] [data-ui="fill"]{opacity:0}

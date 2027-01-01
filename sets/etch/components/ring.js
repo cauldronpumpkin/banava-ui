@@ -331,7 +331,7 @@ ui-ring [data-ui="names"] small{grid-column:2;color:${look.quiet};font-size:max(
   style("etch-line", `
 svg[data-ui="line"]:not(#_){position:absolute;top:0;left:0;width:1px;height:1px;margin:0;overflow:visible;pointer-events:none;rotate:none}
 svg[data-ui="line"]:not(#_) path{fill:none;stroke:var(--ui-ink-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;opacity:1}
-svg[data-ui="line"]:not(#_) circle{fill:var(--ui-bg);stroke:var(--ui-ink-3);stroke-width:2.25}`);
+svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var(--ui-ink-3);stroke-width:2.25}`);
   const n1 = (v) => Math.round(v * 10) / 10;
   /** A path through [x, y] points with round turns; a third number is the radius of that turn. */
   const bend = (all, r = TURN) => {
@@ -445,7 +445,7 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--ui-bg);stroke:var(--ui-ink-3);stro
       });
       if (ring) { const over = points.at(-1), before = points.at(-2), long = Math.hypot(over[0] - before[0], over[1] - before[1]) || 1; points[points.length - 1] = [over[0] - (over[0] - before[0]) / long * 5, over[1] - (over[1] - before[1]) / long * 5]; }
       const svg = host._line ||= (() => { const art = stroke(null, "line"); art.append(doc.createElementNS("http://www.w3.org/2000/svg", "circle")); return art; })();
-      if (svg.parentNode !== host) host.prepend(svg); // Under what the component draws itself.
+      if (svg.parentNode !== host) host.append(svg); // Last, so that the app finds its own children first; what is heavy lies over it by z-index.
       svg.style.display = "";
       const fresh = !svg._once;
       svg._once = true;
@@ -506,7 +506,7 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--ui-bg);stroke:var(--ui-ink-3);stro
     return [...(l ? [[EDGE, y - 13]] : []), [EDGE, y], [w - EDGE, y], ...(r ? [[w - EDGE, y - 13]] : [])];
   };
   /** The heavy line of a tray: it runs out while you write, and stays red while something is wrong. */
-  const trayStyle = (box, busy, wrong) => `${box}{border-radius:0;box-shadow:none;background:none}${box}::after{content:"";position:absolute;left:0;right:0;bottom:-1.5px;height:5px;border-radius:3px;background:var(--etch-ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--etch-ease)}${busy}::after{transform:none}${wrong}::after{transform:none;background:var(--ui-bad)}@media (prefers-reduced-motion:reduce){${box}::after{transition:none}}`;
+  const trayStyle = (box, busy, wrong) => `${box}{border-radius:0;box-shadow:none;background:none}${box}::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:-1.5px;height:5px;border-radius:3px;background:var(--etch-ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--etch-ease)}${busy}::after{transform:none}${wrong}::after{transform:none;background:var(--ui-bad)}@media (prefers-reduced-motion:reduce){${box}::after{transition:none}}`;
   /* end line */
   /* component */
 
@@ -515,10 +515,10 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--ui-bg);stroke:var(--ui-ink-3);stro
   style("etch-ring", `
 ui-ring{position:relative;display:inline-grid;align-items:center;justify-items:center;width:156px;aspect-ratio:1;color:var(--ui-ink);font:500 15px/1.25 var(--ui-font);text-align:center;container-type:inline-size}
 ui-ring[data-wide]{display:grid;aspect-ratio:auto;height:196px;justify-items:start;text-align:left}
-ui-ring>svg[data-ui="art"]{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+ui-ring>svg[data-ui="art"]{position:absolute;z-index:1;inset:0;width:100%;height:100%;overflow:visible}
 ui-ring>svg[data-ui="art"] path{fill:none;stroke:var(--ui-ink-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 ui-ring>svg[data-ui="art"] path+path{stroke:var(--etch-ac);stroke-width:var(--_thick,9)}
-ui-ring>svg[data-ui="art"] circle{fill:var(--ui-bg);stroke:var(--etch-ac);stroke-width:calc(var(--_thick,9)*.6)}
+ui-ring>svg[data-ui="art"] circle{fill:var(--etch-page,var(--ui-bg));stroke:var(--etch-ac);stroke-width:calc(var(--_thick,9)*.6)}
 ui-ring>[data-ui="text"]{position:relative;display:grid;gap:3px;max-width:78%;margin-right:6%}
 ui-ring[data-wide]>[data-ui="text"]{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;max-width:none;margin:0 36px 0 20px}
 ui-ring[data-wide][data-turned]>[data-ui="text"]{margin-left:36px}
@@ -543,14 +543,14 @@ ui-ring>svg[data-ui="rings"] path[data-part="way"]{stroke:var(--ui-ink-3);stroke
       text.append(this.figure, this.words);
       this.append(text);
       this._x = calm.matches ? undefined : 0; // It starts empty, then fills.
-      if (globalThis.ResizeObserver) new ResizeObserver(() => this.trace()).observe(this);
+      if (globalThis.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => this.trace())).observe(this);
     }
     /** As wide as the page it is a stretch of the line; smaller it stands for itself. */
     get _rail() { return this.hasAttribute("data-wide") && !this.hasAttribute("values") ? this._turn : undefined; }
     /** Its lower line lies over what comes next. */
     get _lid() { return true; }
-    _turn(side) {
-      if (side !== this._side) { this._side = side; this.toggleAttribute("data-turned", side === "r"); this.trace(); }
+    _turn(side, lone) {
+      if (side !== this._side || lone !== this._lone) { this._side = side; this._lone = lone; this.toggleAttribute("data-turned", side === "r"); this.trace(); }
       return this.way();
     }
     /** From the side the line comes in, across, down and back. */
@@ -566,6 +566,7 @@ ui-ring>svg[data-ui="rings"] path[data-part="way"]{stroke:var(--ui-ink-3);stroke
       this.style.setProperty("--_thick", n1(thick));
       put(thin, "d", bend(this.way()));
       put(heavy, "d", thin.getAttribute("d"));
+      thin.style.display = this._lone === false && this.hasAttribute("data-wide") ? "none" : ""; // There the line itself runs here.
       const long = heavy.getTotalLength(), at = heavy.getPointAtLength(long * part);
       heavy.style.strokeDasharray = `${n1(long * part)} ${n1(long + 20)}`;
       heavy.style.display = mark.style.display = part > .001 ? "" : "none";

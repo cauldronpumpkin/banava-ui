@@ -5,7 +5,7 @@
   style("etch-line", `
 svg[data-ui="line"]:not(#_){position:absolute;top:0;left:0;width:1px;height:1px;margin:0;overflow:visible;pointer-events:none;rotate:none}
 svg[data-ui="line"]:not(#_) path{fill:none;stroke:var(--ui-ink-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;opacity:1}
-svg[data-ui="line"]:not(#_) circle{fill:var(--ui-bg);stroke:var(--ui-ink-3);stroke-width:2.25}`);
+svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var(--ui-ink-3);stroke-width:2.25}`);
   const n1 = (v) => Math.round(v * 10) / 10;
   /** A path through [x, y] points with round turns; a third number is the radius of that turn. */
   const bend = (all, r = TURN) => {

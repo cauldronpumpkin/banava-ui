@@ -368,9 +368,16 @@ ${look.box('ui-message-box>[data-ui="box"]', 'ui-message-box:focus-within>[data-
   /* end message-box */
   /* component */
 
+  // You write on the line; it is heavy where the words begin, and all along while you write.
   style("etch-message-box", messageBoxStyle + `
-ui-message-box>[data-ui="box"]{border-radius:30px}
-ui-message-box [data-ui="send"]{border-radius:50%}`);
+ui-message-box{padding:2px 0 6px}
+ui-message-box:not([attach])>textarea{padding-left:0}
+ui-message-box [data-ui="send"]{border-radius:50%}
+ui-message-box>[data-ui="box"]{border-radius:0;box-shadow:none}
+ui-message-box:focus-within>[data-ui="box"]{box-shadow:none}
+ui-message-box>[data-ui="box"]::before,ui-message-box>[data-ui="box"]::after{content:"";position:absolute;left:0;right:0;bottom:1.5px;height:2px;border-radius:3px;background:var(--ui-ink-3)}
+ui-message-box>[data-ui="box"]::after{right:auto;bottom:0;width:44px;height:5px;background:var(--etch-ac);transition:width .3s var(--etch-ease)}
+ui-message-box:focus-within>[data-ui="box"]::after{width:100%}`);
 
   class MessageBox extends SharedMessageBox {}
   define("ui-message-box", MessageBox);
