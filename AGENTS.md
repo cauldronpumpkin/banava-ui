@@ -32,4 +32,14 @@ And one on colour: `oklch(from grey … c h)` turns a nearly grey colour red, be
 
 Bead 1.2.0 made every button and bead one flat colour, with a thin shadow. The owner had found the gradient, the bright top edge at night and the glow below too glassy (Dec 28, 2026). Keep buttons solid in new sets too.
 
+Bead 2.0.0 is a new look the owner chose from pictures on Jan 1, 2027: amounts are strings of beads that can be counted. It also has Cove's two extras, `cover` and `action-bar`, drawn its own way (round bites for the buttons, the title under the picture). What to know before changing it:
+
+- `sets/bead/parts/beads.js` draws every string and ring. `beadUnit` picks what one bead stands for (1, 2, 5, 10, 20, 25, 50 and so on, the smallest that fits), and the last bead is as large as what is left over. `beadKey` writes it out, as in "= 250 steps". Show that line wherever a bead isn't one unit.
+- Beads that aren't reached use `--bead-rest`, kept above 3 to 1 on the card and the page in all nine palettes, light and dark, because pale looks are hard to read for people with weak eyes. Don't make them fainter.
+- The font is Instrument Sans with somewhat wider spaces, as data in `theme.css`, named "Bead Sans"; the signs for rupee, lira and rouble come from Arimo. Both licences are in `sets/bead/OFL.txt`.
+- `sets/bead/guide.md` tells the model how to put a screen together, like Cove's.
+- `ui-slide-confirm` has the new look only. More movement and a height option are for later, when the owner asks.
+
+`tests/behaviour.js` (508 of 508) and `tests/behaviour-more.js` (230 of 230) pass in desktop Chrome, light and dark, with less motion, and the first half and half with Cove, Etch and Inlay. It hasn't been on a phone or in Banava.
+
 Cove 1.0.0 is complete: the 54, Bead's 34 extra components, and two of its own, `cover` (a picture with its corners cut out) and `action-bar` (the one step that finishes a screen). The owner approved it as a picture and asked for no generic look, so what makes it itself is inside the components: the bay in a pressable `ui-card` and in `ui-cover` (`path()` and masks, not pieces laid on top, so any page colour shows through), two-tone titles in `ui-header`, the lines of `ui-gauge`, and circles that swell into capsules (`swell` in `sets/cove/parts/motion.js`). `sets/cove/guide.md` tells the model how to put a screen together with them; `makeAgent` adds such a file to the rules of a set that has a guide version of its own, so changing it needs a new version too. `tests/behaviour.js` (289 of 289) and `tests/behaviour-more.js` (218 of 218) pass in desktop Chrome, light and dark, with less motion, and the first half and half with Etch and Inlay. It hasn't been on a phone or in Banava. Its font is Manrope, as data in `theme.css`, with the licence in `sets/cove/OFL.txt`. Its blue for data is worked out from the accent, so a palette needs no third colour.

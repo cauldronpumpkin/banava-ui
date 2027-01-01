@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-loader> 1.0.2. How to use it: spec/notes/loader.md */
+/* Banava UI, Bead set. <ui-loader> 2.0.0. How to use it: spec/notes/loader.md */
 (() => {
   "use strict";
   /* core */
@@ -219,12 +219,13 @@
   };
   /* end core */
   /* motion */
-  // Bead's surfaces and motion. White cards with large corners and a soft shadow lie on a pale page. What is chosen
-  // is a dark bead in one flat colour (light, at night), and it glides: it starts slowly, ends slowly and never
+  // Bead's surfaces and motion. White cards with large corners, a thin edge and hardly a shadow lie on a pale page. Amounts
+  // are strings and columns of beads that can be counted (parts/beads.js). What is chosen is a dark bead in one flat
+  // colour (light, at night), and it glides: it starts slowly, ends slowly and never
   // bounces. Live things and data take the accent.
   // Everything is solid: no gradient on a face and no bright line along an edge, because the owner found that too glassy.
   // --bead-page is what a component lies on, --bead-top a piece on it and --bead-sh its shadow: white and lifted on the
-  // page (a card has the softer --bead-soft), a flat grey in a card. --bead-slot is a groove, --bead-rest data that isn't chosen, --bead-key the bead,
+  // page (a card has the softer --bead-soft), a flat grey in a card. --bead-slot is a groove, --bead-rest beads that aren't chosen (3 to 1 on what they lie on, for weak eyes), --bead-key the bead,
   // --bead-pill the white one that glides in a groove in a card.
   // --bead-live, -strong, -quiet, -edge, -good, -warn and -bad are the theme's own colours, kept dark (at night: light)
   // enough to be read on all of these. (Mixed in OKLab: in OKLCH a nearly grey colour has no hue, and would turn red.)
@@ -234,13 +235,13 @@
   const FLAT = "0 0 0 0 transparent,0 0 0 0 transparent";
   style("bead", `
 @property --bead-x{syntax:"<number>";inherits:true;initial-value:0}
-:where(:root){--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 9px 18px -7px rgb(var(--ui-shade)/.17),0 1px 3px rgb(var(--ui-shade)/.09);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 1px 2px rgb(var(--ui-shade)/.2);--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:0 2px 5px -2px rgb(var(--ui-shade)/.14),0 1px 2px rgb(var(--ui-shade)/.1);--bead-key:var(--ui-primary);--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
-${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--bead-high:0 0 0 1px var(--ui-line),0 22px 48px -10px #000;--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface))")}
+:where(:root){--bead-dim:50%;--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 0 0 1px rgb(var(--ui-shade)/.05),0 1px 2px rgb(var(--ui-shade)/.06),0 14px 26px -18px rgb(var(--ui-shade)/.28);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 0 0 0 transparent;--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:0 0 0 1px rgb(var(--ui-shade)/.05),0 1px 3px rgb(var(--ui-shade)/.08);--bead-key:var(--ui-primary);--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
+${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0 0 0 1px rgb(255 255 255/.045);--bead-high:0 0 0 1px var(--ui-line),0 22px 48px -10px #000;--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface))")}
 @supports (color:oklab(from red l a b)){:where(:root){${read((from, day) => `oklab(from var(${from}) min(l,${day}) a b)`)}}${nights(read((from, day, night) => `oklab(from var(${from}) max(l,${night}) a b)`))}}
 :where(ui-card){--bead-page:var(--ui-surface);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
 :where(ui-sheet,ui-dialog,[data-bead-panel]){--bead-page:var(--ui-raised);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
 :where(ui-card,ui-sheet,ui-dialog,[data-bead-panel]) :where(ui-card){--bead-page:var(--bead-fill);--bead-top:var(--ui-surface)}
-:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) 28%,var(--bead-page))}
+:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) var(--bead-dim),var(--bead-page))}
 @property --_pull{syntax:"<length>";inherits:true;initial-value:0px}
 @property --_tall{syntax:"<number>";inherits:true;initial-value:0}
 @keyframes bead-breathe{50%{opacity:.4}}
@@ -291,15 +292,15 @@ ui-loader[over][hidden]{display:none}`;
   /* end more-loader */
   /* component */
 
-  // Five bars of a voice note; a wave goes through them.
+  // Five beads; a wave goes through them.
   style("bead-loader", `
-ui-loader{--_size:46px;display:inline-flex;flex-direction:column;align-items:center;gap:14px;color:var(--bead-quiet);font:400 var(--ui-text)/1.3 var(--ui-font)}
+ui-loader{--_size:46px;display:inline-flex;flex-direction:column;align-items:center;gap:14px;color:var(--bead-quiet);font:500 var(--ui-text)/1.3 var(--ui-font)}
 ui-loader>[data-ui="track"]{position:relative;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:var(--_size);height:var(--_size);padding:0 4%}
-ui-loader [data-ui="track"]>i{width:9%;height:100%;border-radius:99px;background:var(--bead-live);scale:1 .2;animation:bead-bar 1.1s calc(var(--_k)*.13s - 1.1s) var(--bead-glide) infinite}
-@keyframes bead-bar{0%,70%,100%{scale:1 .2}30%{scale:1 .92}}
+ui-loader [data-ui="track"]>i{width:18%;height:auto;aspect-ratio:1;border-radius:50%;background:var(--bead-live);scale:.65;animation:bead-bar 1.1s calc(var(--_k)*.13s - 1.1s) var(--bead-glide) infinite}
+@keyframes bead-bar{0%,70%,100%{scale:.65;translate:0 0}30%{scale:1;translate:0 -45%}}
 ui-loader>[data-ui="label"]:empty{display:none}
 ${overStyle}
-@media (prefers-reduced-motion:reduce){ui-loader [data-ui="track"]>i{animation:none;scale:1 .5}ui-loader>[data-ui="track"]{animation:bead-breathe 2.4s ease-in-out infinite}}`);
+@media (prefers-reduced-motion:reduce){ui-loader [data-ui="track"]>i{animation:none;scale:.8}ui-loader>[data-ui="track"]{animation:bead-breathe 2.4s ease-in-out infinite}}`);
 
   class Loader extends UI {
     static observedAttributes = ["label", "size", "over", "hidden"];

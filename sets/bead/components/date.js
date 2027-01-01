@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-date> 1.0.2. How to use it: spec/notes/date.md */
+/* Banava UI, Bead set. <ui-date> 2.0.0. How to use it: spec/notes/date.md */
 (() => {
   "use strict";
   /* core */
@@ -219,12 +219,13 @@
   };
   /* end core */
   /* motion */
-  // Bead's surfaces and motion. White cards with large corners and a soft shadow lie on a pale page. What is chosen
-  // is a dark bead in one flat colour (light, at night), and it glides: it starts slowly, ends slowly and never
+  // Bead's surfaces and motion. White cards with large corners, a thin edge and hardly a shadow lie on a pale page. Amounts
+  // are strings and columns of beads that can be counted (parts/beads.js). What is chosen is a dark bead in one flat
+  // colour (light, at night), and it glides: it starts slowly, ends slowly and never
   // bounces. Live things and data take the accent.
   // Everything is solid: no gradient on a face and no bright line along an edge, because the owner found that too glassy.
   // --bead-page is what a component lies on, --bead-top a piece on it and --bead-sh its shadow: white and lifted on the
-  // page (a card has the softer --bead-soft), a flat grey in a card. --bead-slot is a groove, --bead-rest data that isn't chosen, --bead-key the bead,
+  // page (a card has the softer --bead-soft), a flat grey in a card. --bead-slot is a groove, --bead-rest beads that aren't chosen (3 to 1 on what they lie on, for weak eyes), --bead-key the bead,
   // --bead-pill the white one that glides in a groove in a card.
   // --bead-live, -strong, -quiet, -edge, -good, -warn and -bad are the theme's own colours, kept dark (at night: light)
   // enough to be read on all of these. (Mixed in OKLab: in OKLCH a nearly grey colour has no hue, and would turn red.)
@@ -234,13 +235,13 @@
   const FLAT = "0 0 0 0 transparent,0 0 0 0 transparent";
   style("bead", `
 @property --bead-x{syntax:"<number>";inherits:true;initial-value:0}
-:where(:root){--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 9px 18px -7px rgb(var(--ui-shade)/.17),0 1px 3px rgb(var(--ui-shade)/.09);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 1px 2px rgb(var(--ui-shade)/.2);--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:0 2px 5px -2px rgb(var(--ui-shade)/.14),0 1px 2px rgb(var(--ui-shade)/.1);--bead-key:var(--ui-primary);--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
-${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--bead-high:0 0 0 1px var(--ui-line),0 22px 48px -10px #000;--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface))")}
+:where(:root){--bead-dim:50%;--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 0 0 1px rgb(var(--ui-shade)/.05),0 1px 2px rgb(var(--ui-shade)/.06),0 14px 26px -18px rgb(var(--ui-shade)/.28);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 0 0 0 transparent;--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:0 0 0 1px rgb(var(--ui-shade)/.05),0 1px 3px rgb(var(--ui-shade)/.08);--bead-key:var(--ui-primary);--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
+${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0 0 0 1px rgb(255 255 255/.045);--bead-high:0 0 0 1px var(--ui-line),0 22px 48px -10px #000;--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface))")}
 @supports (color:oklab(from red l a b)){:where(:root){${read((from, day) => `oklab(from var(${from}) min(l,${day}) a b)`)}}${nights(read((from, day, night) => `oklab(from var(${from}) max(l,${night}) a b)`))}}
 :where(ui-card){--bead-page:var(--ui-surface);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
 :where(ui-sheet,ui-dialog,[data-bead-panel]){--bead-page:var(--ui-raised);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
 :where(ui-card,ui-sheet,ui-dialog,[data-bead-panel]) :where(ui-card){--bead-page:var(--bead-fill);--bead-top:var(--ui-surface)}
-:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) 28%,var(--bead-page))}
+:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) var(--bead-dim),var(--bead-page))}
 @property --_pull{syntax:"<length>";inherits:true;initial-value:0px}
 @property --_tall{syntax:"<number>";inherits:true;initial-value:0}
 @keyframes bead-breathe{50%{opacity:.4}}
@@ -358,11 +359,11 @@ ${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--be
   // A card that floats over the lower part of the page, clear of its edges. It grows out of what was tapped. What it
   // holds comes just after it. A short bar shows that it can be pulled.
   style("bead-panel", `
-[data-bead-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 8px calc(var(--safe-bottom,env(safe-area-inset-bottom,0px)) + 8px);width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - var(--safe-bottom,0px) - 24px);max-height:calc(100dvh - var(--safe-top,0px) - var(--safe-bottom,0px) - 24px);margin:0 auto;box-sizing:border-box;border:0;border-radius:28px;padding:0 18px 20px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:var(--bead-high);outline:0}
+[data-bead-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 8px calc(var(--safe-bottom,env(safe-area-inset-bottom,0px)) + 8px);width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - var(--safe-bottom,0px) - 24px);max-height:calc(100dvh - var(--safe-top,0px) - var(--safe-bottom,0px) - 24px);margin:0 auto;box-sizing:border-box;border:0;border-radius:28px;padding:0 18px 20px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--ui-raised);color:var(--ui-ink);font:500 var(--ui-text)/1.45 var(--ui-font);box-shadow:var(--bead-high);outline:0}
 [data-bead-panel]:not(#_)[data-shown]{display:block}
 ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
 [data-ui="bead-head"]:not(#_){position:sticky;z-index:4;top:0;display:flex;align-items:center;gap:10px;margin:0 -18px 16px;padding:20px 10px 10px 20px;background:linear-gradient(var(--bead-edge) 0 0) 50% 8px/34px 4px no-repeat,linear-gradient(var(--ui-line) 0 0) 0 100%/100% 1px no-repeat,var(--ui-raised);touch-action:none;cursor:grab}
-[data-ui="bead-title"]:not(#_){flex:1;min-width:0;margin:0;font:400 20px/1.25 var(--ui-font);letter-spacing:-.01em;color:inherit;overflow-wrap:break-word}
+[data-ui="bead-title"]:not(#_){flex:1;min-width:0;margin:0;font:600 20px/1.25 var(--ui-font);letter-spacing:-.01em;color:inherit;overflow-wrap:break-word}
 [data-ui="bead-close"]:not(#_){all:unset;position:relative;flex:none;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:22px;color:var(--bead-quiet);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .32s var(--bead-ease)}
 [data-ui="bead-close"]:not(#_)::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 [data-ui="bead-close"]:not(#_):active{scale:.85;transition-duration:.08s}
@@ -426,9 +427,9 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
   // A month of days. One dark bead marks the chosen day and glides to the next one you pick; today has an outline, and
   // a marked day a dot. The months slide past sideways.
   style("bead-month", `
-[data-bead-month]:not(#_):not(#_){display:block;color:var(--ui-ink);font:400 17px/1 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+[data-bead-month]:not(#_):not(#_){display:block;color:var(--ui-ink);font:500 17px/1 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;touch-action:pan-y}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-head"]{all:unset;display:flex;align-items:center;gap:9px;margin:0 0 10px}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-name"]{all:unset;flex:1;font:400 20px/1.2 var(--ui-font);letter-spacing:-.01em}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-name"]{all:unset;flex:1;font:600 20px/1.2 var(--ui-font);letter-spacing:-.01em}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]{all:unset;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .32s var(--bead-ease)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]::before{all:unset;content:"";width:21px;height:21px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]:active{scale:.92;transition-duration:.08s}
@@ -439,14 +440,14 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-grid"]{all:unset;position:relative;display:block;overflow:clip;isolation:isolate}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]{grid-auto-rows:46px}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-spot"]{all:unset;position:absolute;z-index:-1;top:0;left:0;width:calc(100%/7);height:46px;pointer-events:none;transition:translate .5s var(--bead-glide),opacity .16s}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-spot"]::before{all:unset;content:"";position:absolute;inset:2px calc(50% - 21px);border-radius:16px;background:var(--bead-key);box-shadow:var(--bead-ksh)}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-spot"]::before{all:unset;content:"";position:absolute;inset:2px calc(50% - 21px);border-radius:50%;background:var(--bead-key);box-shadow:var(--bead-ksh)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-spot"][data-none]{opacity:0}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button{all:unset;position:relative;z-index:0;display:grid;place-items:center;box-sizing:border-box;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .16s}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button::before,[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button::after{all:unset;position:absolute;pointer-events:none}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[data-out]{color:var(--bead-edge)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button:disabled{opacity:.4;pointer-events:none}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button::before{content:"";z-index:-1;box-sizing:border-box;inset:2px calc(50% - 21px);border-radius:16px}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-current]{font-weight:600}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button::before{content:"";z-index:-1;box-sizing:border-box;inset:2px calc(50% - 21px);border-radius:50%}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-current]{font-weight:700}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-current="date"]:not([aria-pressed="true"])::before{border:1.75px solid var(--bead-edge)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[data-mark]::after{content:"";bottom:7px;left:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:var(--bead-live)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button:active::before{background:var(--bead-slot)}
@@ -553,22 +554,22 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
   const look = {
     ac: "var(--bead-live)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--bead-edge)", line: "var(--ui-line)", quiet: "var(--bead-quiet)",
     slot: "var(--bead-slot)", well: "var(--bead-top)", page: "var(--bead-page)", mid: "var(--bead-edge)", good: "var(--bead-good)", warn: "var(--bead-warn)", bad: "var(--bead-bad)",
-    ease: "var(--bead-ease)", time: ".5s", round: "17px", small: "12px", strong: 600, plain: 400,
-    title: (px) => `font:400 ${px}px/1.2 var(--ui-font);letter-spacing:-.01em`,
-    figure: (px) => `font:400 ${px}px/1 var(--ui-font);letter-spacing:-.03em`,
+    ease: "var(--bead-ease)", time: ".5s", round: "20px", small: "14px", strong: 650, plain: 500,
+    title: (px) => `font:600 ${px}px/1.2 var(--ui-font);letter-spacing:-.018em`,
+    figure: (px) => `font:600 ${px}px/1 var(--ui-font);letter-spacing:-.022em`,
     focus: SHOWN,
     /** Something to tap that can be chosen: a plain piece; chosen, it is the dark bead. */
-    key: (s, on) => `${s}{border-radius:17px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
     /** The main thing to press. */
-    solid: (s) => `${s}{border-radius:17px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:400;${GIVE}}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
     /** A small control beside other things: a round piece. */
     knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
     /** An icon to tap without a face of its own. */
     bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
     /** The frame of something you write in: white on the page, grey in a card. While you write, a line of the accent goes round it. */
-    box: (s, busy, wrong) => `${s}{border-radius:17px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .24s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
+    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .24s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
     /** A surface of its own on the page. */
-    group: (s) => `${s}{border-radius:24px;background:var(--bead-top);box-shadow:var(--bead-sh)}`,
+    group: (s) => `${s}{border-radius:26px;background:var(--bead-top);box-shadow:var(--bead-sh)}`,
     /** A list that lies over the page for a moment. */
     float: (s) => `${s}{border:0;border-radius:22px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:var(--bead-high)}`,
     /** Something new comes in: it grows a little as it rises. */
@@ -646,9 +647,9 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
   /* component */
 
   style("bead-date", `
-ui-date{--_strip:26px;position:relative;display:block;color:var(--ui-ink);font:400 var(--ui-text)/1.35 var(--ui-font)}
+ui-date{--_strip:26px;position:relative;display:block;color:var(--ui-ink);font:500 var(--ui-text)/1.35 var(--ui-font)}
 ui-date:not([label]),ui-date[label=""]{--_strip:0px}
-ui-date>[data-ui="box"]{position:absolute;top:var(--_strip);left:0;right:0;height:52px;border-radius:17px;background:var(--bead-top);box-shadow:var(--bead-sh);pointer-events:none;transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s}
+ui-date>[data-ui="box"]{position:absolute;top:var(--_strip);left:0;right:0;height:52px;border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);pointer-events:none;transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s}
 ui-date:active>[data-ui="box"]{scale:.985;transition-duration:.08s}
 ui-date[error]:not([error=""])>[data-ui="box"]{box-shadow:inset 0 0 0 2px var(--bead-bad)}
 ui-date>[data-ui="label"]{position:absolute;top:0;left:5px;right:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--bead-quiet);font-size:max(14px,calc(var(--ui-text)*.9375));line-height:20px;pointer-events:none}
@@ -659,23 +660,23 @@ ui-date>[data-ui="help"]:empty{display:none}
 ui-date[error]:not([error=""])>[data-ui="help"]{color:var(--bead-bad)}
 ui-date[error]:not([error=""])>[data-ui="help"]::before{content:"";display:inline-block;width:1.25em;height:1.25em;margin-right:6px;vertical-align:-.27em;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ${rangeStyle}
-[data-bead-month]:not(#_) [data-ui="month-days"]:not(#_):not(#_):not(#_)>button:is([data-range="start"],[data-range="end"],[data-range="one"])::before{inset:2px calc(50% - 21px);border-radius:16px;background:var(--bead-key);box-shadow:var(--bead-ksh)}
+[data-bead-month]:not(#_) [data-ui="month-days"]:not(#_):not(#_):not(#_)>button:is([data-range="start"],[data-range="end"],[data-range="one"])::before{inset:2px calc(50% - 21px);border-radius:50%;background:var(--bead-key);box-shadow:var(--bead-ksh)}
 ui-date>input~input{display:none}
-ui-date>input{all:unset;position:relative;z-index:1;box-sizing:border-box;display:block;width:100%;height:calc(var(--_strip) + 52px);color:transparent!important;caret-color:transparent;font:400 max(16px,var(--ui-text))/1.35 var(--ui-font);-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-date>input{all:unset;position:relative;z-index:1;box-sizing:border-box;display:block;width:100%;height:calc(var(--_strip) + 52px);color:transparent!important;caret-color:transparent;font:500 max(16px,var(--ui-text))/1.35 var(--ui-font);-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-date>input::-webkit-calendar-picker-indicator,ui-date>input::-webkit-datetime-edit{opacity:0;pointer-events:none}
 ui-date:has(>input:focus-visible)>[data-ui="box"]{outline:3px solid var(--bead-live);outline-offset:3px}
-ui-date>[data-ui="shown"]{position:absolute;top:var(--_strip);left:17px;right:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 max(16px,calc(var(--ui-text)*1.0625))/51px var(--ui-font);pointer-events:none}
+ui-date>[data-ui="shown"]{position:absolute;top:var(--_strip);left:17px;right:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 max(16px,calc(var(--ui-text)*1.0625))/51px var(--ui-font);pointer-events:none}
 ui-date>[data-ui="shown"][data-none]{color:var(--bead-quiet)}
-[data-bead-wheels]:not(#_):not(#_){all:unset;position:relative;isolation:isolate;display:flex;justify-content:center;gap:10px;height:176px;margin:12px 0 0;border-radius:24px;background:var(--bead-slot);font:400 25px/44px var(--ui-font);font-variant-numeric:tabular-nums}
-[data-bead-wheels]:not(#_):not(#_)::before{all:unset;content:"";position:absolute;z-index:-1;inset:64px 8px;border-radius:17px;background:var(--bead-pill);box-shadow:0 2px 6px rgb(var(--ui-shade)/.2);pointer-events:none}
+[data-bead-wheels]:not(#_):not(#_){all:unset;position:relative;isolation:isolate;display:flex;justify-content:center;gap:10px;height:176px;margin:12px 0 0;border-radius:24px;background:var(--bead-slot);font:600 25px/44px var(--ui-font);font-variant-numeric:tabular-nums}
+[data-bead-wheels]:not(#_):not(#_)::before{all:unset;content:"";position:absolute;z-index:-1;inset:64px 8px;border-radius:20px;background:var(--bead-pill);box-shadow:0 2px 6px rgb(var(--ui-shade)/.2);pointer-events:none}
 [data-bead-wheels]:not(#_):not(#_)>[data-ui="wheel"]{all:unset;position:relative;width:84px;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;padding:66px 0;text-align:center;-webkit-mask:linear-gradient(transparent,rgb(0 0 0/.72) 26%,rgb(0 0 0/.72) 36%,#000 36.5% 63.5%,rgb(0 0 0/.72) 64% 74%,transparent);mask:linear-gradient(transparent,rgb(0 0 0/.72) 26%,rgb(0 0 0/.72) 36%,#000 36.5% 63.5%,rgb(0 0 0/.72) 64% 74%,transparent)}
 [data-bead-wheels]:not(#_):not(#_)>[data-ui="wheel"]::-webkit-scrollbar{display:none}
 [data-bead-wheels]:not(#_):not(#_)>[data-ui="wheel"]>span{display:block;height:44px;scroll-snap-align:center;cursor:pointer}
-[data-bead-wheels]:not(#_):not(#_)>[data-ui="wheel"]:focus-visible{outline:3px solid var(--bead-live);outline-offset:-3px;border-radius:17px}
+[data-bead-wheels]:not(#_):not(#_)>[data-ui="wheel"]:focus-visible{outline:3px solid var(--bead-live);outline-offset:-3px;border-radius:20px}
 [data-bead-foot]:not(#_):not(#_){all:unset;display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin-top:20px}
-[data-bead-foot]:not(#_):not(#_)>button{all:unset;box-sizing:border-box;height:50px;text-align:center;font:400 calc(var(--ui-text)*1.0625)/1 var(--ui-font);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+[data-bead-foot]:not(#_):not(#_)>button{all:unset;box-sizing:border-box;height:50px;text-align:center;font:500 calc(var(--ui-text)*1.0625)/1 var(--ui-font);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ${look.knob("[data-bead-foot]:not(#_):not(#_)>button")}
-[data-bead-foot]:not(#_):not(#_)>button{border-radius:17px}
+[data-bead-foot]:not(#_):not(#_)>button{border-radius:20px}
 ${look.solid("[data-bead-foot]:not(#_):not(#_)>button:last-child")}`);
 
   const two = (n) => String(n).padStart(2, "0");
