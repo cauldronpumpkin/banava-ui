@@ -409,11 +409,11 @@ ui-tab-bar>button[data-badge]::after{content:attr(data-badge);position:absolute;
         if (i === at) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
       });
       // The name beside its icon, then with everything closer together, then under it. It is never cut.
-      const one = all[at], room = innerWidth - 32, fits = (side) => wordsWide(one) + side * 1.32 + side * (all.length - 1) <= room;
+      const one = all[at], room = innerWidth - 32, pill = (side) => (side === 52 ? 46 + 17 : 40 + 14) + wordsWide(one), fits = (side) => pill(side) + side * (all.length - 1) <= room;
       this.removeAttribute("data-fit");
       let side = 52;
       if (one.dataset.icon && !fits(52)) { this.setAttribute("data-fit", 1); side = 46; if (!fits(46)) this.setAttribute("data-fit", 2); }
-      swell(this, all, at, side);
+      swell(this, all, at, side, pill(side)); // as much room after the name as before the icon
       if (this.getAttribute("data-fit") === "2") one.style.width = `${Math.max(56, wordsWide(one) + 20)}px`;
       // Measured with other letters until the style's own are there; then once more.
       if (!this._letters && doc.fonts?.status === "loading") { this._letters = true; doc.fonts.ready.then(() => { this._letters = false; this.draw(); }); }

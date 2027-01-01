@@ -439,7 +439,11 @@ ui-segments[data-round]>button:focus-visible{outline:2.5px solid var(--ui-ink);o
       });
       if (round) {
         all.forEach((el) => setIcon(el, el.dataset.icon, 1.7));
-        swell(this, all, at, 50);
+        const first = !this._swelled, wide = 44 + wordsWide(all[at]) + 17; // as much room after the word as before the icon
+        swell(this, all, at, 50, wide);
+        // Where the row is longer than the screen, the open one comes into view once it has its room.
+        const show = () => { if (all[at].getAttribute("aria-checked") === "true") this.scrollTo({ left: at * 58 - (this.clientWidth - wide) / 2, behavior: first || calm.matches ? "instant" : "smooth" }); };
+        if (first || calm.matches) requestAnimationFrame(show); else setTimeout(show, 500);
         return;
       }
       this.fit();

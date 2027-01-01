@@ -82,13 +82,15 @@ const inPage = () => {
     }
     return [...new Set(found)];
   };
-  const row = (tag, all, at, more = "") => `<${tag} value="${at}" ${more}>${all.map((word, i) => `<button value="${i}" ${tag === "ui-tab-bar" ? 'data-icon="home"' : ""}>${word}</button>`).join("")}</${tag}>`;
+  const row = (tag, all, at, more = "") => `<${tag} value="${at}" ${more}>${all.map((word, i) => `<button value="${i}" ${tag === "ui-tab-bar" || more === "data-icons" ? 'data-icon="home"' : ""}>${word}</button>`).join("")}</${tag}>`;
   window.words = async (given, size) => {
     const { WORDS, PLACES, TITLES } = given, found = [], note = ` (${innerWidth} wide, text ${size}px)`;
     document.documentElement.style.setProperty("--ui-text", `${size}px`);
     const show = async (html) => { box.innerHTML = html; await frame(); await frame(); await document.fonts.ready; await soon(30); await frame(); await frame(); };
     await show(WORDS.flatMap((all) => all.map((_, at) => row("ui-segments", all, at))).join("<hr>"));
     q("ui-segments", box).forEach((el) => found.push(...look(el, `ui-segments with ${el.children.length > 2 ? q("button", el).map((b) => b.firstChild.data).join(", ") : ""}${note}`)));
+    await show(PLACES[3].map((_, at) => row("ui-segments", PLACES[3], at, "data-icons")).join("<hr>"));
+    q("ui-segments", box).forEach((el) => found.push(...look(el, `ui-segments with icons${note}`)));
     await show(PLACES.flatMap((all) => all.map((_, at) => row("ui-tab-bar", all, at, 'style="position:relative"'))).join("<hr>"));
     q("ui-tab-bar", box).forEach((el) => found.push(...look(el, `ui-tab-bar with ${q("button", el).length} places${note}`)));
     await show(["2027-05-23", "2027-05-26", "2027-05-29"].map((day) => `<ui-week value="${day}"></ui-week>`).join("<hr>"));
