@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-sketch> 2.0.0. How to use it: spec/notes/sketch.md */
+/* Banava UI, Etch set. <ui-sketch> 2.0.1. How to use it: spec/notes/sketch.md */
 (() => {
   "use strict";
   /* core */

@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-keypad> 2.0.0. How to use it: spec/notes/keypad.md */
+/* Banava UI, Etch set. <ui-keypad> 2.0.1. How to use it: spec/notes/keypad.md */
 (() => {
   "use strict";
   /* core */

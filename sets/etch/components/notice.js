@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-notice> 2.0.0. How to use it: spec/notes/notice.md */
+/* Banava UI, Etch set. <ui-notice> 2.0.1. How to use it: spec/notes/notice.md */
 (() => {
   "use strict";
   /* core */

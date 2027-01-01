@@ -1,4 +1,4 @@
-/* Banava UI, Cove set. <ui-segments> 1.0.1. How to use it: spec/notes/segments.md */
+/* Banava UI, Cove set. <ui-segments> 1.0.4. How to use it: spec/notes/segments.md */
 (() => {
   "use strict";
   /* core */
@@ -342,14 +342,14 @@ ui-segments[data-many]>button:focus-visible{outline-offset:-3px}`;
   /* end more-segments */
   /* component */
 
-  // The choice takes more room than the others and turns black where it is. With data-icon the choices are circles, and the
+  // Each part has room for its word. The choice takes more than the others and turns black where it is. With data-icon the choices are circles, and the
   // chosen one swells into a capsule with a black line and its name.
   style("cove-segments", `
 ui-segments{position:relative;z-index:0;isolation:isolate;display:flex;gap:2px;box-sizing:border-box;height:58px;padding:5px;border-radius:29px;background:var(--cove-top);color:var(--ui-ink);font:600 calc(var(--ui-text)*1.0625)/1 var(--ui-font);letter-spacing:-.01em;-webkit-user-select:none;user-select:none;touch-action:pan-y}
-ui-segments>button{all:unset;box-sizing:border-box;position:relative;flex:1 1 0;display:grid;place-items:center;min-width:0;height:100%;padding:0 6px;border-radius:24px;color:var(--ui-ink);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:flex-grow .5s var(--cove-ease),width .5s var(--cove-ease),background .26s,color .2s,box-shadow .26s}
+ui-segments>button{all:unset;box-sizing:border-box;position:relative;flex:1 0 0;display:grid;place-items:center;min-width:max-content;height:100%;padding:0 14px;border-radius:24px;color:var(--ui-ink);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:flex-grow .5s var(--cove-ease),width .5s var(--cove-ease),background .26s,color .2s,box-shadow .26s}
 ui-segments>button[aria-checked="true"]{flex-grow:1.4;background:var(--ui-primary);color:var(--ui-on-primary)}
-ui-segments[data-tight]>button{padding-inline:3px;font-size:var(--ui-text)}
-ui-segments[data-tight]>button[aria-checked="true"]{flex-grow:1.2}
+ui-segments[data-fit="1"]>button{padding-inline:10px;font-size:var(--ui-text)}
+ui-segments[data-fit="2"]>button{padding-inline:9px;font-size:calc(var(--ui-text)*.9375)}
 ui-segments>button:focus-visible{outline:2.5px solid var(--ui-ink);outline-offset:3px;outline-offset:1px}
 ${manyStyle}
 ui-segments[data-many]{margin:0 -4px;padding:4px;gap:8px}
@@ -385,15 +385,37 @@ ui-segments[data-round]>button:focus-visible{outline:2.5px solid var(--ui-ink);o
         if (!e.buttons || this.hasAttribute("data-many") || this.hasAttribute("data-round")) return;
         const box = this.getBoundingClientRect();
         const all = this.options;
-        const at = Math.min(all.length - 1, Math.max(0, Math.floor((e.clientX - box.left) / box.width * all.length)));
-        this.choose(all[at]);
+        const x = e.clientX - box.left;
+        this.choose(all.find((el) => x < el.offsetLeft + el.offsetWidth) || all.at(-1));
       });
       const again = () => this._ready && this.hasAttribute("data-round") && this.draw();
       if (globalThis.ResizeObserver) new ResizeObserver(() => { if (this.clientWidth && !this._swelled) again(); }).observe(this);
       doc.fonts?.ready.then(again);
+      if (globalThis.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => { if (this._width !== this.clientWidth) this.fit(true); })).observe(this);
       new MutationObserver((list) => {
         if (list.length) this.draw();
       }).observe(this, { childList: true, characterData: true, subtree: true });
+    }
+    /** As large as there is room for: tighter, then smaller, and when that is not enough the row scrolls. Words are never cut. */
+    fit(now) {
+      const all = this.options;
+      if (!this._ready || !all.length || !this.clientWidth || this.hasAttribute("data-round")) return;
+      this._width = this.clientWidth;
+      // Measured with other letters until the style's own are there; then once more.
+      if (!this._letters && doc.fonts?.status === "loading") { this._letters = true; doc.fonts.ready.then(() => { this._letters = false; this.fit(true); }); }
+      // Each word with its edges at their narrowest: a part may still be on its way to its width.
+      const was = this.hasAttribute("data-many"), over = () => all.reduce((sum, el) => sum + wordsWide(el) + 2 * parseFloat(getComputedStyle(el).paddingLeft), 10 + 2 * (all.length - 1)) > this.clientWidth;
+      const left = this.scrollLeft;
+      this.removeAttribute("data-fit");
+      this.removeAttribute("data-many");
+      let many = all.length > 5;
+      if (!many && over()) { this.setAttribute("data-fit", 1); if (over()) { this.setAttribute("data-fit", 2); many = over(); } }
+      this.toggleAttribute("data-many", many);
+      if (!many) return;
+      this.removeAttribute("data-fit");
+      const one = all[Math.max(0, all.findIndex((el) => el.value === this.value))], first = now || !was || !this._there;
+      if (!first) this.scrollLeft = left; // measuring it can take it back to the start
+      requestAnimationFrame(() => { this._there = true; this.scrollTo({ left: one.offsetLeft - this.offsetLeft * (one.offsetParent !== this) - (this.clientWidth - one.offsetWidth) / 2, behavior: first || calm.matches ? "instant" : "smooth" }); });
     }
     choose(option) {
       if (!option || option.value === this.value) return;
@@ -406,23 +428,25 @@ ui-segments[data-round]>button:focus-visible{outline:2.5px solid var(--ui-ink);o
       if (this.label) this.setAttribute("aria-label", this.label);
       let at = all.findIndex((el) => el.value === this.value);
       if (at < 0) { at = 0; this.setAttribute("value", all[0].value); }
-      const round = all.every((el) => el.dataset.icon), many = !round && manySegments(this, all, at, !this._drawn);
+      const round = all.every((el) => el.dataset.icon);
       this.toggleAttribute("data-round", round);
-      if (round) this.toggleAttribute("data-many", false);
-      this._drawn = true;
+      if (round) { this.removeAttribute("data-many"); this.removeAttribute("data-fit"); }
       all.forEach((el, i) => {
         el.type = "button";
         el.setAttribute("role", "radio");
         el.setAttribute("aria-checked", i === at);
         el.tabIndex = i === at ? 0 : -1;
       });
-      if (many) return;
       if (round) {
         all.forEach((el) => setIcon(el, el.dataset.icon, 1.7));
-        swell(this, all, at, 50);
+        const first = !this._swelled, wide = 44 + wordsWide(all[at]) + 17; // as much room after the word as before the icon
+        swell(this, all, at, 50, wide);
+        // Where the row is longer than the screen, the open one comes into view once it has its room.
+        const show = () => { if (all[at].getAttribute("aria-checked") === "true") this.scrollTo({ left: at * 58 - (this.clientWidth - wide) / 2, behavior: first || calm.matches ? "instant" : "smooth" }); };
+        if (first || calm.matches) requestAnimationFrame(show); else setTimeout(show, 500);
         return;
       }
-      this.toggleAttribute("data-tight", all.length > 3 || all.some((el) => el.textContent.trim().length > 9));
+      this.fit();
     }
   }
   reflect(Segments, ["value", "label"]);

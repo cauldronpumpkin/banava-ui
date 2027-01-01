@@ -1,4 +1,4 @@
-/* Banava UI, Cove set. <ui-select> 1.0.1. How to use it: spec/notes/select.md */
+/* Banava UI, Cove set. <ui-select> 1.0.3. How to use it: spec/notes/select.md */
 (() => {
   "use strict";
   /* core */
@@ -358,11 +358,65 @@ ${nights("--cove-high:0 24px 60px -16px #000;--cove-up:color-mix(in srgb,var(--u
     };
   };
   /* end over */
+  /* still */
+  // A panel at the lower edge holds still while the phone's keyboard comes and goes. The app's view then gets smaller or larger
+  // in one step, while the keyboard takes a third of a second, so for a moment there is view where the page no longer reaches.
+  // Three things keep that quiet: a panel takes its height from the same box as its lower edge (100%, never vh or dvh, which
+  // iPhone updates some frames later), it glides to a new place instead of jumping there, and a skirt under the page hides what
+  // would show below it.
+  style("ui-still", `[data-ui-still]::backdrop{bottom:-100vh}[data-ui-skirt]{position:absolute;z-index:2147483647;left:0;width:100%;height:0;pointer-events:none}`);
+  const still = (el) => {
+    let on = false, top = 0, tall = 0, view = 0, glide = null, skirt = null, late = 0, peeked = 0;
+    const shift = () => parseFloat(getComputedStyle(el).translate.split(" ")[1]) || 0;
+    const typing = () => { const at = doc.activeElement; return on && at !== el && el.contains(at) && at.matches("input,textarea,select,[contenteditable]") ? at : null; };
+    const note = () => { if (on && innerHeight === view) { top = el.offsetTop; tall = el.offsetHeight; } };
+    const under = () => { if (skirt) skirt.style.top = `calc(100% + ${scrollY}px)`; };
+    const bare = () => { skirt?.remove(); skirt = null; };
+    const off = () => { on = false; removeEventListener("resize", turn); removeEventListener("scroll", under); };
+    const turn = () => {
+      if (!on || innerHeight === view) return;
+      view = innerHeight;
+      const seen = top + shift(), field = typing(), half = el.hasAttribute("data-peek");
+      if (half) {
+        // Half open it keeps its height while you write in it, and takes its usual one again afterwards.
+        el.toggleAttribute("data-held", true);
+        if (field) el.style.setProperty("--_high", `${Math.min(view - bar("top") - 28, peeked ||= tall)}px`); else peeked = 0;
+        requestAnimationFrame(() => el.toggleAttribute("data-held", false));
+      }
+      note();
+      const by = seen - top;
+      glide?.cancel();
+      glide = null;
+      if (Math.abs(by) >= 1 && !calm.matches && el.animate) glide = el.animate({ translate: [`0 ${by}px`, "0 0"] }, { duration: 280, easing: "cubic-bezier(.22,.8,.2,1)" });
+      if (!field) return;
+      const box = el.getBoundingClientRect(), at = field.getBoundingClientRect(), high = box.top + 88, low = box.bottom - 16 - bar("bottom");
+      if (at.bottom > low) el.scrollTop += Math.min(at.bottom - low, at.top - high); else if (at.top < high) el.scrollTop -= high - at.top;
+    };
+    if (globalThis.ResizeObserver) new ResizeObserver(note).observe(el);
+    el.addEventListener("focusin", () => {
+      clearTimeout(late);
+      if (!typing() || skirt) return;
+      skirt = doc.createElement("div");
+      skirt.setAttribute("data-ui-skirt", "");
+      // Under a panel that reaches the lower edge its own colour goes on; under any other the dimmed page does.
+      const flush = el.offsetTop + el.offsetHeight >= innerHeight - 1, veil = getComputedStyle(el, "::backdrop").backgroundColor;
+      skirt.style.boxShadow = (flush ? [getComputedStyle(el).backgroundColor] : [veil, "var(--ui-bg)"]).map((one) => `0 50vh 0 50vh ${one}`).join(); // A shadow makes no room to scroll.
+      root.append(skirt);
+      under();
+    });
+    el.addEventListener("focusout", () => { clearTimeout(late); late = setTimeout(() => { if (!typing()) bare(); }, 800); });
+    return {
+      // Listens from here on, so after a half open sheet has chosen its new height.
+      on() { off(); addEventListener("resize", turn); addEventListener("scroll", under, { passive: true }); on = true; view = innerHeight; peeked = 0; el.toggleAttribute("data-ui-still", true); note(); },
+      off() { off(); glide?.cancel(); glide = null; clearTimeout(late); late = setTimeout(bare, 500); },
+    };
+  };
+  /* end still */
   /* panel */
   // A flat grey surface from the lower edge up. Its name is large, and its Close is a white circle. It grows out of what
   // was tapped, and what it holds comes just after it. A short bar shows that it can be pulled.
   style("cove-panel", `
-[data-cove-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - 20px);max-height:calc(100dvh - var(--safe-top,0px) - 20px);margin:0 auto;box-sizing:border-box;border:0;border-bottom:solid transparent;border-bottom-width:var(--safe-bottom,env(safe-area-inset-bottom,0px));border-radius:40px 40px 0 0;padding:0 18px 20px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--ui-raised);color:var(--ui-ink);font:500 var(--ui-text)/1.45 var(--ui-font);box-shadow:var(--cove-high);outline:0}
+[data-cove-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100% - var(--safe-top,0px) - 20px);margin:0 auto;box-sizing:border-box;border:0;border-bottom:solid transparent;border-bottom-width:var(--safe-bottom,env(safe-area-inset-bottom,0px));border-radius:40px 40px 0 0;padding:0 18px 20px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--ui-raised);color:var(--ui-ink);font:500 var(--ui-text)/1.45 var(--ui-font);box-shadow:var(--cove-high),0 100vh 0 var(--ui-raised);outline:0}
 [data-cove-panel]:not(#_)[data-shown]{display:block}
 ${veil("[data-cove-panel]:not(#_)","rgb(0 0 0/.68)")}
 [data-ui="cove-head"]:not(#_){position:sticky;z-index:4;top:0;display:flex;align-items:center;gap:10px;margin:0 -18px 12px;padding:22px 16px 10px 24px;background:linear-gradient(var(--cove-edge) 0 0) 50% 9px/40px 4px no-repeat,var(--ui-raised);touch-action:none;cursor:grab}
@@ -392,6 +446,7 @@ ${veil("[data-cove-panel]:not(#_)","rgb(0 0 0/.68)")}
     new MutationObserver(() => { if (!head.isConnected) el.prepend(head); }).observe(el, { childList: true });
     const opening = grow(el, () => ({ transform: `translateY(${el.offsetHeight + 60}px)` }));
     const motion = over(el, { ...opening, dismiss, inside: () => [...el.children].filter((one) => one !== head).flatMap((one) => (one.children.length > 1 && el.children.length < 4 ? [...one.children] : [one])) });
+    const stay = still(el);
     let from = null, last = 0, time = 0, speed = 0, pull = 0;
     head.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button") || e.button) return;
@@ -421,8 +476,12 @@ ${veil("[data-cove-panel]:not(#_)","rgb(0 0 0/.68)")}
     return {
       get shown() { return motion.shown; },
       name(text) { title.textContent = text; el.setAttribute("aria-label", text || "Panel"); },
-      show() { motion.show(); },
-      hide(why) { const at = pull; pull = 0; motion.hide(why, at ? `translateY(${at}px)` : ""); },
+      stay,
+      show() {
+        motion.show();
+        stay.on();
+      },
+      hide(why) { stay.off(); const at = pull; pull = 0; motion.hide(why, at ? `translateY(${at}px)` : ""); },
     };
   };
   /* end panel */
@@ -516,7 +575,7 @@ ${look.box('[data-ui="choices-find"]:not(#_)>i', '[data-ui="choices-find"]:not(#
     }
     if (all.length > 12) { list.before(el._find); el._find.lastChild.value = ""; el._nothing.hidden = true; list.append(el._nothing); } else el._find?.remove();
     // Its height stays as the list gets shorter, so the box doesn't move from under the finger.
-    sheet.style.minHeight = all.length > 12 ? "min(620px,calc(100dvh - var(--safe-top,0px) - 28px))" : "";
+    sheet.style.minHeight = all.length > 12 ? "min(620px,calc(100% - var(--safe-top,0px) - var(--safe-bottom,0px) - 28px))" : "";
   };
   /** A tap in a list where several can be chosen. */
   const tickChoice = (el, item) => {

@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-form> 2.1.0. How to use it: spec/notes/form.md */
+/* Banava UI, Bead set. <ui-form> 2.1.1. How to use it: spec/notes/form.md */
 (() => {
   "use strict";
   /* core */
@@ -440,7 +440,6 @@ ui-form [data-ui="count"]>i{flex:1;height:6px;border-radius:3px;background:linea
       form.addEventListener("submit", (e) => { e.preventDefault(); if (this.check()) this.tell("send", { values: Object.fromEntries(new FormData(form)) }); });
       const again = (e) => { this.much(); if (this._tried && e.target.name !== undefined) { this.mark(e.target); this.write(); } };
       form.addEventListener("input", again); form.addEventListener("change", again);
-      form.addEventListener("click", (e) => { if (e.target.closest?.("ui-button")?.getAttribute("type") === "submit" && !e.defaultPrevented) { e.preventDefault(); form.requestSubmit(); } });
     }
     get fields() { return [...this.form.elements].filter((el) => el.willValidate && el.type !== "submit" && el.type !== "button" && !el.closest("[data-ui]")); }
     name(el) { return el.closest("[label]")?.getAttribute("label") || el.labels?.[0]?.textContent.trim() || el.getAttribute("aria-label") || el.name; }

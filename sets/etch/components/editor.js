@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-editor> 2.0.0. How to use it: spec/notes/editor.md */
+/* Banava UI, Etch set. <ui-editor> 2.0.1. How to use it: spec/notes/editor.md */
 (() => {
   "use strict";
   /* core */

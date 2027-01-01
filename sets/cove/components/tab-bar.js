@@ -1,4 +1,4 @@
-/* Banava UI, Cove set. <ui-tab-bar> 1.0.1. How to use it: spec/notes/tab-bar.md */
+/* Banava UI, Cove set. <ui-tab-bar> 1.0.4. How to use it: spec/notes/tab-bar.md */
 (() => {
   "use strict";
   /* core */
@@ -352,7 +352,8 @@ ${nights("--cove-high:0 24px 60px -16px #000;--cove-up:color-mix(in srgb,var(--u
   /* component */
 
   // Circles in a capsule. The current one has swollen into a black capsule with its name; the names of the others are there
-  // for screen readers. The capsule floats, and the page fades out under it.
+  // for screen readers. Where a long name has too little room the circles close up, and after that it stands under its icon.
+  // The capsule floats, and the page fades out under it.
   style("cove-tab-bar", `
 ui-tab-bar{--_end:var(--safe-bottom,env(safe-area-inset-bottom,0px));position:fixed;z-index:40;left:8px;right:8px;bottom:calc(var(--_end) + 8px);display:flex;width:fit-content;max-width:calc(100vw - 16px);margin:0 auto;box-sizing:border-box;height:68px;padding:8px;border-radius:34px;color:var(--ui-ink);font:650 15.5px/52px var(--ui-font);letter-spacing:-.01em;isolation:isolate;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 ui-tab-bar::before{content:"";position:absolute;z-index:-2;inset:-22px calc(50% - 50vw) calc((var(--_end) + 8px)*-1);background:linear-gradient(transparent,var(--ui-bg) 40px);pointer-events:none}
@@ -361,6 +362,12 @@ ui-tab-bar>button{all:unset;box-sizing:border-box;position:relative;flex:none;he
 ui-tab-bar>button::before{content:"";position:absolute;left:14px;top:14px;width:24px;height:24px;background:var(--ui-ink);-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat;transition:scale .32s var(--cove-ease),background .2s}
 ui-tab-bar>button:not([data-icon]){padding:0 18px;color:var(--ui-ink)}
 ui-tab-bar>button:not([data-icon])::before{display:none}
+ui-tab-bar[data-fit]{font-size:14px}
+ui-tab-bar[data-fit]>button[data-icon]{padding-left:40px}
+ui-tab-bar[data-fit]>button[data-icon]::before{left:11px}
+ui-tab-bar[data-fit="2"]{font-size:12.5px;letter-spacing:-.02em}
+ui-tab-bar[data-fit="2"]>button[aria-current]{padding:27px 0 0;line-height:14px;text-align:center}
+ui-tab-bar[data-fit="2"]>button[aria-current]::before{top:5px;left:calc(50% - 10.5px);width:21px;height:21px}
 ui-tab-bar>button[aria-current]{background:var(--ui-primary);color:var(--ui-on-primary)}
 ui-tab-bar>button[aria-current]::before{background:currentColor}
 ui-tab-bar>button:active::before{scale:.84}
@@ -401,7 +408,15 @@ ui-tab-bar>button[data-badge]::after{content:attr(data-badge);position:absolute;
         setIcon(el, el.dataset.icon);
         if (i === at) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
       });
-      swell(this, all, at, 52, innerWidth - 32 - 52 * (all.length - 1));
+      // The name beside its icon, then with everything closer together, then under it. It is never cut.
+      const one = all[at], room = innerWidth - 32, pill = (side) => (side === 52 ? 46 + 17 : 40 + 14) + wordsWide(one), fits = (side) => pill(side) + side * (all.length - 1) <= room;
+      this.removeAttribute("data-fit");
+      let side = 52;
+      if (one.dataset.icon && !fits(52)) { this.setAttribute("data-fit", 1); side = 46; if (!fits(46)) this.setAttribute("data-fit", 2); }
+      swell(this, all, at, side, pill(side)); // as much room after the name as before the icon
+      if (this.getAttribute("data-fit") === "2") one.style.width = `${Math.max(56, wordsWide(one) + 20)}px`;
+      // Measured with other letters until the style's own are there; then once more.
+      if (!this._letters && doc.fonts?.status === "loading") { this._letters = true; doc.fonts.ready.then(() => { this._letters = false; this.draw(); }); }
     }
   }
   reflect(TabBar, ["value", "label"]);

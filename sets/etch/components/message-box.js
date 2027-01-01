@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-message-box> 2.0.0. How to use it: spec/notes/message-box.md */
+/* Banava UI, Etch set. <ui-message-box> 2.0.1. How to use it: spec/notes/message-box.md */
 (() => {
   "use strict";
   /* core */

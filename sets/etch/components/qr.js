@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-qr> 2.0.0. How to use it: spec/notes/qr.md */
+/* Banava UI, Etch set. <ui-qr> 2.0.1. How to use it: spec/notes/qr.md */
 (() => {
   "use strict";
   /* core */

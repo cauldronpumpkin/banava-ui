@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-badge> 2.0.0. How to use it: spec/notes/badge.md */
+/* Banava UI, Etch set. <ui-badge> 2.0.1. How to use it: spec/notes/badge.md */
 (() => {
   "use strict";
   /* core */

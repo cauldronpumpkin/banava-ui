@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-refresh> 2.0.0. How to use it: spec/notes/refresh.md */
+/* Banava UI, Etch set. <ui-refresh> 2.0.1. How to use it: spec/notes/refresh.md */
 (() => {
   "use strict";
   /* core */

@@ -8,7 +8,8 @@ Read `spec/README.md` first: it holds the rules. `docs/adding-a-set.md` is the w
 - **Tags, attributes and events come from `spec/contract.json`.** Changing one means changing every set, so ask the owner first.
 - **Design from scratch.** The owner asked not to take ideas from their animations repo.
 - **Keep the phone's clock readable.** Behind the clock and the gesture line it is light in light mode and dark in dark mode, in every set and palette. The owner asked for this in every set. `spec/README.md` says how; `node tests/clock.mjs` measures it in Chrome.
-- Run `node tests/check.mjs` and `node tests/clock.mjs <set>` before you commit. Then look at the result at phone size, in light and dark.
+- **Words keep clear, panels hold still, forms are sent once.** No label may meet a line or another label, whatever its length, at 320 to 430 wide and with large text. A panel with a field in it may not jump when the keyboard comes or goes: give it its height in `%`, never in `vh` or `dvh`, and use `spec/shared/still.js`. One tap sends a form once. `node tests/phone.mjs <set>` measures all of this in Chrome.
+- Run `node tests/check.mjs`, `node tests/clock.mjs <set>` and `node tests/phone.mjs <set>` before you commit. Then look at the result at phone size, in light and dark.
 - Work on a branch and open a pull request. The owner merges it.
 - `pack.json` and `spec/agent.json` are made by `--stamp`. Change their sources, never them.
 - **Taking a set out:** delete its folder and add its name to `publish/retired.json`. Never take its files or entries off the website: apps built with it need them, and Banava's admin page stops working without the entries. Taken out so far, by the owner's choice: Drift on Dec 25, 2026, Fan, Drape and Deck on Dec 28, and Fold and Inlay on Jan 1, 2027.

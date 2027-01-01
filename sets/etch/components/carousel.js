@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-carousel> 2.0.0. How to use it: spec/notes/carousel.md */
+/* Banava UI, Etch set. <ui-carousel> 2.0.1. How to use it: spec/notes/carousel.md */
 (() => {
   "use strict";
   /* core */

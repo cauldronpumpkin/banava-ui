@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-side-menu> 2.0.0. How to use it: spec/notes/side-menu.md */
+/* Banava UI, Etch set. <ui-side-menu> 2.0.1. How to use it: spec/notes/side-menu.md */
 (() => {
   "use strict";
   /* core */
@@ -568,15 +568,18 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
     if (now) col._etchLine.draw(); else col._etchLine.soon();
   };
   /** Moves el._x (or another number) to a new place and draws on the way, so that the heavy piece and the thin line it leaves move as one. */
+  /** Words the line has to cross on its way keep a little of the page round their letters, so that it goes behind them. */
+  const behind = ["2px 0", "-2px 0", "0 2px", "0 -2px"].map((at, i) => `${i ? "" : "filter:"}drop-shadow(${at} 0 var(--etch-page,var(--ui-bg)))`).join(" ");
   const glide = (el, to, draw, time = 300, key = "_x") => {
     const from = el[key], runs = el._runs ||= {};
     cancelAnimationFrame(runs[key]);
-    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; return draw(false); }
+    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; el.removeAttribute("data-moving"); return draw(false); }
+    el.setAttribute("data-moving", "");
     const start = performance.now(), go = (now) => {
       const k = Math.min(1, Math.max(0, (now - start) / time));
       el[key] = from + (to - from) * (1 - (1 - k) ** 3);
       draw(true);
-      if (k < 1) runs[key] = requestAnimationFrame(go);
+      if (k < 1) runs[key] = requestAnimationFrame(go); else el.removeAttribute("data-moving");
     };
     runs[key] = requestAnimationFrame(go);
   };
@@ -595,7 +598,7 @@ ui-side-menu{display:none;position:fixed;z-index:60;inset:0 auto 0 0;width:min(3
 ui-side-menu[data-shown]{display:block}
 ${veil("ui-side-menu","rgb(20 17 18/.6)")}
 ui-side-menu>[data-ui="title"]{margin:0 8px 18px;font:450 32px/1.2 ${big};letter-spacing:-.012em}
-ui-side-menu>button{all:unset;display:flex;align-items:center;gap:15px;box-sizing:border-box;width:100%;position:relative;z-index:1;height:56px;margin:2px 0;padding:0 18px;border-radius:24px;color:var(--ui-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-side-menu>button{all:unset;display:flex;align-items:center;gap:15px;box-sizing:border-box;width:100%;position:relative;z-index:1;min-height:56px;margin:2px 0;padding:10px 18px;border-radius:24px;color:var(--ui-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-side-menu>button::before{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-side-menu>button:not([data-icon])::before{display:none}
 ui-side-menu>button[data-badge]::after{content:attr(data-badge);margin-left:auto;font-weight:600;font-size:var(--ui-text);font-variant-numeric:tabular-nums}

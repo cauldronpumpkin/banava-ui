@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-chart> 2.0.0. How to use it: spec/notes/chart.md */
+/* Banava UI, Etch set. <ui-chart> 2.0.1. How to use it: spec/notes/chart.md */
 (() => {
   "use strict";
   /* core */
@@ -598,15 +598,18 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
     if (now) col._etchLine.draw(); else col._etchLine.soon();
   };
   /** Moves el._x (or another number) to a new place and draws on the way, so that the heavy piece and the thin line it leaves move as one. */
+  /** Words the line has to cross on its way keep a little of the page round their letters, so that it goes behind them. */
+  const behind = ["2px 0", "-2px 0", "0 2px", "0 -2px"].map((at, i) => `${i ? "" : "filter:"}drop-shadow(${at} 0 var(--etch-page,var(--ui-bg)))`).join(" ");
   const glide = (el, to, draw, time = 300, key = "_x") => {
     const from = el[key], runs = el._runs ||= {};
     cancelAnimationFrame(runs[key]);
-    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; return draw(false); }
+    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; el.removeAttribute("data-moving"); return draw(false); }
+    el.setAttribute("data-moving", "");
     const start = performance.now(), go = (now) => {
       const k = Math.min(1, Math.max(0, (now - start) / time));
       el[key] = from + (to - from) * (1 - (1 - k) ** 3);
       draw(true);
-      if (k < 1) runs[key] = requestAnimationFrame(go);
+      if (k < 1) runs[key] = requestAnimationFrame(go); else el.removeAttribute("data-moving");
     };
     runs[key] = requestAnimationFrame(go);
   };
@@ -650,6 +653,7 @@ ui-chart:not([type="line"]) [data-ui="dot"]{display:none}
 ${manyChartStyle}
 ui-chart>[data-ui="many"]{--_tip:5px;--_floor:0 solid transparent;--_air:20%;--_lit:var(--ui-fill)}
 ui-chart [data-ui="many-plot"]{margin-bottom:6px;padding-inline:2px}
+ui-chart [data-ui="column"]::before{inset-inline:max(2px,calc(50% - 32px))}
 ui-chart [data-ui="many-plot"]>svg>path:not([data-part="under"]){stroke-width:4}
 ui-chart [data-ui="many"] [data-on]{color:var(--etch-ac)}
 ui-chart [data-ui="series"]{padding-inline:var(--etch-bl,0px) var(--etch-br,0px)}

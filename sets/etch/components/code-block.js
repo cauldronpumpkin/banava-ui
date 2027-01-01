@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-code-block> 2.0.0. How to use it: spec/notes/code-block.md */
+/* Banava UI, Etch set. <ui-code-block> 2.0.1. How to use it: spec/notes/code-block.md */
 (() => {
   "use strict";
   /* core */

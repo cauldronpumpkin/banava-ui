@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-swipe-deck> 2.0.0. How to use it: spec/notes/swipe-deck.md */
+/* Banava UI, Etch set. <ui-swipe-deck> 2.0.1. How to use it: spec/notes/swipe-deck.md */
 (() => {
   "use strict";
   /* core */

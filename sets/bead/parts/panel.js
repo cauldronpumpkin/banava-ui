@@ -1,7 +1,7 @@
   // A card that floats over the lower part of the page, clear of its edges. It grows out of what was tapped. What it
   // holds comes just after it. A short bar shows that it can be pulled.
   style("bead-panel", `
-[data-bead-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 8px calc(var(--safe-bottom,env(safe-area-inset-bottom,0px)) + 8px);width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - var(--safe-bottom,0px) - 24px);max-height:calc(100dvh - var(--safe-top,0px) - var(--safe-bottom,0px) - 24px);margin:0 auto;box-sizing:border-box;border:0;border-radius:28px;padding:0 18px 20px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--ui-raised);color:var(--ui-ink);font:500 var(--ui-text)/1.45 var(--ui-font);box-shadow:var(--bead-high);outline:0}
+[data-bead-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 8px calc(var(--safe-bottom,env(safe-area-inset-bottom,0px)) + 8px);width:auto;max-width:560px;height:auto;max-height:calc(100% - var(--safe-top,0px) - var(--safe-bottom,0px) - 24px);margin:0 auto;box-sizing:border-box;border:0;border-radius:28px;padding:0 18px 20px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--ui-raised);color:var(--ui-ink);font:500 var(--ui-text)/1.45 var(--ui-font);box-shadow:var(--bead-high);outline:0}
 [data-bead-panel]:not(#_)[data-shown]{display:block}
 ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
 [data-ui="bead-head"]:not(#_){position:sticky;z-index:4;top:0;display:flex;align-items:center;gap:10px;margin:0 -18px 16px;padding:20px 10px 10px 20px;background:linear-gradient(var(--bead-edge) 0 0) 50% 8px/34px 4px no-repeat,linear-gradient(var(--ui-line) 0 0) 0 100%/100% 1px no-repeat,var(--ui-raised);touch-action:none;cursor:grab}
@@ -31,6 +31,7 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
     new MutationObserver(() => { if (!head.isConnected) el.prepend(head); }).observe(el, { childList: true });
     const opening = grow(el, () => ({ transform: `translateY(${el.offsetHeight + 60}px)` }));
     const motion = over(el, { ...opening, dismiss, inside: () => [...el.children].filter((one) => one !== head).flatMap((one) => (one.children.length > 1 && el.children.length < 4 ? [...one.children] : [one])) });
+    const stay = still(el);
     let from = null, last = 0, time = 0, speed = 0, pull = 0;
     head.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button") || e.button) return;
@@ -60,7 +61,11 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
     return {
       get shown() { return motion.shown; },
       name(text) { title.textContent = text; el.setAttribute("aria-label", text || "Panel"); },
-      show() { motion.show(); },
-      hide(why) { const at = pull; pull = 0; motion.hide(why, at ? `translateY(${at}px)` : ""); },
+      stay,
+      show() {
+        motion.show();
+        stay.on();
+      },
+      hide(why) { stay.off(); const at = pull; pull = 0; motion.hide(why, at ? `translateY(${at}px)` : ""); },
     };
   };

@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-skeleton> 2.0.0. How to use it: spec/notes/skeleton.md */
+/* Banava UI, Etch set. <ui-skeleton> 2.0.1. How to use it: spec/notes/skeleton.md */
 (() => {
   "use strict";
   /* core */

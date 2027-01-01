@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-stepper> 2.0.0. How to use it: spec/notes/stepper.md */
+/* Banava UI, Etch set. <ui-stepper> 2.0.1. How to use it: spec/notes/stepper.md */
 (() => {
   "use strict";
   /* core */

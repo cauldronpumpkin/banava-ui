@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-long-list> 2.0.0. How to use it: spec/notes/long-list.md */
+/* Banava UI, Etch set. <ui-long-list> 2.0.1. How to use it: spec/notes/long-list.md */
 (() => {
   "use strict";
   /* core */

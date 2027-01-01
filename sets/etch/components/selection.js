@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-selection> 2.0.0. How to use it: spec/notes/selection.md */
+/* Banava UI, Etch set. <ui-selection> 2.0.1. How to use it: spec/notes/selection.md */
 (() => {
   "use strict";
   /* core */

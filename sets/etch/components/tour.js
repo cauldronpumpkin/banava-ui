@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-tour> 2.0.0. How to use it: spec/notes/tour.md */
+/* Banava UI, Etch set. <ui-tour> 2.0.1. How to use it: spec/notes/tour.md */
 (() => {
   "use strict";
   /* core */

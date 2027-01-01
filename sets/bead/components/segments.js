@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-segments> 2.1.0. How to use it: spec/notes/segments.md */
+/* Banava UI, Bead set. <ui-segments> 2.1.2. How to use it: spec/notes/segments.md */
 (() => {
   "use strict";
   /* core */
@@ -338,15 +338,19 @@ ui-segments[data-many]>button:focus-visible{outline-offset:-3px}`;
   /* component */
 
   // One dark bead on a white card glides to your choice, and each letter turns light as its edge passes. In a card it is a
-  // white bead in a grey groove.
+  // white bead in a grey groove. Each part is as wide as its word needs, and the bead takes that width; what is left over goes to
+  // the short ones, so that parts are equal wherever they can be.
   style("bead-segments", `
-ui-segments{--_face:var(--bead-key);--_low:var(--bead-ksh);--_on:var(--ui-on-primary);--_pad:6px;--_round:24px;position:relative;z-index:0;isolation:isolate;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);box-sizing:border-box;height:60px;padding:var(--_pad);border-radius:30px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);font:600 calc(var(--ui-text)*1.0625)/1 var(--ui-font);-webkit-user-select:none;user-select:none;touch-action:pan-y;transition:--bead-x .347s var(--bead-glide)}
+@property --bead-from{syntax:"<length>";inherits:true;initial-value:0px}
+@property --bead-to{syntax:"<length>";inherits:true;initial-value:0px}
+ui-segments{--_face:var(--bead-key);--_low:var(--bead-ksh);--_on:var(--ui-on-primary);--_pad:6px;--_round:24px;position:relative;z-index:0;isolation:isolate;display:flex;box-sizing:border-box;height:60px;padding:var(--_pad);border-radius:30px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);font:600 calc(var(--ui-text)*1.0625)/1 var(--ui-font);-webkit-user-select:none;user-select:none;touch-action:pan-y;transition:--bead-from .347s var(--bead-glide),--bead-to .347s var(--bead-glide)}
 :where(ui-card,ui-sheet,ui-dialog,[data-bead-panel]) ui-segments{--_face:var(--bead-pill);--_low:0 2px 6px rgb(var(--ui-shade)/.2);--_on:var(--ui-ink);--_pad:3px;--_round:21px;height:48px;background:var(--bead-slot)}
-ui-segments>button{all:unset;box-sizing:border-box;position:relative;z-index:1;display:grid;place-items:center;min-width:0;height:100%;padding:0 6px;color:var(--ui-ink);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,var(--ui-ink) calc((var(--bead-x) - var(--_i))*100%),var(--_on) 0 calc((var(--bead-x) - var(--_i) + 1)*100%),var(--ui-ink) 0);-webkit-background-clip:text;background-clip:text}
+ui-segments>button{all:unset;box-sizing:border-box;position:relative;z-index:1;flex:1 0 0;display:grid;place-items:center;min-width:max-content;height:100%;padding:0 14px;color:var(--ui-ink);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,var(--ui-ink) calc(var(--bead-from) - var(--_left)),var(--_on) 0 calc(var(--bead-to) - var(--_left)),var(--ui-ink) 0);-webkit-background-clip:text;background-clip:text}
 ui-segments>button[aria-checked="true"]{color:var(--_on)}
-ui-segments[data-tight]>button{padding-inline:3px;font-size:var(--ui-text)}
+ui-segments[data-fit="1"]>button{padding-inline:10px;font-size:var(--ui-text)}
+ui-segments[data-fit="2"]>button{padding-inline:9px;font-size:calc(var(--ui-text)*.9375)}
 ui-segments>button:focus-visible{outline:3px solid var(--bead-live);outline-offset:1px;border-radius:var(--_round)}
-ui-segments>[data-ui="patch"]{position:absolute;top:var(--_pad);bottom:var(--_pad);left:var(--_pad);width:calc((100% - 2*var(--_pad))*var(--_wide));border-radius:var(--_round);background:var(--_face);box-shadow:var(--_low);transform:translateX(calc(var(--bead-x)*100%));pointer-events:none}
+ui-segments>[data-ui="patch"]{position:absolute;top:var(--_pad);bottom:var(--_pad);left:0;width:calc(var(--bead-to) - var(--bead-from));border-radius:var(--_round);background:var(--_face);box-shadow:var(--_low);transform:translateX(var(--bead-from));pointer-events:none}
 ${manyStyle}
 ui-segments[data-many]{margin:0 -4px;padding:6px 4px 14px;gap:8px}
 ui-segments[data-many]>button{height:46px;padding:0 18px;-webkit-text-fill-color:currentColor;-webkit-background-clip:border-box;background-clip:border-box}
@@ -359,6 +363,7 @@ ui-segments[data-many]>button{height:46px;padding:0 18px;-webkit-text-fill-color
       this.setAttribute("role", "radiogroup");
       this.patch = this.part("span", "patch", { "aria-hidden": "true" });
       this.append(this.patch);
+      if (globalThis.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => { if (this._width !== this.clientWidth) { this.fit(true); this.place(true); } })).observe(this);
       this.addEventListener("click", (e) => {
         const option = this.options.find((el) => el.contains(e.target));
         if (option) this.choose(option);
@@ -377,12 +382,43 @@ ui-segments[data-many]>button{height:46px;padding:0 18px;-webkit-text-fill-color
         if (!e.buttons || this.hasAttribute("data-many")) return;
         const box = this.getBoundingClientRect();
         const all = this.options;
-        const at = Math.min(all.length - 1, Math.max(0, Math.floor((e.clientX - box.left) / box.width * all.length)));
-        this.choose(all[at]);
+        const x = e.clientX - box.left;
+        this.choose(all.find((el) => x < el.offsetLeft + el.offsetWidth) || all.at(-1));
       });
       new MutationObserver((list) => {
         if (list.length) this.draw();
       }).observe(this, { childList: true, characterData: true, subtree: true });
+    }
+    /** As large as there is room for: tighter, then smaller, and when that is not enough the row scrolls. Words are never cut. */
+    fit(now) {
+      const all = this.options;
+      if (!this._ready || !all.length || !this.clientWidth) return;
+      this._width = this.clientWidth;
+      // Measured with other letters until the style's own are there; then once more.
+      if (!this._letters && doc.fonts?.status === "loading") { this._letters = true; doc.fonts.ready.then(() => { this._letters = false; this.fit(true); this.place(true); }); }
+      const was = this.hasAttribute("data-many"), over = () => all.at(-1).offsetLeft + all.at(-1).offsetWidth > this.clientWidth - (parseFloat(getComputedStyle(this).paddingRight) - 1);
+      const left = this.scrollLeft;
+      this.removeAttribute("data-fit");
+      this.removeAttribute("data-many");
+      let many = all.length > 5;
+      if (!many && over()) { this.setAttribute("data-fit", 1); if (over()) { this.setAttribute("data-fit", 2); many = over(); } }
+      this.toggleAttribute("data-many", many);
+      if (!many) return;
+      this.removeAttribute("data-fit");
+      const one = all[Math.max(0, all.findIndex((el) => el.value === this.value))], first = now || !was || !this._there;
+      if (!first) this.scrollLeft = left; // measuring it can take it back to the start
+      requestAnimationFrame(() => { this._there = true; this.scrollTo({ left: one.offsetLeft - this.offsetLeft * (one.offsetParent !== this) - (this.clientWidth - one.offsetWidth) / 2, behavior: first || calm.matches ? "instant" : "smooth" }); });
+    }
+    /** Sends the bead to the chosen part. Each part knows where it starts, so its letters turn light as an edge of the bead passes. */
+    place(jump) {
+      const all = this.options, one = all.find((el) => el.value === this.value);
+      if (!one || !this.clientWidth || this.hasAttribute("data-many")) return;
+      if (jump) this.style.transition = "none";
+      all.forEach((el) => el.style.setProperty("--_left", `${el.offsetLeft}px`));
+      this.style.setProperty("--bead-from", `${one.offsetLeft}px`);
+      this.style.setProperty("--bead-to", `${one.offsetLeft + one.offsetWidth}px`);
+      if (jump) { getComputedStyle(this).getPropertyValue("--bead-from"); requestAnimationFrame(() => { this.style.transition = ""; }); }
+      this._placed = true;
     }
     choose(option) {
       if (!option || option.value === this.value) return;
@@ -396,17 +432,15 @@ ui-segments[data-many]>button{height:46px;padding:0 18px;-webkit-text-fill-color
       if (this.label) this.setAttribute("aria-label", this.label);
       let at = all.findIndex((el) => el.value === this.value);
       if (at < 0) { at = 0; this.setAttribute("value", all[0].value); }
-      const many = manySegments(this, all, at, !this._drawn);
-      this._drawn = true;
       all.forEach((el, i) => {
         el.type = "button";
         el.setAttribute("role", "radio");
         el.setAttribute("aria-checked", i === at);
         el.tabIndex = i === at ? 0 : -1;
       });
-      if (many) return;
-      this.toggleAttribute("data-tight", all.length > 3 || all.some((el) => el.textContent.trim().length > 9));
-      glide(this, all, at);
+      this.fit();
+      this.place(!this._placed || this._many !== all.length);
+      this._many = all.length;
     }
   }
   reflect(Segments, ["value", "label"]);

@@ -1,6 +1,6 @@
   // A panel that comes up from the bottom. Its edge is the line; where you pull it, the line is heavy.
   style("etch-panel", `
-[data-etch-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - 28px);max-height:calc(100dvh - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:2px solid var(--ui-ink-3);border-bottom:var(--safe-bottom,env(safe-area-inset-bottom,0px)) solid var(--ui-raised);border-radius:30px 30px 0 0;padding:0 20px 22px;overflow:hidden auto;overscroll-behavior:contain;--etch-page:var(--ui-raised);background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:0 60px 0 var(--ui-raised);outline:0}
+[data-etch-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100% - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:2px solid var(--ui-ink-3);border-bottom:var(--safe-bottom,env(safe-area-inset-bottom,0px)) solid var(--ui-raised);border-radius:30px 30px 0 0;padding:0 20px 22px;overflow:hidden auto;overscroll-behavior:contain;--etch-page:var(--ui-raised);background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:0 100vh 0 var(--ui-raised);outline:0}
 [data-etch-panel]:not(#_)[data-shown]{display:block}
 ${veil("[data-etch-panel]:not(#_)","rgb(20 17 18/.6)")}
 [data-ui="etch-head"]:not(#_){position:sticky;z-index:4;top:0;display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:24px 0 10px;background:var(--ui-raised);touch-action:none;cursor:grab}
@@ -29,7 +29,7 @@ ${veil("[data-etch-panel]:not(#_)","rgb(20 17 18/.6)")}
     el.prepend(head);
     // Whoever fills the panel may swap everything in it; the header comes back.
     new MutationObserver(() => { if (!head.isConnected) el.prepend(head); }).observe(el, { childList: true });
-    const motion = over(el, { away: () => ({ transform: `translateY(${el.offsetHeight + 40}px)` }), dismiss });
+    const motion = over(el, { away: () => ({ transform: `translateY(${el.offsetHeight + 40}px)` }), dismiss }), stay = still(el);
     let from = null, last = 0, time = 0, speed = 0, pull = 0;
     head.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button") || e.button) return;
@@ -59,7 +59,11 @@ ${veil("[data-etch-panel]:not(#_)","rgb(20 17 18/.6)")}
     return {
       get shown() { return motion.shown; },
       name(text) { title.textContent = text; el.setAttribute("aria-label", text || "Panel"); },
-      show() { motion.show(); },
-      hide(why) { const at = pull; pull = 0; motion.hide(why, at ? `translateY(${at}px)` : ""); },
+      stay,
+      show() {
+        motion.show();
+        stay.on();
+      },
+      hide(why) { stay.off(); const at = pull; pull = 0; motion.hide(why, at ? `translateY(${at}px)` : ""); },
     };
   };

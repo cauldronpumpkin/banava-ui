@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-crop> 2.0.0. How to use it: spec/notes/crop.md */
+/* Banava UI, Etch set. <ui-crop> 2.0.1. How to use it: spec/notes/crop.md */
 (() => {
   "use strict";
   /* core */

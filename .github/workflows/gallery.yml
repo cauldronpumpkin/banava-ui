@@ -46,6 +46,9 @@ jobs:
       # The phone's clock and gesture line, on every screen of every complete set, in the runner's own Chrome.
       - run: node tests/clock.mjs
         timeout-minutes: 12
+      # Words clear of each other and of lines, panels still for the keyboard, one tap sends a form once.
+      - run: node tests/phone.mjs
+        timeout-minutes: 10
       - run: |
           node gallery/site.mjs "$RUNNER_TEMP/site"
           mkdir "$RUNNER_TEMP/site/styles"
