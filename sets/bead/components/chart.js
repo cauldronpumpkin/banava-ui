@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-chart> 1.0.2. How to use it: spec/notes/chart.md */
+/* Banava UI, Bead set. <ui-chart> 2.0.0. How to use it: spec/notes/chart.md */
 (() => {
   "use strict";
   /* core */
@@ -219,12 +219,13 @@
   };
   /* end core */
   /* motion */
-  // Bead's surfaces and motion. White cards with large corners and a soft shadow lie on a pale page. What is chosen
-  // is a dark bead in one flat colour (light, at night), and it glides: it starts slowly, ends slowly and never
+  // Bead's surfaces and motion. White cards with large corners, a thin edge and hardly a shadow lie on a pale page. Amounts
+  // are strings and columns of beads that can be counted (parts/beads.js). What is chosen is a dark bead in one flat
+  // colour (light, at night), and it glides: it starts slowly, ends slowly and never
   // bounces. Live things and data take the accent.
   // Everything is solid: no gradient on a face and no bright line along an edge, because the owner found that too glassy.
   // --bead-page is what a component lies on, --bead-top a piece on it and --bead-sh its shadow: white and lifted on the
-  // page (a card has the softer --bead-soft), a flat grey in a card. --bead-slot is a groove, --bead-rest data that isn't chosen, --bead-key the bead,
+  // page (a card has the softer --bead-soft), a flat grey in a card. --bead-slot is a groove, --bead-rest beads that aren't chosen (3 to 1 on what they lie on, for weak eyes), --bead-key the bead,
   // --bead-pill the white one that glides in a groove in a card.
   // --bead-live, -strong, -quiet, -edge, -good, -warn and -bad are the theme's own colours, kept dark (at night: light)
   // enough to be read on all of these. (Mixed in OKLab: in OKLCH a nearly grey colour has no hue, and would turn red.)
@@ -234,13 +235,13 @@
   const FLAT = "0 0 0 0 transparent,0 0 0 0 transparent";
   style("bead", `
 @property --bead-x{syntax:"<number>";inherits:true;initial-value:0}
-:where(:root){--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 9px 18px -7px rgb(var(--ui-shade)/.17),0 1px 3px rgb(var(--ui-shade)/.09);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 1px 2px rgb(var(--ui-shade)/.2);--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:0 2px 5px -2px rgb(var(--ui-shade)/.14),0 1px 2px rgb(var(--ui-shade)/.1);--bead-key:var(--ui-primary);--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
-${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--bead-high:0 0 0 1px var(--ui-line),0 22px 48px -10px #000;--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface))")}
+:where(:root){--bead-dim:50%;--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 0 0 1px rgb(var(--ui-shade)/.05),0 1px 2px rgb(var(--ui-shade)/.06),0 14px 26px -18px rgb(var(--ui-shade)/.28);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 0 0 0 transparent;--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:0 0 0 1px rgb(var(--ui-shade)/.05),0 1px 3px rgb(var(--ui-shade)/.08);--bead-key:var(--ui-primary);--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
+${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0 0 0 1px rgb(255 255 255/.045);--bead-high:0 0 0 1px var(--ui-line),0 22px 48px -10px #000;--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface))")}
 @supports (color:oklab(from red l a b)){:where(:root){${read((from, day) => `oklab(from var(${from}) min(l,${day}) a b)`)}}${nights(read((from, day, night) => `oklab(from var(${from}) max(l,${night}) a b)`))}}
 :where(ui-card){--bead-page:var(--ui-surface);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
 :where(ui-sheet,ui-dialog,[data-bead-panel]){--bead-page:var(--ui-raised);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
 :where(ui-card,ui-sheet,ui-dialog,[data-bead-panel]) :where(ui-card){--bead-page:var(--bead-fill);--bead-top:var(--ui-surface)}
-:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) 28%,var(--bead-page))}
+:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) var(--bead-dim),var(--bead-page))}
 @property --_pull{syntax:"<length>";inherits:true;initial-value:0px}
 @property --_tall{syntax:"<number>";inherits:true;initial-value:0}
 @keyframes bead-breathe{50%{opacity:.4}}
@@ -273,6 +274,19 @@ ${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--be
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
   /* end motion */
+  /* beads */
+  // Counted beads: how much one bead stands for, and how large it is, so that an amount can be counted and still fits.
+  /** Numbers that are easy to count in: 1, 2, 5, 10, 20, 25, 50 and so on. Whole amounts never get parts of one. */
+  const beadSteps = function* (from) { for (let k = Math.floor(Math.log10(from) + 1e-9); k < 16; k++) for (const m of k > 0 ? [1, 2, 2.5, 5] : [1, 2, 5]) yield Number((m * 10 ** k).toPrecision(3)); };
+  /** The smallest such number with which `top` takes at most `most` beads. */
+  const beadUnit = (top, most, whole = true) => { for (const per of beadSteps(whole ? 1 : 10 ** Math.floor(Math.log10(top / most) - 1))) if (top / per <= most + 1e-9) return per; return top; };
+  /** What a bead stands for, in words: a bead and "= 50 steps". Nothing where there is nothing to say. */
+  const beadKey = (per, unit, tight = "") => per === 1 && !unit ? "" : `= ${per.toLocaleString()}${tight}${unit ? ` ${per === 1 ? unit.replace(/^([a-z]{2,}[^s\W])s$/, "$1") : unit}` : ""}`;
+  // A row of beads as a mask. "round" makes them fit, so none is ever cut at the end.
+  const STRING = (size, high = size) => `-webkit-mask:radial-gradient(circle closest-side,#000 calc(80% - .5px),#0000 80%) 0 50%/${size}px ${high}px round no-repeat;mask:radial-gradient(circle closest-side,#000 calc(80% - .5px),#0000 80%) 0 50%/${size}px ${high}px round no-repeat`;
+  /** A ring of beads as a mask, in a picture of 200 by 200: [radius, how many] for each ring. */
+  const beadRing = (...rings) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${rings.map(([r, n, size = 4.7]) => Array.from({ length: n }, (_, i) => { const a = (i + .5) / n * 2 * Math.PI; return `<circle cx="${(100 + r * Math.sin(a)).toFixed(1)}" cy="${(100 - r * Math.cos(a)).toFixed(1)}" r="${size}"/>`; }).join("")).join("")}</svg>`)}") center/100% no-repeat`;
+  /* end beads */
   /* roll */
   /** Writes a figure. A number counts to its new value; the element has the new one at once, for whoever reads it, and shows the count over it. */
   const roll = (el, text, up = true) => {
@@ -309,22 +323,22 @@ ${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--be
   const look = {
     ac: "var(--bead-live)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--bead-edge)", line: "var(--ui-line)", quiet: "var(--bead-quiet)",
     slot: "var(--bead-slot)", well: "var(--bead-top)", page: "var(--bead-page)", mid: "var(--bead-edge)", good: "var(--bead-good)", warn: "var(--bead-warn)", bad: "var(--bead-bad)",
-    ease: "var(--bead-ease)", time: ".5s", round: "17px", small: "12px", strong: 600, plain: 400,
-    title: (px) => `font:400 ${px}px/1.2 var(--ui-font);letter-spacing:-.01em`,
-    figure: (px) => `font:400 ${px}px/1 var(--ui-font);letter-spacing:-.03em`,
+    ease: "var(--bead-ease)", time: ".5s", round: "20px", small: "14px", strong: 650, plain: 500,
+    title: (px) => `font:600 ${px}px/1.2 var(--ui-font);letter-spacing:-.018em`,
+    figure: (px) => `font:600 ${px}px/1 var(--ui-font);letter-spacing:-.022em`,
     focus: SHOWN,
     /** Something to tap that can be chosen: a plain piece; chosen, it is the dark bead. */
-    key: (s, on) => `${s}{border-radius:17px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
     /** The main thing to press. */
-    solid: (s) => `${s}{border-radius:17px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:400;${GIVE}}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
     /** A small control beside other things: a round piece. */
     knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
     /** An icon to tap without a face of its own. */
     bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
     /** The frame of something you write in: white on the page, grey in a card. While you write, a line of the accent goes round it. */
-    box: (s, busy, wrong) => `${s}{border-radius:17px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .24s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
+    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .24s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
     /** A surface of its own on the page. */
-    group: (s) => `${s}{border-radius:24px;background:var(--bead-top);box-shadow:var(--bead-sh)}`,
+    group: (s) => `${s}{border-radius:26px;background:var(--bead-top);box-shadow:var(--bead-sh)}`,
     /** A list that lies over the page for a moment. */
     float: (s) => `${s}{border:0;border-radius:22px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:var(--bead-high)}`,
     /** Something new comes in: it grows a little as it rises. */
@@ -442,57 +456,57 @@ ui-chart [data-ui="series"] b{font-weight:${look.strong};font-variant-numeric:ta
   /* end more-chart */
   /* component */
 
-  // Up to twelve values are solid bars that grow one after the other. More of them are columns of dots, whose top dot is as
-  // large as what is left over. When the values change, even to another number of columns, the dots regroup from left to right.
+  // Every bar is a column of beads, each of which stands for so many: 1, 2, 5, 10 and so on, as the line under the chart says.
+  // The last bead is as large as what is left over. When the values change, the beads build up or go from left to right.
+  // With the space under a line filled, that space is beads too: dark up to the chosen place, which is live.
   style("bead-chart", `
-ui-chart{--_foot:30px;display:block;color:var(--ui-ink);font:400 15px/1 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
-ui-chart>[data-ui="head"]{display:grid;gap:3px;margin-bottom:14px}
+ui-chart{--_foot:30px;display:block;color:var(--ui-ink);font:500 15px/1 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
+ui-chart>[data-ui="head"]{display:grid;gap:3px;margin-bottom:10px}
 ui-chart [data-ui="about"]{order:-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:var(--bead-quiet);font-size:var(--ui-text);line-height:1.25}
-ui-chart [data-ui="about"] b{color:var(--ui-ink);font-size:calc(var(--ui-text)*1.0625);font-weight:400}
-ui-chart [data-ui="figure"]{display:flex;align-items:baseline;gap:8px;font:400 58px/1.06 var(--ui-font);letter-spacing:-.04em}
-ui-chart [data-ui="unit"]{font:400 19px/1 var(--ui-font);letter-spacing:0;color:var(--bead-quiet)}
-ui-chart>[data-ui="plot"]{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--_gap,7px);height:calc(var(--ui-chart-height,132px) + var(--_head,0px));isolation:isolate;touch-action:pan-y}
-ui-chart [data-ui="bar"]{all:unset;position:relative;overflow:clip;border-radius:0 0 var(--_round,11px) var(--_round,11px);cursor:pointer;-webkit-tap-highlight-color:transparent}
-ui-chart [data-ui="bar"]::before,ui-chart [data-ui="bar"]::after{position:absolute;inset:var(--_head,0px) 0 0;transform:translateY(calc((1 - max(var(--_tall),.02))*100%));transition:transform .7s calc(var(--_i)*28ms) var(--bead-ease),background .24s,color .24s}
-ui-chart [data-ui="bar"]::before{content:"";border-radius:var(--_round,11px);background:var(--bead-rest)}
-ui-chart [data-ui="bar"][aria-pressed="true"]::before{background:var(--bead-live)}
-ui-chart[data-few]:not([type="line"]) [data-ui="bar"]::after{content:attr(data-text);text-align:center;color:var(--bead-quiet);translate:0 -23px;inset:var(--_head,0px) -6px 0}
-ui-chart[data-few]:not([type="line"]) [data-ui="bar"][aria-pressed="true"]::after{color:var(--ui-ink);font-size:16px}
-ui-chart[goal][data-few]:not([type="line"]) [data-ui="bar"]::after{z-index:2;background:linear-gradient(var(--bead-page) 0 0) 50% 0/min(var(--_len,2)*9px + 8px,100% - 6px) 17px no-repeat}
-ui-chart[data-few]:not([type="line"]) [data-ui="bar"][data-long]{overflow:visible clip}
-ui-chart [data-ui="bar"]:focus-visible{outline:3px solid var(--bead-live);outline-offset:2px;border-radius:12px;z-index:3}
-ui-chart[data-dots] [data-ui="bar"]::before{display:none}
+ui-chart [data-ui="about"] b{color:var(--ui-ink);font-size:calc(var(--ui-text)*1.0625);font-weight:650}
+ui-chart [data-ui="figure"]{display:flex;align-items:baseline;gap:7px;font:600 64px/1.04 var(--ui-font);letter-spacing:-.016em;font-variant-numeric:proportional-nums}
+ui-chart [data-ui="unit"]{font:500 19px/1 var(--ui-font);letter-spacing:0;color:var(--bead-quiet)}
+ui-chart>[data-ui="plot"]{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:calc(var(--ui-chart-height,132px) + 26px);isolation:isolate;touch-action:pan-y}
+ui-chart [data-ui="bar"]{all:unset;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ui-chart [data-ui="bar"]:focus-visible{outline:3px solid var(--bead-live);outline-offset:2px;border-radius:14px;z-index:3}
 ui-chart>[data-ui="plot"]>svg{position:absolute;left:0;width:100%;overflow:visible;pointer-events:none}
 ui-chart>[data-ui="plot"]>[data-ui="dots"]{top:0;height:100%}
-ui-chart:not([data-dots]) [data-ui="dots"]{display:none}
-ui-chart [data-ui="dots"] path{fill:none;stroke:var(--bead-rest);stroke-linecap:round;transition:stroke .24s}
+ui-chart[type="line"] [data-ui="dots"]{display:none}
+ui-chart [data-ui="dots"] path{fill:none;stroke:var(--bead-rest);stroke-linecap:round;transition:stroke .3s var(--bead-glide)}
+ui-chart [data-ui="dots"] [data-met] path{stroke:color-mix(in srgb,var(--ui-ink) 78%,var(--bead-page))}
 ui-chart [data-ui="dots"] [data-on] path{stroke:var(--bead-live)}
-ui-chart [data-ui="goal"]{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--_goal)*(100% - var(--_head,0px)));height:0;border-top:1.75px dashed var(--ui-ink);pointer-events:none}
-ui-chart>[data-ui="labels"]{position:relative;isolation:isolate;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--_gap,7px);height:var(--_foot);align-items:end;text-align:center;font-size:15px;line-height:22px;color:var(--bead-quiet);pointer-events:none}
+ui-chart[type="area"] [data-ui="dots"] [data-past] path{stroke:var(--ui-ink)}
+ui-chart [data-ui="goal"]{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--_goal)*1px);height:0;border-top:1.75px dashed var(--ui-ink);box-shadow:0 0 0 1.5px var(--bead-page);background:var(--bead-page);pointer-events:none}
+ui-chart[type="line"] [data-ui="goal"]{z-index:0;box-shadow:none}
+ui-chart>[data-ui="labels"]{position:relative;isolation:isolate;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:var(--_foot);align-items:end;text-align:center;font-size:15px;line-height:22px;color:var(--bead-quiet);pointer-events:none}
 ui-chart>[data-ui="labels"]>span:not([data-ui]){grid-row:1;overflow:hidden;white-space:nowrap;transition:color .24s}
-ui-chart>[data-ui="labels"]>[data-on]{color:var(--ui-ink);overflow:visible!important}
-ui-chart>[data-ui="labels"]>[data-ui="patch"]{display:none;position:absolute;left:0;top:7px;width:calc((100% + var(--_gap,7px))/var(--_count,1) - var(--_gap,7px));height:4px;translate:calc(var(--_at,0)*(100% + var(--_gap,7px))) 0;transition:translate .5s var(--bead-glide)}
-ui-chart>[data-ui="labels"]>[data-ui="patch"]::before{content:"";position:absolute;inset:0 min(0px,50% - 6px);border-radius:2px;background:var(--bead-live)}
-ui-chart[data-bare]{--_foot:12px}
+ui-chart>[data-ui="labels"]>[data-on]{color:var(--ui-ink);font-weight:700;overflow:visible!important}
+ui-chart>[data-ui="labels"]>[data-ui="patch"]{display:none;position:absolute;left:0;top:8px;width:calc(100%/var(--_count,1));height:6px;translate:calc(var(--_at,0)*100%) 0;transition:translate .5s var(--bead-glide)}
+ui-chart>[data-ui="labels"]>[data-ui="patch"]::before{content:"";position:absolute;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--bead-live)}
+ui-chart[data-sparse]>[data-ui="labels"]>span:not([data-ui]){display:flex;justify-content:center;overflow:visible}
+ui-chart[data-bare]{--_foot:14px}
 ui-chart[data-bare]>[data-ui="labels"]>span:not([data-ui]){visibility:hidden}
 ui-chart[data-bare]>[data-ui="labels"]>[data-ui="patch"]{display:block}
-ui-chart[data-many]{--_gap:4px;--_round:8px}
-ui-chart[data-dots],ui-chart[type="line"]{--_gap:0px}
-ui-chart[type="line"] [data-ui="bar"]::before{display:none}
+ui-chart>[data-ui="key"]{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;line-height:18px;color:var(--bead-quiet)}
+ui-chart>[data-ui="key"]::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--bead-rest)}
+ui-chart>[data-ui="key"]:empty,ui-chart[type="line"]>[data-ui="key"],ui-chart[data-several]>[data-ui="key"]{display:none}
 ui-chart>[data-ui="plot"]>[data-ui="line"]{top:14px;height:calc(100% - 14px)}
-ui-chart[type="line"] [data-ui="goal"]{bottom:calc(var(--_goal)*(100% - 14px))}
-ui-chart [data-ui="line"]>path{stroke:var(--ui-ink);stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round;fill:none;vector-effect:non-scaling-stroke;transition:d .7s var(--bead-ease)}
-ui-chart [data-ui="line"]>path:first-child{stroke:none}
-ui-chart [data-ui="line"] stop{stop-color:var(--bead-live);stop-opacity:.3}
-ui-chart [data-ui="line"] stop:last-child{stop-opacity:.02}
+ui-chart [data-ui="line"]>path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+ui-chart [data-ui="line"]>path:nth-child(1){stroke:var(--bead-rest);stroke-width:2;transition:d .7s var(--bead-ease)}
+ui-chart [data-ui="line"]>path:nth-child(2){stroke:var(--bead-page);stroke-width:14;transition:d .7s var(--bead-ease)}
+ui-chart [data-ui="line"]>path:nth-child(3){stroke:var(--ui-ink);stroke-width:9;transition:d .7s var(--bead-ease)}
+ui-chart[data-many] [data-ui="line"]>path:nth-child(2){stroke-width:0}
+ui-chart[data-many] [data-ui="line"]>path:nth-child(3){stroke-width:5}
 ui-chart [data-ui="dot"]{position:absolute;z-index:2;inset:14px 0 0;translate:calc(var(--_x)*1%) calc(var(--_tall)*100%);transition:translate .5s var(--bead-glide);pointer-events:none}
 ui-chart [data-ui="dot"]::after{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;background:var(--bead-live);box-shadow:0 0 0 3.5px var(--bead-page)}
 ui-chart:not([type="line"]) [data-ui="dot"],ui-chart:not([type="line"])>[data-ui="plot"]>[data-ui="line"]{display:none}
 ${manyChartStyle}
-ui-chart>[data-ui="many"]{--_tip:7px;--_floor:0}
-ui-chart[type="stacked"] [data-ui="column"]>i:first-child{border-radius:0 0 7px 7px}
-ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-weight:500}
-@media (prefers-reduced-motion:reduce){ui-chart [data-ui="bar"]::before,ui-chart [data-ui="bar"]::after,ui-chart [data-ui="dot"],ui-chart [data-ui="patch"],ui-chart path{transition:none!important}}`);
+ui-chart>[data-ui="many"]{--_tip:8px;--_floor:0}
+ui-chart:not([type="stacked"]) [data-ui="column"]>i{border-radius:8px;max-width:16px}
+ui-chart[type="stacked"] [data-ui="column"]>i:first-child{border-radius:0 0 8px 8px}
+ui-chart [data-ui="series"]>span::before{border-radius:50%;box-shadow:none}
+ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-weight:700}
+@media (prefers-reduced-motion:reduce){ui-chart [data-ui="dot"],ui-chart [data-ui="patch"],ui-chart path{transition:none!important}}`);
 
   const list = (text) => (text || "").split(",").map((item) => item.trim());
 
@@ -514,22 +528,19 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       head.append(figure, this.about);
       this.plot = this.part("div", "plot");
       this.goalLine = this.part("span", "goal", { "aria-hidden": "true" });
-      this.svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+      const svg = (name) => { const el = doc.createElementNS("http://www.w3.org/2000/svg", "svg"); el.setAttribute("aria-hidden", "true"); el.dataset.ui = name; return el; };
+      this.svg = svg("line");
       this.svg.setAttribute("viewBox", "0 0 100 100");
       this.svg.setAttribute("preserveAspectRatio", "none");
-      this.svg.setAttribute("aria-hidden", "true");
-      this.svg.dataset.ui = "line";
-      const id = "bead-under-" + (Chart.made = (Chart.made || 0) + 1);
-      this.svg.innerHTML = `<path fill="url(#${id})" style="fill:url(#${id})"/><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient></defs><path/>`;
-      this.dotted = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
-      this.dotted.dataset.ui = "dots";
-      this.dotted.setAttribute("aria-hidden", "true");
+      this.svg.innerHTML = "<path/><path/><path/>";
+      this.dotted = svg("dots");
       this.dot = this.part("span", "dot", { "aria-hidden": "true" });
       this.foot = this.part("div", "labels", { "aria-hidden": "true" });
       this.patch = this.part("span", "patch");
       this.foot.append(this.patch);
-      this.append(head, this.plot, this.foot);
-      if (globalThis.ResizeObserver) new ResizeObserver(() => { if (this._cols && this._size !== `${this.plot.clientWidth} ${this.plot.clientHeight}`) this.dots(this._cols.to, this._cols.at, true); }).observe(this.plot);
+      this.key = this.part("div", "key");
+      this.append(head, this.plot, this.foot, this.key);
+      if (globalThis.ResizeObserver) new ResizeObserver(() => { if (this._cols && this._size !== `${this.plot.clientWidth} ${this.plot.clientHeight}`) this.beads(true); }).observe(this.plot);
       this.plot.addEventListener("click", (e) => this.choose(this.bars().findIndex((bar) => bar.contains(e.target))));
       this.plot.addEventListener("pointermove", (e) => {
         if (!e.buttons) return;
@@ -544,38 +555,71 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       const all = seriesIn(this);
       this.tell("change", { selected: at, value: all.length > 1 ? all.map((row) => row[at]) : all[0][at] });
     }
-    /** Columns of dots. parts: how high each is, 0 to 1. They set off from what is shown now, seen at the same places. */
-    dots(parts, at, still) {
-      const wide = this.plot.clientWidth, tall = this.plot.clientHeight, n = parts.length, shown = this._cols?.now;
+    /** What one bead stands for, how many lie side by side in a column, and how far apart they are: the largest beads that fit. */
+    fit(top, n, wide, tall, whole) {
+      const room = wide / n, least = Math.min(9.4, room * .9);
+      for (const per of beadSteps(whole || top >= 8 ? 1 : 10 ** Math.floor(Math.log10(top) - 2))) {
+        let best = null;
+        for (let across = 1; across <= 6; across++) {
+          const step = Math.min(19, room * (n > 12 ? .9 : .82) / across, tall / Math.ceil(top / per / across - 1e-9));
+          if (step >= least - 1e-6 && (!best || step > best.step + .3)) best = { per, across, step };
+        }
+        if (best) return best;
+      }
+      return { per: top, across: 1, step: least };
+    }
+    /** Draws the columns. They set off from what is shown now, also when there were more or fewer of them. */
+    beads(still) {
+      const { values, top, at, goal, whole, field } = this._cols, wide = this.plot.clientWidth, tall = this.plot.clientHeight;
       cancelAnimationFrame(this._frame);
       this._size = `${wide} ${tall}`;
-      const now = parts.map((to, i) => { if (!shown?.length) return 0; const x = Math.max(0, (i + .5) / n * shown.length - .5), a = Math.floor(x), b = Math.min(shown.length - 1, a + 1); return shown[a] + (shown[b] - shown[a]) * (x - a); });
-      const from = [...now], same = shown?.length === n && parts.every((to, i) => Math.abs(to - shown[i]) < 1e-4);
-      this._cols = { to: parts, now, at };
-      if (!wide || !tall) return;
-      const room = wide / n, across = Math.max(1, Math.round(room / 10 - .5)), step = room / (across + (across > 1 ? .7 : 0)), size = step * .8, floor = tall - size / 2, f = (v) => v.toFixed(2);
-      const make = (tag) => doc.createElementNS("http://www.w3.org/2000/svg", tag);
-      if (this.dotted.childElementCount !== n) this.dotted.replaceChildren(...parts.map(() => { const one = make("g"), column = make("path"), tip = make("path"); one.append(column, tip); return one; }));
-      const xs = Array.from({ length: across }, (_, k) => (k - (across - 1) / 2) * step), all = [...this.dotted.children];
-      all.forEach((one, i) => { one.toggleAttribute("data-on", i === at); one.firstChild.style.cssText = `stroke-width:${f(size)};stroke-dasharray:0 ${step.toFixed(3)}`; });
+      if (!wide || !tall || !values.length) return;
+      const f = (v) => v.toFixed(2), count = values.length, make = (tag) => doc.createElementNS("http://www.w3.org/2000/svg", tag);
+      let to = values, n = count, fit;
+      if (field) {
+        // The space under a line: narrow columns, whose tops follow it.
+        n = Math.max(1, Math.round(wide / 7.56));
+        const step = wide / n, most = Math.floor(tall / 8.4), per = beadUnit(top, most, whole || top >= 8);
+        fit = { per, across: 1, step: Math.min(8.4, step * 1.12), room: step };
+        to = Array.from({ length: n }, (_, i) => { const x = Math.min(count - 1, Math.max(0, (i + .5) / n * count - .5)), a = Math.floor(x), b = Math.min(count - 1, a + 1), t = x - a; return Math.max(1, Math.round((values[a] + (values[b] - values[a]) * t * t * (3 - 2 * t)) / per)) * per; });
+      } else fit = { ...this.fit(top, n, wide, tall, whole), room: wide / n };
+      const { per, across, step, room } = fit, size = field ? step * .74 : step * .8, floor = tall - size / 2 - 1, spot = Math.floor((at + .5) / count * n);
+      const shown = this._now, was = shown?.length ? shown : null;
+      const now = to.map((_, i) => { if (!was) return 0; const x = Math.max(0, (i + .5) / n * was.length - .5), a = Math.floor(x), b = Math.min(was.length - 1, a + 1); return was[a] + (was[b] - was[a]) * (x - a); });
+      const from = [...now], same = was?.length === n && to.every((v, i) => Math.abs(v - was[i]) < 1e-6);
+      this._now = now;
+      if (this.dotted.childElementCount !== n) this.dotted.replaceChildren(...to.map(() => { const one = make("g"); one.append(make("path"), make("path"), make("path")); return one; }));
+      const all = [...this.dotted.children];
+      all.forEach((one, i) => {
+        one.toggleAttribute("data-on", i === spot);
+        one.toggleAttribute("data-past", field && i < spot);
+        one.toggleAttribute("data-met", !field && goal > 0 && to[i] >= goal);
+        one.firstChild.style.cssText = `stroke-width:${f(size)};stroke-dasharray:0 ${step.toFixed(3)}`;
+        one.lastChild.style.strokeWidth = "3.5";
+      });
+      this.goalLine.style.setProperty("--_goal", f(goal / per / across * step));
+      this.key.textContent = beadKey(per, this._unit, this._tight);
+      const x = (i, k) => (i + .5) * room + (k - (across - 1) / 2) * step;
       const show = (i) => {
-        const dots = now[i] * tall / step, full = Math.floor(dots + 1e-3), left = Math.max(0, dots - full), mid = (i + .5) * room, [column, tip] = all[i].children;
-        column.setAttribute("d", full ? xs.map((x) => `M${f(mid + x)} ${f(floor)}v${f(-(full - 1) * step - .02)}`).join("") : "");
-        // Less than a whole dot is a smaller one, with as much area as is left.
-        tip.setAttribute("d", left > .04 ? xs.map((x) => `M${f(mid + x)} ${f(floor - full * step)}h.01`).join("") : "");
+        const beads = Math.max(0, now[i] / per), full = Math.floor(beads + 1e-6), left = beads - full, [column, tip, none] = all[i].children;
+        column.setAttribute("d", Array.from({ length: Math.min(across, full) }, (_, k) => `M${f(x(i, k))} ${f(floor)}v${f(-(Math.ceil((full - k) / across) - 1) * step - .02)}`).join(""));
+        // Less than a whole bead is a smaller one, with as much area as is left.
+        tip.setAttribute("d", left > .04 ? `M${f(x(i, full % across))} ${f(floor - Math.floor(full / across) * step)}h.01` : "");
         tip.style.strokeWidth = f(size * Math.sqrt(left));
+        // A day with nothing keeps its place.
+        none.setAttribute("d", to[i] > 0 || beads > .04 ? "" : [-1, 0, 1].map((k) => `M${f((i + .5) * room + k * Math.min(10, room / 4))} ${f(floor)}h.01`).join(""));
       };
-      if (still || same || calm.matches) { parts.forEach((to, i) => { now[i] = to; show(i); }); return; }
+      if (still || same || calm.matches) { to.forEach((v, i) => { now[i] = v; show(i); }); return; }
       const start = performance.now(), sweep = 420, time = 620;
       const run = () => {
         const t = performance.now() - start;
-        parts.forEach((to, i) => { const p = Math.min(1, Math.max(0, (t - i / n * sweep) / time)); now[i] = from[i] + (to - from[i]) * (1 - (1 - p) ** 3); show(i); });
+        to.forEach((v, i) => { const p = Math.min(1, Math.max(0, (t - i / n * sweep) / time)); now[i] = from[i] + (v - from[i]) * (1 - (1 - p) ** 3); show(i); });
         if (t < sweep + time && this.isConnected) this._frame = requestAnimationFrame(run);
-        else parts.forEach((to, i) => { now[i] = to; show(i); });
+        else to.forEach((v, i) => { now[i] = v; show(i); });
       };
       run();
     }
-    /** A smooth line through the middle of each step, that never swings past a value. */
+    /** A smooth thread through the middle of each step, that never swings past a value, with a bead at each. */
     line(values, top, at, fresh) {
       const n = values.length, x = (i) => (i + .5) / n * 100, y = (v) => 100 - Math.max(0, v) / top * 100;
       const slope = values.map((v, i) => {
@@ -585,8 +629,8 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       const third = 100 / n / 3, f = (v) => v.toFixed(2);
       let d = `M${f(x(0))} ${f(y(values[0]))}`;
       for (let i = 1; i < n; i++) d += `C${f(x(i - 1) + third)} ${f(y(values[i - 1] + slope[i - 1] / 3))} ${f(x(i) - third)} ${f(y(values[i] - slope[i] / 3))} ${f(x(i))} ${f(y(values[i]))}`;
-      this.svg.lastChild.setAttribute("d", d);
-      this.svg.firstChild.setAttribute("d", `${d}V100H${f(x(0))}Z`);
+      const [thread, gap, beads] = this.svg.children, all = values.map((v, i) => `M${f(x(i))} ${f(y(v))}h.01`).join("");
+      thread.setAttribute("d", d); gap.setAttribute("d", all); beads.setAttribute("d", all);
       if (fresh) { this.dot.style.transition = "none"; requestAnimationFrame(() => { this.dot.style.transition = ""; }); }
       this.dot.style.setProperty("--_x", x(at));
       this.dot.style.setProperty("--_tall", y(values[at]) / 100);
@@ -596,7 +640,9 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       }
     }
     draw(name) {
-      if (drawMany(this)) return;
+      const field = this.type === "area" && seriesIn(this).length === 1;
+      if (field) { this._many?.remove(); this._manyKey = ""; this.toggleAttribute("data-several", false); }
+      else if (drawMany(this)) { this._cols = null; return; }
       const values = this.values;
       const labels = list(this.getAttribute("labels"));
       const names = this.hasAttribute("names") ? list(this.getAttribute("names")) : labels;
@@ -607,31 +653,28 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       let bars = this.bars();
       const fresh = bars.length !== values.length;
       if (fresh) {
-        bars = values.map((_, i) => { const bar = this.part("button", "bar"); bar.style.setProperty("--_i", i); return bar; });
+        bars = values.map(() => this.part("button", "bar"));
         this.plot.replaceChildren(...bars, this.goalLine, this.dotted, this.svg, this.dot);
-        if (!calm.matches) bars.forEach((bar) => getComputedStyle(bar, "::before").height); // Bars start flat, then grow.
       }
-      // Up to eight bars carry their own figures, if those are short.
-      const words = values.map((value) => value.toLocaleString() + tight), few = values.length <= 8 && words.every((text) => text.length <= 5);
-      this.toggleAttribute("data-few", few);
-      this.plot.style.setProperty("--_head", few && this.type !== "line" ? "26px" : "0px");
-      this.toggleAttribute("data-many", values.length > 8);
-      const dots = values.length > 12 && this.type !== "line";
-      this.toggleAttribute("data-dots", dots);
+      this.toggleAttribute("data-many", values.length > 12);
+      this.toggleAttribute("data-sparse", labels.filter(Boolean).length * 2 <= values.length);
       this.toggleAttribute("data-bare", !labels.some(Boolean));
       bars.forEach((bar, i) => {
-        bar.style.setProperty("--_tall", Math.max(0, values[i] / top));
-        bar.dataset.text = words[i];
-        bar.style.setProperty("--_len", words[i].length); // The goal line leaves a gap as wide as the figure.
-        bar.toggleAttribute("data-long", words[i].length > 3); // A long figure may reach into the space beside its bar.
         bar.toggleAttribute("data-met", goal > 0 && values[i] >= goal);
         bar.setAttribute("aria-pressed", i === at);
         bar.setAttribute("aria-label", `${names[i] || i + 1}, ${values[i].toLocaleString()}${tight} ${unit}`.trim());
       });
-      if (this.type === "line" && values.length) this.line(values, top, at, fresh || name === "type");
       this.goalLine.hidden = !goal;
-      this.goalLine.style.setProperty("--_goal", this.type === "line" ? goal / top : Math.min(1, goal / top));
-      if (dots) this.dots(values.map((value) => Math.max(0, Math.min(1, value / top))), at); else this._cols = null;
+      this.goalLine.style.display = goal ? "" : "none";
+      this._unit = unit; this._tight = tight;
+      if (this.type === "line") {
+        this._cols = null; this._now = null;
+        if (values.length) this.line(values, top, at, fresh || name === "type");
+        this.goalLine.style.setProperty("--_goal", goal / top * ((this.plot.clientHeight || 158) - 14));
+      } else {
+        this._cols = { values: values.map((v) => Math.max(0, Math.min(top, v))), top, at, goal: Math.min(goal, top), whole: values.every(Number.isInteger) && Number.isInteger(top), field };
+        this.beads();
+      }
       this.foot.style.setProperty("--_count", values.length || 1);
       this.foot.style.setProperty("--_at", at);
       while (this.patch.nextSibling) this.patch.nextSibling.remove();

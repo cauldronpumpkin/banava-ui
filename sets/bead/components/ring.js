@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-ring> 1.0.2. How to use it: spec/notes/ring.md */
+/* Banava UI, Bead set. <ui-ring> 2.0.0. How to use it: spec/notes/ring.md */
 (() => {
   "use strict";
   /* core */
@@ -219,12 +219,13 @@
   };
   /* end core */
   /* motion */
-  // Bead's surfaces and motion. White cards with large corners and a soft shadow lie on a pale page. What is chosen
-  // is a dark bead in one flat colour (light, at night), and it glides: it starts slowly, ends slowly and never
+  // Bead's surfaces and motion. White cards with large corners, a thin edge and hardly a shadow lie on a pale page. Amounts
+  // are strings and columns of beads that can be counted (parts/beads.js). What is chosen is a dark bead in one flat
+  // colour (light, at night), and it glides: it starts slowly, ends slowly and never
   // bounces. Live things and data take the accent.
   // Everything is solid: no gradient on a face and no bright line along an edge, because the owner found that too glassy.
   // --bead-page is what a component lies on, --bead-top a piece on it and --bead-sh its shadow: white and lifted on the
-  // page (a card has the softer --bead-soft), a flat grey in a card. --bead-slot is a groove, --bead-rest data that isn't chosen, --bead-key the bead,
+  // page (a card has the softer --bead-soft), a flat grey in a card. --bead-slot is a groove, --bead-rest beads that aren't chosen (3 to 1 on what they lie on, for weak eyes), --bead-key the bead,
   // --bead-pill the white one that glides in a groove in a card.
   // --bead-live, -strong, -quiet, -edge, -good, -warn and -bad are the theme's own colours, kept dark (at night: light)
   // enough to be read on all of these. (Mixed in OKLab: in OKLCH a nearly grey colour has no hue, and would turn red.)
@@ -234,13 +235,13 @@
   const FLAT = "0 0 0 0 transparent,0 0 0 0 transparent";
   style("bead", `
 @property --bead-x{syntax:"<number>";inherits:true;initial-value:0}
-:where(:root){--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 9px 18px -7px rgb(var(--ui-shade)/.17),0 1px 3px rgb(var(--ui-shade)/.09);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 1px 2px rgb(var(--ui-shade)/.2);--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:0 2px 5px -2px rgb(var(--ui-shade)/.14),0 1px 2px rgb(var(--ui-shade)/.1);--bead-key:var(--ui-primary);--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
-${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--bead-high:0 0 0 1px var(--ui-line),0 22px 48px -10px #000;--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface))")}
+:where(:root){--bead-dim:50%;--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 0 0 1px rgb(var(--ui-shade)/.05),0 1px 2px rgb(var(--ui-shade)/.06),0 14px 26px -18px rgb(var(--ui-shade)/.28);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 0 0 0 transparent;--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:0 0 0 1px rgb(var(--ui-shade)/.05),0 1px 3px rgb(var(--ui-shade)/.08);--bead-key:var(--ui-primary);--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
+${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0 0 0 1px rgb(255 255 255/.045);--bead-high:0 0 0 1px var(--ui-line),0 22px 48px -10px #000;--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface))")}
 @supports (color:oklab(from red l a b)){:where(:root){${read((from, day) => `oklab(from var(${from}) min(l,${day}) a b)`)}}${nights(read((from, day, night) => `oklab(from var(${from}) max(l,${night}) a b)`))}}
 :where(ui-card){--bead-page:var(--ui-surface);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
 :where(ui-sheet,ui-dialog,[data-bead-panel]){--bead-page:var(--ui-raised);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
 :where(ui-card,ui-sheet,ui-dialog,[data-bead-panel]) :where(ui-card){--bead-page:var(--bead-fill);--bead-top:var(--ui-surface)}
-:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) 28%,var(--bead-page))}
+:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) var(--bead-dim),var(--bead-page))}
 @property --_pull{syntax:"<length>";inherits:true;initial-value:0px}
 @property --_tall{syntax:"<number>";inherits:true;initial-value:0}
 @keyframes bead-breathe{50%{opacity:.4}}
@@ -273,6 +274,19 @@ ${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--be
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
   /* end motion */
+  /* beads */
+  // Counted beads: how much one bead stands for, and how large it is, so that an amount can be counted and still fits.
+  /** Numbers that are easy to count in: 1, 2, 5, 10, 20, 25, 50 and so on. Whole amounts never get parts of one. */
+  const beadSteps = function* (from) { for (let k = Math.floor(Math.log10(from) + 1e-9); k < 16; k++) for (const m of k > 0 ? [1, 2, 2.5, 5] : [1, 2, 5]) yield Number((m * 10 ** k).toPrecision(3)); };
+  /** The smallest such number with which `top` takes at most `most` beads. */
+  const beadUnit = (top, most, whole = true) => { for (const per of beadSteps(whole ? 1 : 10 ** Math.floor(Math.log10(top / most) - 1))) if (top / per <= most + 1e-9) return per; return top; };
+  /** What a bead stands for, in words: a bead and "= 50 steps". Nothing where there is nothing to say. */
+  const beadKey = (per, unit, tight = "") => per === 1 && !unit ? "" : `= ${per.toLocaleString()}${tight}${unit ? ` ${per === 1 ? unit.replace(/^([a-z]{2,}[^s\W])s$/, "$1") : unit}` : ""}`;
+  // A row of beads as a mask. "round" makes them fit, so none is ever cut at the end.
+  const STRING = (size, high = size) => `-webkit-mask:radial-gradient(circle closest-side,#000 calc(80% - .5px),#0000 80%) 0 50%/${size}px ${high}px round no-repeat;mask:radial-gradient(circle closest-side,#000 calc(80% - .5px),#0000 80%) 0 50%/${size}px ${high}px round no-repeat`;
+  /** A ring of beads as a mask, in a picture of 200 by 200: [radius, how many] for each ring. */
+  const beadRing = (...rings) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${rings.map(([r, n, size = 4.7]) => Array.from({ length: n }, (_, i) => { const a = (i + .5) / n * 2 * Math.PI; return `<circle cx="${(100 + r * Math.sin(a)).toFixed(1)}" cy="${(100 - r * Math.cos(a)).toFixed(1)}" r="${size}"/>`; }).join("")).join("")}</svg>`)}") center/100% no-repeat`;
+  /* end beads */
   /* roll */
   /** Writes a figure. A number counts to its new value; the element has the new one at once, for whoever reads it, and shows the count over it. */
   const roll = (el, text, up = true) => {
@@ -309,22 +323,22 @@ ${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--be
   const look = {
     ac: "var(--bead-live)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--bead-edge)", line: "var(--ui-line)", quiet: "var(--bead-quiet)",
     slot: "var(--bead-slot)", well: "var(--bead-top)", page: "var(--bead-page)", mid: "var(--bead-edge)", good: "var(--bead-good)", warn: "var(--bead-warn)", bad: "var(--bead-bad)",
-    ease: "var(--bead-ease)", time: ".5s", round: "17px", small: "12px", strong: 600, plain: 400,
-    title: (px) => `font:400 ${px}px/1.2 var(--ui-font);letter-spacing:-.01em`,
-    figure: (px) => `font:400 ${px}px/1 var(--ui-font);letter-spacing:-.03em`,
+    ease: "var(--bead-ease)", time: ".5s", round: "20px", small: "14px", strong: 650, plain: 500,
+    title: (px) => `font:600 ${px}px/1.2 var(--ui-font);letter-spacing:-.018em`,
+    figure: (px) => `font:600 ${px}px/1 var(--ui-font);letter-spacing:-.022em`,
     focus: SHOWN,
     /** Something to tap that can be chosen: a plain piece; chosen, it is the dark bead. */
-    key: (s, on) => `${s}{border-radius:17px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
     /** The main thing to press. */
-    solid: (s) => `${s}{border-radius:17px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:400;${GIVE}}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
     /** A small control beside other things: a round piece. */
     knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
     /** An icon to tap without a face of its own. */
     bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
     /** The frame of something you write in: white on the page, grey in a card. While you write, a line of the accent goes round it. */
-    box: (s, busy, wrong) => `${s}{border-radius:17px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .24s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
+    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .24s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
     /** A surface of its own on the page. */
-    group: (s) => `${s}{border-radius:24px;background:var(--bead-top);box-shadow:var(--bead-sh)}`,
+    group: (s) => `${s}{border-radius:26px;background:var(--bead-top);box-shadow:var(--bead-sh)}`,
     /** A list that lies over the page for a moment. */
     float: (s) => `${s}{border:0;border-radius:22px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:var(--bead-high)}`,
     /** Something new comes in: it grows a little as it rises. */
@@ -378,52 +392,95 @@ ui-ring [data-ui="names"] small{grid-column:2;color:${look.quiet};font-size:max(
   /* end more-ring */
   /* component */
 
-  // A fine round line in the main colour that redraws itself while the figure counts; full, it turns to the accent.
+  // A ring of beads that can be counted: one for each step to the goal where that is few enough, or for 5, 10, 50 of them. The
+  // next one is larger and live. The first time the beads lie in a heap, which opens out into the ring.
   style("bead-ring", `
-ui-ring{position:relative;display:inline-grid;place-items:center;width:156px;aspect-ratio:1;color:var(--ui-ink);font:400 15px/1.2 var(--ui-font);text-align:center;container-type:inline-size}
-ui-ring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;rotate:-90deg}
-ui-ring circle{fill:none;stroke:var(--bead-slot);stroke-width:7.5}
-ui-ring circle:last-child{stroke:var(--ui-primary);stroke-linecap:round;stroke-dasharray:100 200;stroke-dashoffset:var(--_off,100);transition:stroke-dashoffset .8s var(--bead-ease),stroke .24s .3s}
-ui-ring[data-none] circle:last-child{opacity:0}
-ui-ring[data-done] circle:last-child{stroke:var(--bead-live)}
-ui-ring>[data-ui="text"]{position:relative;display:grid;justify-items:center;gap:4px;max-width:72%}
-ui-ring [data-ui="value"]{font:400 27cqw/1 var(--ui-font);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
-ui-ring [data-ui="note"]{max-width:100%;color:var(--bead-quiet);font-size:max(14px,9.4cqw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ui-ring{position:relative;display:inline-grid;place-items:center;width:156px;aspect-ratio:1;color:var(--ui-ink);font:500 15px/1.2 var(--ui-font);text-align:center;container-type:inline-size}
+ui-ring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+ui-ring>[data-ui="art"] circle{fill:var(--ui-primary);fill-opacity:0;stroke:var(--bead-rest);stroke-width:.75;transition:fill-opacity .2s,stroke-opacity .2s,fill .24s;transition-delay:calc(var(--_k,0)*9ms)}
+ui-ring>[data-ui="art"] circle[data-full]{fill-opacity:1;stroke-opacity:0}
+ui-ring>[data-ui="art"]>g{transform-origin:50px 50px;rotate:var(--_turn,0deg);transition:rotate .7s var(--bead-glide),opacity .2s .2s}
+ui-ring>[data-ui="art"]>g>circle{fill:var(--bead-live);fill-opacity:1;stroke:var(--bead-page);stroke-width:1.2;paint-order:stroke;transition:none}
+ui-ring:is([data-none],[data-done])>[data-ui="art"]>g{opacity:0}
+ui-ring[data-done]>[data-ui="art"]>circle{fill:var(--bead-live)}
+ui-ring>[data-ui="text"]{position:relative;display:grid;justify-items:center;gap:3px;max-width:70%}
+ui-ring [data-ui="value"]{font:600 calc(var(--_size,27)*1cqw)/1 var(--ui-font);letter-spacing:-.014em;font-variant-numeric:proportional-nums;white-space:nowrap}
+ui-ring [data-ui="note"]{max-width:100%;color:var(--bead-quiet);font-size:max(14px,7.4cqw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ui-ring [data-ui="note"]:empty{display:none}
+ui-ring>[data-ui="text"]>[data-ui="key"]{display:none;align-items:center;gap:5px;margin-top:5px;color:var(--bead-quiet);font-size:14px;white-space:nowrap}
+ui-ring [data-ui="key"]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ui-primary)}
+@container (max-width:118px){ui-ring [data-ui="note"]{display:none}}
+@container (min-width:150px){ui-ring>[data-ui="text"]>[data-ui="key"]:not(:empty){display:flex}}
 ${ringsStyle}
-ui-ring>svg[data-ui="rings"] path{stroke-linecap:round}
+ui-ring>svg[data-ui="rings"]{-webkit-mask:${beadRing([88, 44, 4.9], [66, 33, 4.9], [44, 22, 4.9])};mask:${beadRing([88, 44, 4.9], [66, 33, 4.9], [44, 22, 4.9])}}
+ui-ring>svg[data-ui="rings"] path{stroke:color-mix(in srgb,var(--ui-ink) 20%,var(--bead-page));stroke-width:12}
 ui-ring [data-ui="names"]>span::before{border-radius:50%;box-shadow:none}
-@media (prefers-reduced-motion:reduce){ui-ring circle:last-child{transition:none}}`);
+@media (prefers-reduced-motion:reduce){ui-ring>[data-ui="art"] *{transition:none!important}}`);
+
+  const TURN = (n, i) => (i / n * 2 - .5) * Math.PI;
 
   class Ring extends UI {
     static observedAttributes = ["label", "value", "max", "unit", "values", "maxes", "names"];
     build() {
       this.setAttribute("role", "img");
       const text = this.part("span", "text", { "aria-hidden": "true" });
-      this.insertAdjacentHTML("afterbegin", '<svg data-ui="art" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" pathLength="100"/></svg>');
+      this.insertAdjacentHTML("afterbegin", '<svg data-ui="art" viewBox="0 0 100 100" aria-hidden="true"></svg>');
+      this.picture = this.firstElementChild;
       this.figure = this.part("span", "value");
       this.words = this.part("span", "note");
-      text.append(this.figure, this.words);
+      this.key = this.part("span", "key");
+      text.append(this.figure, this.words, this.key);
       this.append(text);
-      this.arc = this.querySelector("circle:last-child");
-      this.arc.getBoundingClientRect(); // It starts empty, then fills.
     }
     get value() { return this.num("value", 0); }
     set value(value) { this.setAttribute("value", value); }
     /** Two or three goals in one picture. */
     get values() { return (this.getAttribute("values") || "").split(",").map(parseFloat).filter((one) => one >= 0); }
     set values(list) { this.setAttribute("values", [].concat(list).join(",")); }
+    /** How many beads: a round number of steps each, so that the goal is a whole number of them. */
+    split(max, share) {
+      if (share) return { per: max / 40, n: 40 };
+      if (Number.isInteger(max) && max <= 48) { const parts = max < 8 ? Math.ceil(16 / max) : 1; return { per: 1 / parts, n: max * parts, exact: parts === 1 }; }
+      for (const per of beadSteps(Number.isInteger(max) ? 1 : .1)) { const n = max / per; if (n < 12) break; if (n <= 50 && Math.abs(n - Math.round(n)) < 1e-6) return { per, n: Math.round(n), exact: true }; }
+      return { per: max / 40, n: 40 };
+    }
+    /** Lays the beads down. */
+    beads(n) {
+      const size = Math.min(99 / n, n > 14 ? 5.2 : 6.4), lead = Math.min(size * 1.5, size + 2.6), R = 49.5 - lead, f = (v) => v.toFixed(2);
+      this._n = n;
+      this.picture.innerHTML = `${Array.from({ length: n }, (_, i) => `<circle cx="${f(50 + R * Math.cos(TURN(n, i)))}" cy="${f(50 + R * Math.sin(TURN(n, i)))}" r="${f(size)}"/>`).join("")}<g><circle cx="50" cy="${f(50 - R)}" r="${f(lead)}"/></g>`;
+      if (calm.matches || !this.picture.animate) return;
+      // The heap: three side by side. Sorted by height, so no bead crosses another on its way.
+      const all = [...this.picture.children].slice(0, n).map((el, i) => ({ el, x: 50 + R * Math.cos(TURN(n, i)), y: 50 + R * Math.sin(TURN(n, i)) })).sort((a, b) => b.y - a.y || a.x - b.x), rows = Math.ceil(n / 3), high = Math.min(5, 76 / rows);
+      for (let r = 0; r < rows; r++) all.slice(r * 3, r * 3 + 3).sort((a, b) => a.x - b.x).forEach(({ el, x, y }, k) => el.animate([{ transform: `translate(${f(50 + (k - 1) * 5 - x)}px,${f(50 + (rows / 2 - r - .5) * high - y)}px)`, strokeOpacity: 1, fillOpacity: 0 }, { transform: "none", strokeOpacity: 1, fillOpacity: 0 }], { duration: 640, delay: r * 14, easing: GLIDE, fill: "backwards" }));
+    }
     draw() {
-      if (drawRings(this)) return;
+      if (drawRings(this)) {
+        // Three strengths that weak eyes can tell apart, also where a ring is nearly empty.
+        ["var(--bead-live)", "var(--ui-ink)", "var(--bead-rest)"].slice(0, this._names.childElementCount).forEach((tone, i) => { for (const el of [this._rings.children[i * 2 + 1], this._names.children[i]]) el.style.setProperty("--_tone", tone); });
+        return;
+      }
       const value = this.value, max = this.num("max", 100) || 100, unit = this.unit, share = unit === "%" || !unit && !this.hasAttribute("max");
-      const part = Math.min(1, Math.max(0, value / max));
-      this.style.setProperty("--_off", (1 - part) * 100);
+      const part = Math.min(1, Math.max(0, value / max)), { per, n, exact } = this.split(max, share), fresh = n !== this._n;
+      if (fresh) this.beads(n);
+      // The live bead is the one you are at: half done, or the last one that is.
+      const done = part * n, at = Math.max(0, Math.ceil(done - 1e-6) - 1), first = this._at ?? 0;
+      const light = () => {
+        [...this.picture.children].slice(0, n).forEach((el, i) => { el.style.setProperty("--_k", fresh ? i : Math.abs(i - first)); el.toggleAttribute("data-full", i < done - 1e-6 && (i < at || done >= at + 1 - 1e-6)); });
+        this.style.setProperty("--_turn", `${at / n * 360}deg`);
+      };
+      this._at = at;
+      if (fresh && !calm.matches) setTimeout(light, 620); else light();
       this.toggleAttribute("data-none", part === 0);
       this.toggleAttribute("data-done", part === 1);
       const shown = value.toLocaleString() + (share ? "%" : "");
+      // A long figure gets smaller, so that it stays clear of the beads.
+      this.style.setProperty("--_size", Math.min(27, 62 / [...shown].reduce((sum, char) => sum + (/\d/.test(char) ? .6 : /[.,:' ]/.test(char) ? .27 : .9), 0)).toFixed(1));
       roll(this.figure, shown, value >= (this._was ?? value));
       this._was = value;
       this.words.textContent = share ? this.label : `of ${max.toLocaleString()}${unit ? ` ${unit}` : ""}`;
+      // One for one needs no words; anything else says what a bead is.
+      this.key.textContent = exact && per !== 1 ? beadKey(per, unit) : "";
       this.setAttribute("aria-label", `${this.label ? `${this.label}: ` : ""}${shown}${share ? "" : ` of ${max.toLocaleString()} ${unit}`}`.trim());
     }
   }
