@@ -8,7 +8,7 @@ const chrome = [process.env.CHROME, "google-chrome", "google-chrome-stable", "ch
   .find((one) => one && (existsSync(one) || spawnSync(one, ["--version"]).status === 0));
 if (!chrome) { console.error("No Chrome found. Set CHROME to its path."); process.exit(2); }
 
-const home = mkdtempSync(join(tmpdir(), "banava-"));
+export const home = mkdtempSync(join(tmpdir(), "banava-"));
 export const browser = spawn(chrome, ["--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--disable-dev-shm-usage",
   // Eight windows work at once, and all of them have to paint, not only the one in front.
   "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--disable-background-timer-throttling",

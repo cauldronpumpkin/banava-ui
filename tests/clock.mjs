@@ -16,7 +16,7 @@ import { root } from "../spec/parts.mjs";
 import { makePack, setNames } from "../spec/pack.mjs";
 import { coloursFrom, cssFor } from "../spec/colour.mjs";
 import { bundled } from "../gallery/bundle.mjs";
-import { quit, send } from "./chrome.mjs";
+import { home, quit, send } from "./chrome.mjs";
 
 const WIDE = 390, TALL = 844, TOP = 40, END = 24; // a usual phone, and the room Android keeps for its bars
 const ENOUGH = 4.5; // as for small text
