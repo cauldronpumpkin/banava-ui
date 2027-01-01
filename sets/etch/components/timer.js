@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-timer> 2.0.0. How to use it: spec/notes/timer.md */
+/* Banava UI, Etch set. <ui-timer> 2.0.1. How to use it: spec/notes/timer.md */
 (() => {
   "use strict";
   /* core */

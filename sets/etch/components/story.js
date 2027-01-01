@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-story> 2.0.0. How to use it: spec/notes/story.md */
+/* Banava UI, Etch set. <ui-story> 2.0.1. How to use it: spec/notes/story.md */
 (() => {
   "use strict";
   /* core */

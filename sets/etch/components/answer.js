@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-answer> 2.0.0. How to use it: spec/notes/answer.md */
+/* Banava UI, Etch set. <ui-answer> 2.0.1. How to use it: spec/notes/answer.md */
 (() => {
   "use strict";
   /* core */

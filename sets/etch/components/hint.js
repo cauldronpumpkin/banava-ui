@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-hint> 2.0.0. How to use it: spec/notes/hint.md */
+/* Banava UI, Etch set. <ui-hint> 2.0.1. How to use it: spec/notes/hint.md */
 (() => {
   "use strict";
   /* core */

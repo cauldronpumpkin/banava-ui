@@ -56,7 +56,7 @@ ${look.box('[data-ui="choices-find"]:not(#_)>i', '[data-ui="choices-find"]:not(#
     }
     if (all.length > 12) { list.before(el._find); el._find.lastChild.value = ""; el._nothing.hidden = true; list.append(el._nothing); } else el._find?.remove();
     // Its height stays as the list gets shorter, so the box doesn't move from under the finger.
-    sheet.style.minHeight = all.length > 12 ? "min(620px,calc(100dvh - var(--safe-top,0px) - 28px))" : "";
+    sheet.style.minHeight = all.length > 12 ? "min(620px,calc(100% - var(--safe-top,0px) - var(--safe-bottom,0px) - 28px))" : "";
   };
   /** A tap in a list where several can be chosen. */
   const tickChoice = (el, item) => {

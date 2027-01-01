@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-ticket> 2.0.0. How to use it: spec/notes/ticket.md */
+/* Banava UI, Etch set. <ui-ticket> 2.0.1. How to use it: spec/notes/ticket.md */
 (() => {
   "use strict";
   /* core */

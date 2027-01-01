@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-slots> 2.0.0. How to use it: spec/notes/slots.md */
+/* Banava UI, Etch set. <ui-slots> 2.0.1. How to use it: spec/notes/slots.md */
 (() => {
   "use strict";
   /* core */
@@ -594,15 +594,18 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
     if (now) col._etchLine.draw(); else col._etchLine.soon();
   };
   /** Moves el._x (or another number) to a new place and draws on the way, so that the heavy piece and the thin line it leaves move as one. */
+  /** Words the line has to cross on its way keep a little of the page round their letters, so that it goes behind them. */
+  const behind = ["2px 0", "-2px 0", "0 2px", "0 -2px"].map((at, i) => `${i ? "" : "filter:"}drop-shadow(${at} 0 var(--etch-page,var(--ui-bg)))`).join(" ");
   const glide = (el, to, draw, time = 300, key = "_x") => {
     const from = el[key], runs = el._runs ||= {};
     cancelAnimationFrame(runs[key]);
-    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; return draw(false); }
+    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; el.removeAttribute("data-moving"); return draw(false); }
+    el.setAttribute("data-moving", "");
     const start = performance.now(), go = (now) => {
       const k = Math.min(1, Math.max(0, (now - start) / time));
       el[key] = from + (to - from) * (1 - (1 - k) ** 3);
       draw(true);
-      if (k < 1) runs[key] = requestAnimationFrame(go);
+      if (k < 1) runs[key] = requestAnimationFrame(go); else el.removeAttribute("data-moving");
     };
     runs[key] = requestAnimationFrame(go);
   };

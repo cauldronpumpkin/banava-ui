@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-checkbox> 2.0.0. How to use it: spec/notes/checkbox.md */
+/* Banava UI, Etch set. <ui-checkbox> 2.0.1. How to use it: spec/notes/checkbox.md */
 (() => {
   "use strict";
   /* core */

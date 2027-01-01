@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-award> 2.0.0. How to use it: spec/notes/award.md */
+/* Banava UI, Etch set. <ui-award> 2.0.1. How to use it: spec/notes/award.md */
 (() => {
   "use strict";
   /* core */

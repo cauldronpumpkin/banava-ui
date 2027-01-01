@@ -1,6 +1,6 @@
 {
   "name": "bead",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "guide": "1.8.0",
   "pace": 0.667,
   "status": "complete",
@@ -80,16 +80,16 @@
       "sha256": "273a61f01218f39e8b5bf1ca9d11a02fd232cad6c3ed38034eed59c544113d54"
     },
     "select": {
-      "version": "2.1.0",
+      "version": "2.1.1",
       "line": "A field that opens a card of choices; the dark bead glides to yours",
-      "bytes": 48163,
-      "sha256": "0291097922e542cef9dae51cc43ece92998893aa6b835752f0c13b6670a069de"
+      "bytes": 52114,
+      "sha256": "b07159682ca7cdf850968004d56dbfe372dbbc0a1c1328c168b8ab42a5248336"
     },
     "date": {
-      "version": "2.1.0",
+      "version": "2.1.1",
       "line": "A month where the dark bead glides from day to day, and time wheels",
-      "bytes": 61299,
-      "sha256": "4ce8ca807f560674fd1f4fa59ca0a664740e1d9b4f03c094b539268e543ee9c4"
+      "bytes": 65227,
+      "sha256": "ec2503e04cb0b62ab9cedbb1b03737c298f3eae76c24502fceeabafcb2a27e8d"
     },
     "checkbox": {
       "version": "2.1.0",
@@ -158,16 +158,16 @@
       "sha256": "07d4787ecad1b291defb5cbf5f2dc4b4a43d389a2a80740fdbf673dda5d89e91"
     },
     "sheet": {
-      "version": "2.1.0",
+      "version": "2.1.1",
       "line": "A white card that grows out of what you tapped, clear of the screen's edges",
-      "bytes": 32485,
-      "sha256": "4c0953f4054373d384540bff18453fc220348a02d226b68c15bb51357f1adef6"
+      "bytes": 36491,
+      "sha256": "e9482c1831d93bb236ed6c29aaad69d0ffcf9a225fa7a4409b4f73bff03b27cf"
     },
     "dialog": {
-      "version": "2.1.0",
+      "version": "2.1.1",
       "line": "A white card that grows out of what you tapped",
-      "bytes": 29164,
-      "sha256": "3860d38277f47e7b5fe07771412da9809f99bfc8ab0c8eb6e6cdbae992b22b9c"
+      "bytes": 33165,
+      "sha256": "ea4e03e986160239bf3984c521e59778c666315c60f57172a3796f07c684f7df"
     },
     "toast": {
       "version": "2.1.0",
@@ -428,10 +428,10 @@
       "sha256": "0af5e353298c645c05e41983dc1d2abba6e0cf8a0a642eb87905115cec1b32ad"
     },
     "form": {
-      "version": "2.1.0",
+      "version": "2.1.1",
       "line": "A list of what is missing on top, and a fine line for how far you are",
-      "bytes": 36259,
-      "sha256": "4596184a4f32873ef4a395a4c1096e986c643ea3daa90e7e27d4d4ae12f251f0"
+      "bytes": 36068,
+      "sha256": "8c07e604a8122e6058fe3e8d48f94416db810a17a8fc28242ab066ee0c77a2b7"
     },
     "selection": {
       "version": "2.1.0",

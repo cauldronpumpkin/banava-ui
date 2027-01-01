@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-rating> 2.0.0. How to use it: spec/notes/rating.md */
+/* Banava UI, Etch set. <ui-rating> 2.0.1. How to use it: spec/notes/rating.md */
 (() => {
   "use strict";
   /* core */

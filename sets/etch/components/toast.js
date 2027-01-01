@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-toast> 2.0.0. How to use it: spec/notes/toast.md */
+/* Banava UI, Etch set. <ui-toast> 2.0.1. How to use it: spec/notes/toast.md */
 (() => {
   "use strict";
   /* core */

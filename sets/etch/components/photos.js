@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-photos> 2.0.0. How to use it: spec/notes/photos.md */
+/* Banava UI, Etch set. <ui-photos> 2.0.1. How to use it: spec/notes/photos.md */
 (() => {
   "use strict";
   /* core */

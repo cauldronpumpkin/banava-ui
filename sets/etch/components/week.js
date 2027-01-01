@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-week> 2.0.0. How to use it: spec/notes/week.md */
+/* Banava UI, Etch set. <ui-week> 2.0.1. How to use it: spec/notes/week.md */
 (() => {
   "use strict";
   /* core */
@@ -615,15 +615,18 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
     if (now) col._etchLine.draw(); else col._etchLine.soon();
   };
   /** Moves el._x (or another number) to a new place and draws on the way, so that the heavy piece and the thin line it leaves move as one. */
+  /** Words the line has to cross on its way keep a little of the page round their letters, so that it goes behind them. */
+  const behind = ["2px 0", "-2px 0", "0 2px", "0 -2px"].map((at, i) => `${i ? "" : "filter:"}drop-shadow(${at} 0 var(--etch-page,var(--ui-bg)))`).join(" ");
   const glide = (el, to, draw, time = 300, key = "_x") => {
     const from = el[key], runs = el._runs ||= {};
     cancelAnimationFrame(runs[key]);
-    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; return draw(false); }
+    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; el.removeAttribute("data-moving"); return draw(false); }
+    el.setAttribute("data-moving", "");
     const start = performance.now(), go = (now) => {
       const k = Math.min(1, Math.max(0, (now - start) / time));
       el[key] = from + (to - from) * (1 - (1 - k) ** 3);
       draw(true);
-      if (k < 1) runs[key] = requestAnimationFrame(go);
+      if (k < 1) runs[key] = requestAnimationFrame(go); else el.removeAttribute("data-moving");
     };
     runs[key] = requestAnimationFrame(go);
   };
@@ -643,9 +646,10 @@ ui-week>[data-ui="head"]{gap:0;padding-inline:var(--etch-al,0px) 0;margin-bottom
 ui-week [data-ui="turn"],ui-week [data-ui="turn"]:active{box-shadow:none}
 ui-week [data-ui="turn"]::before{width:25px;height:25px}
 ui-week>[data-ui="head"]{margin-right:calc(var(--etch-ar,0px) - 6px)}
-ui-week>[data-ui="days"]{gap:0;height:78px;padding:0 14px 4px;box-sizing:border-box}
-ui-week button>b{font:450 21px/1 ${big};letter-spacing:-.02em}
-ui-week button>small{color:var(--ui-ink-2);font-weight:600}
+ui-week>[data-ui="days"]{z-index:2;container-type:inline-size;gap:0;height:78px;padding:0 14px 4px;box-sizing:border-box}
+ui-week button>b{font:450 min(21px,6.6cqw)/1 ${big};letter-spacing:-.02em}
+ui-week button>small{color:var(--ui-ink-2);font-size:min(14px,4.6cqw);font-weight:600}
+ui-week[data-moving] [data-ui="days"]>button{${behind}}
 ui-week [data-ui="days"]>button{height:74px}
 ui-week button[aria-pressed="true"]>*{color:var(--etch-ac)}
 ui-week button[aria-pressed="true"]>small{font-weight:700}

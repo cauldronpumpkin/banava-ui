@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-header> 2.0.0. How to use it: spec/notes/header.md */
+/* Banava UI, Etch set. <ui-header> 2.0.1. How to use it: spec/notes/header.md */
 (() => {
   "use strict";
   /* core */
@@ -520,15 +520,18 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
     if (now) col._etchLine.draw(); else col._etchLine.soon();
   };
   /** Moves el._x (or another number) to a new place and draws on the way, so that the heavy piece and the thin line it leaves move as one. */
+  /** Words the line has to cross on its way keep a little of the page round their letters, so that it goes behind them. */
+  const behind = ["2px 0", "-2px 0", "0 2px", "0 -2px"].map((at, i) => `${i ? "" : "filter:"}drop-shadow(${at} 0 var(--etch-page,var(--ui-bg)))`).join(" ");
   const glide = (el, to, draw, time = 300, key = "_x") => {
     const from = el[key], runs = el._runs ||= {};
     cancelAnimationFrame(runs[key]);
-    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; return draw(false); }
+    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; el.removeAttribute("data-moving"); return draw(false); }
+    el.setAttribute("data-moving", "");
     const start = performance.now(), go = (now) => {
       const k = Math.min(1, Math.max(0, (now - start) / time));
       el[key] = from + (to - from) * (1 - (1 - k) ** 3);
       draw(true);
-      if (k < 1) runs[key] = requestAnimationFrame(go);
+      if (k < 1) runs[key] = requestAnimationFrame(go); else el.removeAttribute("data-moving");
     };
     runs[key] = requestAnimationFrame(go);
   };
@@ -546,8 +549,8 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
   // draws in round it. The bar itself stays as small as that all the time; at the top it only reaches further down, over its margin.
   const SMALL = 48;
   style("etch-header", `
-ui-header{--_m:0px;position:sticky;z-index:30;top:0;display:flex;align-items:center;gap:2px;box-sizing:border-box;height:calc(var(--_h,${SMALL}px) + var(--safe-top,0px));margin-bottom:var(--_more,54px);padding:var(--safe-top,0px) 12px 0 20px;color:var(--ui-ink);font:400 var(--ui-text)/1.2 var(--ui-font);-webkit-user-select:none;user-select:none}
-ui-header[back]{padding-left:10px}
+ui-header{--_m:0px;position:sticky;z-index:30;top:0;display:flex;align-items:center;gap:2px;box-sizing:border-box;height:calc(var(--_h,${SMALL}px) + var(--safe-top,0px));margin-bottom:var(--_more,54px);padding:var(--safe-top,0px) calc(var(--_gap,20px) - 8px) 0 var(--_gap,20px);color:var(--ui-ink);font:400 var(--ui-text)/1.2 var(--ui-font);-webkit-user-select:none;user-select:none}
+ui-header[back]{padding-left:calc(var(--_gap,20px) - 10px)}
 ui-header::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:var(--_b,100%);background:var(--ui-bg)}
 ui-header>svg[data-ui="art"]{position:absolute;z-index:-1;left:0;top:0;width:100%;height:1px;overflow:visible;pointer-events:none}
 ui-header>svg[data-ui="art"] path{fill:none;stroke:var(--ui-ink-3);stroke-width:2}
@@ -571,7 +574,7 @@ ui-header>[data-ui="big"]{width:max-content;transform-origin:0 0;overflow:hidden
 ui-header>[data-ui="big"][data-long]{font-size:26px;line-height:31px}
 ui-header[large]>[data-ui="big"]{font-size:42px;line-height:49px}
 ui-header[large]>[data-ui="big"][data-long]{font-size:34px;line-height:40px}
-ui-header>[data-ui="under"]{z-index:-2;left:20px;right:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(var(--ui-text)*1.0625);line-height:23px;color:var(--ui-ink-2)}
+ui-header>[data-ui="under"]{z-index:-2;left:var(--_gap,20px);right:var(--_gap,20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(var(--ui-text)*1.0625);line-height:23px;color:var(--ui-ink-2)}
 ui-header>[data-ui="under"]:empty{display:none}`);
 
   class Header extends UI {
@@ -600,12 +603,27 @@ ui-header>[data-ui="under"]:empty{display:none}`);
       if (!this._listening) doc.addEventListener("scroll", this._listening = (e) => { if (e.target === doc || e.target.contains?.(this)) this.follow(); }, { passive: true, capture: true });
     }
     disconnectedCallback() { doc.removeEventListener("scroll", this._listening, true); this._listening = null; }
+    /** Where the page under it begins, so that title, note and page share one edge, whichever edge the app gives its page. */
+    edge() {
+      const usual = parseFloat(getComputedStyle(this).getPropertyValue("--ui-gap")) || 20;
+      let el = this.nextElementSibling, inset = 0;
+      while (el && (el.matches("script,style,template") || !el.offsetWidth || /fixed|absolute/.test(getComputedStyle(el).position))) el = el.nextElementSibling;
+      for (let deep = 0; el && deep < 4; deep++) {
+        const at = getComputedStyle(el);
+        inset = el.getBoundingClientRect().left - this.getBoundingClientRect().left + parseFloat(at.borderLeftWidth) + parseFloat(at.paddingLeft);
+        if (inset >= 1 || el.localName.includes("-")) break;
+        el = [...el.children].find((one) => one.offsetWidth);
+      }
+      return inset >= 10 && inset <= 32 ? Math.round(inset) : usual;
+    }
     /** The line round the title at the top of the page and in the bar: where it runs, and how high the whole is. */
     size() {
       const w = this.clientWidth;
       if (!this._ready || !w) return;
-      const top = parseFloat(getComputedStyle(this).paddingTop) || 0, x = this.hasAttribute("back") ? 66 : 20, large = this.hasAttribute("large"), big = this.big, two = !!this.note && !large;
-      const ends = [...this.children].filter((el) => !el.dataset.ui && el.offsetWidth), stop = ends.length ? Math.min(...ends.map((el) => el.offsetLeft)) - 12 : w - 20;
+      const gap = this.edge();
+      this.style.setProperty("--_gap", `${gap}px`);
+      const top = parseFloat(getComputedStyle(this).paddingTop) || 0, x = gap + (this.hasAttribute("back") ? 46 : 0), large = this.hasAttribute("large"), big = this.big, two = !!this.note && !large;
+      const ends = [...this.children].filter((el) => !el.dataset.ui && el.offsetWidth), stop = ends.length ? Math.min(...ends.map((el) => el.offsetLeft)) - 12 : w - gap;
       const wide = (el) => { const range = doc.createRange(); range.selectNodeContents(el); return Math.ceil(Math.max(0, ...[...range.getClientRects()].map((r) => r.width))); };
       big.style.transform = "";
       big.style.maxWidth = Math.max(60, stop - x - 32) + "px";

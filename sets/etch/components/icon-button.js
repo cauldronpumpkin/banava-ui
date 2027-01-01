@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-icon-button> 2.0.0. How to use it: spec/notes/icon-button.md */
+/* Banava UI, Etch set. <ui-icon-button> 2.0.1. How to use it: spec/notes/icon-button.md */
 (() => {
   "use strict";
   /* core */

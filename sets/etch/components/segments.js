@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-segments> 2.0.0. How to use it: spec/notes/segments.md */
+/* Banava UI, Etch set. <ui-segments> 2.0.1. How to use it: spec/notes/segments.md */
 (() => {
   "use strict";
   /* core */
@@ -510,15 +510,18 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
     if (now) col._etchLine.draw(); else col._etchLine.soon();
   };
   /** Moves el._x (or another number) to a new place and draws on the way, so that the heavy piece and the thin line it leaves move as one. */
+  /** Words the line has to cross on its way keep a little of the page round their letters, so that it goes behind them. */
+  const behind = ["2px 0", "-2px 0", "0 2px", "0 -2px"].map((at, i) => `${i ? "" : "filter:"}drop-shadow(${at} 0 var(--etch-page,var(--ui-bg)))`).join(" ");
   const glide = (el, to, draw, time = 300, key = "_x") => {
     const from = el[key], runs = el._runs ||= {};
     cancelAnimationFrame(runs[key]);
-    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; return draw(false); }
+    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; el.removeAttribute("data-moving"); return draw(false); }
+    el.setAttribute("data-moving", "");
     const start = performance.now(), go = (now) => {
       const k = Math.min(1, Math.max(0, (now - start) / time));
       el[key] = from + (to - from) * (1 - (1 - k) ** 3);
       draw(true);
-      if (k < 1) runs[key] = requestAnimationFrame(go);
+      if (k < 1) runs[key] = requestAnimationFrame(go); else el.removeAttribute("data-moving");
     };
     runs[key] = requestAnimationFrame(go);
   };
@@ -532,17 +535,22 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
   /* end line */
   /* component */
 
-  // The line runs under the words and turns up round the chosen one, where it is heavy.
+  // The line runs under the words and turns up round the chosen one, where it is heavy. Each part is as wide as its words need, with
+  // room for the line beside them; what is left over goes to the short ones, so that parts are equal wherever they can be.
   style("etch-segments", `
-ui-segments{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);box-sizing:border-box;height:54px;padding:0 14px 4px;font:600 calc(var(--ui-text)*1.0625)/1 var(--ui-font);-webkit-user-select:none;user-select:none;touch-action:pan-y}
-ui-segments>button{all:unset;box-sizing:border-box;position:relative;z-index:1;display:grid;place-items:center;min-width:0;height:50px;padding:2px 6px 0;color:var(--ui-ink);text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-segments{position:relative;display:flex;box-sizing:border-box;height:54px;padding:0 12px 4px;font:600 calc(var(--ui-text)*1.0625)/1 var(--ui-font);-webkit-user-select:none;user-select:none;touch-action:pan-y}
+ui-segments>button{all:unset;flex:1 0 0;box-sizing:border-box;position:relative;z-index:2;display:grid;place-items:center;align-content:center;min-width:max-content;height:50px;padding:2px 13px 0;color:var(--ui-ink);text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-segments>button::after{content:attr(data-words);height:0;overflow:hidden;visibility:hidden;font-weight:700}
+ui-segments[data-fit="1"]>button{padding-inline:11px;font-size:var(--ui-text)}
+ui-segments[data-fit="2"]>button{padding-inline:10px;font-size:calc(var(--ui-text)*.9375)}
 ui-segments>button[aria-checked="true"]{color:var(--etch-ac);font-weight:700}
-ui-segments[data-tight]>button{padding-inline:2px;font-size:var(--ui-text)}
 ui-segments>button:active{color:var(--etch-ac)}
 ui-segments>button:focus-visible{outline:3px solid var(--ui-ink);outline-offset:-7px;border-radius:20px}
+ui-segments[data-moving]>button{${behind}}
 ui-segments>svg[data-ui="ring"]{position:absolute;z-index:1;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 ui-segments>svg[data-ui="ring"] path{fill:var(--etch-ac);stroke:none}
-${manyStyle}`);
+${manyStyle}
+ui-segments[data-many]>button::after{content:none}`);
 
   class Segments extends UI {
     static observedAttributes = ["value", "label"];
@@ -550,6 +558,8 @@ ${manyStyle}`);
     build() {
       this.setAttribute("role", "radiogroup");
       this.ring = stroke(this, "ring");
+      if (globalThis.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => { if (this._wide !== this.clientWidth) this.fit(true); })).observe(this);
+      doc.fonts?.ready?.then(() => this.fit(true));
       this.addEventListener("click", (e) => {
         const option = this.options.find((el) => el.contains(e.target));
         if (option) this.choose(option);
@@ -567,19 +577,38 @@ ${manyStyle}`);
       this.addEventListener("pointermove", (e) => {
         if (!e.buttons || this.hasAttribute("data-many")) return;
         const box = this.getBoundingClientRect();
-        const all = this.options;
-        const at = Math.min(all.length - 1, Math.max(0, Math.floor((e.clientX - box.left) / box.width * all.length)));
-        this.choose(all[at]);
+        const all = this.options, x = e.clientX - box.left;
+        this.choose(all.find((el) => x < el.offsetLeft + el.offsetWidth) || all.at(-1));
       });
       new MutationObserver((list) => {
         if (list.length) this.draw();
       }).observe(this, { childList: true, characterData: true, subtree: true });
     }
-    /** Six or more scroll sideways as loops of their own, so then the line stays away. */
+    /** Where they scroll sideways they are loops of their own, so then the line stays away. */
     get _rail() { return this.hasAttribute("data-many") ? undefined : this._pocket; }
-    _pocket(side, lone) {
-      const w = this.offsetWidth, y = this.offsetHeight - 4, each = (w - 28) / Math.max(1, this.options.length), x = 14 + (this._x || 0) * each, up = [[x, y], [x, 4], [x + each, 4], [x + each, y]];
-      return pocket(this.ring.firstChild, [[EDGE, y], ...up, [w - EDGE, y]], 2);
+    _pocket() {
+      const w = this.offsetWidth, y = this.offsetHeight - 4, all = this.options, at = Math.min(all.length - 1, this._x || 0), one = all[Math.floor(at)], next = all[Math.ceil(at)], far = at % 1;
+      const x = one.offsetLeft + (next.offsetLeft - one.offsetLeft) * far, to = x + one.offsetWidth + (next.offsetWidth - one.offsetWidth) * far;
+      return pocket(this.ring.firstChild, [[EDGE, y], [x, y], [x, 4], [to, 4], [to, y], [w - EDGE, y]], 2);
+    }
+    /** As large as there is room for: tighter, then smaller, and when that is not enough the row scrolls. Words are never cut. */
+    fit(now) {
+      const all = this.options;
+      if (!this._ready || !all.length || !this.clientWidth) return;
+      this._wide = this.clientWidth;
+      const was = this.hasAttribute("data-many"), over = () => all.at(-1).offsetLeft + all.at(-1).offsetWidth > this.clientWidth - 11;
+      this.removeAttribute("data-fit");
+      this.removeAttribute("data-many");
+      let many = all.length > 5;
+      if (!many && over()) { this.setAttribute("data-fit", 1); if (over()) { this.setAttribute("data-fit", 2); many = over(); } }
+      this.toggleAttribute("data-many", many);
+      if (many) {
+        this.removeAttribute("data-fit");
+        if (this._line) this._line.style.display = "none";
+        const one = all[Math.max(0, all.findIndex((el) => el.value === this.value))], first = now || !was;
+        requestAnimationFrame(() => this.scrollTo({ left: one.offsetLeft - (this.clientWidth - one.offsetWidth) / 2, behavior: first || calm.matches ? "instant" : "smooth" }));
+      } else if (this._line) this._line.style.display = "";
+      if (now) lineUp(this);
     }
     choose(option) {
       if (!option || option.value === this.value) return;
@@ -593,18 +622,16 @@ ${manyStyle}`);
       if (this.label) this.setAttribute("aria-label", this.label);
       let at = all.findIndex((el) => el.value === this.value);
       if (at < 0) { at = 0; this.setAttribute("value", all[0].value); }
-      const many = manySegments(this, all, at, !this._drawn);
-      this._drawn = true;
       all.forEach((el, i) => {
         el.type = "button";
+        el.dataset.words = el.textContent.trim();
         el.setAttribute("role", "radio");
         el.setAttribute("aria-checked", i === at);
         el.tabIndex = i === at ? 0 : -1;
       });
-      if (many) { if (this._line) this._line.style.display = "none"; return lineUp(this); }
-      this.toggleAttribute("data-tight", all.length > 3 || all.some((el) => el.textContent.trim().length > 9));
+      this.fit();
       if (this._n !== all.length) { this._n = all.length; this._x = undefined; }
-      if (this._x === undefined) { this._x = at; lineUp(this); } else glide(this, at, (now) => lineUp(this, now));
+      if (this._x === undefined || this.hasAttribute("data-many")) { this._x = at; lineUp(this); } else glide(this, at, (now) => lineUp(this, now));
     }
   }
   reflect(Segments, ["value", "label"]);

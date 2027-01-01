@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-tab-bar> 2.0.0. How to use it: spec/notes/tab-bar.md */
+/* Banava UI, Etch set. <ui-tab-bar> 2.0.1. How to use it: spec/notes/tab-bar.md */
 (() => {
   "use strict";
   /* core */
@@ -520,15 +520,18 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
     if (now) col._etchLine.draw(); else col._etchLine.soon();
   };
   /** Moves el._x (or another number) to a new place and draws on the way, so that the heavy piece and the thin line it leaves move as one. */
+  /** Words the line has to cross on its way keep a little of the page round their letters, so that it goes behind them. */
+  const behind = ["2px 0", "-2px 0", "0 2px", "0 -2px"].map((at, i) => `${i ? "" : "filter:"}drop-shadow(${at} 0 var(--etch-page,var(--ui-bg)))`).join(" ");
   const glide = (el, to, draw, time = 300, key = "_x") => {
     const from = el[key], runs = el._runs ||= {};
     cancelAnimationFrame(runs[key]);
-    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; return draw(false); }
+    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; el.removeAttribute("data-moving"); return draw(false); }
+    el.setAttribute("data-moving", "");
     const start = performance.now(), go = (now) => {
       const k = Math.min(1, Math.max(0, (now - start) / time));
       el[key] = from + (to - from) * (1 - (1 - k) ** 3);
       draw(true);
-      if (k < 1) runs[key] = requestAnimationFrame(go);
+      if (k < 1) runs[key] = requestAnimationFrame(go); else el.removeAttribute("data-moving");
     };
     runs[key] = requestAnimationFrame(go);
   };
@@ -544,11 +547,16 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
 
   // The line runs along the top and dips round the place you are at.
   style("etch-tab-bar", `
-ui-tab-bar{--_end:var(--safe-bottom,env(safe-area-inset-bottom,0px));position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);box-sizing:border-box;height:calc(80px + var(--_end));padding:0 max(6px,var(--safe-right,0px)) var(--_end) max(6px,var(--safe-left,0px));background:linear-gradient(var(--ui-bg) 0 0) 0 100%/100% calc(100% - 3px) no-repeat;font:600 14px/1 var(--ui-font);letter-spacing:-.005em;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-ui-tab-bar>button{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:78px;padding-top:15px;color:var(--ui-ink-2);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-tab-bar{--_end:var(--safe-bottom,env(safe-area-inset-bottom,0px));position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;box-sizing:border-box;height:calc(80px + var(--_end));padding:0 max(6px,var(--safe-right,0px)) var(--_end) max(6px,var(--safe-left,0px));background:linear-gradient(var(--ui-bg) 0 0) 0 100%/100% calc(100% - 3px) no-repeat;font:600 14px/1 var(--ui-font);letter-spacing:-.005em;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+ui-tab-bar>button{all:unset;flex:1 0 0;min-width:max-content;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:78px;padding:15px 10px 0;color:var(--ui-ink-2);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-tab-bar>button::before{content:"";width:25px;height:25px;background:var(--ui-ink);-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-tab-bar>button:not([data-icon])::before{display:none}
-ui-tab-bar>button:not([data-icon]){justify-content:center;padding:0 0 6px;font-size:16px}
+ui-tab-bar>button:not([data-icon]){justify-content:center;padding-block:0 6px;font-size:16px}
+ui-tab-bar[data-fit="1"]>button{padding-inline:9px;font-size:13px}
+ui-tab-bar[data-fit="2"]>button{padding-inline:8px;font-size:12px}
+ui-tab-bar[data-fit="3"]>button{padding-inline:6px;font-size:11px}
+ui-tab-bar[data-fit="4"]>button{min-width:0;padding-inline:6px;font-size:11px;line-height:12px;text-align:center;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+ui-tab-bar[data-moving]>button{${behind}}
 ui-tab-bar>button[aria-current]{color:var(--etch-ac);font-weight:700}
 ui-tab-bar>button[aria-current]::before{background:currentColor}
 ui-tab-bar>button:active{color:var(--etch-ac)}
@@ -564,7 +572,8 @@ ui-tab-bar>svg[data-ui="ring"] path+path{fill:var(--etch-ac);stroke:none}`);
     build() {
       this.setAttribute("role", "navigation");
       this.ring = stroke(this, "ring", 2);
-      if (globalThis.ResizeObserver) new ResizeObserver(() => this.trace()).observe(this);
+      if (globalThis.ResizeObserver) new ResizeObserver(() => this.fit()).observe(this);
+      doc.fonts?.ready?.then(() => this.fit());
       this.addEventListener("click", (e) => {
         const tab = this.tabs.find((el) => el.contains(e.target));
         if (!tab || tab.value === this.value) return;
@@ -590,12 +599,25 @@ ui-tab-bar>svg[data-ui="ring"] path+path{fill:var(--etch-ac);stroke:none}`);
         if (i === at) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
       });
       if (this._n !== all.length) { this._n = all.length; this._x = undefined; }
+      this.fit();
       glide(this, at, () => this.trace());
+    }
+    /** Places are equal where they can be. Long words get more room, then everything gets a little smaller, and last they take two lines. */
+    fit() {
+      const all = this.tabs, last = all.at(-1);
+      if (!last || !this.clientWidth) return;
+      this.removeAttribute("data-fit");
+      for (let k = 1; k < 5 && last.offsetLeft + last.offsetWidth > this.clientWidth; k++) this.setAttribute("data-fit", k);
+      const range = doc.createRange();
+      // How far the words of each stand from its sides.
+      this._free = all.map((el) => { range.selectNodeContents(el); return (el.offsetWidth - range.getBoundingClientRect().width) / 2; });
+      this.trace();
     }
     trace() {
       const all = this.tabs, one = all[0], w = this.offsetWidth;
       if (!one || !w || this._x === undefined) return;
-      const each = one.offsetWidth, air = Math.max(0, Math.min(8, (each - 72) / 2)), x = one.offsetLeft + this._x * each + air, wide = each - 2 * air, [thin, heavy] = this.ring.children;
+      const at = Math.min(all.length - 1, this._x), here = all[Math.floor(at)], next = all[Math.ceil(at)], far = at % 1, mix = (a, b) => a + (b - a) * far;
+      const each = mix(here.offsetWidth, next.offsetWidth), air = Math.max(0, Math.min(8, (each - 72) / 2, mix(this._free?.[Math.floor(at)] ?? 9, this._free?.[Math.ceil(at)] ?? 9) - 9)), x = mix(here.offsetLeft, next.offsetLeft) + air, wide = each - 2 * air, [thin, heavy] = this.ring.children;
       put(thin, "d", bend([[-12, 2], [x, 2], [x, 74], [x + wide, 74], [x + wide, 2], [w + 12, 2]], 20));
       pocket(heavy, [[-12, 2], [x, 2], [x, 74], [x + wide, 74], [x + wide, 2], [w + 12, 2]], 2, 6, 20);
     }

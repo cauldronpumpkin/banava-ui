@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-reader> 2.0.0. How to use it: spec/notes/reader.md */
+/* Banava UI, Etch set. <ui-reader> 2.0.1. How to use it: spec/notes/reader.md */
 (() => {
   "use strict";
   /* core */

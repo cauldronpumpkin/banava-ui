@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-select> 2.0.0. How to use it: spec/notes/select.md */
+/* Banava UI, Etch set. <ui-select> 2.0.1. How to use it: spec/notes/select.md */
 (() => {
   "use strict";
   /* core */
@@ -301,10 +301,64 @@
     };
   };
   /* end over */
+  /* still */
+  // A panel at the lower edge holds still while the phone's keyboard comes and goes. The app's view then gets smaller or larger
+  // in one step, while the keyboard takes a third of a second, so for a moment there is view where the page no longer reaches.
+  // Three things keep that quiet: a panel takes its height from the same box as its lower edge (100%, never vh or dvh, which
+  // iPhone updates some frames later), it glides to a new place instead of jumping there, and a skirt under the page hides what
+  // would show below it.
+  style("ui-still", `[data-ui-still]::backdrop{bottom:-100vh}[data-ui-skirt]{position:absolute;z-index:2147483647;left:0;width:100%;height:0;pointer-events:none}`);
+  const still = (el) => {
+    let on = false, top = 0, tall = 0, view = 0, glide = null, skirt = null, late = 0, peeked = 0;
+    const shift = () => parseFloat(getComputedStyle(el).translate.split(" ")[1]) || 0;
+    const typing = () => { const at = doc.activeElement; return on && at !== el && el.contains(at) && at.matches("input,textarea,select,[contenteditable]") ? at : null; };
+    const note = () => { if (on && innerHeight === view) { top = el.offsetTop; tall = el.offsetHeight; } };
+    const under = () => { if (skirt) skirt.style.top = `calc(100% + ${scrollY}px)`; };
+    const bare = () => { skirt?.remove(); skirt = null; };
+    const off = () => { on = false; removeEventListener("resize", turn); removeEventListener("scroll", under); };
+    const turn = () => {
+      if (!on || innerHeight === view) return;
+      view = innerHeight;
+      const seen = top + shift(), field = typing(), half = el.hasAttribute("data-peek");
+      if (half) {
+        // Half open it keeps its height while you write in it, and takes its usual one again afterwards.
+        el.toggleAttribute("data-held", true);
+        if (field) el.style.setProperty("--_high", `${Math.min(view - bar("top") - 28, peeked ||= tall)}px`); else peeked = 0;
+        requestAnimationFrame(() => el.toggleAttribute("data-held", false));
+      }
+      note();
+      const by = seen - top;
+      glide?.cancel();
+      glide = null;
+      if (Math.abs(by) >= 1 && !calm.matches && el.animate) glide = el.animate({ translate: [`0 ${by}px`, "0 0"] }, { duration: 280, easing: "cubic-bezier(.22,.8,.2,1)" });
+      if (!field) return;
+      const box = el.getBoundingClientRect(), at = field.getBoundingClientRect(), high = box.top + 88, low = box.bottom - 16 - bar("bottom");
+      if (at.bottom > low) el.scrollTop += Math.min(at.bottom - low, at.top - high); else if (at.top < high) el.scrollTop -= high - at.top;
+    };
+    if (globalThis.ResizeObserver) new ResizeObserver(note).observe(el);
+    el.addEventListener("focusin", () => {
+      clearTimeout(late);
+      if (!typing() || skirt) return;
+      skirt = doc.createElement("div");
+      skirt.setAttribute("data-ui-skirt", "");
+      // Under a panel that reaches the lower edge its own colour goes on; under any other the dimmed page does.
+      const flush = el.offsetTop + el.offsetHeight >= innerHeight - 1, veil = getComputedStyle(el, "::backdrop").backgroundColor;
+      skirt.style.boxShadow = (flush ? [getComputedStyle(el).backgroundColor] : [veil, "var(--ui-bg)"]).map((one) => `0 50vh 0 50vh ${one}`).join(); // A shadow makes no room to scroll.
+      root.append(skirt);
+      under();
+    });
+    el.addEventListener("focusout", () => { clearTimeout(late); late = setTimeout(() => { if (!typing()) bare(); }, 800); });
+    return {
+      // Listens from here on, so after a half open sheet has chosen its new height.
+      on() { off(); addEventListener("resize", turn); addEventListener("scroll", under, { passive: true }); on = true; view = innerHeight; peeked = 0; el.toggleAttribute("data-ui-still", true); note(); },
+      off() { off(); glide?.cancel(); glide = null; clearTimeout(late); late = setTimeout(bare, 500); },
+    };
+  };
+  /* end still */
   /* panel */
   // A panel that comes up from the bottom. Its edge is the line; where you pull it, the line is heavy.
   style("etch-panel", `
-[data-etch-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100vh - var(--safe-top,0px) - 28px);max-height:calc(100dvh - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:2px solid var(--ui-ink-3);border-bottom:var(--safe-bottom,env(safe-area-inset-bottom,0px)) solid var(--ui-raised);border-radius:30px 30px 0 0;padding:0 20px 22px;overflow:hidden auto;overscroll-behavior:contain;--etch-page:var(--ui-raised);background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:0 60px 0 var(--ui-raised);outline:0}
+[data-etch-panel]:not(#_){display:none;position:fixed;z-index:60;inset:auto 0 0;width:auto;max-width:560px;height:auto;max-height:calc(100% - var(--safe-top,0px) - 28px);margin:0 auto;box-sizing:border-box;border:2px solid var(--ui-ink-3);border-bottom:var(--safe-bottom,env(safe-area-inset-bottom,0px)) solid var(--ui-raised);border-radius:30px 30px 0 0;padding:0 20px 22px;overflow:hidden auto;overscroll-behavior:contain;--etch-page:var(--ui-raised);background:var(--ui-raised);color:var(--ui-ink);font:400 var(--ui-text)/1.45 var(--ui-font);box-shadow:0 100vh 0 var(--ui-raised);outline:0}
 [data-etch-panel]:not(#_)[data-shown]{display:block}
 ${veil("[data-etch-panel]:not(#_)","rgb(20 17 18/.6)")}
 [data-ui="etch-head"]:not(#_){position:sticky;z-index:4;top:0;display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:24px 0 10px;background:var(--ui-raised);touch-action:none;cursor:grab}
@@ -333,7 +387,7 @@ ${veil("[data-etch-panel]:not(#_)","rgb(20 17 18/.6)")}
     el.prepend(head);
     // Whoever fills the panel may swap everything in it; the header comes back.
     new MutationObserver(() => { if (!head.isConnected) el.prepend(head); }).observe(el, { childList: true });
-    const motion = over(el, { away: () => ({ transform: `translateY(${el.offsetHeight + 40}px)` }), dismiss });
+    const motion = over(el, { away: () => ({ transform: `translateY(${el.offsetHeight + 40}px)` }), dismiss }), stay = still(el);
     let from = null, last = 0, time = 0, speed = 0, pull = 0;
     head.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button") || e.button) return;
@@ -363,8 +417,12 @@ ${veil("[data-etch-panel]:not(#_)","rgb(20 17 18/.6)")}
     return {
       get shown() { return motion.shown; },
       name(text) { title.textContent = text; el.setAttribute("aria-label", text || "Panel"); },
-      show() { motion.show(); },
-      hide(why) { const at = pull; pull = 0; motion.hide(why, at ? `translateY(${at}px)` : ""); },
+      stay,
+      show() {
+        motion.show();
+        stay.on();
+      },
+      hide(why) { stay.off(); const at = pull; pull = 0; motion.hide(why, at ? `translateY(${at}px)` : ""); },
     };
   };
   /* end panel */
@@ -457,7 +515,7 @@ ${look.box('[data-ui="choices-find"]:not(#_)>i', '[data-ui="choices-find"]:not(#
     }
     if (all.length > 12) { list.before(el._find); el._find.lastChild.value = ""; el._nothing.hidden = true; list.append(el._nothing); } else el._find?.remove();
     // Its height stays as the list gets shorter, so the box doesn't move from under the finger.
-    sheet.style.minHeight = all.length > 12 ? "min(620px,calc(100dvh - var(--safe-top,0px) - 28px))" : "";
+    sheet.style.minHeight = all.length > 12 ? "min(620px,calc(100% - var(--safe-top,0px) - var(--safe-bottom,0px) - 28px))" : "";
   };
   /** A tap in a list where several can be chosen. */
   const tickChoice = (el, item) => {
@@ -692,15 +750,18 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
     if (now) col._etchLine.draw(); else col._etchLine.soon();
   };
   /** Moves el._x (or another number) to a new place and draws on the way, so that the heavy piece and the thin line it leaves move as one. */
+  /** Words the line has to cross on its way keep a little of the page round their letters, so that it goes behind them. */
+  const behind = ["2px 0", "-2px 0", "0 2px", "0 -2px"].map((at, i) => `${i ? "" : "filter:"}drop-shadow(${at} 0 var(--etch-page,var(--ui-bg)))`).join(" ");
   const glide = (el, to, draw, time = 300, key = "_x") => {
     const from = el[key], runs = el._runs ||= {};
     cancelAnimationFrame(runs[key]);
-    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; return draw(false); }
+    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; el.removeAttribute("data-moving"); return draw(false); }
+    el.setAttribute("data-moving", "");
     const start = performance.now(), go = (now) => {
       const k = Math.min(1, Math.max(0, (now - start) / time));
       el[key] = from + (to - from) * (1 - (1 - k) ** 3);
       draw(true);
-      if (k < 1) runs[key] = requestAnimationFrame(go);
+      if (k < 1) runs[key] = requestAnimationFrame(go); else el.removeAttribute("data-moving");
     };
     runs[key] = requestAnimationFrame(go);
   };

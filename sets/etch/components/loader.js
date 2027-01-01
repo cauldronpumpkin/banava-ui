@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-loader> 2.0.0. How to use it: spec/notes/loader.md */
+/* Banava UI, Etch set. <ui-loader> 2.0.1. How to use it: spec/notes/loader.md */
 (() => {
   "use strict";
   /* core */

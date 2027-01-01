@@ -1,6 +1,6 @@
 {
   "name": "cove",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "guide": "1.5.1",
   "status": "complete",
   "look": "Flat greys with cut-out corners: a pale page, white circles and capsules, large titles in two tones, black for what is chosen and one accent for the main action",
@@ -79,16 +79,16 @@
       "sha256": "e7663da4040c66daf83aa156964d67b93e1f2fe9b3ca6da16e9d4a8bc6a2893b"
     },
     "select": {
-      "version": "1.0.1",
+      "version": "1.0.3",
       "line": "A capsule with its name inside it. Its choices are capsules on a grey card: the one you pick swells black from its start, and then the card goes",
-      "bytes": 49690,
-      "sha256": "61c795daa9e47b757121b85fe799a7c1ff7de9d87275f51bedb4f8970c164ede"
+      "bytes": 53693,
+      "sha256": "f045f1272b13724c6db49efcf18c4debee447cae7304d34fcd1cc2def0a61a3e"
     },
     "date": {
-      "version": "1.0.1",
+      "version": "1.0.3",
       "line": "A capsule with its name inside it. Its month is made of circles; its time wheels run through a white capsule",
-      "bytes": 62917,
-      "sha256": "0abdfe216ddbf58a126880f2a6a3ca98f83877c3dea0b6ad497fa8e0d0d79de4"
+      "bytes": 66897,
+      "sha256": "8e87d6032b914241cd85c2aaa22e9fd48ee75746a3f6a47faf6f2948caa1329f"
     },
     "checkbox": {
       "version": "1.0.1",
@@ -157,16 +157,16 @@
       "sha256": "888fa55da7e0d7c0c81ee00818692d0dfcd6a348e10963c47c57a7ec3a532d95"
     },
     "sheet": {
-      "version": "1.0.1",
+      "version": "1.0.3",
       "line": "A grey surface from the lower edge up, with a large name and a white round Close",
-      "bytes": 32949,
-      "sha256": "f7ae6028805e2185ceec2a643eabf45ef0952ed068a8e93119b526ccf75a643d"
+      "bytes": 37007,
+      "sha256": "42d271272590b38e76179d4722d72ed25651dacae1cc166c5da8df96851fe11b"
     },
     "dialog": {
-      "version": "1.0.1",
+      "version": "1.0.3",
       "line": "A grey card with large corners that grows out of what you tapped. Its answers are capsules",
-      "bytes": 29761,
-      "sha256": "67e6d18d4bb0c7bb5b7bcb40b563ee622afb495a6e4c62c1377ef4f379291129"
+      "bytes": 33762,
+      "sha256": "031297fb2c00854b469c9d8815e85b0f810a630e78f963d2b0bf13e22f15bf51"
     },
     "toast": {
       "version": "1.0.1",
@@ -427,10 +427,10 @@
       "sha256": "5f6ecd16c09d88f070df4e635247b171ff3393d9e9f3f91692adffca4ed68757"
     },
     "form": {
-      "version": "1.0.1",
+      "version": "1.0.3",
       "line": "The line for how far you are is the calm colour",
-      "bytes": 34493,
-      "sha256": "f6b6cf0afdad85034a7546efee840ab7f7593b0122fd365634f2015f7d8dfac4"
+      "bytes": 34302,
+      "sha256": "9b426a3d6abec88cea8ecb0487d0b69464a229fef96ef914421c9565aed71b43"
     },
     "selection": {
       "version": "1.0.1",

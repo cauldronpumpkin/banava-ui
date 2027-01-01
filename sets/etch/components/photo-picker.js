@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-photo-picker> 2.0.0. How to use it: spec/notes/photo-picker.md */
+/* Banava UI, Etch set. <ui-photo-picker> 2.0.1. How to use it: spec/notes/photo-picker.md */
 (() => {
   "use strict";
   /* core */

@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-switch> 2.0.0. How to use it: spec/notes/switch.md */
+/* Banava UI, Etch set. <ui-switch> 2.0.1. How to use it: spec/notes/switch.md */
 (() => {
   "use strict";
   /* core */

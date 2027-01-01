@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-chip> 2.0.0. How to use it: spec/notes/chip.md */
+/* Banava UI, Etch set. <ui-chip> 2.0.1. How to use it: spec/notes/chip.md */
 (() => {
   "use strict";
   /* core */

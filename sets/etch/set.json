@@ -1,550 +1,550 @@
 {
   "name": "etch",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "guide": "1.7.0",
   "status": "complete",
   "look": "One line: it runs down the screen and becomes each chart, slider and list on its way, thin and dark, heavy where something is chosen or has come so far; slab titles and figures on a plain warm page",
   "motion": "The line is drawn once; then only its heavy piece moves, along the line to where you tap, with no bounce",
   "components": {
     "header": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A large slab title that hands over to a small one, with the line under it once you scroll",
-      "bytes": 47463,
-      "sha256": "5fad3b03e4ed4bf1fb0076e5740dd120107950d3ad427939ffbe6fc680fc0ece"
+      "bytes": 48923,
+      "sha256": "9cb514905020af3acea98735659178d524d6ccf50be1b4061e4e0f373131bc5b"
     },
     "tab-bar": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The line runs over the tabs and dips round the one you are at, where it is heavy",
-      "bytes": 42957,
-      "sha256": "12884117a83e8e8c14ee5ca5e5a0df1bb8865715f96a8df0202e1d58155f48ff"
+      "bytes": 44752,
+      "sha256": "fbe06a6a5a4985217d59e7c69e8db48ba655a7d610db1a89a75338f3544867e3"
     },
     "side-menu": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A page from the left; the line down its edge turns in, heavy, round the place you are at",
-      "bytes": 46624,
-      "sha256": "d2f175c1a0fe83d990078bdb4d4f62d22a13700d72c3a95ce711623c66fdfc8f"
+      "bytes": 47027,
+      "sha256": "1df5542b9d1b4e5fe2b6e46be79b623233382f6f6562abd7cbb60a5484fae7b7"
     },
     "screens": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The old screen is wiped away by one straight edge",
       "bytes": 18025,
-      "sha256": "8c840e69e9713141957a96a246bf96683b0ac155f1b3147e0129097c4a158dd0"
+      "sha256": "0186b49e6883aae38363e9b5e29fd6b5b8ab02300a543fc1504a83bff838e4b5"
     },
     "segments": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The line runs under the words and turns up, heavy, round the chosen one",
-      "bytes": 42714,
-      "sha256": "343f3df29b666fa76624a7f7e513412f41607d34f0748ae9e2a85c996df9a509"
+      "bytes": 44930,
+      "sha256": "e4dd55f375828ef3a13869201ac4104c65c2c33e6436f2cdbaf96fa344e50537"
     },
     "button": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A solid pill that the line runs into for the main action, a closed line for the rest",
       "bytes": 32300,
-      "sha256": "914dbe31587161fe629ef6d491fb5c27633f10e282e08cefddd1d1ceb89a9972"
+      "sha256": "07e129b6f3049d70f044694d94853bede032f65cad28c1edc1ddc22aa8892cf3"
     },
     "icon-button": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A bare icon, or one with a thin ring; filled when it stays down",
       "bytes": 22833,
-      "sha256": "babe7cc043a2117b29f5a00d449fdb22531806646533256f1186cf64f90f9383"
+      "sha256": "038088f25f7b6a81a93f6de5b42c20856caaa0915269026c60e0b5376d40b78a"
     },
     "fab": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A solid disc whose choices are drawn out to the left",
       "bytes": 24272,
-      "sha256": "9b968dcabe13293ce181aefadffb292bfd6feb6fb94b62ab8b37497238399386"
+      "sha256": "ea9520e9e8ab0251b348146a930c7c64a64d84b582eb1ec43c8fb84a88a73cc3"
     },
     "menu": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A list inside the line that unrolls from its button",
       "bytes": 29588,
-      "sha256": "398403bb6b9b0b5e7158b8426fcf9b6ec33d82353297a90e3a39400a6bfa3a9d"
+      "sha256": "72079523c9d951898442231cdc376ffa5d1f141593bd7161a93839278799f81a"
     },
     "chip": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A closed line that turns heavy, with a tick",
       "bytes": 27006,
-      "sha256": "9a05fc0611782f254097db1913aa2d74c91d66b416356a242946c41b937856a9"
+      "sha256": "a2ae03e24807a9c5e19d201e6aa04df6ae48adc5e207b52a6b0856eff05160bf"
     },
     "field": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "You write on the line; fields under each other share it, and it turns heavy while you write",
-      "bytes": 52789,
-      "sha256": "2c0214a7466e3735b1529c565dc348a5e0900c3af21e2ad1ad1cd99a49d4afb0"
+      "bytes": 53185,
+      "sha256": "ecc1dbda9a5c0e13ba1e45cf734bc622d67be44ae40da21f8d547724d840a8cb"
     },
     "search": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A closed line with a glass in it, heavy while you write",
       "bytes": 18678,
-      "sha256": "b159667fcd9edbd42d85337061ed6fc5d755ba9ebbbbd4d773e68b9af35a79c7"
+      "sha256": "90b915918aac7ca492890f796373d4cb818c5b7ee89509a456ab3ae059d3d14b"
     },
     "select": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The chosen thing stands on the line; the choices come up from the bottom",
-      "bytes": 59367,
-      "sha256": "cd0c0928f43e49cc4758ef0624eda730fd7f01406aca56210471dcaa92bac9f5"
+      "bytes": 63730,
+      "sha256": "222842a3ff339f178c73b70399e7014203e6f8ccc4d9ad617051a3d564975923"
     },
     "date": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The day stands on the line; its month or time wheels come up from the bottom",
-      "bytes": 71954,
-      "sha256": "1aa9336bdf15cc05b58d8734ee1d79a95a32add3951f7e3b01994fad9756e0c3"
+      "bytes": 76294,
+      "sha256": "a495ee8dec4ecbe7f175e1402901e4f6ceeb9f5e93444a1cf4e2429c30c64ae7"
     },
     "checkbox": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A rounded square whose line turns heavy round a tick",
       "bytes": 16596,
-      "sha256": "08c0aaec1fe6a9eca6b67365d8a67132c5a23406eb995de50b41b9e9392b59a4"
+      "sha256": "f408a96b635834ed04e0027990f4a79260f0e1ab0f7481cf001bc844c19b428e"
     },
     "radio": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Rings on one line down the side; the chosen one is heavy",
-      "bytes": 35665,
-      "sha256": "286359afb0100f69c0070403ff1cc1187ff05375dc819cf8498bc1e7f7c63c4c"
+      "bytes": 36061,
+      "sha256": "397615a86db9931283d3160b20ba45ce361a1ab0ab5b9a5503a27948af4bb789"
     },
     "switch": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A small loop with a dot in it; on, the loop is heavy and the dot has gone over",
       "bytes": 17076,
-      "sha256": "8635b9b68e7884d764c15034fd632ec229bb14822e6dd0c07a25f1a09a7359ac"
+      "sha256": "3a72869c654fc5af2d90742d88e39b14e9e24f456f9da813428bd498048f6f00"
     },
     "slider": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The line itself, heavy up to a ring that you hold, under one large figure",
-      "bytes": 44196,
-      "sha256": "6abeec18b4f8cc5a42049c577ecab169f502bf9fae158b05037e2167112e261d"
+      "bytes": 44592,
+      "sha256": "f3e1eaf671a2fda645162916e31e58306eb6ba98d4f3cb0852d8cd8501cf08b8"
     },
     "stepper": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A slab figure between a bare minus and plus",
       "bytes": 20260,
-      "sha256": "d8e13d6483636a8c38364eb631b2ae7932be4b91623e0eefc446fa68417f6a3e"
+      "sha256": "42280f1e40074a2a85910b4b463d262748f257e28f03b0c6bbec033c19f7fc77"
     },
     "card": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The line runs over it, down one side and back; what is made of line inside it goes on in it",
-      "bytes": 34512,
-      "sha256": "f2f5f5b8eaaabb5937979c98d5f51b2d9609f4a534c0b65786843e3255d18911"
+      "bytes": 34908,
+      "sha256": "0814d67b7df1d4c11d7c4963ac6a02b63773f5f403c89ad957ead73ab5c66e9c"
     },
     "row": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "One line of a list, with the line going down beside them all",
-      "bytes": 52648,
-      "sha256": "72a48624ade1dd2b25fbda87670c60d0deabccacc244f989ba7e10fbe7d48b44"
+      "bytes": 53044,
+      "sha256": "6785342ca10fa0de6439cbae363ae0943e1b0bb57d347c944630b01738892852"
     },
     "avatar": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A picture or initials in a thin ring",
       "bytes": 17100,
-      "sha256": "05ddc3d723431cdc06f2a6583773c3043a058199ba95b16655c31aa3189894a9"
+      "sha256": "2ef074786ab5f52783281f91d4d05d3628bf23977fa648697794b0dec9b413bd"
     },
     "badge": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A small closed line, or solid for what counts",
       "bytes": 15773,
-      "sha256": "0457da4909eb3769892bbe749d528a7c8e53f779fadc96e3efff3bc9e34b9a6e"
+      "sha256": "3dbb2525370e99759315a862849586100e30c9d198e9d25750a3a6423dbadd75"
     },
     "accordion": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Headings beside the line; it is heavy beside an open part",
-      "bytes": 36750,
-      "sha256": "4872a50d3680bbdffca01c5cabf07f628c556c303ae16fc12abcd9e59044f875"
+      "bytes": 37146,
+      "sha256": "7a5c51b12d364cba9137d5a780c79bce050c4be38f95ed4b88f1b91c04c888bd"
     },
     "carousel": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Cards to swipe, with one line under them that is heavy where you are",
       "bytes": 19344,
-      "sha256": "f6faf01050c64a38ceba3c720b0ad0eb31778e96a5651e1bc3e5077dbe06bbf0"
+      "sha256": "4df4fc8d4535964b6d9f9fd78b369f735fa4937ef59911499873011dae1980cb"
     },
     "sheet": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A panel whose edge is the line, heavy where you pull it",
-      "bytes": 26551,
-      "sha256": "1e59216b74243e141cc90039f6289cc677f501dad7e9c62b9f77d7abc19b64b3"
+      "bytes": 30575,
+      "sha256": "728e746cf6bca03452172ca53e675016f34c408fc08c2eea8f3917931d1c49e1"
     },
     "dialog": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A question inside the line, with a solid answer",
-      "bytes": 20135,
-      "sha256": "5de58ac671c1290e29630ec61be137c661f11b5e8119ee20d59aab90a5258cd5"
+      "bytes": 24136,
+      "sha256": "b624679dad66dc27cd689bb2027bd7920710f2387a8920e6ddb62b44a9077482"
     },
     "toast": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A dark pill that is drawn in from the left",
       "bytes": 21681,
-      "sha256": "1b7839649b4ecae43f80664281a66f1e78a9e681954fbff41495aa8a85ddc846"
+      "sha256": "2d019117b87ca3bb5c9e153279ae8df75d6bd3f08ab8f047536182b04d4faf46"
     },
     "loader": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A heavy piece going round a thin ring",
       "bytes": 16770,
-      "sha256": "f85679009d7bf435b7278cbb37e2dd248e82085b47125d00b1e4e071c4257efd"
+      "sha256": "67fb2d8ae6b6b462f0ceb17d84e5f493e4c9d75172b4827959dd0a19e8cf22ab"
     },
     "skeleton": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Pale lines where the words will be",
       "bytes": 16225,
-      "sha256": "f99d3b67575c1642377da491ca5817fe53f1a40dd086da1ac17f0fcdbd340cb1"
+      "sha256": "3ec9d5d0a15554d6589f51f6d13cfb0dda6f7d2d20bc560a50653ee9e31b267c"
     },
     "progress": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The line itself, heavy as far as it has come",
-      "bytes": 43619,
-      "sha256": "72ab4da61b6f53a1e7d9b492f8701fb4b49b9ff386c60b384c0d83169df037e1"
+      "bytes": 44015,
+      "sha256": "287abd2c867b66a285845753b03e83e282bfb6de26064745ac02bacd89fa15de"
     },
     "empty": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "An icon in a ring that is drawn, and a slab title",
       "bytes": 22497,
-      "sha256": "bdd98ff7c77e5f8d4a3325856c907a64ce44111e6a52b07063c564039aacea4b"
+      "sha256": "e710f5c9b01de480b004730b0cc6871e5b56700068148a4b7053545347648b83"
     },
     "chart": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The line goes up to each value and down again, heavy over the chosen one; or it runs as a curve",
-      "bytes": 60980,
-      "sha256": "e4d9eb8a2161c79f74623220c0b76c835e7f8ea30d0330a9ef86baa3c37f367b"
+      "bytes": 61452,
+      "sha256": "76238651d1740273831d6473b06cf72ae13b4c41b34e1e749e0eff6696af1f1f"
     },
     "ring": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The line turns back on itself round one large figure, heavy as far as it has come",
-      "bytes": 46522,
-      "sha256": "bb23f3fe6b675eac671eaed8135799fd8ff8546d1011ecfdd9d39f46c593fe0c"
+      "bytes": 46918,
+      "sha256": "930d0f85d9d212ba2f1c35d67d3f7071f426fc08e0f862d33ad5eb6f55394ea3"
     },
     "stat": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A large slab figure under the line; two side by side share it",
-      "bytes": 47270,
-      "sha256": "f1451ed6587527f373e3868ef739edacd87a0756793523f7abf3a9a7f515961b"
+      "bytes": 47666,
+      "sha256": "dc073782c024b2bc5779a3923ffbc494fa063103bb027c7425791c8f1e2420ec"
     },
     "calendar": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A month with a heavy loop round the chosen day",
-      "bytes": 54540,
-      "sha256": "b095c9de67437b7709aa7de08af17e66c698cf0d7965a6f2b65047f3372f0145"
+      "bytes": 54936,
+      "sha256": "583048d8cbd7b1930ea94decc20a84bbc30edcc175708c9c59740e491645752f"
     },
     "table": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Plain columns under the line, heavy under the one they are sorted by",
-      "bytes": 44642,
-      "sha256": "fbf593b6d25fb99c110892d74ec4027cc650cbc7f8a6483e5ffe5866b300ea11"
+      "bytes": 45038,
+      "sha256": "5a44269f60cb98ae755c27f2544dbbda27f27161351c11934c26a51ac99dcf1b"
     },
     "week": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The line runs under the days and turns up, heavy, round the chosen one",
-      "bytes": 47275,
-      "sha256": "5748d507e3744bd719751066a33c34cf94b0000ded07065af308ae5098c60080"
+      "bytes": 47803,
+      "sha256": "3e654cefd51c18aa43ac344ffbf8e235958e5134741a11650d58aa947972c6d2"
     },
     "donut": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A ring in shades of one colour; the chosen part is heavy",
-      "bytes": 44924,
-      "sha256": "97ee0cbee1263018878cfea7e6a6c53004bbb15cfb749df3fb95ef75bc788443"
+      "bytes": 45320,
+      "sha256": "ef5e63922017e6fdcc430953ff33cfba9d8df76c6e714bf2984a046731c43bfc"
     },
     "timer": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "One large loop of line that runs out, round slab figures",
       "bytes": 28252,
-      "sha256": "ed5fc9770d610955d6d8bdf75f27fa32e77b5b1aa5386fc991fa37d96d134b65"
+      "sha256": "8d37b4e703767d3f1ef174f65d89da7e3834cdab5f2fd1060e888fd040472c80"
     },
     "chat": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "What they write has the line round it; what you write is solid",
       "bytes": 28018,
-      "sha256": "fc7cf4611a0e79d91763264e820012ac3165fbe46f6fcc6059eaba6315cd4620"
+      "sha256": "6867560561a748c2c309092359de2bbe7f182d1f7ea5f7888e2855a539f0c2c8"
     },
     "message-box": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "You write on the line, heavy where the words begin, with a solid send",
       "bytes": 25025,
-      "sha256": "6d900bd0e6f2e0d5a8de82fd35e6e58c6dff9b7195edb1dbe01c027a5c903fec"
+      "sha256": "db210be8da551a92bc6aa0c447fe1135ce5fbaf9e41ed71fceaaa6bd6f2ee618"
     },
     "photo-picker": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Your pictures with soft corners, and a closed line for the next",
       "bytes": 27703,
-      "sha256": "8bb2ea1fc0a23052a3c3a345de386e84f0dab66f400af0132ae82970749e1674"
+      "sha256": "ee0960cd0e75e0dac958f92089bb98d5310c246e9c0014a6a1ffa7dbe3898b5c"
     },
     "photos": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A close grid of pictures that open over the whole screen",
       "bytes": 31490,
-      "sha256": "99ca6809a3f078a1cdb3fb0eeadc09f83127073254ba36bc922e9fd46f2bfb57"
+      "sha256": "74b10b4335244a6448d986ac3d36c0b7092e5156c348c3b0e4307821e9fec1fa"
     },
     "reorder": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Rows to drag; the held one gets a heavy loop",
-      "bytes": 45141,
-      "sha256": "6e3ab20839ccde86b10e25a8186b2eafd565125bf1d02708ab7c64cff56b2ce4"
+      "bytes": 45537,
+      "sha256": "d5db09679b032c93d77debc29f4817bc5b84e9ba853e5b152887794c74010880"
     },
     "suggest": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "You write on the line, and what you picked stands on it",
-      "bytes": 52575,
-      "sha256": "c03e765b469c4651273aaeaefdbcdf13f46bd026d30d3b6063b1ee220e60ad95"
+      "bytes": 52971,
+      "sha256": "d77e2984c361552384ff7b34b4841b8160683f01fb850974f6dc9616ad86698a"
     },
     "day-plan": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The hours with thin loops for what is planned, a heavy one for what matters",
-      "bytes": 46239,
-      "sha256": "e3e40bfc9deba19002d4d6ffb37ee2d44a333d28ec4720ca8b08ba8f2686fb7f"
+      "bytes": 46635,
+      "sha256": "972db9d9e5eef2f55c9b0486b8c76f6744eb8feef90d7b6601c6010d1478e3fb"
     },
     "editor": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Writing inside the line, with loops for its tools",
       "bytes": 31700,
-      "sha256": "4a7a6f289928fb41d58960d38a7bae8bbda656c0066f86c05e163526655295b3"
+      "sha256": "f37689f89e2087a1c55c3c6e8940d66886d178873dffc689868412467fe6986c"
     },
     "notice": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Inside the line, which is heavy on the left in the colour of what it says",
       "bytes": 21692,
-      "sha256": "b0c020e1ae42b99ae7a4d681f7888162bfdb7df41f6a8c52d6a6f99716ce22bc"
+      "sha256": "53df96076c80089890c66c28e69f31f987ff5e835a577357b6a757cf2e6e85da"
     },
     "rating": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Stars drawn with the line, filled up to your choice",
       "bytes": 22111,
-      "sha256": "4f0220d5cd6ffae562ea4b44425365e52fbe0361af9af5ef73c3d56f31a08c9e"
+      "sha256": "db45b2869a58108bd82fceb267c7bc3dc692154483d1f0904dbb2f64ae5f31f2"
     },
     "scale": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Steps as loops; the chosen one is heavy",
-      "bytes": 41152,
-      "sha256": "b51daf4d34dd52f0c37ed58a1ce097a122109b0b822f8ab4ba82ed72c8e9ee44"
+      "bytes": 41548,
+      "sha256": "5bb58a3d9b162be8bf26a96980688f22a6a0e874192a6353478caab3e0be2752"
     },
     "steps": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Rings on one line, heavy as far as you are",
-      "bytes": 41342,
-      "sha256": "69ff7ced665c5bd5b7f730a876ad931b0e7b6f10bc4ae38912222655c90990ec"
+      "bytes": 41738,
+      "sha256": "f57d5c5a7ae6e68a2ab991826b4a5ba602234d759252f5dd8f4b576997064529"
     },
     "tiles": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Large choices as loops; the chosen one is heavy",
-      "bytes": 40784,
-      "sha256": "31d0072a215f77d5499638093b2e111e8fb6c7591655b03e81ac362cf07ae143"
+      "bytes": 41180,
+      "sha256": "47171f21a001061afa8e69ba537326877b11bae0d11d895c1ff8b00c4b32fc5d"
     },
     "timeline": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The line down the side, heavy for what has been",
-      "bytes": 39849,
-      "sha256": "8a23485dd1874f980d0cfa13b4dacd1ae2a6f3b1f7f4f9530d073fe95d42b248"
+      "bytes": 40245,
+      "sha256": "b2a4d23109423c1d34257a29d294c5e481d4f0cca1b76b3b1ef7479f5649ba32"
     },
     "answer": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Text with slab headings; a quote has the heavy line beside it",
       "bytes": 29739,
-      "sha256": "3f2bd7d5c413701d371ca79eece1f71c38bf44fce9131f4efd2627356bf7d0d4"
+      "sha256": "e8df9aed4914cd9d781c111c77b0081f54fb3a5b8af542cb101536613af18127"
     },
     "audio": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Thin lines as loud as the sound, in the one colour up to where you are, with a solid Play",
-      "bytes": 50163,
-      "sha256": "a1884e57251f3714bb901772cedb950e44181323579225cc4a1668728145fa9e"
+      "bytes": 50559,
+      "sha256": "6a124cde42e9799a21312b9d4187096030306bcca662e9e3cb430f0b50abb1f1"
     },
     "award": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A ring of line that closes and turns heavy once it is reached",
       "bytes": 36568,
-      "sha256": "053783e351b4cacafc6b75dc85374faae2489ec2bd0daf516cc3cfadae6d1093"
+      "sha256": "f28f7fea8023357366aadaf3f233a7ec7eef7cdc18560cf0ba8f44807d2922ad"
     },
     "board": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Columns with a line over each; the cards in them are closed loops",
       "bytes": 30530,
-      "sha256": "d04c01d0ae865c39e5b8c2587771041804609267b0be8b6b78012bc4bb01a237"
+      "sha256": "2525c80acfd07850d50bbea40f9294e8e26dcf5ed8acbfce7544a9139c42c7c7"
     },
     "clock-face": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A loop of line with two heavy hands",
-      "bytes": 48183,
-      "sha256": "09a8d7371950bb7cb9b7a7f65a88b94d50c9b413c6e96caf6ea8a202ca764965"
+      "bytes": 48579,
+      "sha256": "db5099064396f0b3f96533b475b7762acf795c6ba840eb7d682864aa7d3241d7"
     },
     "code-block": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Code between two thin lines, its words in ink and one dark colour",
       "bytes": 28482,
-      "sha256": "4733428a01f417d8a072618c9755624bf8b83c29ea81e078b60e94695bfa02b1"
+      "sha256": "25e99f338c4ec8de52e5fe49c14048644f2a3a6662c5a8371f0fd7e9a8a7d277"
     },
     "colour": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Round swatches; a heavy loop goes round the chosen one",
-      "bytes": 49432,
-      "sha256": "2378f027af2e0612a5c59d23802f8d596209ff1e30b1b7345eb7ad19a078e2ee"
+      "bytes": 49828,
+      "sha256": "b3c7fb3ecea42349889e5b27c2240c3212d3cf28d42cfeeb18060b133a1110a2"
     },
     "comments": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Names in slab type, and a thin line down beside the replies",
       "bytes": 28603,
-      "sha256": "d26c2bb01fa30d723786c15a5d46b67cd5536f40dbe0f2ec2bb519b5706816d6"
+      "sha256": "5bad38660d36bf2df930f3826fc9ec5890641b580fd3202217eb2b34535552ef"
     },
     "cover": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Your picture with the line down its side and under it, and a slab title below",
-      "bytes": 36858,
-      "sha256": "33016bdbb4cf8d841fee4502ce9a66a1294d196c3a6218b313945fd8182554e7"
+      "bytes": 37254,
+      "sha256": "edd1f1d19a7fecf1a5b5a42af64b061fefcd7c80857a7e752044924f34dc157e"
     },
     "action-bar": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The line closed round the step that finishes a screen; it goes heavy all round when done",
-      "bytes": 43520,
-      "sha256": "96e5d9b66468b08ea5deaf63f88b5f2c5c2b1494d61f49097df0e91d4b914df5"
+      "bytes": 43916,
+      "sha256": "98ba56fe5fea7aaaffe2af529567be021a983ceb6de993b524c3baf0f781802c"
     },
     "crop": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Your picture under a heavy frame, and the slider of this style under it",
       "bytes": 30105,
-      "sha256": "7cdb21edf9b267e205b279ee0b4d735e09717f9c70e6722296ad66d8f36f9c36"
+      "sha256": "b50ea1eacb5c5e9fe825d7df8301935830afa0b5a2fed75f0b092edac991e5df"
     },
     "form": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Questions one by one, with the line running on as you answer",
-      "bytes": 28777,
-      "sha256": "dcb00856e2c0c7b6dd66afaad3594d6a012fcb6ebda68d88837412fa25822ee4"
+      "bytes": 28586,
+      "sha256": "3a601f7e989cf3ae0632a1a0c01934a2a018a8a711a1f38afbaaeb619ecd2e50"
     },
     "gauge": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Half a loop of line, heavy as far as the value, with a ring where it is",
-      "bytes": 47401,
-      "sha256": "41da3160a7e9f1c1b4c51af2c8bdcd1ab3af62d23a86fc6b06171d4ca01af420"
+      "bytes": 47797,
+      "sha256": "c32028c070a0b7791ebf6ac52f2a9086d2b93e82296a4f01f6b3d81dec4ea3ae"
     },
     "hint": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A word with a line under it that opens a small dark card",
       "bytes": 26741,
-      "sha256": "ec259f0a15d50cbd8f612c701167602b82c7aaa3fe8197f88b396e96e3cbb35c"
+      "sha256": "bb0e80c852d7f7cf5492f05dbc42954e2c06a3f9d83a986ddeea0a406e4b017c"
     },
     "keypad": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Bare slab figures in a wide grid, under one large figure",
       "bytes": 29560,
-      "sha256": "d48415eaac7e3a9a6720655f7e595091362344bacad75f507bc65cca5bc295a6"
+      "sha256": "1bbdabc3d6aca4000f7d4cf52718cf8b06ccfc045b166eb298fa98f79ae7b512"
     },
     "leaderboard": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "One line down the side that branches under each name, as long as the score; yours is heavy",
-      "bytes": 49054,
-      "sha256": "04c144191016d83a3f2498635f2932bf2fcf3cc02b4487ac98ce0991ef7aac52"
+      "bytes": 49450,
+      "sha256": "c42392bc4d7750b4f070c28a0882743d8d04bafc50734057259670f55cecacf9"
     },
     "letters": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The list with its letters on the edge; the one you are at is solid",
       "bytes": 28963,
-      "sha256": "0800258028e7be30eaca9d37fd10e75ac036b8de3f2d6c489d4f3218d96d09e0"
+      "sha256": "06690ec50f1912a1e2b70b9d01de27edd626149af64ed49422e581d27da4d786"
     },
     "long-list": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A list of any length; while it moves a dark pill says where you are",
       "bytes": 28201,
-      "sha256": "698777210513534058c16778c405ab4d493e3491d302ba27be1a26eef0bb1be6"
+      "sha256": "761b2dcbb19192fd00a520a871b7d5e1255724c28142fbf5b1d9295566a0bd9f"
     },
     "poll": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "The answers; when you have chosen, a heavy line runs under each as far as its share",
-      "bytes": 45666,
-      "sha256": "e44075460be23bd07722162b54a06a6be7a6f405a4107c0c69d8ce35fe8afdd4"
+      "bytes": 46062,
+      "sha256": "9af5f1ef43353a8413a79fae545a0f1296131a5bee22ede3d5fdb6d646202298"
     },
     "qr": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A code, dark on white in dark mode too, in a closed loop",
       "bytes": 30634,
-      "sha256": "7da4b6c65db9f6a239b35a32e15bbc5b69864a9591f83bfb32f80c4e4fe30283"
+      "sha256": "b28f29aee285f74a1599973004d602bcb09e8d696ebd3f773b91d0b3480bddea"
     },
     "reader": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Long text with slab headings and wide lines",
       "bytes": 29470,
-      "sha256": "0c205de9acedab4ecc1914d5e5f8baeccea0b90d6b21097db9a39729d77d67ef"
+      "sha256": "fa83faa9b4d1f760a230e20eddb93419c561f55bec0aa6cd19157b1b72853738"
     },
     "receipt": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A slip inside the line, with its total in slab figures",
       "bytes": 28626,
-      "sha256": "93d599a9569287cccb73f87f518cbb6ddf5adf45ce8218527d912fbe2d628f8d"
+      "sha256": "f723598b8c71d85042671254ec0e30df03eb00b476651228a7adb7bca1780496"
     },
     "recorder": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Your voice as a line that swings beside one solid button",
       "bytes": 31080,
-      "sha256": "15a2add0f94da7cd4e83c2355fd647c8b1522c53e48b52c1ac814d804275d745"
+      "sha256": "ffd81698eb03c33ec054b295eb0adfac5c397dceb54cddde412a6e717b44dadd"
     },
     "refresh": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Pull down, and a small loop of line closes and turns heavy",
       "bytes": 27541,
-      "sha256": "9b0e3a0b1a5f5f35800cd3f9b6fe2abaf841f6d3d33970851f4241c23af55deb"
+      "sha256": "8e887395c70f7331d843d365a801b32dba225064ed526f631a626b39ee9a3df1"
     },
     "selection": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Each thing you pick gets a heavy ring, and the bar says how many",
       "bytes": 35476,
-      "sha256": "5304127ce6903e24bd07f7b960f255cf435abca99f06dc35f80e2e4229cf41cf"
+      "sha256": "ca1e5cdf58b9666600af3b471331af6686a7a6715537d38c84c986ceed913398"
     },
     "sketch": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A sheet inside the line, with round tools under it",
       "bytes": 30640,
-      "sha256": "46221e2ac9c08d91b9a7a431e883da4bd26a9afa1b22bd3861bff3fe37e49133"
+      "sha256": "cf45bbf5dade4312c93c6530084462cba3e4a7b23b9bf402b5fa54fed2b8246a"
     },
     "slide-confirm": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A closed loop of line; what you slide is solid, and fills it behind you",
       "bytes": 26709,
-      "sha256": "513a96ce584f258d854b58184cacdbcb11e0dd529c3b1c411f15c885370401be"
+      "sha256": "0a121b2b8bd410776904cb56855144cbc067632787ea72ae01e39e3c1012dbae"
     },
     "slots": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Times as loops of line; the chosen one turns heavy",
-      "bytes": 44974,
-      "sha256": "d964c745a73f282ea69e7f120269d17adac17817e71af3d879a837f46a1b4c4e"
+      "bytes": 45370,
+      "sha256": "64115c78fb331c0891ab6ed11ac52bb4f7fdd4307f4cacea190d652964a27578"
     },
     "special-chart": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Scatter, stacked and other charts in one dark colour and its shades",
-      "bytes": 53741,
-      "sha256": "5380b439949fb8265d5fbc219b3ce97a981591c3bcb3419fc2055c0dc7ef6838"
+      "bytes": 54137,
+      "sha256": "d1d5ff94423ecbc145c7b75bf69fca3b21893b7c70951f768495098a318d4049"
     },
     "story": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Full pictures one after the other, with the line over them showing how far you are",
       "bytes": 28963,
-      "sha256": "785d2b36ea8c5a508617c93e48e38a4ca1de4859af5a8cda80516af21462ae8f"
+      "sha256": "ed919a16b2698cdd6fac5c2b5cdeffbb2d0cf7f309582338e03d77abb9e6b4c5"
     },
     "swipe-deck": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A stack of cards inside the line, and two round buttons",
       "bytes": 28552,
-      "sha256": "7579a3d6f8b06d8e753f27ab6ea4b694394b3854241ce2579f39e149419137dc"
+      "sha256": "d4435903b61af0d217dbcd1ebaa90f3f488e58cfeb488304762009836e19b33a"
     },
     "ticket": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A ticket inside the line with a tear between, and a code dark on white",
       "bytes": 33571,
-      "sha256": "526010bed8eef7ae36d33c0703a9918b14a02d3313123a3e50350f514baa87fc"
+      "sha256": "051286099c676ac21965a577bab8eadf2d57f6cacd304c44c02555e7b6d18748"
     },
     "tour": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A heavy loop goes from one part of the page to the next",
       "bytes": 29022,
-      "sha256": "e158a703e5617055eccc6894ce2f47cb483021c3da91873c4e38bef20e6f89d5"
+      "sha256": "340d5877951c57e5686e5b90ccdc12510c8ce2037231a97d8f05b6a773e42f40"
     },
     "welcome": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Pages that greet, with one line under them that is heavy where you are",
       "bytes": 28017,
-      "sha256": "b044a00ac28a50ed079bbbc7495f011c1d0921810d0281e4e92b8a088f7d261c"
+      "sha256": "ae3145691e37c1c2328700ac48a5dd1972cab54de98eef4a3aeec2b2d66ea033"
     },
     "wheel": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Numbers that roll through a heavy loop",
-      "bytes": 46747,
-      "sha256": "bb9a6d51020e1790689b9c0d0bf310a13239d176244eed2e0dd22e8feb9ab218"
+      "bytes": 47143,
+      "sha256": "22d2f3b3829c9c73fabb8277cf3a8dc34806d268c6e568638b4e4791a3b13b1a"
     },
     "year": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "A year of small marks, darker the more was done",
-      "bytes": 48047,
-      "sha256": "b91e0a5b500fb41fa99e6c0f8c05bd2cc4abcf6d3afdc8a6aaed584663ec6ed1"
+      "bytes": 48443,
+      "sha256": "ae1c94cf94d85a2473427a303ded8b03baf1a610212cf3af97e7ace0657aa601"
     }
   }
 }
