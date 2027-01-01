@@ -8,15 +8,12 @@ A **set** is a complete family of the same 54 components in one design. Every se
 | --- | --- | --- |
 | [Bead](sets/bead) | White cards with large corners on a pale page, light figures, and one near-black bead that glides to what is chosen | Complete, 1.2.0, with 34 extra components |
 | [Cove](sets/cove) | Pale grey cards with corners cut out for a round arrow, titles in two tones, black for what is chosen and one orange thing to do | Complete, 1.0.0, with 36 extra components |
-| [Fold](sets/fold) | Folded paper: crisp sheets with a turned-up corner, and choices that turn over | Complete, 1.3.0 |
 | [Etch](sets/etch) | Fine lines on a plain page, serif titles, one deep colour for what is chosen | Complete, 1.1.0 |
 | [Inlay](sets/inlay) | A deep frame with a warm page let into it; what is chosen opens into the page | Complete, 1.2.0 |
 
 ![Bead in light and dark: the basics, a day plan, a table and a date picker](gallery/bead.png)
 
 ![Cove in light and dark: the basics, a day plan, a table and a date picker](gallery/cove.png)
-
-![Fold in light and dark: the basics, a day plan, a table and a date picker](gallery/fold.png)
 
 ![Etch in light and dark: the basics, a day plan, a table and a date picker](gallery/etch.png)
 

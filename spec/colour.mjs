@@ -49,7 +49,7 @@ export const coloursFrom = (theme, colour, second = colour) => {
   const main = read(colour), other = read(second);
   // A set whose accent is also its main button draws words and lines in it (Etch): there it has to be as strong as text.
   const drawn = theme.light["--ui-accent"] === theme.light["--ui-primary"];
-  // Does this set give its paper and text a hue (Fold), or leave them grey?
+  // Does this set give its paper and text a hue, or leave them grey?
   const tinted = read(theme.light["--ui-ink"]).c > .012;
   const until = (from, by, enough) => { let to = from; while (!enough(write(to)) && to.l > .05 && to.l < .98) to = { ...to, l: to.l + by }; return write(to); };
   const make = (own, night) => {
