@@ -391,8 +391,14 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
     const from = turns[i][1], to = turns[i + 1][1];
     return [from, to, Math.max(20, Math.min(reach, from - (turns[i - 1]?.[0] ?? 0), (turns[i + 2]?.[2] ?? far.at(-1)) - to))];
   };
-  /** Heavy where the line leaves its course and goes round something, along points i and i + 1. */
-  const pocket = (path, points, i, wide = 6, r = TURN) => { const way = along(points, r); put(path, "d", swell(way, ...heft(way, i), wide)); return points; };
+  /** Heavy where the line leaves its course and goes round something, along points i and i + 1; `deep` keeps it heavy down the sides too. */
+  const pocket = (path, points, i, wide = 6, r = TURN, deep = false) => {
+    const way = along(points, r);
+    let [from, to, ease] = heft(way, i, deep ? 1e3 : undefined);
+    if (deep && ease > 48) { from -= ease - 48; to += ease - 48; ease = 48; }
+    put(path, "d", swell(way, from, to, ease, wide));
+    return points;
+  };
   /** A piece of line a component draws itself, heavy or dark, over the thin one. */
   const stroke = (host, name = "art", count = 1) => {
     const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");

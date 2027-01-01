@@ -33,3 +33,6 @@
   :root:not([data-theme="light"]) { --ui-bg: #141011; --ui-surface: #141011; --ui-raised: #1f191b; --ui-fill: rgb(245 238 240 / .09); --ui-line: rgb(245 238 240 / .19); --ui-ink: #f5eef0; --ui-ink-2: #c3b4b9; --ui-ink-3: #9c8b91; --ui-primary: var(--ui-ink); --ui-on-primary: var(--ui-bg); --ui-accent: #e0a0b1; --ui-on-accent: #2a1018; --ui-good: #7fcfa4; --ui-warn: #e5b567; --ui-bad: #ff9d93; --ui-shade: 0 0 0; color-scheme: dark; }
 }
 :root[data-theme="dark"] { --ui-bg: #141011; --ui-surface: #141011; --ui-raised: #1f191b; --ui-fill: rgb(245 238 240 / .09); --ui-line: rgb(245 238 240 / .19); --ui-ink: #f5eef0; --ui-ink-2: #c3b4b9; --ui-ink-3: #9c8b91; --ui-primary: var(--ui-ink); --ui-on-primary: var(--ui-bg); --ui-accent: #e0a0b1; --ui-on-accent: #2a1018; --ui-good: #7fcfa4; --ui-warn: #e5b567; --ui-bad: #ff9d93; --ui-shade: 0 0 0; color-scheme: dark; }
+/* The titles of sections, which the app writes as plain headings. */
+:where(h2, h3) { margin: 14px 0 0; font: 450 24px/32px var(--ui-display); letter-spacing: -.025em; color: var(--ui-ink); }
+:where(h3) { font-size: 20px; line-height: 28px; }
