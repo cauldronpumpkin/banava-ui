@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-checkbox> 1.0.2. How to use it: spec/notes/checkbox.md */
+/* Banava UI, Etch set. <ui-checkbox> 2.0.0. How to use it: spec/notes/checkbox.md */
 (() => {
   "use strict";
   /* core */
@@ -242,13 +242,13 @@
 
   style("etch-checkbox", `
 ui-checkbox{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--ui-ink);font:400 calc(var(--ui-text)*1.0625)/1.3 var(--ui-font);-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-ui-checkbox>button{all:unset;position:relative;flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);color:var(--etch-ac);cursor:pointer}
-ui-checkbox>button[aria-checked="true"],ui-checkbox>button[aria-checked="mixed"],ui-checkbox:active>button{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
+ui-checkbox>button{all:unset;position:relative;flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);color:var(--etch-ac);cursor:pointer}
+ui-checkbox>button[aria-checked="true"],ui-checkbox>button[aria-checked="mixed"],ui-checkbox:active>button{box-shadow:inset 0 0 0 4px var(--etch-ac)}
 ui-checkbox>button::after{content:"";position:absolute;inset:-7px}
-ui-checkbox svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+ui-checkbox svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 ui-checkbox path{stroke-dasharray:22;stroke-dashoffset:22;opacity:0}
 ui-checkbox [aria-checked="true"] path:first-child,ui-checkbox [aria-checked="mixed"] path:last-child{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .24s var(--etch-ease)}
-ui-checkbox>button:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}
+ui-checkbox>button:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
 ui-checkbox>[data-ui="label"]:empty{display:none}
 ui-checkbox[disabled]{opacity:.42;pointer-events:none}
 @media (prefers-reduced-motion:reduce){ui-checkbox path{transition:none!important}}`);

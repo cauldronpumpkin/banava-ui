@@ -1,15 +1,15 @@
-  // A month of days. The chosen day has a heavy ring that closes around it; today is underlined.
+  // A month of days. The line goes heavy round the chosen one; today is underlined.
   style("etch-month", `
 [data-etch-month]:not(#_):not(#_){display:block;color:var(--ui-ink);font:400 16px/1 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;touch-action:pan-y}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-head"]{all:unset;display:flex;align-items:center;gap:8px;margin:0 0 8px}
-[data-etch-month]:not(#_):not(#_) [data-ui="month-name"]{all:unset;flex:1;font:450 23px/1.2 ${big};letter-spacing:-.01em}
-[data-etch-month]:not(#_):not(#_) [data-ui="month-turn"]{all:unset;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);cursor:pointer;-webkit-tap-highlight-color:transparent}
-[data-etch-month]:not(#_):not(#_) [data-ui="month-turn"]::before{all:unset;content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
-[data-etch-month]:not(#_):not(#_) [data-ui="month-turn"]:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}
+[data-etch-month]:not(#_):not(#_) [data-ui="month-name"]{all:unset;flex:1;font:450 21px/1.2 ${big};letter-spacing:-.01em}
+[data-etch-month]:not(#_):not(#_) [data-ui="month-turn"]{all:unset;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[data-etch-month]:not(#_):not(#_) [data-ui="month-turn"]::before{all:unset;content:"";width:25px;height:25px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
+[data-etch-month]:not(#_):not(#_) [data-ui="month-turn"]:active{box-shadow:inset 0 0 0 4px var(--etch-ac);color:var(--etch-ac)}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-turn"]:disabled{opacity:.35;pointer-events:none}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-turn"]:focus-visible{outline:3px solid var(--etch-ac);outline-offset:2px}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-week"],[data-etch-month]:not(#_):not(#_) [data-ui="month-days"]{all:unset;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-[data-etch-month]:not(#_):not(#_) [data-ui="month-week"]{border-bottom:1px solid var(--ui-ink-3);margin-bottom:4px}
+[data-etch-month]:not(#_):not(#_) [data-ui="month-week"]{border-bottom:2px solid var(--ui-ink-3);border-radius:1px;margin-bottom:4px}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-week"]>span{all:unset;padding:8px 0;text-align:center;color:var(--ui-ink-2);font-size:14px;font-weight:500}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-grid"]{all:unset;position:relative;display:block}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-days"]{grid-auto-rows:46px}
@@ -20,10 +20,10 @@
 [data-etch-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-current]{font-weight:700}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-current="date"]:not([aria-pressed="true"]){text-decoration:underline 2px;text-underline-offset:5px}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-days"]>button[data-mark]::after{content:"";bottom:5px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--etch-ac)}
-[data-etch-month]:not(#_):not(#_) [data-ui="month-days"]>button::before{content:"";box-sizing:border-box;inset:1px calc(50% - 22px);border-radius:50%}
+[data-etch-month]:not(#_):not(#_) [data-ui="month-days"]>button::before{content:"";box-sizing:border-box;inset:2px calc(50% - 21px);border-radius:15px}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-days"]>button:active::before{background:var(--ui-fill)}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-pressed="true"]{color:var(--etch-ac);font-weight:700}
-[data-etch-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-pressed="true"]::before{border:2.5px solid var(--etch-ac)}
+[data-etch-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-pressed="true"]::before{border:5px solid var(--etch-ac)}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-pressed="true"][data-mark]::after{bottom:7px}
 [data-etch-month]:not(#_):not(#_) [data-ui="month-days"]>button:focus-visible::before{outline:3px solid var(--etch-ac);outline-offset:-1px}`);
 
@@ -105,7 +105,7 @@
       dressMonth(days, isos, { range, plan, base, tall });
       if (focus) days.querySelector(`[data-day="${focus}"]`)?.focus();
       const on = days.children[at];
-      if (on && spot && spot !== value && !calm.matches && on.animate) on.animate([{ clipPath: "circle(30%)" }, { clipPath: "circle(75%)" }], { duration: 200, easing: EASE, pseudoElement: "::before" });
+      if (on && spot && spot !== value && !calm.matches && on.animate) on.animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)" }], { duration: 200, easing: EASE, pseudoElement: "::before" });
       spot = value || "none";
       back.disabled = !!min && now <= min.slice(0, 7);
       next.disabled = !!max && now >= max.slice(0, 7);

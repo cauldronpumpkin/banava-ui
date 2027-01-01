@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-accordion> 1.0.2. How to use it: spec/notes/accordion.md */
+/* Banava UI, Etch set. <ui-accordion> 2.0.0. How to use it: spec/notes/accordion.md */
 (() => {
   "use strict";
   /* core */
@@ -238,25 +238,218 @@
   /** Titles and large figures: the theme's display font if it has one. */
   const big = "var(--ui-display,var(--ui-font))";
   /* end motion */
+  /* line */
+  // The one line. Components that stand under each other share it: it crosses one, goes down the side, comes back across the
+  // next, and ends in the main button or in a small ring. Each component says in _rail() where the line crosses it; the column
+  // they stand in draws it as one path, in the first of them. Alone, a component keeps its own piece, with both ends finished.
+  const EDGE = 1, TURN = 18, SIDE = 20;
+  style("etch-line", `
+svg[data-ui="line"]:not(#_){position:absolute;top:0;left:0;width:1px;height:1px;margin:0;overflow:visible;pointer-events:none;rotate:none}
+svg[data-ui="line"]:not(#_) path{fill:none;stroke:var(--ui-ink-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;opacity:1}
+svg[data-ui="line"]:not(#_) circle{fill:var(--ui-bg);stroke:var(--ui-ink-3);stroke-width:2.25}`);
+  const n1 = (v) => Math.round(v * 10) / 10;
+  /** A path through [x, y] points with round turns; a third number is the radius of that turn. */
+  const bend = (all, r = TURN) => {
+    const p = all.filter((a, i) => !i || Math.hypot(a[0] - all[i - 1][0], a[1] - all[i - 1][1]) > .4);
+    return p.map((a, i) => {
+      const b = p[i - 1], c = p[i + 1];
+      if (!b) return `M${n1(a[0])} ${n1(a[1])}`;
+      const before = Math.hypot(b[0] - a[0], b[1] - a[1]), after = c && Math.hypot(c[0] - a[0], c[1] - a[1]);
+      const turn = c && Math.min(a[2] ?? r, before / 2, after / 2), flat = c && Math.abs((a[0] - b[0]) * (c[1] - a[1]) - (a[1] - b[1]) * (c[0] - a[0])) < .5;
+      if (!c || flat || turn < .5) return `L${n1(a[0])} ${n1(a[1])}`;
+      const at = (q, long) => `${n1(a[0] + (q[0] - a[0]) / long * turn)} ${n1(a[1] + (q[1] - a[1]) / long * turn)}`;
+      return `L${at(b, before)}Q${n1(a[0])} ${n1(a[1])} ${at(c, after)}`;
+    }).join("");
+  };
+  /** A piece of line a component draws itself, heavy or dark, over the thin one. */
+  const stroke = (host, name = "art", count = 1) => {
+    const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.dataset.ui = name;
+    svg.setAttribute("aria-hidden", "true");
+    svg.append(...Array.from({ length: count }, () => doc.createElementNS("http://www.w3.org/2000/svg", "path")));
+    host?.append(svg);
+    return svg;
+  };
+  const put = (el, name, value) => { if (el.getAttribute(name) !== String(value)) el.setAttribute(name, value); };
+
+  const theirs = (el) => [...el.children].filter((one) => !one.dataset.ui && !one.matches("script,style,template,link,[data-end],[data-start]") && one.getClientRects().length && !/fixed|absolute/.test(getComputedStyle(one).position));
+  const isCard = (el) => el.localName === "ui-card";
+  /** Says where the line crosses it. One that could not be built says nothing, and the line goes round it. */
+  const joins = (el) => el._ready && !!el._rail;
+  /** A card that holds nothing but pieces of the line lets it through. One of another set is a room of its own. */
+  const through = (el) => { if (!isCard(el) || !joins(el) || el.hasAttribute("pressable")) return false; const all = theirs(el); return all.length > 0 && all.every(joins); };
+  /** A wrapper of the app's own whose pieces stand side by side: their box for each row, if all rows are as wide. */
+  const beside = (el) => {
+    if (joins(el) || el.localName.includes("-") || !/^(div|section|form|li|ul|main|article)$/.test(el.localName)) return null;
+    const all = theirs(el);
+    if (all.length < 2 || all.length > 12 || !all.every(joins)) return null;
+    const rows = [];
+    for (const one of all) { const box = one.getBoundingClientRect(), row = rows.at(-1); if (row && Math.abs(row.top - box.top) < 2 && box.left > row.right - 2) { row.parts.push(one); row.right = box.right; row.bottom = Math.max(row.bottom, box.bottom); } else rows.push({ parts: [one], top: box.top, bottom: box.bottom, left: box.left, right: box.right }); }
+    return rows[0].parts.length > 1 && rows.every((row) => Math.abs(row.left - rows[0].left) < 2 && Math.abs(row.right - rows[0].right) < 2) ? rows : null;
+  };
+  /** What stands in a column, from top to bottom; null where something else stands between. */
+  const standing = (col) => theirs(col).flatMap((el) => {
+    if (through(el)) { el.toggleAttribute("data-through", true); return standing(el); }
+    if (isCard(el)) el.toggleAttribute("data-through", false);
+    if (joins(el)) { const { top, bottom, left, right } = el.getBoundingClientRect(); return [{ parts: [el], top, bottom, left, right }]; }
+    return beside(el) || [{ none: el }];
+  });
+
+  class Column {
+    constructor(el) {
+      this.el = el;
+      if (globalThis.ResizeObserver) this.size = new ResizeObserver(() => this.soon());
+      this.size?.observe(el);
+      this.kids = new MutationObserver((list) => { if (list.some((one) => [...one.addedNodes, ...one.removedNodes].some((node) => node.nodeType === 1 && node.dataset?.ui !== "line"))) this.soon(); });
+      this.kids.observe(el, { childList: true });
+      this.seen = new WeakSet([el]);
+      doc.fonts?.ready.then(() => this.soon());
+    }
+    soon() { this._next ||= requestAnimationFrame(() => { this._next = 0; this.draw(); }); }
+    draw() {
+      if (!this.el.isConnected || !this.el.getClientRects().length || through(this.el) || beside(this.el)) return; // Seen through: the column round it draws.
+      if (this.el.closest("ui-letters,ui-long-list,ui-swipe-deck,ui-board,ui-leaderboard")) return this.clear(standing(this.el).filter((one) => !one.none)); // These have lines of their own.
+      if (joins(this.el) && !isCard(this.el)) { const all = standing(this.el).filter((one) => !one.none); for (const one of all) this.sides(one, "", "", "", true); return this.clear(all); } // A piece of the line with rows in it, such as a list to sort.
+      const room = isCard(this.el); // Lines round things in a card would be frames in a frame; what the line itself says stays.
+      const runs = [[]];
+      for (const one of standing(this.el)) {
+        if (one.none) { runs.at(-1).after = one.none; runs.push([]); continue; }
+        for (const part of one.parts) for (const el of [part, part.parentElement]) if (!this.seen.has(el)) { this.seen.add(el); this.size?.observe(el); if (el !== part) this.kids.observe(el, { childList: true }); }
+        one.row = one.parts.every((el) => el.localName === "ui-row");
+        const run = runs.at(-1), last = run.at(-1), near = last && one.top - last.bottom > -2 && one.top - last.bottom < 44 && Math.abs(last.left - one.left) < 3 && Math.abs(last.right - one.right) < 3;
+        if (near && last.row && one.row && one.top - last.bottom < 21 && one.parts[0].parentElement === last.parts.at(-1).parentElement) { last.parts.push(...one.parts); last.bottom = one.bottom; continue; }
+        if (!last || near && !room) run.push(one); else { run.after = one.parts[0]; runs.push([one]); }
+      }
+      for (const run of runs) if (run.length) this.run(run, room);
+    }
+    /** Draws one stretch. Inside a card the pieces stay apart. */
+    run(all, inside) {
+      const host = all[0].parts[0], o = host.getBoundingClientRect();
+      // What only goes along with the line draws none by itself, and neither does a frame in a card.
+      for (const one of all) one.room = one.parts[0]._room;
+      if (all.every((one) => one.room === "soft") || inside && all[0].room) { for (const one of all) this.sides(one, "", "", "", true); this.clear(all); return; }
+      const points = [], lone = all.length < 2;
+      let side = lone && all[0].room ? "r" : "l", ring = null;
+      const from = side;
+      all.forEach((one, i) => {
+        const x = [one.left - o.left, one.top - o.top], under = one.room && i && all[i - 1].parts.length === 1 && all[i - 1].parts[0]._lid, above = i && !under ? side : ""; // Under a lid a room needs no line of its own over it.
+        let rail;
+        if (under) rail = [];
+        else if (one.row || one.room) rail = [[one.left - o.left + EDGE, x[1] + EDGE], [one.right - o.left - EDGE, x[1] + EDGE]];
+        else rail = one.parts.flatMap((el, k) => {
+          // Of several side by side only the outer ones have an end.
+          const box = el.getBoundingClientRect(), many = one.parts.length - 1, way = many && lone && k === many ? "r" : side, end = !many || (lone ? k === 0 || k === many : i === 0 && k === (side === "r" ? many : 0));
+          return el._rail(way, lone && !many, i === 0 && end, i === all.length - 1).map(([a, b, r]) => r === undefined ? [a + box.left - o.left, b + box.top - o.top] : [a + box.left - o.left, b + box.top - o.top, r]); });
+        if (side === "r" && !under && rail[0][0] < rail.at(-1)[0]) rail.reverse();
+        points.push(...rail);
+        const was = side;
+        if (!under) side = rail.at(-1)[0] > (one.left + one.right) / 2 - o.left ? "r" : "l";
+        const last = i === all.length - 1;
+        this.sides(one, above, one.room || !last ? side : "", one.room ? "" : was);
+        if (!last) return;
+        const end = this.button(all.after, one, side, o), low = one.bottom - o.top - EDGE, edge = (at) => (at === "r" ? one.right - o.left - EDGE : one.left - o.left + EDGE);
+        if (one.room) {
+          if (end && end.side === side) points.push([edge(side), end.y]);
+          else {
+            const over = side === "r" ? "l" : "r";
+            points.push([edge(side), low], [edge(over), low]);
+            if (end) points.push([edge(over), end.y]); else ring = [edge(over), low];
+          }
+        } else if (end && end.side === side) points.push([edge(side), end.y]);
+        else if (!lone && !one.parts.at(-1)._ends) ring = rail.at(-1);
+      });
+      if (ring) { const over = points.at(-1), before = points.at(-2), long = Math.hypot(over[0] - before[0], over[1] - before[1]) || 1; points[points.length - 1] = [over[0] - (over[0] - before[0]) / long * 5, over[1] - (over[1] - before[1]) / long * 5]; }
+      const svg = host._line ||= (() => { const art = stroke(null, "line"); art.append(doc.createElementNS("http://www.w3.org/2000/svg", "circle")); return art; })();
+      if (svg.parentNode !== host) host.prepend(svg); // Under what the component draws itself.
+      svg.style.display = "";
+      const fresh = !svg._once;
+      svg._once = true;
+      put(svg.firstChild, "d", bend(points));
+      const dot = svg.lastChild;
+      dot.style.display = ring ? "" : "none";
+      if (ring) { put(dot, "cx", n1(ring[0] + (ring[0] > o.width / 2 ? -1 : 1))); put(dot, "cy", n1(ring[1])); put(dot, "r", 5); }
+      if (fresh && !calm.matches && svg.animate) { svg.firstChild.setAttribute("pathLength", 1); svg.firstChild.animate([{ strokeDasharray: "0 2" }, { strokeDasharray: "1 2" }], { duration: 700, easing: "cubic-bezier(.3,.1,.2,1)" }).onfinish = () => svg.firstChild.removeAttribute("pathLength"); }
+      this.clear(all, host);
+    }
+    clear(all, host) { for (const one of all) for (const el of one.parts) if (el !== host && el._line) el._line.style.display = "none"; }
+    /** Room for the line where it goes down beside what a piece holds: above its crossing and below it. */
+    sides(one, above, below, was, apart) {
+      one.parts.forEach((el, i) => {
+        const first = i === 0 || one.row, last = i === one.parts.length - 1 || one.row, room = (way, at, end) => (way === at && end ? SIDE : 0);
+        const set = (name, px) => { px += "px"; if (el.style.getPropertyValue(name) !== px) el.style.setProperty(name, px); };
+        set("--etch-al", room(above, "l", first)); set("--etch-ar", room(above, "r", last)); set("--etch-bl", room(below, "l", first)); set("--etch-br", room(below, "r", last));
+        if (!one.room) return;
+        set("--etch-pad", one.room === "soft" && !apart ? 18 : 0);
+        put(el, "data-down", below);
+      });
+    }
+    /** The main button right under a stretch, if the line can run down into it. */
+    button(el, one, side, o) {
+      const all = !el ? [] : el.localName === "ui-button" || el.localName === "ui-action-bar" ? [el] : el.localName.includes("-") ? [] : [...el.querySelectorAll("ui-button,ui-action-bar")];
+      for (const button of all) {
+        const box = button.getBoundingClientRect();
+        if (/quiet|plain|danger/.test(button.getAttribute("kind")) || box.top - one.bottom > 44 || box.top < one.bottom - 2) continue;
+        for (const way of [side, side === "r" ? "l" : "r"]) if (way === "l" ? Math.abs(box.left - one.left) < 4 : Math.abs(box.right - one.right) < 4) return { side: way, y: box.top - o.top + 15 };
+      }
+      return null;
+    }
+  }
+  /** Draws the line again around el: where it stands may have changed, or what it shows. now: in this frame, while it moves. */
+  const lineUp = (el, now) => {
+    let col = el.parentElement;
+    while (col && (through(col) || beside(col))) col = col.parentElement;
+    if (!col) return;
+    col._etchLine ||= new Column(col);
+    if (now) col._etchLine.draw(); else col._etchLine.soon();
+  };
+  /** Moves el._x (or another number) to a new place and draws on the way, so that the heavy piece and the thin line it leaves move as one. */
+  const glide = (el, to, draw, time = 300, key = "_x") => {
+    const from = el[key], runs = el._runs ||= {};
+    cancelAnimationFrame(runs[key]);
+    if (from === undefined || from === to || calm.matches || !el.isConnected) { el[key] = to; return draw(false); }
+    const start = performance.now(), go = (now) => {
+      const k = Math.min(1, Math.max(0, (now - start) / time));
+      el[key] = from + (to - from) * (1 - (1 - k) ** 3);
+      draw(true);
+      if (k < 1) runs[key] = requestAnimationFrame(go);
+    };
+    runs[key] = requestAnimationFrame(go);
+  };
+  /** Where you write, the line lies like a tray: an end that leads nowhere is turned up. */
+  const tray = (el, y, side, lone, first) => {
+    const w = el.offsetWidth, l = lone || first && side === "l", r = lone || first && side === "r";
+    return [...(l ? [[EDGE, y - 13]] : []), [EDGE, y], [w - EDGE, y], ...(r ? [[w - EDGE, y - 13]] : [])];
+  };
+  /** The heavy line of a tray: it runs out while you write, and stays red while something is wrong. */
+  const trayStyle = (box, busy, wrong) => `${box}{border-radius:0;box-shadow:none;background:none}${box}::after{content:"";position:absolute;left:0;right:0;bottom:-1.5px;height:5px;border-radius:3px;background:var(--etch-ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--etch-ease)}${busy}::after{transform:none}${wrong}::after{transform:none;background:var(--ui-bad)}@media (prefers-reduced-motion:reduce){${box}::after{transition:none}}`;
+  /* end line */
   /* component */
 
+  // The line runs over it, down beside the headings and back; beside an open part it is heavy.
   style("etch-accordion", `
-ui-accordion{display:grid;border-top:1px solid var(--ui-ink-3);color:var(--ui-ink);font:400 var(--ui-text)/1.5 var(--ui-font)}
-ui-accordion>details{box-sizing:border-box;margin:0;padding:0;border:0;border-bottom:1px solid var(--ui-line);background:none;overflow:hidden}
-ui-accordion>details[data-open]{border-bottom-color:var(--ui-ink-3)}
-ui-accordion>details>summary{position:relative;display:flex;align-items:center;list-style:none;box-sizing:border-box;min-height:58px;margin:0;padding:12px 44px 12px 0;font-size:calc(var(--ui-text)*1.0625);font-weight:600;line-height:1.3;outline:0;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-accordion{position:relative;display:grid;padding:3px var(--etch-br,0px) 3px var(--etch-bl,0px);color:var(--ui-ink);font:400 var(--ui-text)/1.5 var(--ui-font)}
+ui-accordion>details{position:relative;box-sizing:border-box;margin:0;padding:0;border:0;background:none}
+ui-accordion>details[data-turning]{overflow:hidden}
+ui-accordion>details+details{border-top:1.5px solid var(--ui-line)}
+ui-accordion>details::before{content:"";position:absolute;z-index:1;left:calc(var(--etch-bl,0px)*-1 - 1.5px);top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--etch-ac);scale:1 0;transform-origin:50% 0;transition:scale .28s var(--etch-ease)}
+ui-accordion[data-down="r"]>details::before{left:auto;right:calc(var(--etch-br,0px)*-1 - 1.5px)}
+ui-accordion:is([data-down="l"],[data-down="r"])>details[data-open]::before{scale:1}
+ui-accordion>details[data-turning]::before{visibility:hidden}
+ui-accordion>details>summary{position:relative;display:flex;align-items:center;list-style:none;box-sizing:border-box;min-height:60px;margin:0;padding:12px 44px 12px 0;font-size:calc(var(--ui-text)*1.0625);font-weight:600;line-height:1.3;outline:0;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-accordion>details>summary::-webkit-details-marker{display:none}
-ui-accordion>details>summary::before,ui-accordion>details>summary::after{content:"";position:absolute;right:4px;top:calc(50% - 1px);width:18px;height:2px;border-radius:1px;background:currentColor;transition:scale .22s var(--etch-ease)}
+ui-accordion>details>summary::before,ui-accordion>details>summary::after{content:"";position:absolute;right:2px;top:calc(50% - 1.5px);width:20px;height:3px;border-radius:2px;background:currentColor;transition:scale .22s var(--etch-ease)}
 ui-accordion>details>summary::after{rotate:90deg}
-ui-accordion>details[data-open]>summary{color:var(--etch-ac)}
+ui-accordion>details[data-open]>summary{color:var(--etch-ac);font-weight:700}
 ui-accordion>details[data-open]>summary::after{scale:0 1}
 ui-accordion>details>summary:active{color:var(--etch-ac)}
-ui-accordion>details>summary:focus-visible{outline:3px solid var(--etch-ac);outline-offset:-3px;border-radius:8px}
+ui-accordion>details>summary:focus-visible{outline:3px solid var(--ui-ink);outline-offset:-3px;border-radius:14px}
 ui-accordion>details>:not(summary){color:var(--ui-ink-2);margin:0 0 14px}
 ui-accordion>details>:last-child:not(summary){margin-bottom:20px}
-@media (prefers-reduced-motion:reduce){ui-accordion>details>summary::before,ui-accordion>details>summary::after{transition:none}}`);
+@media (prefers-reduced-motion:reduce){ui-accordion>details::before,ui-accordion>details>summary::before,ui-accordion>details>summary::after{transition:none}}`);
 
   class Accordion extends UI {
+    get _room() { return true; }
+    _rail() { return []; }
     get parts() { return [...this.children].filter((el) => el.localName === "details"); }
     build() {
       this._moves = new WeakMap();
@@ -280,11 +473,12 @@ ui-accordion>details>:last-child:not(summary){margin-bottom:20px}
       if (open) part.open = true;
       if (calm.matches || !part.animate) { part.open = open; return; }
       const to = open ? part.scrollHeight : part.firstElementChild.offsetHeight;
+      part.toggleAttribute("data-turning", true);
       const move = part.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: open ? 280 : 200, easing: EASE });
       this._moves.set(part, move);
-      move.onfinish = () => { this._moves.delete(part); part.open = open; };
+      move.onfinish = () => { part.toggleAttribute("data-turning", false); this._moves.delete(part); part.open = open; };
     }
-    draw() { this.parts.forEach((el) => el.toggleAttribute("data-open", el.open)); }
+    draw() { lineUp(this); this.parts.forEach((el) => el.toggleAttribute("data-open", el.open)); }
   }
   reflect(Accordion, [], ["single"]);
   define("ui-accordion", Accordion);

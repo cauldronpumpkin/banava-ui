@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-button> 1.1.2. How to use it: spec/notes/button.md */
+/* Banava UI, Etch set. <ui-button> 2.0.0. How to use it: spec/notes/button.md */
 (() => {
   "use strict";
   /* core */
@@ -304,7 +304,7 @@
     undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
@@ -315,28 +315,28 @@
   const look = {
     ac: "var(--etch-ac)", pick: "var(--ui-accent)", onPick: "var(--ui-on-accent)", edge: "var(--ui-ink-3)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
     slot: "color-mix(in srgb,var(--ui-ink) 7%,var(--ui-bg))", well: "var(--ui-raised)", page: "var(--ui-bg)", mid: "var(--ui-ink-3)", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
-    ease: "var(--etch-ease)", time: ".26s", round: "14px", small: "10px", strong: 650, plain: 400,
-    title: (px) => `font:450 ${px}px/1.2 ${big};letter-spacing:-.01em`,
-    figure: (px) => `font:400 ${px}px/1 ${big};letter-spacing:-.03em;font-variant-numeric:lining-nums`,
-    focus: "outline:3px solid var(--etch-ac);outline-offset:2px",
-    /** Something to tap that can be chosen: a fine outline that turns heavy. */
-    key: (s, on) => `${s}{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink)}${s}:active{background:var(--ui-fill)}${s}${on}{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac);font-weight:650}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:2px}`,
+    ease: "var(--etch-ease)", time: ".3s", round: "22px", small: "13px", strong: 700, plain: 500,
+    title: (px) => `font:450 ${px}px/1.25 ${big};letter-spacing:-.015em`,
+    figure: (px) => `font:450 ${px}px/1 ${big};letter-spacing:-.035em`,
+    focus: "outline:3px solid var(--ui-ink);outline-offset:3px",
+    /** Something to tap that can be chosen: the thin line goes round it, and turns heavy. */
+    key: (s, on) => `${s}{border-radius:20px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);color:var(--ui-ink);transition:box-shadow .2s var(--etch-ease)}${s}:active{box-shadow:inset 0 0 0 4px var(--etch-ac)}${s}${on}{box-shadow:inset 0 0 0 5px var(--etch-ac);color:var(--etch-ac);font-weight:700}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
     /** The main thing to press. */
-    solid: (s) => `${s}{border-radius:26px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:600}${s}:active{box-shadow:inset 0 0 0 60px color-mix(in srgb,currentColor 16%,transparent)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}`,
+    solid: (s) => `${s}{border-radius:32px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:700}${s}:active{box-shadow:inset 0 0 0 60px color-mix(in srgb,currentColor 16%,transparent)}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
     /** A small control beside other things: ringed. */
-    knob: (s) => `${s}{border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:2px}`,
+    knob: (s) => `${s}{border-radius:24px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
     /** An icon to tap without a face of its own. */
-    bare: (s) => `${s}{border-radius:50%;color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:-2px}`,
-    /** The frame of something you write in: an empty part behind it. */
-    box: (s, busy, wrong) => `${s}{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3)}${busy}{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    bare: (s) => `${s}{border-radius:24px;color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:-2px}`,
+    /** The frame of something you write in. */
+    box: (s, busy, wrong) => `${s}{border-radius:22px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);transition:box-shadow .2s var(--etch-ease)}${busy}{box-shadow:inset 0 0 0 4px var(--etch-ac)}${wrong}{box-shadow:inset 0 0 0 4px var(--ui-bad)}`,
     /** A surface of its own on the page. */
-    group: (s) => `${s}{border-top:1px solid var(--ui-ink-3)}`,
+    group: (s) => `${s}{border-radius:22px;box-shadow:inset 0 0 0 2px var(--ui-ink-3)}`,
     /** A list that lies over the page for a moment. */
-    float: (s) => `${s}{border:1.5px solid var(--ui-ink-3);border-radius:14px;background:var(--ui-raised);color:var(--ui-ink)}`,
-    /** Something new comes in: it is uncovered from its top edge. */
-    arrive: (el, time = 260, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ clipPath: "inset(-4px -4px 100% -4px)" }, { clipPath: "inset(-4px)" }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    float: (s) => `${s}{border:2px solid var(--ui-ink-3);border-radius:22px;background:var(--ui-raised);color:var(--ui-ink)}`,
+    /** Something new comes in: it is uncovered from its left, as a line is drawn. */
+    arrive: (el, time = 320, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ clipPath: "inset(-6px 100% -6px -6px)" }, { clipPath: "inset(-6px)" }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
     /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
-    ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 9, thick: 20,
+    ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 12, thick: 20,
   };
   /* end look */
   /* more-button */
@@ -427,19 +427,19 @@ ui-stat [data-long]{min-width:0;white-space:normal;overflow-wrap:anywhere}`;
   /* component */
 
   style("etch-button", `
-ui-button{--_face:var(--ui-primary);--_text:var(--ui-on-primary);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;min-height:52px;padding:6px 26px;border-radius:26px;background:var(--_face);color:var(--_text);font:600 calc(var(--ui-text)*1.0625)/1.15 var(--ui-font);white-space:nowrap;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-button{--_face:var(--ui-primary);--_text:var(--ui-on-primary);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;min-height:54px;padding:6px 26px;border-radius:30px;background:var(--_face);color:var(--_text);font:700 calc(var(--ui-text)*1.0625)/1.15 var(--ui-font);white-space:nowrap;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-button[wide]{display:flex;width:100%}
 ui-button[size="small"]{min-height:44px;padding:4px 20px;border-radius:22px;font-size:var(--ui-text)}
-ui-button[kind="accent"]{--_face:transparent;--_text:var(--etch-ac);box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
+ui-button[kind="accent"]{--_face:transparent;--_text:var(--etch-ac);box-shadow:inset 0 0 0 5px var(--etch-ac)}
 ui-button[kind="danger"]{--_face:var(--ui-bad);--_text:var(--ui-surface)}
-ui-button[kind="quiet"]{--_face:transparent;--_text:var(--ui-ink);box-shadow:inset 0 0 0 1.5px var(--ui-ink-3)}
+ui-button[kind="quiet"]{--_face:transparent;--_text:var(--ui-ink);box-shadow:inset 0 0 0 2px var(--ui-ink-3)}
 ui-button[kind="plain"]{--_face:transparent;--_text:var(--ui-ink);padding-inline:12px;text-decoration:underline 1.5px;text-underline-offset:5px}
 ui-button::before{content:none;flex:none;width:1.3em;height:1.3em;margin-left:-3px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-button[icon]::before{content:""}
 ui-button::after{content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;transition:opacity .25s;pointer-events:none}
 ui-button:active::after{opacity:.16;transition-duration:0s}
-ui-button[kind="quiet"]:active,ui-button[kind="plain"]:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
-ui-button:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}
+ui-button[kind="quiet"]:active,ui-button[kind="plain"]:active{box-shadow:inset 0 0 0 5px var(--etch-ac)}
+ui-button:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
 ui-button[disabled]{opacity:.42;pointer-events:none}
 ui-button[loading]{color:transparent;pointer-events:none}
 ui-button[loading]::before{background:transparent}

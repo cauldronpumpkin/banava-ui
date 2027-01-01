@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-menu> 1.1.1. How to use it: spec/notes/menu.md */
+/* Banava UI, Etch set. <ui-menu> 2.0.0. How to use it: spec/notes/menu.md */
 (() => {
   "use strict";
   /* core */
@@ -304,7 +304,7 @@
     undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
@@ -401,19 +401,19 @@ ui-menu[hold][data-press]>:not([data-ui]){scale:.98;transition:scale .4s}`;
 
   style("etch-menu", `
 ui-menu{position:relative;display:inline-block}
-[data-etch-menu]:not(#_):not(#_){display:none;position:fixed;z-index:70;inset:auto;margin:0;box-sizing:border-box;min-width:216px;max-width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 24px - var(--safe-top,0px) - var(--safe-bottom,0px));overflow:hidden auto;border:1.5px solid var(--ui-ink-3);border-radius:14px;padding:4px 16px;background:var(--ui-raised);color:var(--ui-ink);font:400 calc(var(--ui-text)*1.0625)/1.2 var(--ui-font);letter-spacing:0;box-shadow:none;corner-shape:round;outline:0;-webkit-user-select:none;user-select:none}
+[data-etch-menu]:not(#_):not(#_){display:none;position:fixed;z-index:70;inset:auto;margin:0;box-sizing:border-box;min-width:216px;max-width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 24px - var(--safe-top,0px) - var(--safe-bottom,0px));overflow:hidden auto;border:2px solid var(--ui-ink-3);border-radius:22px;padding:4px 18px;background:var(--ui-raised);color:var(--ui-ink);font:400 calc(var(--ui-text)*1.0625)/1.2 var(--ui-font);letter-spacing:0;box-shadow:none;corner-shape:round;outline:0;-webkit-user-select:none;user-select:none}
 [data-etch-menu]:not(#_):not(#_)[data-shown]{display:block}
 [data-etch-menu]:not(#_):not(#_)::backdrop{background:transparent}
 [data-etch-menu]:not(#_):not(#_)>button{all:unset;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;min-height:50px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-[data-etch-menu]:not(#_):not(#_)>button+button{border-top:1px solid var(--ui-line)}
+[data-etch-menu]:not(#_):not(#_)>button+button{border-top:1.5px solid var(--ui-line)}
 [data-etch-menu]:not(#_):not(#_)>button::before{content:"";flex:none;width:23px;height:23px;background:currentColor;opacity:1;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 [data-etch-menu]:not(#_):not(#_)>button:not([data-icon])::before{display:none}
-[data-etch-menu]:not(#_):not(#_)>button:active{background:none;color:var(--etch-ac);text-decoration:underline 2px;text-underline-offset:5px}
+[data-etch-menu]:not(#_):not(#_)>button:active{background:none;color:var(--etch-ac);text-decoration:underline 3px;text-underline-offset:5px}
 [data-etch-menu]:not(#_):not(#_)>button:hover{background:none}
-[data-etch-menu]:not(#_):not(#_)>button:focus-visible{background:none;outline:3px solid var(--etch-ac);outline-offset:-2px;border-radius:8px}
+[data-etch-menu]:not(#_):not(#_)>button:focus-visible{background:none;outline:3px solid var(--ui-ink);outline-offset:-2px;border-radius:14px}
 [data-etch-menu]:not(#_):not(#_)>button[data-tone="danger"]{color:var(--ui-bad)}
 [data-etch-menu]:not(#_):not(#_)>button:disabled{opacity:.42;pointer-events:none}
-[data-etch-menu]:not(#_):not(#_)>hr{margin:0;border:0;border-top:1.5px solid var(--ui-ink-3)}
+[data-etch-menu]:not(#_):not(#_)>hr{margin:0;border:0;border-top:2px solid var(--ui-ink-3)}
 ${holdStyle}`);
 
   class Menu extends UI {

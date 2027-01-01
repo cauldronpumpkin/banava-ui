@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-side-menu> 1.0.2. How to use it: spec/notes/side-menu.md */
+/* Banava UI, Etch set. <ui-side-menu> 2.0.0. How to use it: spec/notes/side-menu.md */
 (() => {
   "use strict";
   /* core */
@@ -304,7 +304,7 @@
     undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
@@ -360,18 +360,19 @@
   /* component */
 
   style("etch-side-menu", `
-ui-side-menu{display:none;position:fixed;z-index:60;inset:0 auto 0 0;width:min(310px,86vw);height:auto;max-height:none;margin:0;box-sizing:border-box;border:solid transparent;border-width:var(--safe-top,0px) 0 var(--safe-bottom,0px);box-shadow:1.5px 0 0 var(--ui-ink-3);padding:30px 20px 20px;overflow:hidden auto;overscroll-behavior:contain;background:var(--ui-raised);color:var(--ui-ink);font:400 calc(var(--ui-text)*1.0625)/1.2 var(--ui-font);outline:0;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+ui-side-menu{display:none;position:fixed;z-index:60;inset:0 auto 0 0;width:min(310px,86vw);height:auto;max-height:none;margin:0;box-sizing:border-box;border:solid transparent;border-width:var(--safe-top,0px) 0 var(--safe-bottom,0px);padding:30px 20px 20px 16px;overflow:hidden auto;overscroll-behavior:contain;background:linear-gradient(var(--ui-ink-3) 0 0) 100% 0/2px 100% no-repeat var(--ui-raised);color:var(--ui-ink);font:400 calc(var(--ui-text)*1.0625)/1.2 var(--ui-font);outline:0;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 ui-side-menu[data-shown]{display:block}
 ${veil("ui-side-menu","rgb(20 17 18/.6)")}
-ui-side-menu>[data-ui="title"]{margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--ui-ink-3);font:450 28px/1.2 ${big};letter-spacing:-.012em}
-ui-side-menu>button{all:unset;display:flex;align-items:center;gap:15px;box-sizing:border-box;width:100%;height:52px;margin:2px 0;padding:0 18px;border-radius:26px;color:var(--ui-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-side-menu>[data-ui="title"]{margin:0 8px 18px;font:450 32px/1.2 ${big};letter-spacing:-.012em}
+ui-side-menu>button{all:unset;display:flex;align-items:center;gap:15px;box-sizing:border-box;width:100%;height:56px;margin:2px 0;padding:0 18px;border-radius:24px;color:var(--ui-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-side-menu>button::before{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-side-menu>button:not([data-icon])::before{display:none}
 ui-side-menu>button[data-badge]::after{content:attr(data-badge);margin-left:auto;font-weight:600;font-size:var(--ui-text);font-variant-numeric:tabular-nums}
-ui-side-menu>button[aria-current]{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac);font-weight:650}
+ui-side-menu>button[aria-current]{position:relative;width:calc(100% + 20px);padding-right:38px;border-radius:24px 0 0 24px;background:var(--ui-raised);color:var(--etch-ac);font-weight:700}
+ui-side-menu>button[aria-current]{border:solid var(--etch-ac);border-width:6px 0 6px 6px;padding-left:12px}
 ui-side-menu>button:active{background:var(--ui-fill)}
-ui-side-menu>button:focus-visible{outline:3px solid var(--etch-ac);outline-offset:-1px}
-ui-side-menu>hr{margin:12px 0;border:0;border-top:1px solid var(--ui-line)}`);
+ui-side-menu>button:focus-visible{outline:3px solid var(--ui-ink);outline-offset:-7px}
+ui-side-menu>hr{margin:12px 0;border:0;border-top:1.5px solid var(--ui-line)}`);
 
   class SideMenu extends UI {
     static observedAttributes = ["open", "label", "value"];

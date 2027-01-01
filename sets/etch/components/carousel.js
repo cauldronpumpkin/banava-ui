@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-carousel> 1.0.2. How to use it: spec/notes/carousel.md */
+/* Banava UI, Etch set. <ui-carousel> 2.0.0. How to use it: spec/notes/carousel.md */
 (() => {
   "use strict";
   /* core */
@@ -246,11 +246,11 @@ ui-carousel[bleed]{margin-inline:calc(var(--ui-gap)*-1);padding-inline:var(--ui-
 ui-carousel::-webkit-scrollbar{display:none}
 ui-carousel>*{scroll-snap-align:start;scroll-snap-stop:always;min-width:0;box-sizing:border-box}
 ui-carousel>:first-child:nth-last-child(2){grid-column:1;width:calc(100%/.86)}
-ui-carousel>[data-ui="dots"]{grid-area:2/1;position:sticky;left:0;justify-self:start;align-self:end;width:var(--_w,100%);height:5px;display:flex;justify-content:flex-start;scroll-snap-align:none;pointer-events:none}
-ui-carousel>[data-ui="dots"]>span{position:relative;display:flex;gap:6px}
-ui-carousel>[data-ui="dots"] i{width:28px;height:5px;background:linear-gradient(var(--ui-ink-3) 0 0) center/100% 1.5px no-repeat}
-ui-carousel>[data-ui="dots"] b{position:absolute;inset:0;background:var(--etch-ac);clip-path:inset(0 var(--_r) 0 var(--_l))}
-ui-carousel:focus-visible>[data-ui="dots"]>span{outline:3px solid var(--etch-ac);outline-offset:5px}
+ui-carousel>[data-ui="dots"]{grid-area:2/1;position:sticky;left:0;justify-self:start;align-self:end;width:var(--_w,100%);height:6px;display:flex;justify-content:flex-start;scroll-snap-align:none;pointer-events:none}
+ui-carousel>[data-ui="dots"]>span{position:relative;display:flex;gap:0}
+ui-carousel>[data-ui="dots"] i{width:36px;height:6px;background:linear-gradient(var(--ui-ink-3) 0 0) center/100% 2px no-repeat}
+ui-carousel>[data-ui="dots"] b{position:absolute;inset:0;background:var(--etch-ac);clip-path:inset(0 var(--_r) 0 var(--_l) round 3px)}
+ui-carousel:focus-visible>[data-ui="dots"]>span{outline:3px solid var(--ui-ink);outline-offset:5px}
 ui-carousel[data-one]{grid-template-rows:auto}
 ui-carousel[data-one]>[data-ui="dots"]{display:none}`);
 

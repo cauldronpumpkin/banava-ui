@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-empty> 1.1.1. How to use it: spec/notes/empty.md */
+/* Banava UI, Etch set. <ui-empty> 2.0.0. How to use it: spec/notes/empty.md */
 (() => {
   "use strict";
   /* core */
@@ -304,7 +304,7 @@
     undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
@@ -313,8 +313,8 @@
 
   style("etch-empty", `
 ui-empty{display:grid;justify-items:center;gap:8px;padding:34px 20px;text-align:center;color:var(--ui-ink-2);font:400 var(--ui-text)/1.45 var(--ui-font)}
-ui-empty>[data-ui="art"]{position:relative;display:grid;place-items:center;width:84px;height:84px;margin:0 0 14px;border-radius:50%;color:var(--ui-ink)}
-ui-empty>[data-ui="art"]::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--ui-ink-3) calc(var(--_tall)*100%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));--_tall:1}
+ui-empty>[data-ui="art"]{position:relative;display:grid;place-items:center;width:92px;height:92px;margin:0 0 14px;border-radius:50%;color:var(--ui-ink)}
+ui-empty>[data-ui="art"]::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--ui-ink-3) calc(var(--_tall)*100%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));--_tall:1}
 ui-empty>[data-ui="art"]::after{content:"";width:38px;height:38px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-empty>[data-ui="label"]{margin:0;color:var(--ui-ink);font:450 24px/1.25 ${big};letter-spacing:-.012em;text-wrap:balance}
 ui-empty>[data-ui="note"]{margin:0;max-width:30ch;text-wrap:balance}
@@ -322,7 +322,7 @@ ui-empty>[data-ui="note"]:empty{display:none}
 ui-empty>:not([data-ui]){margin-top:16px}
 ui-empty[tone="good"]>[data-ui="art"]{color:var(--ui-good)}
 ui-empty[tone="bad"]>[data-ui="art"]{color:var(--ui-bad)}
-ui-empty:is([tone="good"],[tone="bad"])>[data-ui="art"]::before{background:conic-gradient(currentColor calc(var(--_tall)*100%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}`);
+ui-empty:is([tone="good"],[tone="bad"])>[data-ui="art"]::before{background:conic-gradient(currentColor calc(var(--_tall)*100%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5.5px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 5.5px),#000 calc(100% - 5px))}`);
 
   class Empty extends UI {
     static observedAttributes = ["icon", "label", "note", "tone"];

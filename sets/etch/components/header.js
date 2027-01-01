@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-header> 1.0.2. How to use it: spec/notes/header.md */
+/* Banava UI, Etch set. <ui-header> 2.0.0. How to use it: spec/notes/header.md */
 (() => {
   "use strict";
   /* core */
@@ -304,7 +304,7 @@
     undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
@@ -312,25 +312,25 @@
   /* component */
 
   style("etch-header", `
-ui-header{--_s:0;position:sticky;z-index:30;top:0;display:flex;align-items:center;gap:4px;box-sizing:border-box;min-height:calc(60px + var(--safe-top,0px));padding:var(--safe-top,0px) 16px 0 20px;color:var(--ui-ink);font:400 var(--ui-text)/1.2 var(--ui-font);-webkit-user-select:none;user-select:none}
+ui-header{--_s:0;position:sticky;z-index:30;top:0;display:flex;align-items:center;gap:4px;box-sizing:border-box;min-height:calc(62px + var(--safe-top,0px));padding:var(--safe-top,0px) 16px 0 20px;color:var(--ui-ink);font:400 var(--ui-text)/1.2 var(--ui-font);-webkit-user-select:none;user-select:none}
 ui-header[back]{padding-left:10px}
 ui-header[large]{margin-bottom:64px}
 ui-header[large][note]{margin-bottom:88px}
 ui-header::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--ui-bg);border-bottom:1px solid transparent}
 ui-header[data-stuck]::before{border-color:var(--ui-ink-3)}
 ui-header>[data-ui="back"]{all:unset;flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:6px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-ui-header>[data-ui="back"]::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
-ui-header>[data-ui="back"]:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}
-ui-header>[data-ui="back"]:focus-visible{outline:3px solid var(--etch-ac)}
+ui-header>[data-ui="back"]::before{content:"";width:26px;height:26px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
+ui-header>[data-ui="back"]:active{box-shadow:inset 0 0 0 5px var(--etch-ac);color:var(--etch-ac)}
+ui-header>[data-ui="back"]:focus-visible{outline:3px solid var(--ui-ink)}
 ui-header>[data-ui="text"]{flex:1;min-width:0;display:grid;gap:2px}
 ui-header [data-ui="label"],ui-header [data-ui="note"]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-ui-header [data-ui="label"]{margin:0;font:450 21px/1.25 ${big};letter-spacing:-.008em}
+ui-header [data-ui="label"]{margin:0;font:450 23px/1.25 ${big};letter-spacing:-.012em}
 ui-header [data-ui="note"]{color:var(--ui-ink-2);font-size:14px}
 ui-header [data-ui="note"]:empty{display:none}
 ui-header[large]>[data-ui="text"]{clip-path:inset(0 calc(min(1,5 - var(--_s)*5)*100%) 0 0)}
 ui-header>[data-ui="big"]{position:absolute;z-index:-2;top:100%;left:20px;right:20px;translate:0 var(--_y,0px);pointer-events:none}
 ui-header[data-stuck]>[data-ui="big"]{visibility:hidden}
-ui-header>[data-ui="big"]>b{display:block;margin-top:-4px;font:450 41px/1.2 ${big};letter-spacing:-.018em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ui-header>[data-ui="big"]>b{display:block;margin-top:-4px;font:450 42px/1.2 ${big};letter-spacing:-.018em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ui-header>[data-ui="big"]>small{display:block;margin-top:4px;font-size:var(--ui-text);color:var(--ui-ink-2)}
 ui-header>[data-ui="big"]>small:empty{display:none}
 ui-header:not([large])>[data-ui="big"]{display:none}

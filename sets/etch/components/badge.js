@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-badge> 1.0.2. How to use it: spec/notes/badge.md */
+/* Banava UI, Etch set. <ui-badge> 2.0.0. How to use it: spec/notes/badge.md */
 (() => {
   "use strict";
   /* core */
@@ -241,7 +241,7 @@
   /* component */
 
   style("etch-badge", `
-ui-badge{--_tone:var(--ui-ink);display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-width:26px;height:26px;padding:0 10px;justify-content:center;border-radius:13px;box-shadow:inset 0 0 0 1.5px var(--_tone);color:var(--_tone);font:600 14px/1 var(--ui-font);font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:middle}
+ui-badge{--_tone:var(--ui-ink);display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-width:26px;height:26px;padding:0 10px;justify-content:center;border-radius:13px;box-shadow:inset 0 0 0 2px var(--_tone);color:var(--_tone);font:700 14px/1 var(--ui-font);font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:middle}
 ui-badge[tone="good"]{--_tone:var(--ui-good)}
 ui-badge[tone="warn"]{--_tone:var(--ui-warn)}
 ui-badge[tone="bad"]{--_tone:var(--ui-bad)}

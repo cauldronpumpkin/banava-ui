@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-search> 1.0.2. How to use it: spec/notes/search.md */
+/* Banava UI, Etch set. <ui-search> 2.0.0. How to use it: spec/notes/search.md */
 (() => {
   "use strict";
   /* core */
@@ -246,7 +246,7 @@
     search: '<circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.5 15.5l5.5 5.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
@@ -254,18 +254,18 @@
   /* component */
 
   style("etch-search", `
-ui-search{position:relative;display:flex;align-items:center;box-sizing:border-box;height:50px;border-radius:25px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink);font:400 calc(var(--ui-text)*1.0625)/1.2 var(--ui-font)}
-ui-search:focus-within{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
+ui-search{position:relative;display:flex;align-items:center;box-sizing:border-box;height:54px;border-radius:27px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);color:var(--ui-ink);font:400 calc(var(--ui-text)*1.0625)/1.2 var(--ui-font)}
+ui-search:focus-within{box-shadow:inset 0 0 0 4px var(--etch-ac)}
 ui-search>[data-ui="glass"]{position:absolute;left:17px;width:23px;height:23px;background:var(--ui-ink-2);pointer-events:none;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-search:focus-within>[data-ui="glass"]{background:var(--etch-ac)}
-ui-search>input{all:unset;box-sizing:border-box;flex:1;width:100%;min-width:0;height:50px;padding:0 50px;color:var(--ui-ink);caret-color:var(--etch-ac);font:400 max(16px,calc(var(--ui-text)*1.0625))/1.2 var(--ui-font)}
+ui-search>input{all:unset;box-sizing:border-box;flex:1;width:100%;min-width:0;height:54px;padding:0 52px;color:var(--ui-ink);caret-color:var(--etch-ac);font:400 max(16px,calc(var(--ui-text)*1.0625))/1.2 var(--ui-font)}
 ui-search>input::placeholder{color:var(--ui-ink-2);opacity:1}
 ui-search>input::-webkit-search-cancel-button{display:none}
 ui-search>[data-ui="clear"]{all:unset;position:absolute;right:11px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ui-ink-2);visibility:hidden;clip-path:circle(0);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:clip-path .14s,visibility 0s .14s}
 ui-search[data-full]>[data-ui="clear"]{visibility:visible;clip-path:circle(100%);transition-delay:0s}
 ui-search>[data-ui="clear"]::before{content:"";width:17px;height:17px;background:var(--ui-bg);-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-search>[data-ui="clear"]::after{content:"";position:absolute;inset:-8px}
-ui-search>[data-ui="clear"]:focus-visible{outline:3px solid var(--etch-ac);outline-offset:2px}
+ui-search>[data-ui="clear"]:focus-visible{outline:3px solid var(--ui-ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){ui-search>[data-ui]{transition:none!important}}`);
 
   class Search extends UI {
