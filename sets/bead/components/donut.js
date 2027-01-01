@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-donut> 2.0.0. How to use it: spec/notes/donut.md */
+/* Banava UI, Bead set. <ui-donut> 2.1.0. How to use it: spec/notes/donut.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -277,7 +277,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
   /* look */
   // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
   const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
-  const GIVE = "transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s", SHOWN = "outline:3px solid var(--bead-live);outline-offset:3px";
+  const GIVE = "transition:scale .213s var(--bead-ease),box-shadow .133s,color .107s", SHOWN = "outline:3px solid var(--bead-live);outline-offset:3px";
   const look = {
     ac: "var(--bead-live)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--bead-edge)", line: "var(--ui-line)", quiet: "var(--bead-quiet)",
     slot: "var(--bead-slot)", well: "var(--bead-top)", page: "var(--bead-page)", mid: "var(--bead-edge)", good: "var(--bead-good)", warn: "var(--bead-warn)", bad: "var(--bead-bad)",
@@ -286,21 +286,21 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     figure: (px) => `font:600 ${px}px/1 var(--ui-font);letter-spacing:-.022em`,
     focus: SHOWN,
     /** Something to tap that can be chosen: a plain piece; chosen, it is the dark bead. */
-    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** The main thing to press. */
-    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** A small control beside other things: a round piece. */
-    knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** An icon to tap without a face of its own. */
-    bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
+    bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.053s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
     /** The frame of something you write in: white on the page, grey in a card. While you write, a line of the accent goes round it. */
-    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .24s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
+    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .16s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
     /** A surface of its own on the page. */
     group: (s) => `${s}{border-radius:26px;background:var(--bead-top);box-shadow:var(--bead-sh)}`,
     /** A list that lies over the page for a moment. */
     float: (s) => `${s}{border:0;border-radius:22px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:var(--bead-high)}`,
     /** Something new comes in: it grows a little as it rises. */
-    arrive: (el, time = 420, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(14px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    arrive: (el, time = 280, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(14px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
     /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
     ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 17, thick: 23,
   };
@@ -311,7 +311,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
 ui-donut{display:block;color:var(--ui-ink);font:${look.plain} var(--ui-text)/1.3 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
 ui-donut>[data-ui="plot"]{position:relative;display:grid;place-items:center;width:min(100%,var(--ui-chart-height,232px));margin:0 auto 18px;container-type:inline-size;touch-action:manipulation}
 ui-donut svg{display:block;width:100%;overflow:visible}
-ui-donut path{fill:none;stroke:var(--_tone);stroke-width:var(--_band);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:stroke-width .36s ${look.ease},stroke .2s}
+ui-donut path{fill:none;stroke:var(--_tone);stroke-width:var(--_band);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:stroke-width .24s ${look.ease},stroke .2s}
 ui-donut path[data-on]{stroke:${look.ac};stroke-width:var(--_thick)}
 ui-donut [data-ui="text"]{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:1.6cqw;padding:0 22%;text-align:center;pointer-events:none}
 ui-donut [data-ui="name"]{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:${look.quiet};font-size:max(14px,6.4cqw);line-height:1.2}
@@ -319,7 +319,7 @@ ui-donut [data-ui="figure"]{white-space:nowrap;${look.figure(40)};font-size:calc
 ui-donut>[data-ui="legend"]{display:grid}
 ui-donut [data-ui="part"]{all:unset;position:relative;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto 3.2em;align-items:center;gap:12px;min-height:46px;padding:4px 10px;border-radius:${look.small};cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-donut [data-ui="part"]+[data-ui="part"]{border-top:1px solid ${look.line}}
-ui-donut [data-ui="part"]>i{width:18px;height:18px;border-radius:50%;background:var(--_tone);transition:scale .3s ${look.ease}}
+ui-donut [data-ui="part"]>i{width:18px;height:18px;border-radius:50%;background:var(--_tone);transition:scale .2s ${look.ease}}
 ui-donut [data-ui="part"]>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ui-donut [data-ui="part"]>span~span{text-align:end}
 ui-donut [data-ui="part"]>span:last-child{color:${look.quiet}}
@@ -410,8 +410,8 @@ ui-donut [data-ui="part"]:focus-visible{${look.focus};outline-offset:-3px}
     }
     /** At first the parts are drawn one after the other, all the way round. */
     open() {
-      this.svg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160 });
-      for (const path of this.svg.children) path.animate([{ strokeDasharray: "0 2" }, { strokeDasharray: "1 2" }], { duration: 640, easing: "cubic-bezier(.3,.8,.3,1)" });
+      this.svg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 107 });
+      for (const path of this.svg.children) path.animate([{ strokeDasharray: "0 2" }, { strokeDasharray: "1 2" }], { duration: 427, easing: "cubic-bezier(.3,.8,.3,1)" });
     }
   }
   reflect(SharedDonut, ["label", "names", "unit"]);
@@ -419,9 +419,9 @@ ui-donut [data-ui="part"]:focus-visible{${look.focus};outline-offset:-3px}
   /* component */
 
   style("bead-donut", donutStyle + `
-ui-donut path{stroke-linecap:round;stroke-width:9.6!important;transition:stroke-width .5s var(--bead-ease),stroke .24s}
+ui-donut path{stroke-linecap:round;stroke-width:9.6!important;transition:stroke-width .333s var(--bead-ease),stroke .16s}
 ui-donut path[data-on]{stroke-width:12!important}
-ui-donut [data-ui="part"]{border-top:0!important;border-radius:16px;padding-inline:14px;transition:background .24s,box-shadow .24s}
+ui-donut [data-ui="part"]{border-top:0!important;border-radius:16px;padding-inline:14px;transition:background .16s,box-shadow .16s}
 ui-donut [data-ui="part"]+[data-ui="part"]{margin-top:2px}
 ui-donut [data-ui="part"]>i{width:15px;height:15px}
 ui-donut [data-ui="part"][aria-pressed="true"]{background:var(--bead-top);color:var(--ui-ink);box-shadow:var(--bead-sh);font-weight:600}`);
@@ -440,7 +440,7 @@ ui-donut [data-ui="part"][aria-pressed="true"]{background:var(--bead-top);color:
       }
     }
     /** At first the beads come from the middle, one part after the other. */
-    open() { [...this.svg.children].forEach((path) => path.animate([{ transform: "scale(.4) rotate(-50deg)", transformOrigin: "100px 100px", opacity: 0 }, { transform: "none", transformOrigin: "100px 100px", opacity: 1 }], { duration: 560, delay: path.dataset.at * 50, easing: EASE, fill: "backwards" })); }
+    open() { [...this.svg.children].forEach((path) => path.animate([{ transform: "scale(.4) rotate(-50deg)", transformOrigin: "100px 100px", opacity: 0 }, { transform: "none", transformOrigin: "100px 100px", opacity: 1 }], { duration: 373, delay: path.dataset.at * 33, easing: EASE, fill: "backwards" })); }
   }
     define("ui-donut", Donut);
 })();

@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-chart> 2.0.1. How to use it: spec/notes/chart.md */
+/* Banava UI, Bead set. <ui-chart> 2.1.0. How to use it: spec/notes/chart.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -302,7 +302,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     const same = a && b && was.replace(a[0], "") === text.replace(b[0], "");
     if (!same || !(Math.abs(of(a) - of(b)) > 1)) {
       el.style.display = "inline-block";
-      el.animate([{ transform: `translateY(${up ? 32 : -32}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: EASE });
+      el.animate([{ transform: `translateY(${up ? 32 : -32}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: EASE });
       return;
     }
     const from = of(a), to = of(b), places = (/[.,](\d{1,2})$/.exec(b[0]) || ["", ""])[1].length, start = performance.now();
@@ -319,7 +319,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
   /* look */
   // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
   const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
-  const GIVE = "transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s", SHOWN = "outline:3px solid var(--bead-live);outline-offset:3px";
+  const GIVE = "transition:scale .213s var(--bead-ease),box-shadow .133s,color .107s", SHOWN = "outline:3px solid var(--bead-live);outline-offset:3px";
   const look = {
     ac: "var(--bead-live)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--bead-edge)", line: "var(--ui-line)", quiet: "var(--bead-quiet)",
     slot: "var(--bead-slot)", well: "var(--bead-top)", page: "var(--bead-page)", mid: "var(--bead-edge)", good: "var(--bead-good)", warn: "var(--bead-warn)", bad: "var(--bead-bad)",
@@ -328,21 +328,21 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     figure: (px) => `font:600 ${px}px/1 var(--ui-font);letter-spacing:-.022em`,
     focus: SHOWN,
     /** Something to tap that can be chosen: a plain piece; chosen, it is the dark bead. */
-    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** The main thing to press. */
-    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** A small control beside other things: a round piece. */
-    knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** An icon to tap without a face of its own. */
-    bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
+    bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.053s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
     /** The frame of something you write in: white on the page, grey in a card. While you write, a line of the accent goes round it. */
-    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .24s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
+    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .16s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
     /** A surface of its own on the page. */
     group: (s) => `${s}{border-radius:26px;background:var(--bead-top);box-shadow:var(--bead-sh)}`,
     /** A list that lies over the page for a moment. */
     float: (s) => `${s}{border:0;border-radius:22px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:var(--bead-high)}`,
     /** Something new comes in: it grows a little as it rises. */
-    arrive: (el, time = 420, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(14px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    arrive: (el, time = 280, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(14px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
     /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
     ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 17, thick: 23,
   };
@@ -357,7 +357,7 @@ ui-chart [data-ui="column"]{all:unset;position:relative;z-index:1;display:flex;a
 ui-chart [data-ui="column"]::before{content:"";position:absolute;z-index:-1;inset:0 2px;border-radius:${look.small} ${look.small} 0 0}
 ui-chart [data-ui="column"][aria-pressed="true"]::before{background:var(--_lit,${look.slot})}
 ui-chart [data-ui="column"]:focus-visible{outline:3px solid ${look.ac};outline-offset:-2px;border-radius:${look.small}}
-ui-chart [data-ui="column"]>i{flex:1 1 0;min-width:0;max-width:26px;height:calc(var(--_tall)*(100% - 20px));min-height:2px;border-radius:var(--_tip,3px) var(--_tip,3px) 0 0;background:var(--_paint,var(--_tone));transition:height .5s ${look.ease}}
+ui-chart [data-ui="column"]>i{flex:1 1 0;min-width:0;max-width:26px;height:calc(var(--_tall)*(100% - 20px));min-height:2px;border-radius:var(--_tip,3px) var(--_tip,3px) 0 0;background:var(--_paint,var(--_tone));transition:height .334s ${look.ease}}
 ui-chart[type="stacked"] [data-ui="column"]{flex-direction:column-reverse;justify-content:flex-start;align-items:center}
 ui-chart[type="stacked"] [data-ui="column"]>i{flex:none;width:100%;max-width:38px;border-radius:0}
 ui-chart[type="stacked"] [data-ui="column"]>i[data-none]{display:none}
@@ -367,7 +367,7 @@ ui-chart [data-ui="many-plot"]>svg>path{fill:none;opacity:1;stroke:var(--_tone);
 ui-chart [data-ui="many-plot"]>svg>path[data-part="under"]{fill:color-mix(in srgb,var(--_tone) var(--_fill,26%),transparent);stroke:none}
 ui-chart [data-ui="many-plot"]>svg>path[data-at="1"]{stroke-dasharray:7 6}
 ui-chart [data-ui="many-plot"]>svg>path[data-at="2"]{stroke-dasharray:1 7}
-ui-chart [data-ui="many-dot"]{position:absolute;z-index:2;left:var(--_l);top:calc(20px + var(--_drop)*(100% - 20px));box-sizing:border-box;width:15px;height:15px;margin:-7.5px;border:3.5px solid var(--ui-bg);border-radius:${look.small === "3px" ? "0" : "50%"};background:var(--_tone);outline:2px solid var(--_tone);outline-offset:-1px;pointer-events:none;transition:left .26s ${look.ease},top .26s ${look.ease}}
+ui-chart [data-ui="many-dot"]{position:absolute;z-index:2;left:var(--_l);top:calc(20px + var(--_drop)*(100% - 20px));box-sizing:border-box;width:15px;height:15px;margin:-7.5px;border:3.5px solid var(--ui-bg);border-radius:${look.small === "3px" ? "0" : "50%"};background:var(--_tone);outline:2px solid var(--_tone);outline-offset:-1px;pointer-events:none;transition:left .173s ${look.ease},top .26s ${look.ease}}
 ui-chart [data-ui="many-goal"]{position:absolute;z-index:0;left:0;right:0;bottom:calc(var(--_goal)*(100% - 20px));border-top:2px dashed ${look.mid};pointer-events:none}
 ui-chart [data-ui="many-labels"]{display:grid;grid-template-columns:repeat(var(--_n),minmax(0,1fr));margin-top:-2px;color:${look.quiet};font-size:15px;line-height:20px;text-align:center}
 ui-chart [data-ui="many-labels"]>span{translate:0 calc(var(--_y,0px) - var(--_bend,0px));white-space:nowrap}
@@ -438,7 +438,7 @@ ui-chart [data-ui="series"] b{font-weight:${look.strong};font-variant-numeric:ta
         dots[k].style.setProperty("--_drop", (all[at] ?? 100) / 100);
         dots[k].style.display = at < m ? "" : "none";
       });
-      if (fresh && !calm.matches && plot.animate) plot.querySelector("svg").animate([{ clipPath: "inset(-20px 100% -20px 0)" }, { clipPath: "inset(-20px -10px -20px 0)" }], { duration: 620, easing: "ease-in-out" });
+      if (fresh && !calm.matches && plot.animate) plot.querySelector("svg").animate([{ clipPath: "inset(-20px 100% -20px 0)" }, { clipPath: "inset(-20px -10px -20px 0)" }], { duration: 414, easing: "ease-in-out" });
     }
     const foot = many.querySelector('[data-ui="many-labels"]'), legend = many.querySelector('[data-ui="series"]');
     if (foot) [...foot.children].forEach((label, i) => { label.textContent = labels[i] || ""; label.toggleAttribute("data-on", i === at); });
@@ -473,16 +473,16 @@ ui-chart [data-ui="bar"]:focus-visible{outline:3px solid var(--bead-live);outlin
 ui-chart>[data-ui="plot"]>svg{position:absolute;left:0;width:100%;overflow:visible;pointer-events:none}
 ui-chart>[data-ui="plot"]>[data-ui="dots"]{top:0;height:100%}
 ui-chart[type="line"] [data-ui="dots"]{display:none}
-ui-chart [data-ui="dots"] path{fill:none;stroke:var(--bead-rest);stroke-linecap:round;transition:stroke .3s var(--bead-glide)}
+ui-chart [data-ui="dots"] path{fill:none;stroke:var(--bead-rest);stroke-linecap:round;transition:stroke .2s var(--bead-glide)}
 ui-chart [data-ui="dots"] [data-met] path{stroke:color-mix(in srgb,var(--ui-ink) 78%,var(--bead-page))}
 ui-chart [data-ui="dots"] [data-on] path{stroke:var(--bead-live)}
 ui-chart[type="area"] [data-ui="dots"] [data-past] path{stroke:var(--ui-ink)}
 ui-chart [data-ui="goal"]{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--_goal)*1px);height:0;border-top:1.75px dashed var(--ui-ink);translate:0 50%;pointer-events:none}
 ui-chart[type="line"] [data-ui="goal"]{z-index:0}
 ui-chart>[data-ui="labels"]{position:relative;isolation:isolate;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:var(--_foot);align-items:end;text-align:center;font-size:15px;line-height:22px;color:var(--bead-quiet);pointer-events:none}
-ui-chart>[data-ui="labels"]>span:not([data-ui]){grid-row:1;overflow:hidden;white-space:nowrap;transition:color .24s}
+ui-chart>[data-ui="labels"]>span:not([data-ui]){grid-row:1;overflow:hidden;white-space:nowrap;transition:color .16s}
 ui-chart>[data-ui="labels"]>[data-on]{color:var(--ui-ink);font-weight:700;overflow:visible!important}
-ui-chart>[data-ui="labels"]>[data-ui="patch"]{display:none;position:absolute;left:0;top:8px;width:calc(100%/var(--_count,1));height:6px;translate:calc(var(--_at,0)*100%) 0;transition:translate .5s var(--bead-glide)}
+ui-chart>[data-ui="labels"]>[data-ui="patch"]{display:none;position:absolute;left:0;top:8px;width:calc(100%/var(--_count,1));height:6px;translate:calc(var(--_at,0)*100%) 0;transition:translate .333s var(--bead-glide)}
 ui-chart>[data-ui="labels"]>[data-ui="patch"]::before{content:"";position:absolute;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--bead-live)}
 ui-chart[data-sparse]>[data-ui="labels"]>span:not([data-ui]){display:flex;justify-content:center;overflow:visible}
 ui-chart[data-bare]{--_foot:14px}
@@ -493,12 +493,12 @@ ui-chart>[data-ui="key"]::before{content:"";width:9px;height:9px;border-radius:5
 ui-chart>[data-ui="key"]:empty,ui-chart[type="line"]>[data-ui="key"],ui-chart[data-several]>[data-ui="key"]{display:none}
 ui-chart>[data-ui="plot"]>[data-ui="line"]{top:14px;height:calc(100% - 14px)}
 ui-chart [data-ui="line"]>path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-ui-chart [data-ui="line"]>path:nth-child(1){stroke:var(--bead-rest);stroke-width:2;transition:d .7s var(--bead-ease)}
-ui-chart [data-ui="line"]>path:nth-child(2){stroke:var(--bead-page);stroke-width:14;transition:d .7s var(--bead-ease)}
-ui-chart [data-ui="line"]>path:nth-child(3){stroke:var(--ui-ink);stroke-width:9;transition:d .7s var(--bead-ease)}
+ui-chart [data-ui="line"]>path:nth-child(1){stroke:var(--bead-rest);stroke-width:2;transition:d .467s var(--bead-ease)}
+ui-chart [data-ui="line"]>path:nth-child(2){stroke:var(--bead-page);stroke-width:14;transition:d .467s var(--bead-ease)}
+ui-chart [data-ui="line"]>path:nth-child(3){stroke:var(--ui-ink);stroke-width:9;transition:d .467s var(--bead-ease)}
 ui-chart[data-many] [data-ui="line"]>path:nth-child(2){stroke-width:0}
 ui-chart[data-many] [data-ui="line"]>path:nth-child(3){stroke-width:5}
-ui-chart [data-ui="dot"]{position:absolute;z-index:2;inset:14px 0 0;translate:calc(var(--_x)*1%) calc(var(--_tall)*100%);transition:translate .5s var(--bead-glide);pointer-events:none}
+ui-chart [data-ui="dot"]{position:absolute;z-index:2;inset:14px 0 0;translate:calc(var(--_x)*1%) calc(var(--_tall)*100%);transition:translate .333s var(--bead-glide);pointer-events:none}
 ui-chart [data-ui="dot"]::after{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;background:var(--bead-live);box-shadow:0 0 0 3.5px var(--bead-page)}
 ui-chart:not([type="line"]) [data-ui="dot"],ui-chart:not([type="line"])>[data-ui="plot"]>[data-ui="line"]{display:none}
 ${manyChartStyle}
@@ -628,7 +628,7 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
         none.setAttribute("d", to[i] > 0 || beads > .04 ? "" : [-1, 0, 1].map((k) => `M${f((i + .5) * room + k * Math.min(10, room / 4))} ${f(floor)}h.01`).join(""));
       };
       if (still || same || calm.matches) { to.forEach((v, i) => { now[i] = v; show(i); }); return; }
-      const start = performance.now(), sweep = 420, time = 620;
+      const start = performance.now(), sweep = 280, time = 413;
       const run = () => {
         const t = performance.now() - start;
         to.forEach((v, i) => { const p = Math.min(1, Math.max(0, (t - i / n * sweep) / time)); now[i] = from[i] + (v - from[i]) * (1 - (1 - p) ** 3); show(i); });
@@ -653,8 +653,8 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       this.dot.style.setProperty("--_x", x(at));
       this.dot.style.setProperty("--_tall", y(values[at]) / 100);
       if (fresh && !calm.matches && this.svg.animate) {
-        this.svg.animate([{ clipPath: "inset(-10px 100% -10px 0)" }, { clipPath: "inset(-10px -10px -10px 0)" }], { duration: 760, easing: "cubic-bezier(.4,0,.2,1)" });
-        this.dot.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 420, fill: "backwards" });
+        this.svg.animate([{ clipPath: "inset(-10px 100% -10px 0)" }, { clipPath: "inset(-10px -10px -10px 0)" }], { duration: 507, easing: "cubic-bezier(.4,0,.2,1)" });
+        this.dot.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 173, delay: 280, fill: "backwards" });
       }
     }
     draw(name) {

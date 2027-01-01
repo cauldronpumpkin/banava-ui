@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-chip> 2.0.0. How to use it: spec/notes/chip.md */
+/* Banava UI, Bead set. <ui-chip> 2.1.0. How to use it: spec/notes/chip.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -404,16 +404,16 @@ ui-stat [data-long]{min-width:0;white-space:normal;overflow-wrap:anywhere}`;
 
   // A white capsule; chosen, it is a dark one and a tick grows on it.
   style("bead-chip", `
-ui-chip{position:relative;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;height:44px;padding:0 17px;border-radius:22px;background:var(--bead-top);color:var(--ui-ink);box-shadow:var(--bead-sh);font:600 var(--ui-text)/1 var(--ui-font);white-space:nowrap;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s}
+ui-chip{position:relative;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;height:44px;padding:0 17px;border-radius:22px;background:var(--bead-top);color:var(--ui-ink);box-shadow:var(--bead-sh);font:600 var(--ui-text)/1 var(--ui-font);white-space:nowrap;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .213s var(--bead-ease),box-shadow .133s,color .107s}
 ui-chip::before{content:none;flex:none;width:19px;height:19px;margin-left:-4px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-chip[icon]::before,ui-chip[selected]::before{content:""}
 ui-chip[selected]{background:var(--bead-key);color:var(--ui-on-primary);box-shadow:var(--bead-ksh)}
-ui-chip[selected]::before{animation:bead-grow .34s var(--bead-ease)}
-ui-chip:active{scale:.96;transition-duration:.08s}
+ui-chip[selected]::before{animation:bead-grow .227s var(--bead-ease)}
+ui-chip:active{scale:.96;transition-duration:.053s}
 ui-chip:focus-visible{outline:3px solid var(--bead-live);outline-offset:3px}
 ui-chip[disabled]{opacity:.45;pointer-events:none}
 ui-chip[removable]{padding-right:4px}
-ui-chip>[data-ui="remove"]{all:unset;position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:18px;cursor:pointer;transition:scale .32s var(--bead-ease)}
+ui-chip>[data-ui="remove"]{all:unset;position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:18px;cursor:pointer;transition:scale .213s var(--bead-ease)}
 ui-chip>[data-ui="remove"]::before{content:"";width:17px;height:17px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-chip>[data-ui="remove"]::after{content:"";position:absolute;inset:-6px}
 ui-chip>[data-ui="remove"]:active{scale:.82}

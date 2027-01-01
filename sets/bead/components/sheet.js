@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-sheet> 2.0.0. How to use it: spec/notes/sheet.md */
+/* Banava UI, Bead set. <ui-sheet> 2.1.0. How to use it: spec/notes/sheet.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -302,7 +302,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     };
   };
   // Brings something over the page and takes it away again. away() is how it looks while it waits, as a keyframe.
-  const over = (el, { away, rest = { transform: "none" }, time = 480, dismiss, inside }) => {
+  const over = (el, { away, rest = { transform: "none" }, time = 320, dismiss, inside }) => {
     let end = null, move = null, dim = null, gone = null;
     if (el.showPopover) el.popover = "manual";
     el.tabIndex = -1;
@@ -311,7 +311,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
       dim?.cancel();
       dim = null;
       if (calm.matches) return;
-      try { dim = el.animate({ opacity: [from, to] }, { duration: 280, easing: "ease-out", fill: to ? "none" : "forwards", pseudoElement: "::backdrop" }); } catch { /* it just doesn't fade */ }
+      try { dim = el.animate({ opacity: [from, to] }, { duration: 187, easing: "ease-out", fill: to ? "none" : "forwards", pseudoElement: "::backdrop" }); } catch { /* it just doesn't fade */ }
     };
     return {
       get shown() { return !!end; },
@@ -340,12 +340,12 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
           el.toggleAttribute("data-shown", false);
           dim?.cancel();
         };
-        const leaving = go([from ? { transform: from } : rest, away(true)], { duration: 260, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
+        const leaving = go([from ? { transform: from } : rest, away(true)], { duration: 173, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
         shade(1, 0);
         if (leaving) leaving.onfinish = () => { done(); leaving.cancel(); }; else done();
       },
       /** Back to rest from where a finger let go. */
-      settle(from) { go([{ transform: from }, { transform: "none" }], { duration: 380, easing: EASE }); },
+      settle(from) { go([{ transform: from }, { transform: "none" }], { duration: 253, easing: EASE }); },
       hold() { move?.cancel(); },
     };
   };
@@ -359,9 +359,9 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
 ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
 [data-ui="bead-head"]:not(#_){position:sticky;z-index:4;top:0;display:flex;align-items:center;gap:10px;margin:0 -18px 16px;padding:20px 10px 10px 20px;background:linear-gradient(var(--bead-edge) 0 0) 50% 8px/34px 4px no-repeat,linear-gradient(var(--ui-line) 0 0) 0 100%/100% 1px no-repeat,var(--ui-raised);touch-action:none;cursor:grab}
 [data-ui="bead-title"]:not(#_){flex:1;min-width:0;margin:0;font:600 20px/1.25 var(--ui-font);letter-spacing:-.01em;color:inherit;overflow-wrap:break-word}
-[data-ui="bead-close"]:not(#_){all:unset;position:relative;flex:none;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:22px;color:var(--bead-quiet);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .32s var(--bead-ease)}
+[data-ui="bead-close"]:not(#_){all:unset;position:relative;flex:none;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:22px;color:var(--bead-quiet);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .213s var(--bead-ease)}
 [data-ui="bead-close"]:not(#_)::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
-[data-ui="bead-close"]:not(#_):active{scale:.85;transition-duration:.08s}
+[data-ui="bead-close"]:not(#_):active{scale:.85;transition-duration:.053s}
 [data-ui="bead-close"]:not(#_):focus-visible{outline:3px solid var(--bead-live);outline-offset:-3px}`);
 
   /** Turns an element into such a panel. dismiss(why) is asked to close it; call hide(why) to do so. */
@@ -423,7 +423,7 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
   // down it closes. The set's panel gives it its looks.
   const peekStyle = `
 ui-sheet[peek]:not(#_):not(#_)::backdrop{background:none!important}
-ui-sheet[data-peek]:not(#_):not(#_){box-sizing:border-box;height:var(--_high)!important;transform:none;transition:height .34s cubic-bezier(.22,.8,.2,1)}
+ui-sheet[data-peek]:not(#_):not(#_){box-sizing:border-box;height:var(--_high)!important;transform:none;transition:height .227s cubic-bezier(.22,.8,.2,1)}
 ui-sheet[data-peek][data-held]:not(#_):not(#_){transition:none}
 @media (prefers-reduced-motion:reduce){ui-sheet[data-peek]:not(#_):not(#_){transition:none}}`;
   const peek = (el, head, dismiss) => {
@@ -476,13 +476,13 @@ ui-sheet[data-peek][data-held]:not(#_):not(#_){transition:none}
         try { el.showPopover?.(); } catch { /* already in front */ }
         end = step(dismiss);
         stand();
-        if (!calm.matches && el.animate) el.animate([{ translate: `0 ${high + 40}px` }, { translate: "0 0" }], { duration: 360, easing: "cubic-bezier(.22,.8,.2,1)" });
+        if (!calm.matches && el.animate) el.animate([{ translate: `0 ${high + 40}px` }, { translate: "0 0" }], { duration: 240, easing: "cubic-bezier(.22,.8,.2,1)" });
       },
       hide(why) {
         end?.(why === "back");
         end = null;
         const done = () => { if (end) return; try { el.hidePopover?.(); } catch { /* already hidden */ } el.toggleAttribute("data-shown", false); el.toggleAttribute("data-peek", false); el.setAttribute("aria-modal", "true"); };
-        const leaving = calm.matches || !el.animate ? null : el.animate([{ translate: "0 0" }, { translate: `0 ${el.offsetHeight + 40}px` }], { duration: 200, easing: "cubic-bezier(.4,0,.9,.6)", fill: "forwards" });
+        const leaving = calm.matches || !el.animate ? null : el.animate([{ translate: "0 0" }, { translate: `0 ${el.offsetHeight + 40}px` }], { duration: 133, easing: "cubic-bezier(.4,0,.9,.6)", fill: "forwards" });
         if (leaving) leaving.onfinish = () => { done(); leaving.cancel(); }; else done();
       },
     };

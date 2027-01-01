@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-toast> 2.0.0. How to use it: spec/notes/toast.md */
+/* Banava UI, Bead set. <ui-toast> 2.1.0. How to use it: spec/notes/toast.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -294,11 +294,11 @@ ui-toast{display:none;position:fixed;z-index:90;inset:auto 16px calc(var(--ui-ta
 ui-toast[data-shown]{display:flex}
 ui-toast[action]:not([action=""]){padding-right:5px}
 ui-toast>[data-ui="mark"]{flex:none;width:22px;height:22px;margin-left:-5px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
-ui-toast[data-shown]>[data-ui="mark"]{animation:bead-grow .4s .24s backwards var(--bead-ease)}
+ui-toast[data-shown]>[data-ui="mark"]{animation:bead-grow .267s .16s backwards var(--bead-ease)}
 ui-toast:not([tone])>[data-ui="mark"]{display:none}
 ui-toast>[data-ui="text"]{flex:1;min-width:0}
-ui-toast>[data-ui="action"]{all:unset;position:relative;flex:none;box-sizing:border-box;min-height:44px;display:grid;place-items:center;margin-left:6px;padding:0 19px;border-radius:22px;background:var(--ui-on-primary);color:var(--ui-primary);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s}
-ui-toast>[data-ui="action"]:active{scale:.96;transition-duration:.08s}
+ui-toast>[data-ui="action"]{all:unset;position:relative;flex:none;box-sizing:border-box;min-height:44px;display:grid;place-items:center;margin-left:6px;padding:0 19px;border-radius:22px;background:var(--ui-on-primary);color:var(--ui-primary);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .213s var(--bead-ease),box-shadow .133s,color .107s}
+ui-toast>[data-ui="action"]:active{scale:.96;transition-duration:.053s}
 ui-toast>[data-ui="action"]:focus-visible{outline:3px solid var(--ui-primary);outline-offset:-5px}
 ui-toast:not([action])>[data-ui="action"],ui-toast[action=""]>[data-ui="action"]{display:none}
 @media (prefers-reduced-motion:reduce){ui-toast>[data-ui="mark"]{animation:none!important}}`);
@@ -328,7 +328,7 @@ ui-toast:not([action])>[data-ui="action"],ui-toast[action=""]>[data-ui="action"]
         const far = from && (Math.abs(x) > 70 || y > 26);
         from = null; x = y = 0;
         if (far) this.close("swipe", at);
-        else { if (at) this.animate?.([{ transform: at }, { transform: "none" }], { duration: calm.matches ? 0 : 300, easing: "ease-out" }); this.wait(); }
+        else { if (at) this.animate?.([{ transform: at }, { transform: "none" }], { duration: calm.matches ? 0 : 200, easing: "ease-out" }); this.wait(); }
       };
       this.addEventListener("pointerup", up);
       this.addEventListener("pointercancel", up);
@@ -373,7 +373,7 @@ ui-toast:not([action])>[data-ui="action"],ui-toast[action=""]>[data-ui="action"]
         const fab = doc.elementsFromPoint?.(mine.right - 34, mine.top + mine.height / 2).find((el) => el.closest("ui-fab"))?.getBoundingClientRect();
         if (fab && fab.left > mine.left + 160) this.style.right = `${root.clientWidth - fab.left + 12}px`;
         const wide = Math.max(0, mine.width / 2 - 27);
-        move(first ? [{ transform: "translateY(36px)", clipPath: `inset(0 ${wide}px round 27px)`, opacity: 0 }, { transform: "none", clipPath: `inset(0 ${wide * .9}px round 27px)`, opacity: 1, offset: .34, easing: GLIDE }, { transform: "none", clipPath: "inset(-40px round 60px)", opacity: 1 }] : [{ clipPath: `inset(0 ${wide * .4}px round 27px)` }, { clipPath: "inset(-40px round 60px)" }], { duration: first ? 560 : 340, easing: EASE });
+        move(first ? [{ transform: "translateY(36px)", clipPath: `inset(0 ${wide}px round 27px)`, opacity: 0 }, { transform: "none", clipPath: `inset(0 ${wide * .9}px round 27px)`, opacity: 1, offset: .34, easing: GLIDE }, { transform: "none", clipPath: "inset(-40px round 60px)", opacity: 1 }] : [{ clipPath: `inset(0 ${wide * .4}px round 27px)` }, { clipPath: "inset(-40px round 60px)" }], { duration: first ? 373 : 227, easing: EASE });
         this.wait();
       } else if (this._shown) {
         clearTimeout(this._timer);
@@ -388,7 +388,7 @@ ui-toast:not([action])>[data-ui="action"],ui-toast[action=""]>[data-ui="action"]
           this.text.textContent = "";
         };
         const to = at?.startsWith("translateX") ? `translateX(${at.includes("-") ? -110 : 110}%)` : low;
-        const leaving = move([{ transform: at || "none", opacity: 1 }, { transform: to, opacity: 0 }], { duration: 220, easing: "ease-in", fill: "forwards" });
+        const leaving = move([{ transform: at || "none", opacity: 1 }, { transform: to, opacity: 0 }], { duration: 147, easing: "ease-in", fill: "forwards" });
         if (leaving) leaving.onfinish = () => { done(); leaving.cancel(); }; else done();
         this.tell("close", { why });
       }

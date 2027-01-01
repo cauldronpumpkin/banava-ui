@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-screens> 2.0.0. How to use it: spec/notes/screens.md */
+/* Banava UI, Bead set. <ui-screens> 2.1.0. How to use it: spec/notes/screens.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -345,7 +345,7 @@ ui-screens>[data-screen][data-front]:not([data-leaving]){position:relative}`);
         this.setAttribute("data-moving", over ? "over" : "side");
         // The middle of what the phone shows, so the screen behind steps back towards it.
         behind.style.transformOrigin = `50% ${(behind === now ? y : to) + innerHeight / 2}px`;
-        const slide = (el, ...frames) => el.animate(frames.map((one) => (typeof one === "string" ? { transform: one } : one)), { duration: over ? 480 : 520, easing: over ? EASE : "linear", fill: "both" });
+        const slide = (el, ...frames) => el.animate(frames.map((one) => (typeof one === "string" ? { transform: one } : one)), { duration: over ? 320 : 347, easing: over ? EASE : "linear", fill: "both" });
         const back = ["none", "scale(.95)"], down = ["translateY(100vh)", "none"];
         const moves = over
           ? [slide(front, ...(way > 0 ? down : down.reverse())), slide(behind, ...(way > 0 ? back : back.reverse()))]

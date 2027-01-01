@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-header> 2.0.0. How to use it: spec/notes/header.md */
+/* Banava UI, Bead set. <ui-header> 2.1.0. How to use it: spec/notes/header.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -355,12 +355,12 @@ ui-header[large][back]{margin-bottom:58px}
 ui-header[large][back][note]{margin-bottom:84px}
 ui-header[large][note]:not([back]){margin-bottom:18px}
 ui-header::before,ui-header::after{content:"";position:absolute;z-index:-1;inset:0;background:var(--ui-bg)}
-ui-header::before{border-radius:0 0 26px 26px;box-shadow:0 12px 20px -12px rgb(var(--ui-shade)/.26);opacity:0;transition:opacity .24s}
+ui-header::before{border-radius:0 0 26px 26px;box-shadow:0 12px 20px -12px rgb(var(--ui-shade)/.26);opacity:0;transition:opacity .16s}
 ui-header::after{border-radius:0 0 26px 26px}
 ui-header[data-stuck]::before{opacity:1}
-ui-header>[data-ui="back"]{all:unset;flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:6px;border-radius:50%;background:var(--bead-top);color:var(--ui-ink);box-shadow:var(--bead-sh);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s}
+ui-header>[data-ui="back"]{all:unset;flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:6px;border-radius:50%;background:var(--bead-top);color:var(--ui-ink);box-shadow:var(--bead-sh);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .213s var(--bead-ease),box-shadow .133s,color .107s}
 ui-header>[data-ui="back"]::before{content:"";width:22px;height:22px;margin-left:-2px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
-ui-header>[data-ui="back"]:active{scale:.9;transition-duration:.08s}
+ui-header>[data-ui="back"]:active{scale:.9;transition-duration:.053s}
 ui-header>[data-ui="back"]:focus-visible{outline:3px solid var(--bead-live);outline-offset:3px}
 ui-header>[data-ui="text"]{flex:1;min-width:0;display:grid;gap:2px}
 ui-header [data-ui="label"],ui-header [data-ui="note"]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

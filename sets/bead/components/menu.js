@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-menu> 2.0.0. How to use it: spec/notes/menu.md */
+/* Banava UI, Bead set. <ui-menu> 2.1.0. How to use it: spec/notes/menu.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -361,7 +361,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     };
   };
   // Brings something over the page and takes it away again. away() is how it looks while it waits, as a keyframe.
-  const over = (el, { away, rest = { transform: "none" }, time = 480, dismiss, inside }) => {
+  const over = (el, { away, rest = { transform: "none" }, time = 320, dismiss, inside }) => {
     let end = null, move = null, dim = null, gone = null;
     if (el.showPopover) el.popover = "manual";
     el.tabIndex = -1;
@@ -370,7 +370,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
       dim?.cancel();
       dim = null;
       if (calm.matches) return;
-      try { dim = el.animate({ opacity: [from, to] }, { duration: 280, easing: "ease-out", fill: to ? "none" : "forwards", pseudoElement: "::backdrop" }); } catch { /* it just doesn't fade */ }
+      try { dim = el.animate({ opacity: [from, to] }, { duration: 187, easing: "ease-out", fill: to ? "none" : "forwards", pseudoElement: "::backdrop" }); } catch { /* it just doesn't fade */ }
     };
     return {
       get shown() { return !!end; },
@@ -399,12 +399,12 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
           el.toggleAttribute("data-shown", false);
           dim?.cancel();
         };
-        const leaving = go([from ? { transform: from } : rest, away(true)], { duration: 260, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
+        const leaving = go([from ? { transform: from } : rest, away(true)], { duration: 173, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
         shade(1, 0);
         if (leaving) leaving.onfinish = () => { done(); leaving.cancel(); }; else done();
       },
       /** Back to rest from where a finger let go. */
-      settle(from) { go([{ transform: from }, { transform: "none" }], { duration: 380, easing: EASE }); },
+      settle(from) { go([{ transform: from }, { transform: "none" }], { duration: 253, easing: EASE }); },
       hold() { move?.cancel(); },
     };
   };
@@ -413,7 +413,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
   // hold: a menu that opens by a long press on the thing in it, where the finger is. A tap still does what it did.
   const holdStyle = `
 ui-menu[hold]>:not([data-ui]){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-ui-menu[hold][data-press]>:not([data-ui]){scale:.98;transition:scale .4s}`;
+ui-menu[hold][data-press]>:not([data-ui]){scale:.98;transition:scale .267s}`;
   const holdMenu = (el) => {
     let timer = 0, from = null;
     const stop = () => { clearTimeout(timer); timer = 0; from = null; el.toggleAttribute("data-press", false); };
@@ -474,7 +474,7 @@ ${holdStyle}`);
       this.box = this.part("div", "menu-list", { role: "menu", "data-ui-holds": "", "data-bead-menu": "" });
       this.append(this.box);
       this.take();
-      this.motion = over(this.box, { away: () => this.closed(), rest: { clipPath: "inset(-60px round 80px)", opacity: 1 }, time: 400, inside: () => (this._above ? [...this.box.children].reverse() : [...this.box.children]), dismiss: (why) => { this._why = why; this.open = false; } });
+      this.motion = over(this.box, { away: () => this.closed(), rest: { clipPath: "inset(-60px round 80px)", opacity: 1 }, time: 267, inside: () => (this._above ? [...this.box.children].reverse() : [...this.box.children]), dismiss: (why) => { this._why = why; this.open = false; } });
       this.addEventListener("click", (e) => {
         const item = e.target.closest?.("button[value]");
         if (item && this.box.contains(item)) {

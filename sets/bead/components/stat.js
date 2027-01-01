@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-stat> 2.0.0. How to use it: spec/notes/stat.md */
+/* Banava UI, Bead set. <ui-stat> 2.1.0. How to use it: spec/notes/stat.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -359,7 +359,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     const same = a && b && was.replace(a[0], "") === text.replace(b[0], "");
     if (!same || !(Math.abs(of(a) - of(b)) > 1)) {
       el.style.display = "inline-block";
-      el.animate([{ transform: `translateY(${up ? 32 : -32}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: EASE });
+      el.animate([{ transform: `translateY(${up ? 32 : -32}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: EASE });
       return;
     }
     const from = of(a), to = of(b), places = (/[.,](\d{1,2})$/.exec(b[0]) || ["", ""])[1].length, start = performance.now();
@@ -501,7 +501,7 @@ ${statFit}`);
       this.toggleAttribute("data-many", values.length > 10);
       this.insertAdjacentHTML("beforeend", `<svg data-ui="line" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M${points.map(at).join("L")}"/><path d="${beads(points)}"/><path d="${beads(points.slice(0, -1))}"/><path d="${beads(points.slice(-1))}"/></svg>`);
       const svg = this.lastElementChild;
-      if (!calm.matches && svg.animate) svg.animate([{ clipPath: "inset(-6px 100% -6px -6px)" }, { clipPath: "inset(-6px)" }], { duration: 700, easing: GLIDE });
+      if (!calm.matches && svg.animate) svg.animate([{ clipPath: "inset(-6px 100% -6px -6px)" }, { clipPath: "inset(-6px)" }], { duration: 467, easing: GLIDE });
     }
   }
   reflect(Stat, ["label", "unit", "change", "icon", "tone"]);

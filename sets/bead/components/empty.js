@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-empty> 2.0.0. How to use it: spec/notes/empty.md */
+/* Banava UI, Bead set. <ui-empty> 2.1.0. How to use it: spec/notes/empty.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -371,8 +371,8 @@ ui-empty[tone="bad"]>[data-ui="art"]{--_face:var(--ui-bad);--_on:var(--ui-surfac
       this.prepend(this.art, this.heading, this.words);
       this.art.append(...[0, 1, 2].map(() => this.part("span", "layer")));
       if (!calm.matches && this.art.animate) {
-        this.art.animate([{ transform: "translateY(18px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: EASE });
-        for (const card of [...this.art.children].slice(0, 2)) card.animate([{ translate: "0 0" }, {}], { duration: 620, delay: 160, easing: GLIDE, fill: "backwards" });
+        this.art.animate([{ transform: "translateY(18px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 280, easing: EASE });
+        for (const card of [...this.art.children].slice(0, 2)) card.animate([{ translate: "0 0" }, {}], { duration: 413, delay: 107, easing: GLIDE, fill: "backwards" });
       }
     }
     draw() {

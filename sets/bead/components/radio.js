@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-radio> 2.0.0. How to use it: spec/notes/radio.md */
+/* Banava UI, Bead set. <ui-radio> 2.1.0. How to use it: spec/notes/radio.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -281,7 +281,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
 ui-radio{position:relative;display:grid;color:var(--ui-ink);font:500 calc(var(--ui-text)*1.0625)/1.3 var(--ui-font);-webkit-user-select:none;user-select:none}
 ui-radio>button{all:unset;position:relative;display:grid;align-content:center;box-sizing:border-box;min-height:54px;padding:8px 4px 8px 42px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-radio>button::before{content:"";position:absolute;left:0;top:calc(50% - 14px);width:28px;height:28px;box-sizing:border-box;border-radius:50%;box-shadow:inset 0 0 0 1.75px var(--bead-edge)}
-ui-radio>[data-ui="dot"]{position:absolute;top:-9px;left:5px;width:18px;height:18px;border-radius:50%;background:var(--bead-key);box-shadow:var(--bead-ksh);pointer-events:none;transition:translate .5s var(--bead-glide),opacity .14s}
+ui-radio>[data-ui="dot"]{position:absolute;top:-9px;left:5px;width:18px;height:18px;border-radius:50%;background:var(--bead-key);box-shadow:var(--bead-ksh);pointer-events:none;transition:translate .333s var(--bead-glide),opacity .093s}
 ui-radio>button[data-note]::after{content:attr(data-note);margin-top:1px;color:var(--bead-quiet);font-size:max(14px,calc(var(--ui-text)*.9375))}
 ui-radio>button:active::before{background:var(--bead-slot)}
 ui-radio>button:focus-visible{outline:3px solid var(--bead-live);outline-offset:3px;outline-offset:0;border-radius:14px}

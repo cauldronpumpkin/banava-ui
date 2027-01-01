@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-checkbox> 2.0.0. How to use it: spec/notes/checkbox.md */
+/* Banava UI, Bead set. <ui-checkbox> 2.1.0. How to use it: spec/notes/checkbox.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -279,14 +279,14 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
   // The dark bead grows in the empty box, and its tick is drawn.
   style("bead-checkbox", `
 ui-checkbox{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--ui-ink);font:500 calc(var(--ui-text)*1.0625)/1.3 var(--ui-font);-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-ui-checkbox>button{all:unset;position:relative;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:10px;box-shadow:inset 0 0 0 1.75px var(--bead-edge);color:var(--ui-on-primary);cursor:pointer;transition:scale .32s var(--bead-ease)}
-ui-checkbox>button::before{content:"";position:absolute;inset:0;border-radius:10px;background:var(--bead-key);box-shadow:var(--bead-ksh);scale:.3;opacity:0;transition:scale .2s var(--bead-ease),opacity .14s}
-ui-checkbox>button[aria-checked="true"]::before,ui-checkbox>button[aria-checked="mixed"]::before{scale:1;opacity:1;transition:scale .34s var(--bead-ease),opacity .08s}
-ui-checkbox:active>button{scale:.9;transition-duration:.08s}
+ui-checkbox>button{all:unset;position:relative;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:10px;box-shadow:inset 0 0 0 1.75px var(--bead-edge);color:var(--ui-on-primary);cursor:pointer;transition:scale .213s var(--bead-ease)}
+ui-checkbox>button::before{content:"";position:absolute;inset:0;border-radius:10px;background:var(--bead-key);box-shadow:var(--bead-ksh);scale:.3;opacity:0;transition:scale .133s var(--bead-ease),opacity .093s}
+ui-checkbox>button[aria-checked="true"]::before,ui-checkbox>button[aria-checked="mixed"]::before{scale:1;opacity:1;transition:scale .227s var(--bead-ease),opacity .053s}
+ui-checkbox:active>button{scale:.9;transition-duration:.053s}
 ui-checkbox>button::after{content:"";position:absolute;inset:-8px}
 ui-checkbox svg{position:relative;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 ui-checkbox path{stroke-dasharray:24;stroke-dashoffset:24;opacity:0}
-ui-checkbox [aria-checked="true"] path:first-child,ui-checkbox [aria-checked="mixed"] path:last-child{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .34s .08s var(--bead-ease)}
+ui-checkbox [aria-checked="true"] path:first-child,ui-checkbox [aria-checked="mixed"] path:last-child{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .227s .053s var(--bead-ease)}
 ui-checkbox>button:focus-visible{outline:3px solid var(--bead-live);outline-offset:3px}
 ui-checkbox>[data-ui="label"]:empty{display:none}
 ui-checkbox[disabled]{opacity:.45;pointer-events:none}

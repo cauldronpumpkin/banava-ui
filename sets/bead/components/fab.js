@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-fab> 2.0.0. How to use it: spec/notes/fab.md */
+/* Banava UI, Bead set. <ui-fab> 2.1.0. How to use it: spec/notes/fab.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -349,15 +349,15 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
   // The choices come out of the round button one after the other and open from a circle to a capsule.
   style("bead-fab", `
 ui-fab{position:fixed;z-index:45;right:max(18px,var(--safe-right,0px));bottom:var(--ui-tab-bar-room,calc(20px + var(--safe-bottom,env(safe-area-inset-bottom,0px))));display:block;width:60px;height:60px;font:500 calc(var(--ui-text)*1.0625)/1 var(--ui-font);-webkit-user-select:none;user-select:none}
-ui-fab>[data-ui="main"]{all:unset;position:absolute;z-index:2;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--bead-key);color:var(--ui-on-primary);box-shadow:0 5px 14px -4px rgb(var(--ui-shade)/.32);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s}
-ui-fab>[data-ui="main"]::before{content:"";width:27px;height:27px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat;transition:rotate .5s var(--bead-glide)}
-ui-fab>[data-ui="main"]:active{scale:.92;transition-duration:.08s}
+ui-fab>[data-ui="main"]{all:unset;position:absolute;z-index:2;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--bead-key);color:var(--ui-on-primary);box-shadow:0 5px 14px -4px rgb(var(--ui-shade)/.32);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .213s var(--bead-ease),box-shadow .133s,color .107s}
+ui-fab>[data-ui="main"]::before{content:"";width:27px;height:27px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat;transition:rotate .333s var(--bead-glide)}
+ui-fab>[data-ui="main"]:active{scale:.92;transition-duration:.053s}
 ui-fab>[data-ui="main"]:focus-visible{outline:3px solid var(--bead-live);outline-offset:3px}
 ui-fab[open]>[data-ui="main"]::before{rotate:135deg}
-ui-fab>[data-ui="veil"]{position:fixed;z-index:0;inset:0;background:var(--ui-bg);opacity:0;pointer-events:none;transition:opacity .28s}
+ui-fab>[data-ui="veil"]{position:fixed;z-index:0;inset:0;background:var(--ui-bg);opacity:0;pointer-events:none;transition:opacity .187s}
 ui-fab[open]>[data-ui="veil"]{opacity:.92}
-ui-fab>button:not([data-ui]){all:unset;position:absolute;z-index:1;right:0;bottom:calc(74px + var(--_i)*60px);display:flex;align-items:center;gap:11px;box-sizing:border-box;height:50px;padding:0 22px 0 17px;border-radius:25px;background:var(--ui-surface);box-shadow:var(--bead-soft);color:var(--ui-ink);white-space:nowrap;visibility:hidden;clip-path:inset(0 0 0 calc(100% - 50px) round 25px);translate:0 calc(68px + var(--_i)*60px);opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:translate .24s var(--bead-glide),clip-path .2s var(--bead-glide),opacity .14s .08s,visibility 0s .24s}
-ui-fab[open]>button:not([data-ui]){visibility:visible;translate:0 0;opacity:1;clip-path:inset(-24px round 40px);transition:translate .5s var(--bead-ease),clip-path .5s var(--bead-ease),opacity .14s,visibility 0s;transition-delay:calc(var(--_i)*35ms),calc(var(--_i)*35ms + 70ms),calc(var(--_i)*35ms),0s}
+ui-fab>button:not([data-ui]){all:unset;position:absolute;z-index:1;right:0;bottom:calc(74px + var(--_i)*60px);display:flex;align-items:center;gap:11px;box-sizing:border-box;height:50px;padding:0 22px 0 17px;border-radius:25px;background:var(--ui-surface);box-shadow:var(--bead-soft);color:var(--ui-ink);white-space:nowrap;visibility:hidden;clip-path:inset(0 0 0 calc(100% - 50px) round 25px);translate:0 calc(68px + var(--_i)*60px);opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:translate .16s var(--bead-glide),clip-path .133s var(--bead-glide),opacity .093s .053s,visibility 0s .16s}
+ui-fab[open]>button:not([data-ui]){visibility:visible;translate:0 0;opacity:1;clip-path:inset(-24px round 40px);transition:translate .333s var(--bead-ease),clip-path .333s var(--bead-ease),opacity .093s,visibility 0s;transition-delay:calc(var(--_i)*23ms),calc(var(--_i)*23ms + 47ms),calc(var(--_i)*23ms),0s}
 ui-fab[open]>button:not([data-ui]):active{scale:.96}
 ui-fab>button:not([data-ui])::before{content:"";width:23px;height:23px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-fab>button:not([data-icon])::before{display:none}
