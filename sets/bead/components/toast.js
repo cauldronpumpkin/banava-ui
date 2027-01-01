@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-toast> 1.0.2. How to use it: spec/notes/toast.md */
+/* Banava UI, Bead set. <ui-toast> 2.0.0. How to use it: spec/notes/toast.md */
 (() => {
   "use strict";
   /* core */
@@ -219,12 +219,13 @@
   };
   /* end core */
   /* motion */
-  // Bead's surfaces and motion. White cards with large corners and a soft shadow lie on a pale page. What is chosen
-  // is a dark bead in one flat colour (light, at night), and it glides: it starts slowly, ends slowly and never
+  // Bead's surfaces and motion. White cards with large corners, a thin edge and hardly a shadow lie on a pale page. Amounts
+  // are strings and columns of beads that can be counted (parts/beads.js). What is chosen is a dark bead in one flat
+  // colour (light, at night), and it glides: it starts slowly, ends slowly and never
   // bounces. Live things and data take the accent.
   // Everything is solid: no gradient on a face and no bright line along an edge, because the owner found that too glassy.
   // --bead-page is what a component lies on, --bead-top a piece on it and --bead-sh its shadow: white and lifted on the
-  // page (a card has the softer --bead-soft), a flat grey in a card. --bead-slot is a groove, --bead-rest data that isn't chosen, --bead-key the bead,
+  // page (a card has the softer --bead-soft), a flat grey in a card. --bead-slot is a groove, --bead-rest beads that aren't chosen (3 to 1 on what they lie on, for weak eyes), --bead-key the bead,
   // --bead-pill the white one that glides in a groove in a card.
   // --bead-live, -strong, -quiet, -edge, -good, -warn and -bad are the theme's own colours, kept dark (at night: light)
   // enough to be read on all of these. (Mixed in OKLab: in OKLCH a nearly grey colour has no hue, and would turn red.)
@@ -234,13 +235,13 @@
   const FLAT = "0 0 0 0 transparent,0 0 0 0 transparent";
   style("bead", `
 @property --bead-x{syntax:"<number>";inherits:true;initial-value:0}
-:where(:root){--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 9px 18px -7px rgb(var(--ui-shade)/.17),0 1px 3px rgb(var(--ui-shade)/.09);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 1px 2px rgb(var(--ui-shade)/.2);--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:0 2px 5px -2px rgb(var(--ui-shade)/.14),0 1px 2px rgb(var(--ui-shade)/.1);--bead-key:var(--ui-primary);--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
-${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--bead-high:0 0 0 1px var(--ui-line),0 22px 48px -10px #000;--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface))")}
+:where(:root){--bead-dim:50%;--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 0 0 1px rgb(var(--ui-shade)/.05),0 1px 2px rgb(var(--ui-shade)/.06),0 14px 26px -18px rgb(var(--ui-shade)/.28);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 0 0 0 transparent;--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:0 0 0 1px rgb(var(--ui-shade)/.05),0 1px 3px rgb(var(--ui-shade)/.08);--bead-key:var(--ui-primary);--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
+${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0 0 0 1px rgb(255 255 255/.045);--bead-high:0 0 0 1px var(--ui-line),0 22px 48px -10px #000;--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface))")}
 @supports (color:oklab(from red l a b)){:where(:root){${read((from, day) => `oklab(from var(${from}) min(l,${day}) a b)`)}}${nights(read((from, day, night) => `oklab(from var(${from}) max(l,${night}) a b)`))}}
 :where(ui-card){--bead-page:var(--ui-surface);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
 :where(ui-sheet,ui-dialog,[data-bead-panel]){--bead-page:var(--ui-raised);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
 :where(ui-card,ui-sheet,ui-dialog,[data-bead-panel]) :where(ui-card){--bead-page:var(--bead-fill);--bead-top:var(--ui-surface)}
-:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) 28%,var(--bead-page))}
+:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) var(--bead-dim),var(--bead-page))}
 @property --_pull{syntax:"<length>";inherits:true;initial-value:0px}
 @property --_tall{syntax:"<number>";inherits:true;initial-value:0}
 @keyframes bead-breathe{50%{opacity:.4}}
@@ -289,7 +290,7 @@ ${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--be
 
   // The dark bead: a dot that opens into a capsule with the words. New words open from the middle again.
   style("bead-toast", `
-ui-toast{display:none;position:fixed;z-index:90;inset:auto 16px calc(var(--ui-tab-bar-room,calc(20px + var(--safe-bottom,env(safe-area-inset-bottom,0px)))) - 4px);width:fit-content;max-width:min(440px,calc(100vw - 32px));height:auto;margin:0 auto;box-sizing:border-box;border:0;overflow:hidden;align-items:center;gap:10px;min-height:54px;padding:5px 22px;border-radius:27px;background:var(--bead-key);color:var(--ui-on-primary);box-shadow:0 5px 16px -4px rgb(var(--ui-shade)/.32);font:400 var(--ui-text)/1.3 var(--ui-font);touch-action:none;-webkit-user-select:none;user-select:none}
+ui-toast{display:none;position:fixed;z-index:90;inset:auto 16px calc(var(--ui-tab-bar-room,calc(20px + var(--safe-bottom,env(safe-area-inset-bottom,0px)))) - 4px);width:fit-content;max-width:min(440px,calc(100vw - 32px));height:auto;margin:0 auto;box-sizing:border-box;border:0;overflow:hidden;align-items:center;gap:10px;min-height:54px;padding:5px 22px;border-radius:27px;background:var(--bead-key);color:var(--ui-on-primary);box-shadow:0 5px 16px -4px rgb(var(--ui-shade)/.32);font:500 var(--ui-text)/1.3 var(--ui-font);touch-action:none;-webkit-user-select:none;user-select:none}
 ui-toast[data-shown]{display:flex}
 ui-toast[action]:not([action=""]){padding-right:5px}
 ui-toast>[data-ui="mark"]{flex:none;width:22px;height:22px;margin-left:-5px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}

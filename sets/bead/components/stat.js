@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-stat> 1.0.3. How to use it: spec/notes/stat.md */
+/* Banava UI, Bead set. <ui-stat> 2.0.0. How to use it: spec/notes/stat.md */
 (() => {
   "use strict";
   /* core */
@@ -219,12 +219,13 @@
   };
   /* end core */
   /* motion */
-  // Bead's surfaces and motion. White cards with large corners and a soft shadow lie on a pale page. What is chosen
-  // is a dark bead in one flat colour (light, at night), and it glides: it starts slowly, ends slowly and never
+  // Bead's surfaces and motion. White cards with large corners, a thin edge and hardly a shadow lie on a pale page. Amounts
+  // are strings and columns of beads that can be counted (parts/beads.js). What is chosen is a dark bead in one flat
+  // colour (light, at night), and it glides: it starts slowly, ends slowly and never
   // bounces. Live things and data take the accent.
   // Everything is solid: no gradient on a face and no bright line along an edge, because the owner found that too glassy.
   // --bead-page is what a component lies on, --bead-top a piece on it and --bead-sh its shadow: white and lifted on the
-  // page (a card has the softer --bead-soft), a flat grey in a card. --bead-slot is a groove, --bead-rest data that isn't chosen, --bead-key the bead,
+  // page (a card has the softer --bead-soft), a flat grey in a card. --bead-slot is a groove, --bead-rest beads that aren't chosen (3 to 1 on what they lie on, for weak eyes), --bead-key the bead,
   // --bead-pill the white one that glides in a groove in a card.
   // --bead-live, -strong, -quiet, -edge, -good, -warn and -bad are the theme's own colours, kept dark (at night: light)
   // enough to be read on all of these. (Mixed in OKLab: in OKLCH a nearly grey colour has no hue, and would turn red.)
@@ -234,13 +235,13 @@
   const FLAT = "0 0 0 0 transparent,0 0 0 0 transparent";
   style("bead", `
 @property --bead-x{syntax:"<number>";inherits:true;initial-value:0}
-:where(:root){--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 9px 18px -7px rgb(var(--ui-shade)/.17),0 1px 3px rgb(var(--ui-shade)/.09);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 1px 2px rgb(var(--ui-shade)/.2);--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:0 2px 5px -2px rgb(var(--ui-shade)/.14),0 1px 2px rgb(var(--ui-shade)/.1);--bead-key:var(--ui-primary);--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
-${nights("--bead-soft:0 9px 18px -7px rgb(0 0 0/.6),0 1px 3px rgb(0 0 0/.4);--bead-high:0 0 0 1px var(--ui-line),0 22px 48px -10px #000;--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface))")}
+:where(:root){--bead-dim:50%;--bead-ease:cubic-bezier(.2,.7,.2,1);--bead-glide:cubic-bezier(.37,0,.63,1);--bead-soft:0 0 0 1px rgb(var(--ui-shade)/.05),0 1px 2px rgb(var(--ui-shade)/.06),0 14px 26px -18px rgb(var(--ui-shade)/.28);--bead-high:0 14px 40px -14px rgb(var(--ui-shade)/.2),0 2px 8px rgb(var(--ui-shade)/.1);--bead-ksh:0 0 0 0 transparent;--bead-pill:var(--ui-surface);--bead-page:var(--ui-bg);--bead-top:var(--ui-surface);--bead-sh:0 0 0 1px rgb(var(--ui-shade)/.05),0 1px 3px rgb(var(--ui-shade)/.08);--bead-key:var(--ui-primary);--bead-fill:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-surface));${read((from) => `var(${from})`)}}
+${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0 0 0 1px rgb(255 255 255/.045);--bead-high:0 0 0 1px var(--ui-line),0 22px 48px -10px #000;--bead-pill:color-mix(in srgb,var(--ui-ink) 27%,var(--ui-surface))")}
 @supports (color:oklab(from red l a b)){:where(:root){${read((from, day) => `oklab(from var(${from}) min(l,${day}) a b)`)}}${nights(read((from, day, night) => `oklab(from var(${from}) max(l,${night}) a b)`))}}
 :where(ui-card){--bead-page:var(--ui-surface);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
 :where(ui-sheet,ui-dialog,[data-bead-panel]){--bead-page:var(--ui-raised);--bead-top:var(--bead-fill);--bead-sh:${FLAT}}
 :where(ui-card,ui-sheet,ui-dialog,[data-bead-panel]) :where(ui-card){--bead-page:var(--bead-fill);--bead-top:var(--ui-surface)}
-:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) 28%,var(--bead-page))}
+:where(:root,ui-card,ui-sheet,ui-dialog,[data-bead-panel]){--bead-slot:color-mix(in srgb,var(--ui-ink) 8%,var(--bead-page));--bead-rest:color-mix(in srgb,var(--ui-ink) var(--bead-dim),var(--bead-page))}
 @property --_pull{syntax:"<length>";inherits:true;initial-value:0px}
 @property --_tall{syntax:"<number>";inherits:true;initial-value:0}
 @keyframes bead-breathe{50%{opacity:.4}}
@@ -430,14 +431,14 @@ ui-stat [data-long]{min-width:0;white-space:normal;overflow-wrap:anywhere}`;
   /* end fit */
   /* component */
 
-  // A card with a large, light figure and, for some values, the bars of a voice note; the last one is live.
+  // A card with a large figure and, for some values, beads on a thread; the last one is larger and live.
   style("bead-stat", `
-ui-stat{position:relative;display:grid;align-content:start;gap:7px;box-sizing:border-box;min-width:0;padding:17px 18px 16px;border-radius:26px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);font:400 max(14px,calc(var(--ui-text)*.9375))/1.25 var(--ui-font);overflow:hidden}
-ui-stat>[data-ui="top"]{display:flex;align-items:center;gap:8px;font-size:var(--ui-text)}
+ui-stat{position:relative;display:grid;align-content:start;gap:7px;box-sizing:border-box;min-width:0;padding:17px 18px 16px;border-radius:28px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);font:500 max(14px,calc(var(--ui-text)*.9375))/1.25 var(--ui-font);overflow:hidden}
+ui-stat>[data-ui="top"]{display:flex;align-items:center;gap:8px;color:var(--bead-quiet);font-size:var(--ui-text)}
 ui-stat>[data-ui="top"]>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ui-stat[icon]>[data-ui="top"]::before{content:"";flex:none;width:20px;height:20px;margin-left:-1px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-stat>[data-ui="figure"]{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
-ui-stat [data-ui="value"]{font:400 35px/1.15 var(--ui-font);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+ui-stat [data-ui="value"]{font:600 36px/1.15 var(--ui-font);letter-spacing:-.018em;font-variant-numeric:proportional-nums}
 ui-stat [data-ui="unit"]{color:var(--bead-quiet);font-size:calc(var(--ui-text)*1.0625)}
 ui-stat>[data-ui="change"]{justify-self:start;display:inline-flex;align-items:center;gap:5px;color:var(--bead-quiet);font-variant-numeric:tabular-nums}
 ui-stat>[data-ui="change"]:empty,ui-stat [data-ui="unit"]:empty{display:none}
@@ -446,9 +447,12 @@ ui-stat>[data-ui="change"][data-tone="bad"]{color:var(--bead-bad)}
 ui-stat>[data-ui="change"][data-way]::before{content:"";width:8px;height:8px;box-sizing:border-box;margin:3px 3px 0 1px;border:solid currentColor;border-width:1.75px 0 0 1.75px;border-radius:1px;rotate:45deg}
 ui-stat>[data-ui="change"][data-way="down"]::before{rotate:225deg;margin-top:-4px}
 ui-stat>svg{display:block;width:100%;height:38px;margin-top:5px;overflow:visible}
-ui-stat path{fill:none;stroke:var(--bead-rest);stroke-width:5px;stroke-linecap:round;vector-effect:non-scaling-stroke}
-ui-stat path:last-child{stroke:var(--bead-live)}
-ui-stat[data-many] path{stroke-width:3.5px}
+ui-stat path{fill:none;stroke:var(--bead-rest);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+ui-stat path:nth-child(2){stroke:var(--bead-top);stroke-width:12px}
+ui-stat path:nth-child(3){stroke:var(--ui-ink);stroke-width:8px}
+ui-stat path:last-child{stroke:var(--bead-live);stroke-width:12px}
+ui-stat[data-many] path:nth-child(2){stroke-width:0}
+ui-stat[data-many] path:nth-child(3){stroke-width:4.5px}
 ${statFit}`);
 
   class Stat extends UI {
@@ -492,10 +496,10 @@ ${statFit}`);
       const values = this.values;
       if (values.length < 2) return;
       const low = Math.min(...values), high = Math.max(...values), span = high - low || 1;
-      const points = values.map((v, i) => [(i + .5) / values.length * 100, 28 - (v - low) / span * 22]);
-      const bars = (some) => some.map(([x, y]) => `M${x.toFixed(1)} 29V${y.toFixed(1)}`).join("");
+      const points = values.map((v, i) => [4 + i / (values.length - 1) * 91, 28 - (v - low) / span * 22]);
+      const at = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`, beads = (some) => some.map((p) => `M${at(p)}h.01`).join("");
       this.toggleAttribute("data-many", values.length > 10);
-      this.insertAdjacentHTML("beforeend", `<svg data-ui="line" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="${bars(points.slice(0, -1))}"/><path d="${bars(points.slice(-1))}"/></svg>`);
+      this.insertAdjacentHTML("beforeend", `<svg data-ui="line" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M${points.map(at).join("L")}"/><path d="${beads(points)}"/><path d="${beads(points.slice(0, -1))}"/><path d="${beads(points.slice(-1))}"/></svg>`);
       const svg = this.lastElementChild;
       if (!calm.matches && svg.animate) svg.animate([{ clipPath: "inset(-6px 100% -6px -6px)" }, { clipPath: "inset(-6px)" }], { duration: 700, easing: GLIDE });
     }

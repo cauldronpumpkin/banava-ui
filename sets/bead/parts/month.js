@@ -1,9 +1,9 @@
   // A month of days. One dark bead marks the chosen day and glides to the next one you pick; today has an outline, and
   // a marked day a dot. The months slide past sideways.
   style("bead-month", `
-[data-bead-month]:not(#_):not(#_){display:block;color:var(--ui-ink);font:400 17px/1 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+[data-bead-month]:not(#_):not(#_){display:block;color:var(--ui-ink);font:500 17px/1 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;touch-action:pan-y}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-head"]{all:unset;display:flex;align-items:center;gap:9px;margin:0 0 10px}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-name"]{all:unset;flex:1;font:400 20px/1.2 var(--ui-font);letter-spacing:-.01em}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-name"]{all:unset;flex:1;font:600 20px/1.2 var(--ui-font);letter-spacing:-.01em}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]{all:unset;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .32s var(--bead-ease)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]::before{all:unset;content:"";width:21px;height:21px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]:active{scale:.92;transition-duration:.08s}
@@ -14,14 +14,14 @@
 [data-bead-month]:not(#_):not(#_) [data-ui="month-grid"]{all:unset;position:relative;display:block;overflow:clip;isolation:isolate}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]{grid-auto-rows:46px}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-spot"]{all:unset;position:absolute;z-index:-1;top:0;left:0;width:calc(100%/7);height:46px;pointer-events:none;transition:translate .5s var(--bead-glide),opacity .16s}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-spot"]::before{all:unset;content:"";position:absolute;inset:2px calc(50% - 21px);border-radius:16px;background:var(--bead-key);box-shadow:var(--bead-ksh)}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-spot"]::before{all:unset;content:"";position:absolute;inset:2px calc(50% - 21px);border-radius:50%;background:var(--bead-key);box-shadow:var(--bead-ksh)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-spot"][data-none]{opacity:0}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button{all:unset;position:relative;z-index:0;display:grid;place-items:center;box-sizing:border-box;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .16s}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button::before,[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button::after{all:unset;position:absolute;pointer-events:none}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[data-out]{color:var(--bead-edge)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button:disabled{opacity:.4;pointer-events:none}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button::before{content:"";z-index:-1;box-sizing:border-box;inset:2px calc(50% - 21px);border-radius:16px}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-current]{font-weight:600}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button::before{content:"";z-index:-1;box-sizing:border-box;inset:2px calc(50% - 21px);border-radius:50%}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-current]{font-weight:700}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-current="date"]:not([aria-pressed="true"])::before{border:1.75px solid var(--bead-edge)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[data-mark]::after{content:"";bottom:7px;left:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:var(--bead-live)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button:active::before{background:var(--bead-slot)}
