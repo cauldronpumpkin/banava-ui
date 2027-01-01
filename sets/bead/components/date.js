@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-date> 2.0.0. How to use it: spec/notes/date.md */
+/* Banava UI, Bead set. <ui-date> 2.1.0. How to use it: spec/notes/date.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -307,7 +307,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     };
   };
   // Brings something over the page and takes it away again. away() is how it looks while it waits, as a keyframe.
-  const over = (el, { away, rest = { transform: "none" }, time = 480, dismiss, inside }) => {
+  const over = (el, { away, rest = { transform: "none" }, time = 320, dismiss, inside }) => {
     let end = null, move = null, dim = null, gone = null;
     if (el.showPopover) el.popover = "manual";
     el.tabIndex = -1;
@@ -316,7 +316,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
       dim?.cancel();
       dim = null;
       if (calm.matches) return;
-      try { dim = el.animate({ opacity: [from, to] }, { duration: 280, easing: "ease-out", fill: to ? "none" : "forwards", pseudoElement: "::backdrop" }); } catch { /* it just doesn't fade */ }
+      try { dim = el.animate({ opacity: [from, to] }, { duration: 187, easing: "ease-out", fill: to ? "none" : "forwards", pseudoElement: "::backdrop" }); } catch { /* it just doesn't fade */ }
     };
     return {
       get shown() { return !!end; },
@@ -345,12 +345,12 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
           el.toggleAttribute("data-shown", false);
           dim?.cancel();
         };
-        const leaving = go([from ? { transform: from } : rest, away(true)], { duration: 260, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
+        const leaving = go([from ? { transform: from } : rest, away(true)], { duration: 173, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
         shade(1, 0);
         if (leaving) leaving.onfinish = () => { done(); leaving.cancel(); }; else done();
       },
       /** Back to rest from where a finger let go. */
-      settle(from) { go([{ transform: from }, { transform: "none" }], { duration: 380, easing: EASE }); },
+      settle(from) { go([{ transform: from }, { transform: "none" }], { duration: 253, easing: EASE }); },
       hold() { move?.cancel(); },
     };
   };
@@ -363,10 +363,10 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
 [data-bead-panel]:not(#_)[data-shown]{display:block}
 ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
 [data-ui="bead-head"]:not(#_){position:sticky;z-index:4;top:0;display:flex;align-items:center;gap:10px;margin:0 -18px 16px;padding:20px 10px 10px 20px;background:linear-gradient(var(--bead-edge) 0 0) 50% 8px/34px 4px no-repeat,linear-gradient(var(--ui-line) 0 0) 0 100%/100% 1px no-repeat,var(--ui-raised);touch-action:none;cursor:grab}
-[data-ui="bead-title"]:not(#_){flex:1;min-width:0;margin:0;font:600 20px/1.25 var(--ui-font);letter-spacing:-.01em;color:inherit;overflow-wrap:break-word}
-[data-ui="bead-close"]:not(#_){all:unset;position:relative;flex:none;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:22px;color:var(--bead-quiet);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .32s var(--bead-ease)}
+[data-ui="bead-title"]:not(#_){flex:1;min-width:0;margin:0;font:560 22px/1.2 var(--ui-display,var(--ui-font));letter-spacing:-.014em;color:inherit;overflow-wrap:break-word}
+[data-ui="bead-close"]:not(#_){all:unset;position:relative;flex:none;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:22px;color:var(--bead-quiet);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .213s var(--bead-ease)}
 [data-ui="bead-close"]:not(#_)::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
-[data-ui="bead-close"]:not(#_):active{scale:.85;transition-duration:.08s}
+[data-ui="bead-close"]:not(#_):active{scale:.85;transition-duration:.053s}
 [data-ui="bead-close"]:not(#_):focus-visible{outline:3px solid var(--bead-live);outline-offset:-3px}`);
 
   /** Turns an element into such a panel. dismiss(why) is asked to close it; call hide(why) to do so. */
@@ -429,20 +429,20 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
   style("bead-month", `
 [data-bead-month]:not(#_):not(#_){display:block;color:var(--ui-ink);font:500 17px/1 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;touch-action:pan-y}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-head"]{all:unset;display:flex;align-items:center;gap:9px;margin:0 0 10px}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-name"]{all:unset;flex:1;font:600 20px/1.2 var(--ui-font);letter-spacing:-.01em}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]{all:unset;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .32s var(--bead-ease)}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-name"]{all:unset;flex:1;font:560 21px/1.2 var(--ui-display,var(--ui-font));letter-spacing:-.012em}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]{all:unset;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .213s var(--bead-ease)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]::before{all:unset;content:"";width:21px;height:21px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]:active{scale:.92;transition-duration:.08s}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]:active{scale:.92;transition-duration:.053s}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]:disabled{opacity:.35;pointer-events:none}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]:focus-visible{outline:3px solid var(--bead-live);outline-offset:3px}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-week"],[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]{all:unset;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-week"]>span{all:unset;padding:8px 0;text-align:center;color:var(--bead-quiet);font-size:14px}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-grid"]{all:unset;position:relative;display:block;overflow:clip;isolation:isolate}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]{grid-auto-rows:46px}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-spot"]{all:unset;position:absolute;z-index:-1;top:0;left:0;width:calc(100%/7);height:46px;pointer-events:none;transition:translate .5s var(--bead-glide),opacity .16s}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-spot"]{all:unset;position:absolute;z-index:-1;top:0;left:0;width:calc(100%/7);height:46px;pointer-events:none;transition:translate .333s var(--bead-glide),opacity .107s}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-spot"]::before{all:unset;content:"";position:absolute;inset:2px calc(50% - 21px);border-radius:50%;background:var(--bead-key);box-shadow:var(--bead-ksh)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-spot"][data-none]{opacity:0}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button{all:unset;position:relative;z-index:0;display:grid;place-items:center;box-sizing:border-box;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .16s}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button{all:unset;position:relative;z-index:0;display:grid;place-items:center;box-sizing:border-box;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .107s}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button::before,[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button::after{all:unset;position:absolute;pointer-events:none}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[data-out]{color:var(--bead-edge)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button:disabled{opacity:.4;pointer-events:none}
@@ -451,7 +451,7 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-current="date"]:not([aria-pressed="true"])::before{border:1.75px solid var(--bead-edge)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[data-mark]::after{content:"";bottom:7px;left:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:var(--bead-live)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button:active::before{background:var(--bead-slot)}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-pressed="true"]{color:var(--ui-on-primary);transition:color .16s .2s}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-pressed="true"]{color:var(--ui-on-primary);transition:color .107s .133s}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-pressed="true"]:active::before{background:none}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button[aria-pressed="true"][data-mark]::after{background:currentColor}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-days"]>button:focus-visible::before{outline:3px solid var(--bead-live);outline-offset:1px}
@@ -542,7 +542,7 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
       next.disabled = !!max && now >= max.slice(0, 7);
       if (moved && !calm.matches && grid.animate) {
         const wide = grid.offsetWidth;
-        for (const el of [days, spotlight]) el.animate([{ transform: `translateX(${moved * wide}px)` }, { transform: "none" }], { duration: 460, easing: EASE });
+        for (const el of [days, spotlight]) el.animate([{ transform: `translateX(${moved * wide}px)` }, { transform: "none" }], { duration: 307, easing: EASE });
       }
     };
   };
@@ -550,30 +550,30 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
   /* look */
   // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
   const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
-  const GIVE = "transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s", SHOWN = "outline:3px solid var(--bead-live);outline-offset:3px";
+  const GIVE = "transition:scale .213s var(--bead-ease),box-shadow .133s,color .107s", SHOWN = "outline:3px solid var(--bead-live);outline-offset:3px";
   const look = {
     ac: "var(--bead-live)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--bead-edge)", line: "var(--ui-line)", quiet: "var(--bead-quiet)",
     slot: "var(--bead-slot)", well: "var(--bead-top)", page: "var(--bead-page)", mid: "var(--bead-edge)", good: "var(--bead-good)", warn: "var(--bead-warn)", bad: "var(--bead-bad)",
     ease: "var(--bead-ease)", time: ".5s", round: "20px", small: "14px", strong: 650, plain: 500,
-    title: (px) => `font:600 ${px}px/1.2 var(--ui-font);letter-spacing:-.018em`,
+    title: (px) => `font:560 ${px}px/1.14 var(--ui-display,var(--ui-font));letter-spacing:-.016em`,
     figure: (px) => `font:600 ${px}px/1 var(--ui-font);letter-spacing:-.022em`,
     focus: SHOWN,
     /** Something to tap that can be chosen: a plain piece; chosen, it is the dark bead. */
-    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** The main thing to press. */
-    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** A small control beside other things: a round piece. */
-    knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** An icon to tap without a face of its own. */
-    bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
+    bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.053s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
     /** The frame of something you write in: white on the page, grey in a card. While you write, a line of the accent goes round it. */
-    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .24s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
+    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .16s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
     /** A surface of its own on the page. */
     group: (s) => `${s}{border-radius:26px;background:var(--bead-top);box-shadow:var(--bead-sh)}`,
     /** A list that lies over the page for a moment. */
     float: (s) => `${s}{border:0;border-radius:22px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:var(--bead-high)}`,
     /** Something new comes in: it grows a little as it rises. */
-    arrive: (el, time = 420, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(14px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    arrive: (el, time = 280, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(14px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
     /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
     ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 17, thick: 23,
   };
@@ -649,8 +649,8 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
   style("bead-date", `
 ui-date{--_strip:26px;position:relative;display:block;color:var(--ui-ink);font:500 var(--ui-text)/1.35 var(--ui-font)}
 ui-date:not([label]),ui-date[label=""]{--_strip:0px}
-ui-date>[data-ui="box"]{position:absolute;top:var(--_strip);left:0;right:0;height:52px;border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);pointer-events:none;transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s}
-ui-date:active>[data-ui="box"]{scale:.985;transition-duration:.08s}
+ui-date>[data-ui="box"]{position:absolute;top:var(--_strip);left:0;right:0;height:52px;border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);pointer-events:none;transition:scale .213s var(--bead-ease),box-shadow .133s,color .107s}
+ui-date:active>[data-ui="box"]{scale:.985;transition-duration:.053s}
 ui-date[error]:not([error=""])>[data-ui="box"]{box-shadow:inset 0 0 0 2px var(--bead-bad)}
 ui-date>[data-ui="label"]{position:absolute;top:0;left:5px;right:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--bead-quiet);font-size:max(14px,calc(var(--ui-text)*.9375));line-height:20px;pointer-events:none}
 ui-date>[data-ui="sign"]{position:absolute;top:calc(var(--_strip) + 15px);right:15px;width:22px;height:22px;background:var(--bead-quiet);pointer-events:none;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
@@ -810,7 +810,7 @@ ${look.solid("[data-bead-foot]:not(#_):not(#_)>button:last-child")}`);
         const say = (at, short) => new Intl.DateTimeFormat(undefined, { ...(this.kind !== "time" && { weekday: short ? undefined : "short", day: "numeric", month: "short", year }), ...(this.kind !== "date" && { hour: "numeric", minute: "2-digit" }) }).format(at), end = this.last && readDay(this.last.value);
         words = end && this.last.value !== text ? `${say(at, true)} to ${say(end, true)}` : say(at);
       }
-      if (this._words && this._words !== words && !calm.matches && this.shown.animate) this.shown.animate([{ transform: "translateY(9px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: EASE });
+      if (this._words && this._words !== words && !calm.matches && this.shown.animate) this.shown.animate([{ transform: "translateY(9px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 213, easing: EASE });
       this.shown.textContent = this._words = words;
       this.shown.toggleAttribute("data-none", !text);
     }

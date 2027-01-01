@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-progress> 2.0.0. How to use it: spec/notes/progress.md */
+/* Banava UI, Bead set. <ui-progress> 2.1.0. How to use it: spec/notes/progress.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -313,7 +313,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     const same = a && b && was.replace(a[0], "") === text.replace(b[0], "");
     if (!same || !(Math.abs(of(a) - of(b)) > 1)) {
       el.style.display = "inline-block";
-      el.animate([{ transform: `translateY(${up ? 32 : -32}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: EASE });
+      el.animate([{ transform: `translateY(${up ? 32 : -32}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: EASE });
       return;
     }
     const from = of(a), to = of(b), places = (/[.,](\d{1,2})$/.exec(b[0]) || ["", ""])[1].length, start = performance.now();
@@ -330,30 +330,30 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
   /* look */
   // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
   const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
-  const GIVE = "transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s", SHOWN = "outline:3px solid var(--bead-live);outline-offset:3px";
+  const GIVE = "transition:scale .213s var(--bead-ease),box-shadow .133s,color .107s", SHOWN = "outline:3px solid var(--bead-live);outline-offset:3px";
   const look = {
     ac: "var(--bead-live)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--bead-edge)", line: "var(--ui-line)", quiet: "var(--bead-quiet)",
     slot: "var(--bead-slot)", well: "var(--bead-top)", page: "var(--bead-page)", mid: "var(--bead-edge)", good: "var(--bead-good)", warn: "var(--bead-warn)", bad: "var(--bead-bad)",
     ease: "var(--bead-ease)", time: ".5s", round: "20px", small: "14px", strong: 650, plain: 500,
-    title: (px) => `font:600 ${px}px/1.2 var(--ui-font);letter-spacing:-.018em`,
+    title: (px) => `font:560 ${px}px/1.14 var(--ui-display,var(--ui-font));letter-spacing:-.016em`,
     figure: (px) => `font:600 ${px}px/1 var(--ui-font);letter-spacing:-.022em`,
     focus: SHOWN,
     /** Something to tap that can be chosen: a plain piece; chosen, it is the dark bead. */
-    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** The main thing to press. */
-    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** A small control beside other things: a round piece. */
-    knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** An icon to tap without a face of its own. */
-    bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
+    bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.053s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
     /** The frame of something you write in: white on the page, grey in a card. While you write, a line of the accent goes round it. */
-    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .24s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
+    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .16s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
     /** A surface of its own on the page. */
     group: (s) => `${s}{border-radius:26px;background:var(--bead-top);box-shadow:var(--bead-sh)}`,
     /** A list that lies over the page for a moment. */
     float: (s) => `${s}{border:0;border-radius:22px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:var(--bead-high)}`,
     /** Something new comes in: it grows a little as it rises. */
-    arrive: (el, time = 420, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(14px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    arrive: (el, time = 280, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(14px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
     /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
     ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 17, thick: 23,
   };
@@ -365,7 +365,7 @@ ui-progress[values]>[data-ui="track"]{display:none}
 ui-progress[values]:not([label])>[data-ui="value"]{display:none}
 ui-progress[values]>[data-ui="value"]{visibility:visible}
 ui-progress>[data-ui="shares"]{grid-column:1/3;display:flex;gap:3px;height:var(--_high,18px);overflow:hidden;border-radius:var(--_round,0px);background:var(--_rest,${look.slot})}
-ui-progress [data-ui="shares"]>i{flex:none;width:calc(var(--_part)*100% - 3px);min-width:3px;background:var(--_tone);transition:width .5s ${look.ease}}
+ui-progress [data-ui="shares"]>i{flex:none;width:calc(var(--_part)*100% - 3px);min-width:3px;background:var(--_tone);transition:width .334s ${look.ease}}
 ui-progress>[data-ui="names"]{grid-column:1/3;display:flex;flex-wrap:wrap;gap:7px 18px;font-size:max(14px,calc(var(--ui-text)*.9375));font-weight:500;line-height:1.3}
 ui-progress [data-ui="names"]>span{display:inline-flex;align-items:center;gap:8px}
 ui-progress [data-ui="names"]>span::before{content:"";flex:none;width:13px;height:13px;border-radius:${look.small === "3px" ? "0" : "4px"};background:var(--_tone);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ui-ink) 45%,transparent)}
@@ -401,13 +401,13 @@ ui-progress [data-ui="names"] b{font-weight:${look.strong};font-variant-numeric:
   style("bead-progress", `
 ui-progress{--_round:0px;--_high:13px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 12px;color:var(--ui-ink);font:500 calc(var(--ui-text)*1.0625)/1.25 var(--ui-font)}
 ui-progress>[data-ui="value"]{grid-column:2;font-weight:600;font-variant-numeric:tabular-nums}
-ui-progress>[data-ui="track"]{grid-area:2/1/3/3;position:relative;height:13px;background:var(--bead-rest);overflow:hidden;${STRING(13)};transition:margin .4s var(--bead-ease)}
+ui-progress>[data-ui="track"]{grid-area:2/1/3/3;position:relative;height:13px;background:var(--bead-rest);overflow:hidden;${STRING(13)};transition:margin .267s var(--bead-ease)}
 ui-progress:not([label])>[data-ui="label"],ui-progress:not([label])>[data-ui="value"]{display:none}
-ui-progress [data-ui="fill"]{position:absolute;inset:0;background:var(--ui-primary);transform:translateX(calc(var(--_r)*-1));transition:transform .62s var(--bead-ease),background .24s .4s}
+ui-progress [data-ui="fill"]{position:absolute;inset:0;background:var(--ui-primary);transform:translateX(calc(var(--_r)*-1));transition:transform .413s var(--bead-ease),background .16s .267s}
 ui-progress>[data-ui="track"]::after{content:"";position:absolute;right:0;top:0}
 ui-progress[data-done] [data-ui="fill"]{background:var(--bead-live)}
 ui-progress[data-done]:not([values])>[data-ui="value"]{display:inline-flex!important;align-items:center;gap:7px}
-ui-progress[data-done]:not([values])>[data-ui="value"]::before{content:"";width:22px;height:22px;background:var(--bead-live);-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat;animation:bead-grow .4s .4s backwards var(--bead-ease)}
+ui-progress[data-done]:not([values])>[data-ui="value"]::before{content:"";width:22px;height:22px;background:var(--bead-live);-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat;animation:bead-grow .267s .267s backwards var(--bead-ease)}
 ui-progress:not([label])[data-done]>[data-ui="value"]{display:none!important}
 ui-progress:not([value])>[data-ui="value"]{visibility:hidden}
 ui-progress:not([value]) [data-ui="fill"]{right:66%;transition:none;animation:bead-run 1.1s var(--bead-glide) infinite alternate}

@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-avatar> 2.0.0. How to use it: spec/notes/avatar.md */
+/* Banava UI, Bead set. <ui-avatar> 2.1.0. How to use it: spec/notes/avatar.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -279,9 +279,9 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
   style("bead-avatar", `
 ui-avatar{--_size:44px;position:relative;flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:var(--_size);height:var(--_size);border-radius:50%;background:color-mix(in srgb,var(--ui-ink) 15%,var(--ui-surface));color:var(--ui-ink);font:500 max(14px,calc(var(--_size)*.35))/1 var(--ui-font);vertical-align:middle;-webkit-user-select:none;user-select:none}
 ui-avatar[data-deep]{background:color-mix(in srgb,var(--ui-ink) 74%,var(--ui-surface));color:var(--ui-surface)}
-ui-avatar>img[data-ui]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:0;scale:.7;transition:opacity .2s,scale .42s var(--bead-ease)}
+ui-avatar>img[data-ui]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:0;scale:.7;transition:opacity .133s,scale .28s var(--bead-ease)}
 ui-avatar>img[data-ui][data-in]{opacity:1;scale:none}
-ui-avatar>[data-ui="status"]{position:absolute;right:-2px;bottom:-2px;box-sizing:border-box;width:calc(var(--_size)*.18 + 6px);height:calc(var(--_size)*.18 + 6px);border-radius:50%;background:var(--bead-good);box-shadow:0 0 0 2.5px var(--bead-page);animation:bead-grow .34s var(--bead-ease)}
+ui-avatar>[data-ui="status"]{position:absolute;right:-2px;bottom:-2px;box-sizing:border-box;width:calc(var(--_size)*.18 + 6px);height:calc(var(--_size)*.18 + 6px);border-radius:50%;background:var(--bead-good);box-shadow:0 0 0 2.5px var(--bead-page);animation:bead-grow .227s var(--bead-ease)}
 ui-avatar[status="busy"]>[data-ui="status"]{background:linear-gradient(var(--bead-page) 0 0) center/56% 2.5px no-repeat var(--bead-bad)}
 ui-avatar[status="away"]>[data-ui="status"]{background:var(--bead-page);border:3px solid var(--bead-warn)}
 ui-avatar:not([status])>[data-ui="status"]{display:none}

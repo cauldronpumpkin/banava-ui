@@ -6,7 +6,7 @@ A **set** is a complete family of the same 54 components in one design. Every se
 
 | Set | Look | State |
 | --- | --- | --- |
-| [Bead](sets/bead) | Amounts as beads to count, in charts, rings and sliders; white cards, large bold figures, and one round dark bead on what is chosen | Complete, 2.0.0, with 36 extra components |
+| [Bead](sets/bead) | Amounts as beads to count, in charts, rings and sliders; white cards, large bold figures, and one round dark bead on what is chosen | Complete, 2.1.0, with 36 extra components |
 | [Cove](sets/cove) | Pale grey cards with corners cut out for a round arrow, titles in two tones, black for what is chosen and one orange thing to do | Complete, 1.0.0, with 36 extra components |
 | [Etch](sets/etch) | Fine lines on a plain page, serif titles, one deep colour for what is chosen | Complete, 1.1.0 |
 

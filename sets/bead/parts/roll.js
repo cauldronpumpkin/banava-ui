@@ -12,7 +12,7 @@
     const same = a && b && was.replace(a[0], "") === text.replace(b[0], "");
     if (!same || !(Math.abs(of(a) - of(b)) > 1)) {
       el.style.display = "inline-block";
-      el.animate([{ transform: `translateY(${up ? 32 : -32}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: EASE });
+      el.animate([{ transform: `translateY(${up ? 32 : -32}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: EASE });
       return;
     }
     const from = of(a), to = of(b), places = (/[.,](\d{1,2})$/.exec(b[0]) || ["", ""])[1].length, start = performance.now();

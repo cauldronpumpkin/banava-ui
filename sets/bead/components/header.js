@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-header> 2.0.0. How to use it: spec/notes/header.md */
+/* Banava UI, Bead set. <ui-header> 2.1.0. How to use it: spec/notes/header.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -346,38 +346,38 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
   /* end icons */
   /* component */
 
-  // Part of the page until you scroll; then it has round lower corners and a soft shadow. The large title stands in the same row as
-  // the buttons, goes up under it and comes back small. Beside Back it has a line of its own.
+  // Part of the page until you scroll; then it has round lower corners and a soft shadow. The large title stands beside the buttons,
+  // on two lines if it is long, goes up under them and comes back small. With Back it has a place of its own below the row.
   style("bead-header", `
 ui-header{--_s:0;position:sticky;z-index:30;top:0;display:flex;align-items:center;gap:8px;box-sizing:border-box;min-height:calc(60px + var(--safe-top,0px));padding:var(--safe-top,0px) 16px 0 20px;color:var(--ui-ink);font:500 var(--ui-text)/1.2 var(--ui-font);-webkit-user-select:none;user-select:none}
 ui-header[back]{padding-left:16px}
-ui-header[large][back]{margin-bottom:58px}
-ui-header[large][back][note]{margin-bottom:84px}
-ui-header[large][note]:not([back]){margin-bottom:18px}
+ui-header[large]{margin-bottom:var(--_more,0px)}
 ui-header::before,ui-header::after{content:"";position:absolute;z-index:-1;inset:0;background:var(--ui-bg)}
-ui-header::before{border-radius:0 0 26px 26px;box-shadow:0 12px 20px -12px rgb(var(--ui-shade)/.26);opacity:0;transition:opacity .24s}
+ui-header::before{border-radius:0 0 26px 26px;box-shadow:0 12px 20px -12px rgb(var(--ui-shade)/.26);opacity:0;transition:opacity .16s}
 ui-header::after{border-radius:0 0 26px 26px}
 ui-header[data-stuck]::before{opacity:1}
-ui-header>[data-ui="back"]{all:unset;flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:6px;border-radius:50%;background:var(--bead-top);color:var(--ui-ink);box-shadow:var(--bead-sh);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s}
+ui-header>[data-ui="back"]{all:unset;flex:none;display:grid;place-items:center;width:46px;height:46px;margin-right:6px;border-radius:50%;background:var(--bead-top);color:var(--ui-ink);box-shadow:var(--bead-sh);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .213s var(--bead-ease),box-shadow .133s,color .107s}
 ui-header>[data-ui="back"]::before{content:"";width:22px;height:22px;margin-left:-2px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
-ui-header>[data-ui="back"]:active{scale:.9;transition-duration:.08s}
+ui-header>[data-ui="back"]:active{scale:.9;transition-duration:.053s}
 ui-header>[data-ui="back"]:focus-visible{outline:3px solid var(--bead-live);outline-offset:3px}
-ui-header>[data-ui="text"]{flex:1;min-width:0;display:grid;gap:2px}
+ui-header>[data-ui="text"]{flex:1;min-width:0;display:grid}
 ui-header [data-ui="label"],ui-header [data-ui="note"]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-ui-header [data-ui="label"]{margin:0;color:inherit;font:600 21px/1.3 var(--ui-font);letter-spacing:-.01em}
+ui-header [data-ui="label"]{margin:0;color:inherit;font:560 calc(30px*var(--_fit,1))/1.2 var(--ui-display,var(--ui-font));letter-spacing:-.02em}
+ui-header[large] [data-ui="label"]{font-size:calc(25px*var(--_small,1));letter-spacing:-.016em}
+ui-header[large]>[data-ui="text"]>[data-ui="note"]{display:none}
 ui-header [data-ui="note"]{color:var(--bead-quiet);font-size:15px}
 ui-header [data-ui="note"]:empty{display:none}
 ui-header[large]>[data-ui="text"]>*{translate:0 calc((1 - var(--_s))*18px);opacity:calc(var(--_s)*3 - 2)}
-ui-header>[data-ui="big"]{position:absolute;z-index:-2;top:calc(100% - 3px);left:0;right:0;height:61px;box-sizing:border-box;padding:0 20px;translate:0 var(--_y,0px);pointer-events:none}
-ui-header:not([back])>[data-ui="big"]{z-index:0;top:calc(var(--safe-top,0px) + 7px);right:var(--_side,16px);height:48px;padding-right:12px}
-ui-header[note]:not([back])>[data-ui="big"]{height:70px}
-ui-header[note][back]>[data-ui="big"]{height:87px}
+ui-header>[data-ui="big"]{--_px:calc(54px*var(--_fit,1));position:absolute;z-index:-2;top:100%;left:0;right:0;box-sizing:border-box;padding:0 20px 2px 18px;translate:0 var(--_y,0px);pointer-events:none}
+ui-header:not([back])>[data-ui="big"]{z-index:0;top:calc(var(--safe-top,0px) + 30px - var(--_px)*.52);clip-path:inset(calc(var(--_px)*.52 - 30px - var(--_y,0px)) -20px -20px)}
 ui-header[data-stuck]>[data-ui="big"]{visibility:hidden}
 ui-header>[data-ui="big"]>*{opacity:calc(1.25 - var(--_s)*1.6)}
-ui-header>[data-ui="big"]>b{display:block;font:650 calc(38px*var(--_fit,1))/46px var(--ui-font);letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-ui-header>[data-ui="big"]>small{display:block;margin:0 calc(16px - var(--_side,16px)) 0 0;font-size:16px;line-height:22px;color:var(--bead-quiet);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ui-header>[data-ui="big"]>b{margin-right:calc(var(--_side,16px) - 8px);padding-bottom:.1em;font:560 var(--_px)/1.04 var(--ui-display,var(--ui-font));letter-spacing:-.022em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:break-word;text-wrap:balance}
+ui-header[back]>[data-ui="big"]>b{margin-right:0}
+ui-header>[data-ui="big"]>small{display:block;margin:2px 0 0 2px;font-size:16px;line-height:22px;color:var(--bead-quiet);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ui-header>[data-ui="big"]>small:empty{display:none}
 ui-header:not([large])>[data-ui="big"]{display:none}
+ui-header>ui-icon-button{width:46px;height:46px}
 ui-header>ui-icon-button:not([kind]){background:var(--bead-top);box-shadow:var(--bead-sh)}
 @media (prefers-reduced-motion:reduce){ui-header::before,ui-header>[data-ui="back"]{transition:none}ui-header[large]:not([data-stuck])>[data-ui="text"]{visibility:hidden}ui-header[large]>[data-ui="text"]>*{translate:none;opacity:1}ui-header>[data-ui="big"]>*{opacity:1}}`);
 
@@ -419,13 +419,30 @@ ui-header>ui-icon-button:not([kind]){background:var(--bead-top);box-shadow:var(-
       this.style.setProperty("--_y", `${-Math.min(y, far)}px`);
       this.toggleAttribute("data-stuck", y >= far && y > 0);
     }
-    /** The large title leaves room for the buttons beside it, and gets a little smaller rather than lose its end. */
+    /** A title is as large as its line allows. A long one takes two lines, and only then gets smaller. */
     fit() {
-      const first = [...this.children].find((el) => !el.dataset.ui), title = this.big.firstChild;
-      this.style.setProperty("--_side", first?.offsetWidth ? `${this.clientWidth - first.offsetLeft}px` : "16px");
-      this.style.removeProperty("--_fit");
-      const room = title.clientWidth, long = title.scrollWidth;
-      if (room && long > room) this.style.setProperty("--_fit", Math.max(.63, room / long * .99).toFixed(3));
+      const first = [...this.children].find((el) => !el.dataset.ui), large = this.hasAttribute("large"), title = large ? this.big.firstChild : this.title1;
+      const set = (name, value) => { if (this.style.getPropertyValue(name) !== value) this.style.setProperty(name, value); };
+      set("--_side", first?.offsetWidth ? `${this.clientWidth - first.offsetLeft}px` : "16px");
+      set("--_fit", "1"); set("--_small", "1");
+      const share = (el) => { el.style.whiteSpace = "nowrap"; const long = el.scrollWidth; el.style.whiteSpace = ""; return long > el.clientWidth ? el.clientWidth / long * .99 : 1; };
+      if (!title.clientWidth) return;
+      if (!large) { set("--_fit", Math.max(.66, share(title)).toFixed(3)); return; }
+      set("--_small", Math.max(.72, share(this.title1)).toFixed(3));
+      const one = share(title);
+      if (one >= .78) set("--_fit", one.toFixed(3));
+      else {
+        // On two lines, as large as leaves every word whole.
+        const words = doc.createRange(); words.selectNodeContents(title);
+        title.style.overflowWrap = "normal";
+        for (let by = .76; by >= .5; by -= .03) {
+          set("--_fit", by.toFixed(2));
+          if (title.scrollWidth <= title.clientWidth && new Set([...words.getClientRects()].map((box) => Math.round(box.top))).size < 3) break;
+        }
+        title.style.overflowWrap = "";
+      }
+      // The page starts below all of it.
+      set("--_more", `${Math.max(0, Math.round(this.big.offsetTop + this.big.offsetHeight - this.offsetHeight))}px`);
     }
     draw() {
       this.title1.textContent = this.big.firstChild.textContent = this.label;

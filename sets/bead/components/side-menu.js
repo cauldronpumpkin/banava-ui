@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-side-menu> 2.0.0. How to use it: spec/notes/side-menu.md */
+/* Banava UI, Bead set. <ui-side-menu> 2.1.0. How to use it: spec/notes/side-menu.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -361,7 +361,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     };
   };
   // Brings something over the page and takes it away again. away() is how it looks while it waits, as a keyframe.
-  const over = (el, { away, rest = { transform: "none" }, time = 480, dismiss, inside }) => {
+  const over = (el, { away, rest = { transform: "none" }, time = 320, dismiss, inside }) => {
     let end = null, move = null, dim = null, gone = null;
     if (el.showPopover) el.popover = "manual";
     el.tabIndex = -1;
@@ -370,7 +370,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
       dim?.cancel();
       dim = null;
       if (calm.matches) return;
-      try { dim = el.animate({ opacity: [from, to] }, { duration: 280, easing: "ease-out", fill: to ? "none" : "forwards", pseudoElement: "::backdrop" }); } catch { /* it just doesn't fade */ }
+      try { dim = el.animate({ opacity: [from, to] }, { duration: 187, easing: "ease-out", fill: to ? "none" : "forwards", pseudoElement: "::backdrop" }); } catch { /* it just doesn't fade */ }
     };
     return {
       get shown() { return !!end; },
@@ -399,12 +399,12 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
           el.toggleAttribute("data-shown", false);
           dim?.cancel();
         };
-        const leaving = go([from ? { transform: from } : rest, away(true)], { duration: 260, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
+        const leaving = go([from ? { transform: from } : rest, away(true)], { duration: 173, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
         shade(1, 0);
         if (leaving) leaving.onfinish = () => { done(); leaving.cancel(); }; else done();
       },
       /** Back to rest from where a finger let go. */
-      settle(from) { go([{ transform: from }, { transform: "none" }], { duration: 380, easing: EASE }); },
+      settle(from) { go([{ transform: from }, { transform: "none" }], { duration: 253, easing: EASE }); },
       hold() { move?.cancel(); },
     };
   };
@@ -417,15 +417,15 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
 ui-side-menu{display:none;position:fixed;z-index:60;inset:calc(var(--safe-top,0px) + 8px) auto calc(var(--safe-bottom,0px) + 8px) 8px;width:min(304px,84vw);height:auto;max-height:none;margin:0;box-sizing:border-box;border:0;border-radius:28px;padding:26px 10px 14px;overflow:hidden auto;overscroll-behavior:contain;background:var(--ui-raised);color:var(--ui-ink);font:500 calc(var(--ui-text)*1.0625)/1.2 var(--ui-font);box-shadow:var(--bead-high);outline:0;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 ui-side-menu[data-shown]{display:block}
 ${veil("ui-side-menu","rgb(8 9 10/.66)")}
-ui-side-menu>[data-ui="title"]{margin:0 14px 18px;font:600 28px/1.2 var(--ui-font);letter-spacing:-.02em}
-ui-side-menu>[data-ui="patch"]{position:absolute;z-index:0;top:0;left:10px;right:10px;height:50px;border-radius:20px;background:var(--bead-key);box-shadow:var(--bead-ksh);pointer-events:none;transition:translate .5s var(--bead-glide)}
+ui-side-menu>[data-ui="title"]{margin:0 14px 18px;font:560 32px/1.1 var(--ui-display,var(--ui-font));letter-spacing:-.02em}
+ui-side-menu>[data-ui="patch"]{position:absolute;z-index:0;top:0;left:10px;right:10px;height:50px;border-radius:20px;background:var(--bead-key);box-shadow:var(--bead-ksh);pointer-events:none;transition:translate .333s var(--bead-glide)}
 ui-side-menu>[data-ui="patch"][data-none]{display:none}
-ui-side-menu>button{all:unset;position:relative;z-index:1;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;height:50px;margin:2px 0;padding:0 18px 0 15px;border-radius:20px;color:var(--ui-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .16s .1s}
+ui-side-menu>button{all:unset;position:relative;z-index:1;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;height:50px;margin:2px 0;padding:0 18px 0 15px;border-radius:20px;color:var(--ui-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .107s .067s}
 ui-side-menu>button::before{content:"";flex:none;width:23px;height:23px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-side-menu>button:not([data-icon])::before{display:none}
 ui-side-menu>button[data-badge]::after{content:attr(data-badge);margin-left:auto;font-variant-numeric:tabular-nums}
 ui-side-menu>button:not([aria-current]):active{background:var(--bead-fill)}
-ui-side-menu>button[aria-current]{color:var(--ui-on-primary);transition:color .16s .22s}
+ui-side-menu>button[aria-current]{color:var(--ui-on-primary);transition:color .107s .147s}
 ui-side-menu>button:focus-visible{outline:3px solid var(--bead-live);outline-offset:-3px}
 ui-side-menu>button[aria-current]:focus-visible{outline-color:currentColor}
 ui-side-menu>hr{margin:10px 15px;border:0;border-top:1px solid var(--ui-line)}
@@ -447,7 +447,7 @@ ui-side-menu>hr{margin:10px 15px;border:0;border-top:1px solid var(--ui-line)}
         if (!place) return;
         if (place.value && place.value !== this.value) { this.value = place.value; this.tell("change", { value: this.value }); }
         clearTimeout(this._soon);
-        this._soon = setTimeout(() => this.close("choice"), calm.matches ? 0 : 420);
+        this._soon = setTimeout(() => this.close("choice"), calm.matches ? 0 : 280);
       });
       let from = null, pull = 0, last = 0, time = 0, speed = 0;
       this.addEventListener("pointerdown", (e) => { from = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false }; pull = 0; last = e.clientX; time = e.timeStamp; speed = 0; });

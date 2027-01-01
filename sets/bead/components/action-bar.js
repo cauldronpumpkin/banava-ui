@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-action-bar> 1.0.0. How to use it: spec/notes/action-bar.md */
+/* Banava UI, Bead set. <ui-action-bar> 1.1.0. How to use it: spec/notes/action-bar.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -349,24 +349,24 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
   // The step that finishes a screen: a white card with what it does and what it costs, and one large dark bead at its end.
   // Once it is done the bead has rolled over to the other end, and everything behind it is dark.
   style("bead-action-bar", `
-ui-action-bar{position:relative;isolation:isolate;display:block;box-sizing:border-box;height:84px;border-radius:42px;background:var(--ui-surface);box-shadow:var(--bead-soft);color:var(--ui-ink);font:650 calc(var(--ui-text)*1.1875)/1.25 var(--ui-font);letter-spacing:-.016em;overflow:hidden;container-type:inline-size;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .32s var(--bead-ease)}
+ui-action-bar{position:relative;isolation:isolate;display:block;box-sizing:border-box;height:84px;border-radius:42px;background:var(--ui-surface);box-shadow:var(--bead-soft);color:var(--ui-ink);font:650 calc(var(--ui-text)*1.1875)/1.25 var(--ui-font);letter-spacing:-.016em;overflow:hidden;container-type:inline-size;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .213s var(--bead-ease)}
 :where(ui-card,ui-sheet,ui-dialog,[data-bead-panel]) ui-action-bar{background:var(--bead-top);box-shadow:none}
-ui-action-bar>[data-ui="text"]{position:absolute;inset:0 92px 0 28px;display:grid;align-content:center;gap:1px;transition:opacity .2s}
+ui-action-bar>[data-ui="text"]{position:absolute;inset:0 92px 0 28px;display:grid;align-content:center;gap:1px;transition:opacity .133s}
 ui-action-bar [data-ui="label"],ui-action-bar [data-ui="note"]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ui-action-bar [data-ui="note"]{color:var(--bead-quiet);font:500 max(14px,calc(var(--ui-text)*.9375))/1.35 var(--ui-font);letter-spacing:0}
 ui-action-bar [data-ui="note"]:empty{display:none}
-ui-action-bar>[data-ui="go"]{position:absolute;right:8px;top:8px;width:68px;height:68px;border-radius:34px;background:var(--bead-key);color:var(--ui-on-primary);overflow:hidden;transition:width .7s var(--bead-glide)}
-ui-action-bar>[data-ui="go"]::before{content:"";position:absolute;left:21px;top:21px;width:26px;height:26px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat;transition:opacity .16s}
-ui-action-bar [data-ui="ok"]{position:absolute;right:0;top:0;height:68px;width:calc(100cqw - 16px);display:flex;align-items:center;gap:16px;opacity:0;transition:opacity .24s}
+ui-action-bar>[data-ui="go"]{position:absolute;right:8px;top:8px;width:68px;height:68px;border-radius:34px;background:var(--bead-key);color:var(--ui-on-primary);overflow:hidden;transition:width .467s var(--bead-glide)}
+ui-action-bar>[data-ui="go"]::before{content:"";position:absolute;left:21px;top:21px;width:26px;height:26px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat;transition:opacity .107s}
+ui-action-bar [data-ui="ok"]{position:absolute;right:0;top:0;height:68px;width:calc(100cqw - 16px);display:flex;align-items:center;gap:16px;opacity:0;transition:opacity .16s}
 ui-action-bar [data-ui="ok"]::before{content:"";flex:none;box-sizing:border-box;width:56px;height:56px;margin-left:6px;border-radius:50%;background:var(--ui-on-primary)}
 ui-action-bar [data-ui="ok"]::after{content:"";position:absolute;left:21px;top:21px;width:26px;height:26px;background:var(--bead-key);-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-action-bar[done]{cursor:auto}
 ui-action-bar[done]>[data-ui="go"]{width:calc(100% - 16px)}
 ui-action-bar[done]>[data-ui="go"]::before{opacity:0}
-ui-action-bar[done] [data-ui="ok"]{opacity:1;transition-delay:.4s}
+ui-action-bar[done] [data-ui="ok"]{opacity:1;transition-delay:.267s}
 ui-action-bar[done]>[data-ui="text"]{opacity:0}
 ui-action-bar[loading]>[data-ui="go"]::before{left:17px;width:34px;--_b:radial-gradient(circle closest-side,currentColor 92%,transparent) no-repeat;background:var(--_b) 0 50%/8px 8px,var(--_b) 50% 50%/8px 8px,var(--_b) 100% 50%/8px 8px;-webkit-mask:none;mask:none;animation:bead-breathe 1s var(--bead-glide) infinite}
-ui-action-bar:not([done]):active{scale:.98;transition-duration:.08s}
+ui-action-bar:not([done]):active{scale:.98;transition-duration:.053s}
 ui-action-bar:focus-visible{outline:3px solid var(--bead-live);outline-offset:3px}
 ui-action-bar[disabled]{opacity:.45;pointer-events:none}
 @media (prefers-reduced-motion:reduce){ui-action-bar,ui-action-bar *,ui-action-bar *::before{transition:none!important}}`);

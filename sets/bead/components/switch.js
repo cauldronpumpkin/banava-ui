@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-switch> 2.0.0. How to use it: spec/notes/switch.md */
+/* Banava UI, Bead set. <ui-switch> 2.1.0. How to use it: spec/notes/switch.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -292,8 +292,8 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
 ui-switch{position:relative;display:inline-block;flex:none;width:60px;height:36px;vertical-align:middle;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-switch::before{content:"";position:absolute;inset:-5px}
 ui-switch>button{all:unset;position:absolute;inset:0;box-sizing:border-box;border-radius:18px;background:var(--bead-slot);box-shadow:inset 0 0 0 1.5px var(--bead-edge);cursor:pointer;overflow:hidden}
-ui-switch>button::before{content:"";position:absolute;inset:0;border-radius:18px;background:var(--bead-key);opacity:0;transition:opacity .24s}
-ui-switch>button::after{content:"";position:absolute;top:5px;left:5px;width:26px;height:26px;border-radius:50%;background:var(--bead-edge);transition:translate .36s var(--bead-glide),background .2s,scale .2s}
+ui-switch>button::before{content:"";position:absolute;inset:0;border-radius:18px;background:var(--bead-key);opacity:0;transition:opacity .16s}
+ui-switch>button::after{content:"";position:absolute;top:5px;left:5px;width:26px;height:26px;border-radius:50%;background:var(--bead-edge);transition:translate .24s var(--bead-glide),background .133s,scale .133s}
 ui-switch>button[aria-checked="true"]::before{opacity:1}
 ui-switch>button[aria-checked="true"]::after{translate:24px 0;background:var(--ui-on-primary)}
 ui-switch>button:active::after{scale:.86}

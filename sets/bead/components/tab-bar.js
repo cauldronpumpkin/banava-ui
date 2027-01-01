@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-tab-bar> 2.0.0. How to use it: spec/notes/tab-bar.md */
+/* Banava UI, Bead set. <ui-tab-bar> 2.1.0. How to use it: spec/notes/tab-bar.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -347,25 +347,31 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
   /* component */
 
   // A white card that floats above the lower edge, where the page fades out. A round dark bead glides behind the icon of the current tab,
-  // and the icon turns light as its edge passes. The words stay dark under it.
+  // and the icon turns light as its edge passes: the bead is a window on light icons that stay where they are while it moves.
+  // So only transforms change, which a phone moves on even while it is busy laying out the next screen. The words stay dark.
   style("bead-tab-bar", `
-ui-tab-bar{--_on:var(--ui-on-primary);--_end:var(--safe-bottom,env(safe-area-inset-bottom,0px));position:fixed;z-index:40;left:max(12px,var(--safe-left,0px));right:max(12px,var(--safe-right,0px));bottom:calc(var(--_end) + 8px);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:520px;margin:0 auto;box-sizing:border-box;height:78px;padding:7px 8px;color:var(--ui-ink);font:550 14px/1 var(--ui-font);isolation:isolate;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:--bead-x .52s var(--bead-glide)}
+ui-tab-bar{--_on:var(--ui-on-primary);--_end:var(--safe-bottom,env(safe-area-inset-bottom,0px));position:fixed;z-index:40;left:max(12px,var(--safe-left,0px));right:max(12px,var(--safe-right,0px));bottom:calc(var(--_end) + 8px);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:520px;margin:0 auto;box-sizing:border-box;height:78px;padding:7px 8px;color:var(--ui-ink);font:550 14px/1 var(--ui-font);isolation:isolate;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 ui-tab-bar::before,ui-tab-bar::after{content:"";position:absolute;z-index:-2;inset:-4px calc(50% - 50vw) calc((var(--_end) + 8px)*-1);background:linear-gradient(transparent,var(--ui-bg) 46px);pointer-events:none}
 ui-tab-bar::after{z-index:-1;inset:0;border-radius:39px;background:var(--ui-surface);box-shadow:var(--bead-soft)}
 ui-tab-bar[data-many]{letter-spacing:-.02em}
-ui-tab-bar>button{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:64px;color:var(--bead-quiet);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .2s}
-ui-tab-bar>button::before{content:"";width:100%;height:43px;--_c:calc((var(--bead-x) - var(--_i))*100% + 50%);background:linear-gradient(90deg,var(--ui-ink) calc(var(--_c) - 21.5px),var(--_on) 0 calc(var(--_c) + 21.5px),var(--ui-ink) 0);-webkit-mask:var(--_icon) center/23px no-repeat;mask:var(--_icon) center/23px no-repeat;transition:scale .32s var(--bead-ease)}
+ui-tab-bar>button{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;height:64px;color:var(--bead-quiet);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .133s}
+ui-tab-bar>button::before{content:"";width:100%;height:43px;background:var(--ui-ink);-webkit-mask:var(--_icon) center/23px no-repeat;mask:var(--_icon) center/23px no-repeat;transition:scale .213s var(--bead-ease)}
 ui-tab-bar>button:not([data-icon])::before{display:none}
 ui-tab-bar>button:not([data-icon]){justify-content:center;font-size:16px}
-ui-tab-bar:not(:has(>button[data-icon])) [data-ui="patch"]::before{top:auto;bottom:4px;height:6px;width:6px;left:calc(50% - 3px)}
+ui-tab-bar:not(:has(>button[data-icon])) [data-ui="bead"]:not(#_){top:auto;bottom:4px;height:6px;width:6px;left:calc(50% - 3px)}
+ui-tab-bar [data-ui="lights"]>i[data-none]{visibility:hidden}
 ui-tab-bar>button[aria-current]{color:var(--ui-ink);font-weight:700}
 ui-tab-bar>button:active::before{scale:.84}
 ui-tab-bar>button:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px;border-radius:28px}
-ui-tab-bar>button[data-badge]::after{content:attr(data-badge);position:absolute;z-index:1;top:0;left:calc(50% + 7px);box-shadow:0 0 0 2px var(--ui-surface);box-sizing:border-box;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ui-accent);color:var(--ui-on-accent);-webkit-text-fill-color:currentColor;font-size:14px;font-weight:600;line-height:20px;text-align:center;animation:bead-grow .34s var(--bead-ease)}
-ui-tab-bar>[data-ui="room"]{position:absolute;inset:7px 8px;pointer-events:none}
-ui-tab-bar [data-ui="patch"]{position:absolute;top:0;bottom:0;left:0;width:calc(100%*var(--_wide));transform:translateX(calc(var(--bead-x)*100%))}
-ui-tab-bar [data-ui="patch"]::before{content:"";position:absolute;top:0;left:calc(50% - 21.5px);width:43px;height:43px;border-radius:50%;background:var(--bead-key);box-shadow:var(--bead-ksh)}
-@media (prefers-reduced-motion:reduce){ui-tab-bar,ui-tab-bar>button::before{transition:none}ui-tab-bar>button::after{animation:none!important}}`);
+ui-tab-bar>button[data-badge]::after{content:attr(data-badge);position:absolute;z-index:2;top:0;left:calc(50% + 7px);box-shadow:0 0 0 2px var(--ui-surface);box-sizing:border-box;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ui-accent);color:var(--ui-on-accent);-webkit-text-fill-color:currentColor;font-size:14px;font-weight:600;line-height:20px;text-align:center;animation:bead-grow .227s var(--bead-ease)}
+ui-tab-bar>[data-ui="room"]{position:absolute;z-index:1;inset:7px 8px;container-type:inline-size;pointer-events:none}
+ui-tab-bar>[data-ui="room"] *{transition:transform .347s var(--bead-glide)}
+ui-tab-bar>[data-ui="room"][data-still] *{transition:none}
+ui-tab-bar [data-ui="patch"]{position:absolute;top:0;bottom:0;left:0;width:calc(100%*var(--_wide));transform:translateX(calc(var(--_at)*100%));will-change:transform}
+ui-tab-bar [data-ui="bead"]{position:absolute;z-index:1;top:0;left:calc(50% - 21.5px);width:43px;height:43px;overflow:hidden;border-radius:50%;background:var(--bead-key);box-shadow:var(--bead-ksh)}
+ui-tab-bar [data-ui="lights"]{position:absolute;top:0;left:calc(21.5px - 50cqw*var(--_wide));display:flex;width:100cqw;height:43px;transform:translateX(calc(var(--_at)*var(--_wide)*-100%));will-change:transform}
+ui-tab-bar [data-ui="lights"]>i{flex:1 1 0;background:var(--_on);-webkit-mask:var(--_icon) center/23px no-repeat;mask:var(--_icon) center/23px no-repeat}
+@media (prefers-reduced-motion:reduce){ui-tab-bar>[data-ui="room"] *,ui-tab-bar>button::before{transition:none}ui-tab-bar>button::after{animation:none!important}}`);
 
   class TabBar extends UI {
     static observedAttributes = ["value", "label"];
@@ -374,6 +380,9 @@ ui-tab-bar [data-ui="patch"]::before{content:"";position:absolute;top:0;left:cal
       this.setAttribute("role", "navigation");
       this.room = this.part("span", "room", { "aria-hidden": "true" });
       this.patch = this.part("span", "patch");
+      this.lights = this.part("span", "lights");
+      this.patch.append(this.part("span", "bead"));
+      this.patch.firstChild.append(this.lights);
       this.room.append(this.patch);
       this.append(this.room);
       this.addEventListener("click", (e) => {
@@ -381,7 +390,11 @@ ui-tab-bar [data-ui="patch"]::before{content:"";position:absolute;top:0;left:cal
         if (!tab || tab.value === this.value) return;
         this.toggleAttribute("data-went", true);
         this.value = tab.value;
-        this.tell("change", { value: this.value });
+        // The bead is on its way before the app hears of it: what the app does next, such as building a screen, can take long.
+        let told = false;
+        const tell = () => { if (told) return; told = true; this.tell("change", { value: this.value }); };
+        requestAnimationFrame(() => setTimeout(tell));
+        setTimeout(tell, 60);
       });
       new MutationObserver((list) => {
         if (list.length) this.draw();
@@ -402,7 +415,17 @@ ui-tab-bar [data-ui="patch"]::before{content:"";position:absolute;top:0;left:cal
         if (i === at) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
       });
       this.toggleAttribute("data-many", all.length > 4);
-      glide(this, all, at);
+      const first = this._bead === undefined;
+      this._bead = at;
+      this.room.toggleAttribute("data-still", first);
+      this.room.style.setProperty("--_wide", 1 / all.length);
+      this.room.style.setProperty("--_at", at);
+const icons = all.map((el) => el.dataset.icon || "").join();
+      if (icons !== this._icons) {
+        this._icons = icons;
+        this.lights.replaceChildren(...all.map((el) => { const light = doc.createElement("i"); light.toggleAttribute("data-none", !el.dataset.icon); setIcon(light, el.dataset.icon); return light; }));
+      }
+      if (first) { this.room.getBoundingClientRect(); requestAnimationFrame(() => this.room.toggleAttribute("data-still", false)); }
     }
   }
   reflect(TabBar, ["value", "label"]);

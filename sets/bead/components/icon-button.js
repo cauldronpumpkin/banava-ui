@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-icon-button> 2.0.0. How to use it: spec/notes/icon-button.md */
+/* Banava UI, Bead set. <ui-icon-button> 2.1.0. How to use it: spec/notes/icon-button.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -348,14 +348,14 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
 
   // A round piece. One that stays down turns into the dark bead.
   style("bead-icon-button", `
-ui-icon-button{position:relative;flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:50%;color:var(--ui-ink);font:600 14px/1 var(--ui-font);-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s}
+ui-icon-button{position:relative;flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:50%;color:var(--ui-ink);font:600 14px/1 var(--ui-font);-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .213s var(--bead-ease),box-shadow .133s,color .107s}
 ui-icon-button::before{content:"";width:23px;height:23px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-icon-button[kind="quiet"]{background:var(--bead-top);color:var(--ui-ink);box-shadow:var(--bead-sh)}
 ui-icon-button[kind="main"],ui-icon-button[pressed="true"]{background:var(--bead-key);color:var(--ui-on-primary);box-shadow:var(--bead-ksh)}
 ui-icon-button[kind="accent"]{background:var(--ui-accent);color:var(--ui-on-accent)}
-ui-icon-button[badge]::after{content:attr(badge);position:absolute;top:-3px;left:26px;box-sizing:border-box;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ui-accent);color:var(--ui-on-accent);line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--bead-page);animation:bead-grow .34s var(--bead-ease)}
+ui-icon-button[badge]::after{content:attr(badge);position:absolute;top:-3px;left:26px;box-sizing:border-box;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ui-accent);color:var(--ui-on-accent);line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--bead-page);animation:bead-grow .227s var(--bead-ease)}
 ui-icon-button[badge=""]::after{top:1px;left:32px;min-width:10px;width:10px;height:10px;padding:0}
-ui-icon-button:active{scale:.9;transition-duration:.08s}
+ui-icon-button:active{scale:.9;transition-duration:.053s}
 ui-icon-button:focus-visible{outline:3px solid var(--bead-live);outline-offset:3px}
 ui-icon-button[disabled]{opacity:.45;pointer-events:none}
 @media (prefers-reduced-motion:reduce){ui-icon-button{transition:none}ui-icon-button:active{scale:none}ui-icon-button::after{animation:none!important}}`);
@@ -379,7 +379,7 @@ ui-icon-button[disabled]{opacity:.45;pointer-events:none}
     set pressed(on) { this.setAttribute("pressed", !!on); }
     draw() {
       setIcon(this, this.icon);
-      if (this._was !== undefined && this._was !== this.pressed && !calm.matches && this.animate) this.animate([{ scale: .82 }, { scale: 1 }], { duration: 300, easing: EASE });
+      if (this._was !== undefined && this._was !== this.pressed && !calm.matches && this.animate) this.animate([{ scale: .82 }, { scale: 1 }], { duration: 200, easing: EASE });
       this._was = this.pressed;
       if (this.label) this.setAttribute("aria-label", this.label);
       this.tabIndex = this.disabled ? -1 : 0;

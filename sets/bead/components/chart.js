@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-chart> 2.0.0. How to use it: spec/notes/chart.md */
+/* Banava UI, Bead set. <ui-chart> 2.1.0. How to use it: spec/notes/chart.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -302,7 +302,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     const same = a && b && was.replace(a[0], "") === text.replace(b[0], "");
     if (!same || !(Math.abs(of(a) - of(b)) > 1)) {
       el.style.display = "inline-block";
-      el.animate([{ transform: `translateY(${up ? 32 : -32}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: EASE });
+      el.animate([{ transform: `translateY(${up ? 32 : -32}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: EASE });
       return;
     }
     const from = of(a), to = of(b), places = (/[.,](\d{1,2})$/.exec(b[0]) || ["", ""])[1].length, start = performance.now();
@@ -319,30 +319,30 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
   /* look */
   // What spec/shared/ asks a set for: its colours by the job they do, its shapes as CSS, and how things arrive.
   const SIGN = "background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat";
-  const GIVE = "transition:scale .32s var(--bead-ease),box-shadow .2s,color .16s", SHOWN = "outline:3px solid var(--bead-live);outline-offset:3px";
+  const GIVE = "transition:scale .213s var(--bead-ease),box-shadow .133s,color .107s", SHOWN = "outline:3px solid var(--bead-live);outline-offset:3px";
   const look = {
     ac: "var(--bead-live)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--bead-edge)", line: "var(--ui-line)", quiet: "var(--bead-quiet)",
     slot: "var(--bead-slot)", well: "var(--bead-top)", page: "var(--bead-page)", mid: "var(--bead-edge)", good: "var(--bead-good)", warn: "var(--bead-warn)", bad: "var(--bead-bad)",
     ease: "var(--bead-ease)", time: ".5s", round: "20px", small: "14px", strong: 650, plain: 500,
-    title: (px) => `font:600 ${px}px/1.2 var(--ui-font);letter-spacing:-.018em`,
+    title: (px) => `font:560 ${px}px/1.14 var(--ui-display,var(--ui-font));letter-spacing:-.016em`,
     figure: (px) => `font:600 ${px}px/1 var(--ui-font);letter-spacing:-.022em`,
     focus: SHOWN,
     /** Something to tap that can be chosen: a plain piece; chosen, it is the dark bead. */
-    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    key: (s, on) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}${on}{background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary)}${s}:active{scale:.95;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** The main thing to press. */
-    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    solid: (s) => `${s}{border-radius:28px;background:var(--bead-key);box-shadow:var(--bead-ksh);color:var(--ui-on-primary);font-weight:600;${GIVE}}${s}:active{scale:.965;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** A small control beside other things: a round piece. */
-    knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.08s}${s}:focus-visible{${SHOWN}}`,
+    knob: (s) => `${s}{border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);color:var(--ui-ink);${GIVE}}${s}:active{scale:.92;transition-duration:.053s}${s}:focus-visible{${SHOWN}}`,
     /** An icon to tap without a face of its own. */
-    bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.08s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
+    bare: (s) => `${s}{border-radius:22px;color:inherit;${GIVE}}${s}:active{scale:.85;transition-duration:.053s}${s}:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px}`,
     /** The frame of something you write in: white on the page, grey in a card. While you write, a line of the accent goes round it. */
-    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .24s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
+    box: (s, busy, wrong) => `${s}{border-radius:20px;background:var(--bead-top);box-shadow:inset 0 0 0 0 var(--bead-live),var(--bead-sh);transition:box-shadow .16s var(--bead-ease)}${busy}{box-shadow:inset 0 0 0 2px var(--bead-live),var(--bead-sh)}${wrong}{box-shadow:inset 0 0 0 2px var(--bead-bad),var(--bead-sh)}`,
     /** A surface of its own on the page. */
     group: (s) => `${s}{border-radius:26px;background:var(--bead-top);box-shadow:var(--bead-sh)}`,
     /** A list that lies over the page for a moment. */
     float: (s) => `${s}{border:0;border-radius:22px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:var(--bead-high)}`,
     /** Something new comes in: it grows a little as it rises. */
-    arrive: (el, time = 420, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(14px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    arrive: (el, time = 280, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ transform: "translateY(14px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
     /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
     ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 17, thick: 23,
   };
@@ -357,7 +357,7 @@ ui-chart [data-ui="column"]{all:unset;position:relative;z-index:1;display:flex;a
 ui-chart [data-ui="column"]::before{content:"";position:absolute;z-index:-1;inset:0 2px;border-radius:${look.small} ${look.small} 0 0}
 ui-chart [data-ui="column"][aria-pressed="true"]::before{background:var(--_lit,${look.slot})}
 ui-chart [data-ui="column"]:focus-visible{outline:3px solid ${look.ac};outline-offset:-2px;border-radius:${look.small}}
-ui-chart [data-ui="column"]>i{flex:1 1 0;min-width:0;max-width:26px;height:calc(var(--_tall)*(100% - 20px));min-height:2px;border-radius:var(--_tip,3px) var(--_tip,3px) 0 0;background:var(--_paint,var(--_tone));transition:height .5s ${look.ease}}
+ui-chart [data-ui="column"]>i{flex:1 1 0;min-width:0;max-width:26px;height:calc(var(--_tall)*(100% - 20px));min-height:2px;border-radius:var(--_tip,3px) var(--_tip,3px) 0 0;background:var(--_paint,var(--_tone));transition:height .334s ${look.ease}}
 ui-chart[type="stacked"] [data-ui="column"]{flex-direction:column-reverse;justify-content:flex-start;align-items:center}
 ui-chart[type="stacked"] [data-ui="column"]>i{flex:none;width:100%;max-width:38px;border-radius:0}
 ui-chart[type="stacked"] [data-ui="column"]>i[data-none]{display:none}
@@ -367,7 +367,7 @@ ui-chart [data-ui="many-plot"]>svg>path{fill:none;opacity:1;stroke:var(--_tone);
 ui-chart [data-ui="many-plot"]>svg>path[data-part="under"]{fill:color-mix(in srgb,var(--_tone) var(--_fill,26%),transparent);stroke:none}
 ui-chart [data-ui="many-plot"]>svg>path[data-at="1"]{stroke-dasharray:7 6}
 ui-chart [data-ui="many-plot"]>svg>path[data-at="2"]{stroke-dasharray:1 7}
-ui-chart [data-ui="many-dot"]{position:absolute;z-index:2;left:var(--_l);top:calc(20px + var(--_drop)*(100% - 20px));box-sizing:border-box;width:15px;height:15px;margin:-7.5px;border:3.5px solid var(--ui-bg);border-radius:${look.small === "3px" ? "0" : "50%"};background:var(--_tone);outline:2px solid var(--_tone);outline-offset:-1px;pointer-events:none;transition:left .26s ${look.ease},top .26s ${look.ease}}
+ui-chart [data-ui="many-dot"]{position:absolute;z-index:2;left:var(--_l);top:calc(20px + var(--_drop)*(100% - 20px));box-sizing:border-box;width:15px;height:15px;margin:-7.5px;border:3.5px solid var(--ui-bg);border-radius:${look.small === "3px" ? "0" : "50%"};background:var(--_tone);outline:2px solid var(--_tone);outline-offset:-1px;pointer-events:none;transition:left .173s ${look.ease},top .26s ${look.ease}}
 ui-chart [data-ui="many-goal"]{position:absolute;z-index:0;left:0;right:0;bottom:calc(var(--_goal)*(100% - 20px));border-top:2px dashed ${look.mid};pointer-events:none}
 ui-chart [data-ui="many-labels"]{display:grid;grid-template-columns:repeat(var(--_n),minmax(0,1fr));margin-top:-2px;color:${look.quiet};font-size:15px;line-height:20px;text-align:center}
 ui-chart [data-ui="many-labels"]>span{translate:0 calc(var(--_y,0px) - var(--_bend,0px));white-space:nowrap}
@@ -438,7 +438,7 @@ ui-chart [data-ui="series"] b{font-weight:${look.strong};font-variant-numeric:ta
         dots[k].style.setProperty("--_drop", (all[at] ?? 100) / 100);
         dots[k].style.display = at < m ? "" : "none";
       });
-      if (fresh && !calm.matches && plot.animate) plot.querySelector("svg").animate([{ clipPath: "inset(-20px 100% -20px 0)" }, { clipPath: "inset(-20px -10px -20px 0)" }], { duration: 620, easing: "ease-in-out" });
+      if (fresh && !calm.matches && plot.animate) plot.querySelector("svg").animate([{ clipPath: "inset(-20px 100% -20px 0)" }, { clipPath: "inset(-20px -10px -20px 0)" }], { duration: 414, easing: "ease-in-out" });
     }
     const foot = many.querySelector('[data-ui="many-labels"]'), legend = many.querySelector('[data-ui="series"]');
     if (foot) [...foot.children].forEach((label, i) => { label.textContent = labels[i] || ""; label.toggleAttribute("data-on", i === at); });
@@ -458,6 +458,7 @@ ui-chart [data-ui="series"] b{font-weight:${look.strong};font-variant-numeric:ta
 
   // Every bar is a column of beads, each of which stands for so many: 1, 2, 5, 10 and so on, as the line under the chart says.
   // The last bead is as large as what is left over. When the values change, the beads build up or go from left to right.
+  // A goal is a line with room of its own: a column has its beads up to the goal under it, and only what is more above it.
   // With the space under a line filled, that space is beads too: dark up to the chosen place, which is live.
   style("bead-chart", `
 ui-chart{--_foot:30px;display:block;color:var(--ui-ink);font:500 15px/1 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
@@ -472,16 +473,16 @@ ui-chart [data-ui="bar"]:focus-visible{outline:3px solid var(--bead-live);outlin
 ui-chart>[data-ui="plot"]>svg{position:absolute;left:0;width:100%;overflow:visible;pointer-events:none}
 ui-chart>[data-ui="plot"]>[data-ui="dots"]{top:0;height:100%}
 ui-chart[type="line"] [data-ui="dots"]{display:none}
-ui-chart [data-ui="dots"] path{fill:none;stroke:var(--bead-rest);stroke-linecap:round;transition:stroke .3s var(--bead-glide)}
+ui-chart [data-ui="dots"] path{fill:none;stroke:var(--bead-rest);stroke-linecap:round;transition:stroke .2s var(--bead-glide)}
 ui-chart [data-ui="dots"] [data-met] path{stroke:color-mix(in srgb,var(--ui-ink) 78%,var(--bead-page))}
 ui-chart [data-ui="dots"] [data-on] path{stroke:var(--bead-live)}
 ui-chart[type="area"] [data-ui="dots"] [data-past] path{stroke:var(--ui-ink)}
-ui-chart [data-ui="goal"]{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--_goal)*1px);height:0;border-top:1.75px dashed var(--ui-ink);box-shadow:0 0 0 1.5px var(--bead-page);background:var(--bead-page);pointer-events:none}
-ui-chart[type="line"] [data-ui="goal"]{z-index:0;box-shadow:none}
+ui-chart [data-ui="goal"]{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--_goal)*1px);height:0;border-top:1.75px dashed var(--ui-ink);translate:0 50%;pointer-events:none}
+ui-chart[type="line"] [data-ui="goal"]{z-index:0}
 ui-chart>[data-ui="labels"]{position:relative;isolation:isolate;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:var(--_foot);align-items:end;text-align:center;font-size:15px;line-height:22px;color:var(--bead-quiet);pointer-events:none}
-ui-chart>[data-ui="labels"]>span:not([data-ui]){grid-row:1;overflow:hidden;white-space:nowrap;transition:color .24s}
+ui-chart>[data-ui="labels"]>span:not([data-ui]){grid-row:1;overflow:hidden;white-space:nowrap;transition:color .16s}
 ui-chart>[data-ui="labels"]>[data-on]{color:var(--ui-ink);font-weight:700;overflow:visible!important}
-ui-chart>[data-ui="labels"]>[data-ui="patch"]{display:none;position:absolute;left:0;top:8px;width:calc(100%/var(--_count,1));height:6px;translate:calc(var(--_at,0)*100%) 0;transition:translate .5s var(--bead-glide)}
+ui-chart>[data-ui="labels"]>[data-ui="patch"]{display:none;position:absolute;left:0;top:8px;width:calc(100%/var(--_count,1));height:6px;translate:calc(var(--_at,0)*100%) 0;transition:translate .333s var(--bead-glide)}
 ui-chart>[data-ui="labels"]>[data-ui="patch"]::before{content:"";position:absolute;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--bead-live)}
 ui-chart[data-sparse]>[data-ui="labels"]>span:not([data-ui]){display:flex;justify-content:center;overflow:visible}
 ui-chart[data-bare]{--_foot:14px}
@@ -492,12 +493,12 @@ ui-chart>[data-ui="key"]::before{content:"";width:9px;height:9px;border-radius:5
 ui-chart>[data-ui="key"]:empty,ui-chart[type="line"]>[data-ui="key"],ui-chart[data-several]>[data-ui="key"]{display:none}
 ui-chart>[data-ui="plot"]>[data-ui="line"]{top:14px;height:calc(100% - 14px)}
 ui-chart [data-ui="line"]>path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-ui-chart [data-ui="line"]>path:nth-child(1){stroke:var(--bead-rest);stroke-width:2;transition:d .7s var(--bead-ease)}
-ui-chart [data-ui="line"]>path:nth-child(2){stroke:var(--bead-page);stroke-width:14;transition:d .7s var(--bead-ease)}
-ui-chart [data-ui="line"]>path:nth-child(3){stroke:var(--ui-ink);stroke-width:9;transition:d .7s var(--bead-ease)}
+ui-chart [data-ui="line"]>path:nth-child(1){stroke:var(--bead-rest);stroke-width:2;transition:d .467s var(--bead-ease)}
+ui-chart [data-ui="line"]>path:nth-child(2){stroke:var(--bead-page);stroke-width:14;transition:d .467s var(--bead-ease)}
+ui-chart [data-ui="line"]>path:nth-child(3){stroke:var(--ui-ink);stroke-width:9;transition:d .467s var(--bead-ease)}
 ui-chart[data-many] [data-ui="line"]>path:nth-child(2){stroke-width:0}
 ui-chart[data-many] [data-ui="line"]>path:nth-child(3){stroke-width:5}
-ui-chart [data-ui="dot"]{position:absolute;z-index:2;inset:14px 0 0;translate:calc(var(--_x)*1%) calc(var(--_tall)*100%);transition:translate .5s var(--bead-glide);pointer-events:none}
+ui-chart [data-ui="dot"]{position:absolute;z-index:2;inset:14px 0 0;translate:calc(var(--_x)*1%) calc(var(--_tall)*100%);transition:translate .333s var(--bead-glide);pointer-events:none}
 ui-chart [data-ui="dot"]::after{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;background:var(--bead-live);box-shadow:0 0 0 3.5px var(--bead-page)}
 ui-chart:not([type="line"]) [data-ui="dot"],ui-chart:not([type="line"])>[data-ui="plot"]>[data-ui="line"]{display:none}
 ${manyChartStyle}
@@ -509,6 +510,9 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
 @media (prefers-reduced-motion:reduce){ui-chart [data-ui="dot"],ui-chart [data-ui="patch"],ui-chart path{transition:none!important}}`);
 
   const list = (text) => (text || "").split(",").map((item) => item.trim());
+
+  /** The room a goal's line has between two rows of beads. */
+  const GAP = 9;
 
   class Chart extends UI {
     static observedAttributes = ["type", "values", "labels", "names", "selected", "goal", "max", "unit", "label", "series"];
@@ -555,18 +559,23 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       const all = seriesIn(this);
       this.tell("change", { selected: at, value: all.length > 1 ? all.map((row) => row[at]) : all[0][at] });
     }
-    /** What one bead stands for, how many lie side by side in a column, and how far apart they are: the largest beads that fit. */
-    fit(top, n, wide, tall, whole) {
-      const room = wide / n, least = Math.min(9.4, room * .9);
+    /** What one bead stands for, how many lie side by side in a column, and how far apart they are: the largest beads that fit.
+        With a goal, rather such that the goal is so many full rows. */
+    fit(top, n, wide, tall, whole, goal) {
+      const room = wide / n, least = Math.min(9.4, room * .9), rows = (v, per, across) => Math.ceil(v / per / across - 1e-9);
+      let first = null;
       for (const per of beadSteps(whole || top >= 8 ? 1 : 10 ** Math.floor(Math.log10(top) - 2))) {
+        if (first && per > first.per * 5.01) break;
         let best = null;
         for (let across = 1; across <= 6; across++) {
-          const step = Math.min(19, room * (n > 12 ? .9 : .82) / across, tall / Math.ceil(top / per / across - 1e-9));
-          if (step >= least - 1e-6 && (!best || step > best.step + .3)) best = { per, across, step };
+          const step = Math.min(19, room * (n > 12 ? .9 : .82) / across, (goal ? tall - GAP : tall) / (rows(goal, per, across) + rows(top - goal, per, across)));
+          const full = goal / per / across, even = Math.abs(full - Math.round(full)) < 1e-6;
+          if (step >= least - 1e-6 && (!best || even > best.even || even === best.even && step > best.step + .3)) best = { per, across, step, even };
         }
-        if (best) return best;
+        if (best?.even) return best;
+        first ||= best;
       }
-      return { per: top, across: 1, step: least };
+      return first || { per: top, across: 1, step: least };
     }
     /** Draws the columns. They set off from what is shown now, also when there were more or fewer of them. */
     beads(still) {
@@ -575,20 +584,21 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       this._size = `${wide} ${tall}`;
       if (!wide || !tall || !values.length) return;
       const f = (v) => v.toFixed(2), count = values.length, make = (tag) => doc.createElementNS("http://www.w3.org/2000/svg", tag);
-      let to = values, n = count, fit;
+      let to = values, n = count, fit, line = goal;
       if (field) {
         // The space under a line: narrow columns, whose tops follow it.
         n = Math.max(1, Math.round(wide / 7.56));
-        const step = wide / n, most = Math.floor(tall / 8.4), per = beadUnit(top, most, whole || top >= 8);
+        const step = wide / n, most = Math.floor(tall / 8.4), per = beadUnit(top, goal ? most - 2 : most, whole || top >= 8), aim = Math.max(1, Math.round(goal / per));
         fit = { per, across: 1, step: Math.min(8.4, step * 1.12), room: step };
-        to = Array.from({ length: n }, (_, i) => { const x = Math.min(count - 1, Math.max(0, (i + .5) / n * count - .5)), a = Math.floor(x), b = Math.min(count - 1, a + 1), t = x - a; return Math.max(1, Math.round((values[a] + (values[b] - values[a]) * t * t * (3 - 2 * t)) / per)) * per; });
-      } else fit = { ...this.fit(top, n, wide, tall, whole), room: wide / n };
+        to = Array.from({ length: n }, (_, i) => { const x = Math.min(count - 1, Math.max(0, (i + .5) / n * count - .5)), a = Math.floor(x), b = Math.min(count - 1, a + 1), t = x - a, v = values[a] + (values[b] - values[a]) * t * t * (3 - 2 * t), high = Math.max(1, Math.round(v / per)); return (!goal ? high : v > goal ? Math.max(aim + 1, high) : Math.min(aim, high)) * per; });
+        if (goal) line = aim * per;
+      } else fit = { ...this.fit(top, n, wide, tall, whole, goal), room: wide / n };
       const { per, across, step, room } = fit, size = field ? step * .74 : step * .8, floor = tall - size / 2 - 1, spot = Math.floor((at + .5) / count * n);
       const shown = this._now, was = shown?.length ? shown : null;
-      const now = to.map((_, i) => { if (!was) return 0; const x = Math.max(0, (i + .5) / n * was.length - .5), a = Math.floor(x), b = Math.min(was.length - 1, a + 1); return was[a] + (was[b] - was[a]) * (x - a); });
+      const now = to.map((_, i) => { if (!was) return 0; const x = Math.max(0, (i + .5) / n * was.length - .5), a = Math.floor(x), b = Math.min(was.length - 1, a + 1); return Math.min(top, was[a] + (was[b] - was[a]) * (x - a)); });
       const from = [...now], same = was?.length === n && to.every((v, i) => Math.abs(v - was[i]) < 1e-6);
       this._now = now;
-      if (this.dotted.childElementCount !== n) this.dotted.replaceChildren(...to.map(() => { const one = make("g"); one.append(make("path"), make("path"), make("path")); return one; }));
+      if (this.dotted.childElementCount !== n) this.dotted.replaceChildren(...to.map(() => { const one = make("g"); one.append(...[1, 2, 3, 4].map(() => make("path"))); return one; }));
       const all = [...this.dotted.children];
       all.forEach((one, i) => {
         one.toggleAttribute("data-on", i === spot);
@@ -597,20 +607,28 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
         one.firstChild.style.cssText = `stroke-width:${f(size)};stroke-dasharray:0 ${step.toFixed(3)}`;
         one.lastChild.style.strokeWidth = "3.5";
       });
-      this.goalLine.style.setProperty("--_goal", f(goal / per / across * step));
+      // The line lies over the last row that leads to the goal, and the rows above it move up to make room.
+      const under = Math.ceil(line / per / across - 1e-9), lift = line ? under * step + GAP - (step - size) : 0;
+      if (line) this.goalLine.style.setProperty("--_goal", f(tall - floor - size / 2 + under * step - (step - size) + GAP / 2));
       this.key.textContent = beadKey(per, this._unit, this._tight);
       const x = (i, k) => (i + .5) * room + (k - (across - 1) / 2) * step;
       const show = (i) => {
-        const beads = Math.max(0, now[i] / per), full = Math.floor(beads + 1e-6), left = beads - full, [column, tip, none] = all[i].children;
-        column.setAttribute("d", Array.from({ length: Math.min(across, full) }, (_, k) => `M${f(x(i, k))} ${f(floor)}v${f(-(Math.ceil((full - k) / across) - 1) * step - .02)}`).join(""));
-        // Less than a whole bead is a smaller one, with as much area as is left.
-        tip.setAttribute("d", left > .04 ? `M${f(x(i, full % across))} ${f(floor - Math.floor(full / across) * step)}h.01` : "");
-        tip.style.strokeWidth = f(size * Math.sqrt(left));
+        const beads = Math.max(0, now[i] / per), [column, tip, more, none] = all[i].children;
+        let d = "";
+        // First what leads to the goal, then what is more than it; without a goal it is all one.
+        [[line ? Math.min(beads, line / per) : beads, 0, tip], [line ? Math.max(0, beads - line / per) : 0, lift, more]].forEach(([part, up, rest]) => {
+          const full = Math.floor(part + 1e-6), left = part - full, low = floor - up;
+          for (let k = 0; k < Math.min(across, full); k++) d += `M${f(x(i, k))} ${f(low)}v${f(-(Math.ceil((full - k) / across) - 1) * step - .02)}`;
+          // Less than a whole bead is a smaller one, with as much area as is left.
+          rest.setAttribute("d", left > .04 ? `M${f(x(i, full % across))} ${f(low - Math.floor(full / across) * step)}h.01` : "");
+          rest.style.strokeWidth = f(size * Math.sqrt(left));
+        });
+        column.setAttribute("d", d);
         // A day with nothing keeps its place.
         none.setAttribute("d", to[i] > 0 || beads > .04 ? "" : [-1, 0, 1].map((k) => `M${f((i + .5) * room + k * Math.min(10, room / 4))} ${f(floor)}h.01`).join(""));
       };
       if (still || same || calm.matches) { to.forEach((v, i) => { now[i] = v; show(i); }); return; }
-      const start = performance.now(), sweep = 420, time = 620;
+      const start = performance.now(), sweep = 280, time = 413;
       const run = () => {
         const t = performance.now() - start;
         to.forEach((v, i) => { const p = Math.min(1, Math.max(0, (t - i / n * sweep) / time)); now[i] = from[i] + (v - from[i]) * (1 - (1 - p) ** 3); show(i); });
@@ -635,8 +653,8 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       this.dot.style.setProperty("--_x", x(at));
       this.dot.style.setProperty("--_tall", y(values[at]) / 100);
       if (fresh && !calm.matches && this.svg.animate) {
-        this.svg.animate([{ clipPath: "inset(-10px 100% -10px 0)" }, { clipPath: "inset(-10px -10px -10px 0)" }], { duration: 760, easing: "cubic-bezier(.4,0,.2,1)" });
-        this.dot.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 420, fill: "backwards" });
+        this.svg.animate([{ clipPath: "inset(-10px 100% -10px 0)" }, { clipPath: "inset(-10px -10px -10px 0)" }], { duration: 507, easing: "cubic-bezier(.4,0,.2,1)" });
+        this.dot.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 173, delay: 280, fill: "backwards" });
       }
     }
     draw(name) {
@@ -648,7 +666,7 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       const names = this.hasAttribute("names") ? list(this.getAttribute("names")) : labels;
       const goal = this.num("goal", 0);
       const word = this.getAttribute("unit") || "", tight = /^[°%]$/.test(word) ? word : "", unit = tight ? "" : word;
-      const top = this.num("max", Math.max(goal, ...values, 0)) || 1;
+      const top = Math.max(goal, this.num("max", Math.max(...values, 0))) || 1;
       const at = this.selected;
       let bars = this.bars();
       const fresh = bars.length !== values.length;
@@ -672,7 +690,7 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
         if (values.length) this.line(values, top, at, fresh || name === "type");
         this.goalLine.style.setProperty("--_goal", goal / top * ((this.plot.clientHeight || 158) - 14));
       } else {
-        this._cols = { values: values.map((v) => Math.max(0, Math.min(top, v))), top, at, goal: Math.min(goal, top), whole: values.every(Number.isInteger) && Number.isInteger(top), field };
+        this._cols = { values: values.map((v) => Math.max(0, Math.min(top, v))), top, at, goal: Math.max(0, goal), whole: values.every(Number.isInteger) && Number.isInteger(top), field };
         this.beads();
       }
       this.foot.style.setProperty("--_count", values.length || 1);

@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-accordion> 2.0.0. How to use it: spec/notes/accordion.md */
+/* Banava UI, Bead set. <ui-accordion> 2.1.0. How to use it: spec/notes/accordion.md */
 (() => {
   "use strict";
   /* core */
@@ -269,7 +269,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     if (jump) { el.getBoundingClientRect(); el.style.transition = ""; }
   };
   /** What a surface holds comes just after it, one thing after the other. It can be tapped meanwhile. */
-  const follow = (things, { by = 12, wait = 90, apart = 28, time = 420 } = {}) => {
+  const follow = (things, { by = 12, wait = 60, apart = 19, time = 280 } = {}) => {
     if (calm.matches) return;
     things.slice(0, 9).forEach((el, i) => el.animate?.([{ transform: `translateY(${by}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: time, delay: wait + i * apart, easing: EASE, fill: "backwards" }));
   };
@@ -282,7 +282,7 @@ ui-accordion{display:grid;gap:10px;color:var(--ui-ink);font:500 var(--ui-text)/1
 ui-accordion>details{position:relative;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);overflow:hidden}
 ui-accordion>details>summary{position:relative;display:flex;align-items:center;list-style:none;box-sizing:border-box;min-height:56px;margin:0;padding:12px 58px 12px 18px;border-radius:22px;font-size:calc(var(--ui-text)*1.0625);font-weight:600;line-height:1.3;outline:0;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-accordion>details>summary::-webkit-details-marker{display:none}
-ui-accordion>details>summary::before,ui-accordion>details>summary::after{content:"";position:absolute;right:21px;top:calc(50% - 1px);width:16px;height:2px;border-radius:1px;background:currentColor;transition:rotate .44s var(--bead-glide)}
+ui-accordion>details>summary::before,ui-accordion>details>summary::after{content:"";position:absolute;right:21px;top:calc(50% - 1px);width:16px;height:2px;border-radius:1px;background:currentColor;transition:rotate .293s var(--bead-glide)}
 ui-accordion>details>summary::after{rotate:90deg}
 ui-accordion>details[data-open]>summary::before{rotate:180deg}
 ui-accordion>details[data-open]>summary::after{rotate:180deg}
@@ -316,8 +316,8 @@ ui-accordion>details>:last-child:not(summary){margin-bottom:18px}
       if (open) part.open = true;
       if (calm.matches || !part.animate) { part.open = open; return; }
       const to = open ? part.scrollHeight : part.firstElementChild.offsetHeight;
-      const move = part.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: open ? 400 : 300, easing: EASE });
-      if (open) follow([...part.children].slice(1), { by: -12, wait: 30 });
+      const move = part.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: open ? 267 : 200, easing: EASE });
+      if (open) follow([...part.children].slice(1), { by: -12, wait: 20 });
       this._moves.set(part, move);
       move.onfinish = () => { this._moves.delete(part); part.open = open; };
     }

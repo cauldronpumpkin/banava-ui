@@ -59,7 +59,7 @@ The same pack and names always give the same bytes, whatever order they were ask
 
 ## Releasing a change
 
-**A set gets a new version for every change, and the guide gets one whenever the list, a note or `spec/start.md` changes.** The check on a pull request says when one is missing. Each style is published with its own guide, so an app built with an older version keeps the list and notes that fit it.
+**A set gets a new version for every change, and the guide gets one whenever the list, a note or `spec/start.md` changes.** The check on a pull request says when one is missing. Each style is published with its own guide, so an app built with an older version keeps the list and notes that fit it. All guides share one row of numbers, so a set takes a number that no other set has, also none in an open pull request; `tests/check.mjs` stops two sets with the same number and other text. Bead 2.1.0 names guide 1.8.0.
 
 **A set may have components that others lack.** Bead 1.1.0 has 88, the others 54, and its entry names guide 1.4.0 while theirs name 1.3.0. The model of a Bead app reads of all 88. In an app of another style it never reads of the 34, and if it asks for one all the same, `ui_components` answers that there is none by that name and to build it.
 
