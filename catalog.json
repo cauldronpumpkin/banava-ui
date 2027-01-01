@@ -95,6 +95,80 @@
    "name": "bead",
    "title": "Bead",
    "look": "Counted beads: white cards on a pale page, amounts as beads you can count, a round near-black bead for what is chosen and one colour for where you are",
+   "version": "2.1.2",
+   "guide": "1.8.0",
+   "palettes": [
+    {
+     "name": "Black and blue",
+     "primary": "#12151a",
+     "accent": "#1a43e8"
+    },
+    {
+     "name": "Ink and teal",
+     "primary": "#1f2a30",
+     "accent": "#4aa7a1"
+    },
+    {
+     "name": "Graphite and rust",
+     "primary": "#2b2b2e",
+     "accent": "#d6835b"
+    },
+    {
+     "name": "Pine and moss",
+     "primary": "#1f3a31",
+     "accent": "#78a464"
+    },
+    {
+     "name": "Navy and sky",
+     "primary": "#1f2c4d",
+     "accent": "#689dd3"
+    },
+    {
+     "name": "Espresso and ochre",
+     "primary": "#382c26",
+     "accent": "#bf9045"
+    },
+    {
+     "name": "Plum and rose",
+     "primary": "#3a2738",
+     "accent": "#ce819a"
+    },
+    {
+     "name": "Slate and violet",
+     "primary": "#2c3340",
+     "accent": "#9690dd"
+    },
+    {
+     "name": "Bordeaux and stone",
+     "primary": "#4a2029",
+     "accent": "#a99483"
+    }
+   ],
+   "pack": {
+    "path": "bead-2.1.2.json",
+    "sha256": "3f1ce5f4b989d60572ba789364e15d105d89b7a3463aab81c569f619492b1d91",
+    "bytes": 801062
+   },
+   "page": {
+    "path": "bead-2.1.2-page.txt",
+    "sha256": "fe5e6133e307948c5a5565acff13de99bb6862f3347e10efaa4d5616c352ca48",
+    "bytes": 918256
+   },
+   "picture": {
+    "path": "bead-2.1.2-light.webp",
+    "sha256": "434e5a5e5a667119c9bfd477944af89225e2fb688f23da64003acc54ad0c3934",
+    "bytes": 54860
+   },
+   "pictureDark": {
+    "path": "bead-2.1.2-dark.webp",
+    "sha256": "ba462439211eff804409ae6319b810d00b7aa565c1710aca54bded89aa88bf1a",
+    "bytes": 50894
+   }
+  },
+  {
+   "name": "bead",
+   "title": "Bead",
+   "look": "Counted beads: white cards on a pale page, amounts as beads you can count, a round near-black bead for what is chosen and one colour for where you are",
    "version": "2.1.0",
    "guide": "1.8.0",
    "palettes": [
@@ -681,6 +755,80 @@
     "path": "bead-1.0.0-dark.webp",
     "sha256": "8ae3bc93f7052db9a3c2bb711dfdd886a84571e215f8dda7a527dab2261cfc5a",
     "bytes": 39634
+   }
+  },
+  {
+   "name": "cove",
+   "title": "Cove",
+   "look": "Flat greys with cut-out corners: a pale page, white circles and capsules, large titles in two tones, black for what is chosen and one accent for the main action",
+   "version": "1.0.4",
+   "guide": "1.5.1",
+   "palettes": [
+    {
+     "name": "Black and orange",
+     "primary": "#141414",
+     "accent": "#f4601f"
+    },
+    {
+     "name": "Ink and amber",
+     "primary": "#22303a",
+     "accent": "#d79a3c"
+    },
+    {
+     "name": "Graphite and coral",
+     "primary": "#2d2d30",
+     "accent": "#e17b68"
+    },
+    {
+     "name": "Pine and brass",
+     "primary": "#1f3a31",
+     "accent": "#b99448"
+    },
+    {
+     "name": "Navy and apricot",
+     "primary": "#1f2c4d",
+     "accent": "#dd8f5a"
+    },
+    {
+     "name": "Espresso and sage",
+     "primary": "#382c26",
+     "accent": "#8aa06a"
+    },
+    {
+     "name": "Plum and rose",
+     "primary": "#3a2738",
+     "accent": "#d08093"
+    },
+    {
+     "name": "Slate and sky",
+     "primary": "#2c3340",
+     "accent": "#6f9fc4"
+    },
+    {
+     "name": "Bordeaux and sand",
+     "primary": "#4a2029",
+     "accent": "#c09a72"
+    }
+   ],
+   "pack": {
+    "path": "cove-1.0.4.json",
+    "sha256": "604176a6482593baa6d92e4d7a00af84a724d2f40f1a887415b7f54c889e0584",
+    "bytes": 765562
+   },
+   "page": {
+    "path": "cove-1.0.4-page.txt",
+    "sha256": "fae1dc4d60ad3918415ef51975bd6785f4ddc5ad30ebcedd19c62e8b4b49e808",
+    "bytes": 844989
+   },
+   "picture": {
+    "path": "cove-1.0.4-light.webp",
+    "sha256": "bbb88d1e6c3f736b55f4249751b84492bb233751a3ed5c22bf639cbc25f955e7",
+    "bytes": 39944
+   },
+   "pictureDark": {
+    "path": "cove-1.0.4-dark.webp",
+    "sha256": "25971c470da449f09985f1f26ea28985a692f7b33cbb0bf20fb329009f37ebf6",
+    "bytes": 39844
    }
   },
   {
@@ -1347,6 +1495,80 @@
     "path": "drift-1.3.0-dark.webp",
     "sha256": "1611dafce1b36581d1663f8c20798b2b819a45b16f0f5011d9633daff5e210ce",
     "bytes": 33394
+   }
+  },
+  {
+   "name": "etch",
+   "title": "Etch",
+   "look": "One line: it runs down the screen and becomes each chart, slider and list on its way, thin and dark, heavy where something is chosen or has come so far; slab titles and figures on a plain warm page",
+   "version": "2.0.2",
+   "guide": "1.7.0",
+   "palettes": [
+    {
+     "name": "Wine",
+     "primary": "#8a1f42",
+     "accent": "#8a1f42"
+    },
+    {
+     "name": "Ink blue",
+     "primary": "#274777",
+     "accent": "#274777"
+    },
+    {
+     "name": "Pine",
+     "primary": "#1f533a",
+     "accent": "#1f533a"
+    },
+    {
+     "name": "Plum",
+     "primary": "#603562",
+     "accent": "#603562"
+    },
+    {
+     "name": "Umber",
+     "primary": "#6a4225",
+     "accent": "#6a4225"
+    },
+    {
+     "name": "Petrol",
+     "primary": "#0d5665",
+     "accent": "#0d5665"
+    },
+    {
+     "name": "Moss",
+     "primary": "#475325",
+     "accent": "#475325"
+    },
+    {
+     "name": "Indigo",
+     "primary": "#403f7b",
+     "accent": "#403f7b"
+    },
+    {
+     "name": "Graphite",
+     "primary": "#3f4347",
+     "accent": "#3f4347"
+    }
+   ],
+   "pack": {
+    "path": "etch-2.0.2.json",
+    "sha256": "8a867745352dce94f8df224cd9c8d4486c2476c4f8f1e9f78a52f2215e941e91",
+    "bytes": 807225
+   },
+   "page": {
+    "path": "etch-2.0.2-page.txt",
+    "sha256": "efad1330a00b16837e83990697dbd0c884aef9423c022c2a7e8185e6aecdaefc",
+    "bytes": 938072
+   },
+   "picture": {
+    "path": "etch-2.0.2-light.webp",
+    "sha256": "22f81e9aa91dbaaeb8332cbdc597e1604a7a9ea04c85b26492bb88ac84ebf5c6",
+    "bytes": 46116
+   },
+   "pictureDark": {
+    "path": "etch-2.0.2-dark.webp",
+    "sha256": "bfb990477c7230d5e93e452cc33a47cdff5200a75c7dd6691696153d4f3e3014",
+    "bytes": 45672
    }
   },
   {
