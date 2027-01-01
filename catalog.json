@@ -2,6 +2,14 @@
  "format": 1,
  "guides": [
   {
+   "version": "1.6.0",
+   "file": {
+    "path": "guide-1.6.0.json",
+    "sha256": "2afd0ca1619a62614dcdb3c9d406de22a2251318039132fcb1386b5c438c12e7",
+    "bytes": 87385
+   }
+  },
+  {
    "version": "1.5.1",
    "file": {
     "path": "guide-1.5.1.json",
@@ -67,6 +75,80 @@
   }
  ],
  "styles": [
+  {
+   "name": "bead",
+   "title": "Bead",
+   "look": "Counted beads: white cards on a pale page, amounts as beads you can count, a round near-black bead for what is chosen and one colour for where you are",
+   "version": "2.0.0",
+   "guide": "1.6.0",
+   "palettes": [
+    {
+     "name": "Black and blue",
+     "primary": "#12151a",
+     "accent": "#1a43e8"
+    },
+    {
+     "name": "Ink and teal",
+     "primary": "#1f2a30",
+     "accent": "#4aa7a1"
+    },
+    {
+     "name": "Graphite and rust",
+     "primary": "#2b2b2e",
+     "accent": "#d6835b"
+    },
+    {
+     "name": "Pine and moss",
+     "primary": "#1f3a31",
+     "accent": "#78a464"
+    },
+    {
+     "name": "Navy and sky",
+     "primary": "#1f2c4d",
+     "accent": "#689dd3"
+    },
+    {
+     "name": "Espresso and ochre",
+     "primary": "#382c26",
+     "accent": "#bf9045"
+    },
+    {
+     "name": "Plum and rose",
+     "primary": "#3a2738",
+     "accent": "#ce819a"
+    },
+    {
+     "name": "Slate and violet",
+     "primary": "#2c3340",
+     "accent": "#9690dd"
+    },
+    {
+     "name": "Bordeaux and stone",
+     "primary": "#4a2029",
+     "accent": "#a99483"
+    }
+   ],
+   "pack": {
+    "path": "bead-2.0.0.json",
+    "sha256": "8d1c0597ea419def171a7f1ac695841d2636af736dc0aa4a24cfc2700b7d58cb",
+    "bytes": 751549
+   },
+   "page": {
+    "path": "bead-2.0.0-page.txt",
+    "sha256": "8f4cb687623b2b162bdbe1751d923d656d062e3eb4fdda38aa66dd94d63803e5",
+    "bytes": 833365
+   },
+   "picture": {
+    "path": "bead-2.0.0-light.webp",
+    "sha256": "af12eb3f51fd512f5d41e143d875c7fd7562c5bb1fd827957aa3816c50c62351",
+    "bytes": 55294
+   },
+   "pictureDark": {
+    "path": "bead-2.0.0-dark.webp",
+    "sha256": "9ff4abbd832ae736b5266000bd61960f461f869ac48b6a0b09c6820613fbdc3b",
+    "bytes": 51088
+   }
+  },
   {
    "name": "bead",
    "title": "Bead",
