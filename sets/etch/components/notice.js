@@ -332,7 +332,8 @@ ui-notice[hidden]{display:none}`;
   // A closed line; on the left it is heavy, in the colour of what it says.
   style("etch-notice", noticeStyle + `
 ui-notice{padding-left:22px}
-ui-notice::before{content:"";position:absolute;inset:0;border:6px solid var(--_tone);border-radius:22px;clip-path:inset(0 calc(100% - 20px) 0 0);pointer-events:none}`);
+ui-notice{box-shadow:none}
+ui-notice::before{content:"";position:absolute;inset:0;border:2px solid var(--ui-ink-3);border-left:7px solid var(--_tone);border-radius:22px;pointer-events:none}`);
 
   class Notice extends SharedNotice {}
   define("ui-notice", Notice);

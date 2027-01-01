@@ -410,6 +410,41 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
       return `L${at(b, before)}Q${n1(a[0])} ${n1(a[1])} ${at(c, after)}`;
     }).join("");
   };
+  /** The same way as points close to each other. */
+  const along = (all, r = TURN) => {
+    const p = all.filter((a, i) => !i || Math.hypot(a[0] - all[i - 1][0], a[1] - all[i - 1][1]) > .4), out = [[p[0][0], p[0][1]]];
+    const to = (x, y) => { const [a, b] = out.at(-1), long = Math.hypot(x - a, y - b), n = Math.ceil(long / 3); for (let k = 1; k <= n; k++) out.push([a + (x - a) * k / n, b + (y - b) * k / n]); };
+    p.slice(1).forEach((a, i) => {
+      const b = p[i], c = p[i + 2];
+      if (!c) return to(a[0], a[1]);
+      const before = Math.hypot(b[0] - a[0], b[1] - a[1]), after = Math.hypot(c[0] - a[0], c[1] - a[1]), turn = Math.min(a[2] ?? r, before / 2, after / 2);
+      const s = [a[0] + (b[0] - a[0]) / before * turn, a[1] + (b[1] - a[1]) / before * turn], e = [a[0] + (c[0] - a[0]) / after * turn, a[1] + (c[1] - a[1]) / after * turn], n = Math.max(1, Math.ceil(turn / 2));
+      to(s[0], s[1]);
+      for (let k = 1; k <= n; k++) { const t = k / n, u = 1 - t; out.push([u * u * s[0] + 2 * t * u * a[0] + t * t * e[0], u * u * s[1] + 2 * t * u * a[1] + t * t * e[1]]); }
+    });
+    return out;
+  };
+  /**
+   * The line getting heavy from one place on its way to another, and thin again at both: one filled shape, so that it is the line
+   * itself that swells, and nothing lies on top of it with an end of its own.
+   */
+  const swell = (way, from, to, wide, thin = 2, ease = 32) => {
+    const long = [0];
+    way.forEach((a, i) => { if (i) long.push(long[i - 1] + Math.hypot(a[0] - way[i - 1][0], a[1] - way[i - 1][1])); });
+    const all = long.at(-1), start = Math.max(0, from), end = Math.min(all, to), soft = Math.min(ease, (end - start) / 2);
+    const at = (d) => { let i = long.findIndex((v) => v >= d); if (i < 1) i = 1; const a = way[i - 1], b = way[i], k = (d - long[i - 1]) / (long[i] - long[i - 1] || 1); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; };
+    const steps = long.filter((d) => d > start + .5 && d < end - .5), left = [], right = [];
+    for (const d of [start, ...steps, end]) {
+      const [x, y] = at(d), [a, b] = at(Math.max(0, d - 1.5)), [c, e] = at(Math.min(all, d + 1.5)), size = Math.hypot(c - a, e - b) || 1;
+      // Where the way itself begins or ends the line stays heavy.
+      const k = Math.min(1, from <= 0 ? 1 : (d - start) / soft, to >= all ? 1 : (end - d) / soft), half = (thin + (wide - thin) * k * k * (3 - 2 * k)) / 2, nx = -(e - b) / size * half, ny = (c - a) / size * half;
+      left.push(`${n1(x + nx)} ${n1(y + ny)}`); right.push(`${n1(x - nx)} ${n1(y - ny)}`);
+    }
+    return `M${left.join("L")}L${right.reverse().join("L")}Z`;
+  };
+  /** Heavy where the line leaves its course and goes round something: all but so much before it and after it. */
+  const pocket = (path, points, before, after, wide = 6, r = TURN) => { const way = along(points, r); put(path, "d", swell(way, before, length(way) - after, wide)); return points; };
+  const length = (way) => way.reduce((sum, a, i) => (i ? sum + Math.hypot(a[0] - way[i - 1][0], a[1] - way[i - 1][1]) : 0), 0);
   /** A piece of line a component draws itself, heavy or dark, over the thin one. */
   const stroke = (host, name = "art", count = 1) => {
     const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -570,7 +605,7 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
     return [...(l ? [[EDGE, y - 13]] : []), [EDGE, y], [w - EDGE, y], ...(r ? [[w - EDGE, y - 13]] : [])];
   };
   /** The heavy line of a tray: it runs out while you write, and stays red while something is wrong. */
-  const trayStyle = (box, busy, wrong) => `${box}{border-radius:0;box-shadow:none;background:none}${box}::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:-1.5px;height:5px;border-radius:3px;background:var(--etch-ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--etch-ease)}${busy}::after{transform:none}${wrong}::after{transform:none;background:var(--ui-bad)}@media (prefers-reduced-motion:reduce){${box}::after{transition:none}}`;
+  const trayStyle = (box, busy, wrong) => `${box}{border-radius:0;box-shadow:none;background:none}${box}::after{content:"";position:absolute;z-index:1;left:10px;right:10px;bottom:-1.5px;height:5px;border-radius:26px/2.5px;background:var(--etch-ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--etch-ease)}${busy}::after{transform:none}${wrong}::after{transform:none;background:var(--ui-bad)}@media (prefers-reduced-motion:reduce){${box}::after{transition:none}}`;
   /* end line */
   /* component */
 
@@ -593,7 +628,7 @@ ui-chart>[data-ui="labels"]{display:grid;grid-auto-flow:column;grid-auto-columns
 ui-chart>[data-ui="labels"]>[data-on]{color:var(--etch-ac);font-weight:700}
 ui-chart>[data-ui="plot"]>svg[data-ui="art"]{position:absolute;z-index:1;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 ui-chart svg[data-ui="art"] path{fill:none;stroke:var(--ui-ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-ui-chart svg[data-ui="art"] path[data-part="heavy"]{stroke:var(--etch-ac);stroke-width:9}
+ui-chart svg[data-ui="art"] path[data-part="heavy"]{fill:var(--etch-ac);stroke:none}
 ui-chart svg[data-ui="art"] path[data-part="air"]{stroke:var(--etch-page,var(--ui-bg));stroke-width:20;stroke-linecap:butt}
 ui-chart:not([goal]) svg[data-ui="art"] path[data-part="air"]{display:none}
 ui-chart[goal][data-few]:not([type="line"]) [data-ui="bar"]::after{z-index:1;text-shadow:${Array(6).fill("0 0 3px var(--etch-page,var(--ui-bg))").join(",")}}
@@ -670,18 +705,15 @@ ui-chart [data-ui="series"]{padding-inline:var(--etch-bl,0px) var(--etch-br,0px)
       // Room round the line, so that a goal stops short of it and the two never run into each other; not at the ends, where it goes on.
       put(air, "d", curve ? bend(points.slice(1, -1)) : bend([[half, points[1][1]], ...points.slice(2, -2), [this.plot.offsetWidth - half, points.at(-2)[1]]]));
       dark.style.strokeWidth = thin < 22 ? 3 : "";
-      heavy.style.strokeWidth = n1(Math.min(9, Math.max(5, thin * .32)));
+      const wide = Math.min(9, Math.max(5, thin * .32));
       heavy.style.display = curve ? "none" : "";
       if (!curve) {
-        put(heavy, "d", dark.getAttribute("d"));
-        const all = heavy.getTotalLength(), ruler = this._ruler ||= stroke(null).firstChild, upTo = (k) => { ruler.setAttribute("d", bend(points.slice(0, k + 1))); return ruler.getTotalLength(); };
+        const line = along(points), all = length(line), upTo = (k) => length(along(points.slice(0, k + 1)));
         // From a little way up one side to a little way down the other, but not where the next value is higher.
         const spot = (i) => { const a = points[1 + 2 * i], down = (q) => (q > a[1] + 14 ? Math.min(44, q - a[1] - 9) : -5); return [upTo(1 + 2 * i) - down(points[2 * i][1]), upTo(2 + 2 * i) + down((points[3 + 2 * i] || points.at(-1))[1])]; };
         const low = Math.floor(this._x || 0), far = (this._x || 0) - low, [a, b] = spot(low), [c, d] = far ? spot(low + 1) : [a, b];
         const from = a + (c - a) * far, to = b + (d - b) * far;
-        const start = Math.max(5, from);
-        heavy.style.strokeDasharray = `${n1(Math.max(1, Math.min(all - 5, to) - start))} ${n1(all * 2)}`;
-        heavy.style.strokeDashoffset = n1(-start);
+        put(heavy, "d", swell(line, Math.max(1, from - 8), Math.min(all - 1, to + 8), wide, thin < 22 ? 3 : 4, Math.min(32, thin)));
       }
       return points.map(([x, y]) => [x, y + top]);
     }
