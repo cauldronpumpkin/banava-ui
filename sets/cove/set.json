@@ -1,6 +1,6 @@
 {
   "name": "cove",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "guide": "1.5.1",
   "status": "complete",
   "look": "Flat greys with cut-out corners: a pale page, white circles and capsules, large titles in two tones, black for what is chosen and one accent for the main action",
@@ -13,10 +13,10 @@
       "sha256": "ebd2b7628a60db540bfb4b8ccf0087d406309944a26bae3cbc20336fc507c26b"
     },
     "tab-bar": {
-      "version": "1.0.1",
+      "version": "1.0.4",
       "line": "Circles in a capsule. The current one has swollen into a black capsule with its name; the names of the others are there for screen readers. The capsule floats, and the page fades out under it",
-      "bytes": 30548,
-      "sha256": "f620080693c36302deda4d1e8882025077fa3249fced6605c8b87870b46b8dd8"
+      "bytes": 31588,
+      "sha256": "8dd0cc5fc1c3ed00c352d47a39186cfa2dbef66948b7ae7eccc39d31e49c8c11"
     },
     "side-menu": {
       "version": "1.0.1",
@@ -31,10 +31,10 @@
       "sha256": "cb97bab56c4573bf40e326162a9c51776caecceaad87c439209159e0d4881c96"
     },
     "segments": {
-      "version": "1.0.1",
+      "version": "1.0.4",
       "line": "The choice takes more room than the others and turns black where it is. With data-icon the choices are circles, and the chosen one swells into a capsule with a black line and its name",
-      "bytes": 30430,
-      "sha256": "6641a82674de358cf01d9cc42c6c9e2a1c17841948bb38cc8bc849e8772d8e37"
+      "bytes": 31832,
+      "sha256": "6dd0f4e0009560beef968de69fe0df5ab6a58439e49daca8d4839fa093cfbaf9"
     },
     "button": {
       "version": "1.0.2",

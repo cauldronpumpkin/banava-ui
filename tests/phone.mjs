@@ -54,7 +54,8 @@ const inPage = () => {
     const out = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let node; (node = walk.nextNode());) {
       const host = node.parentElement;
-      if (!node.data.trim() || host.closest("script,style") || !host.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      // A name that is there only for screen readers has no colour.
+      if (!node.data.trim() || /, 0\)$/.test(getComputedStyle(host).color) || host.closest("script,style") || !host.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const r of range.getClientRects()) if (r.width > 1) out.push({ text: node.data.trim(), host, x: r.left, to: r.right, y: r.top + r.height * .16, low: r.bottom - r.height * .16 });

@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-tab-bar> 2.1.0. How to use it: spec/notes/tab-bar.md */
+/* Banava UI, Bead set. <ui-tab-bar> 2.1.2. How to use it: spec/notes/tab-bar.md */
 (() => {
   "use strict";
   /* core */
@@ -348,29 +348,29 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
 
   // A white card that floats above the lower edge, where the page fades out. A round dark bead glides behind the icon of the current tab,
   // and the icon turns light as its edge passes: the bead is a window on light icons that stay where they are while it moves.
-  // So only transforms change, which a phone moves on even while it is busy laying out the next screen. The words stay dark.
+  // Each tab is as wide as its word needs. So only transforms change, which a phone moves on even while it is busy laying out the next screen. The words stay dark.
   style("bead-tab-bar", `
-ui-tab-bar{--_on:var(--ui-on-primary);--_end:var(--safe-bottom,env(safe-area-inset-bottom,0px));position:fixed;z-index:40;left:max(12px,var(--safe-left,0px));right:max(12px,var(--safe-right,0px));bottom:calc(var(--_end) + 8px);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:520px;margin:0 auto;box-sizing:border-box;height:78px;padding:7px 8px;color:var(--ui-ink);font:550 14px/1 var(--ui-font);isolation:isolate;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+ui-tab-bar{--_on:var(--ui-on-primary);--_end:var(--safe-bottom,env(safe-area-inset-bottom,0px));position:fixed;z-index:40;left:max(12px,var(--safe-left,0px));right:max(12px,var(--safe-right,0px));bottom:calc(var(--_end) + 8px);display:flex;max-width:520px;margin:0 auto;box-sizing:border-box;height:78px;padding:7px 8px;color:var(--ui-ink);font:550 var(--_size,14px)/1 var(--ui-font);isolation:isolate;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 ui-tab-bar::before,ui-tab-bar::after{content:"";position:absolute;z-index:-2;inset:-4px calc(50% - 50vw) calc((var(--_end) + 8px)*-1);background:linear-gradient(transparent,var(--ui-bg) 46px);pointer-events:none}
 ui-tab-bar::after{z-index:-1;inset:0;border-radius:39px;background:var(--ui-surface);box-shadow:var(--bead-soft)}
 ui-tab-bar[data-many]{letter-spacing:-.02em}
-ui-tab-bar>button{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;height:64px;color:var(--bead-quiet);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .133s}
+ui-tab-bar>button{all:unset;flex:1 0 0;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;height:64px;color:var(--bead-quiet);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .133s}
 ui-tab-bar>button::before{content:"";width:100%;height:43px;background:var(--ui-ink);-webkit-mask:var(--_icon) center/23px no-repeat;mask:var(--_icon) center/23px no-repeat;transition:scale .213s var(--bead-ease)}
 ui-tab-bar>button:not([data-icon])::before{display:none}
 ui-tab-bar>button:not([data-icon]){justify-content:center;font-size:16px}
 ui-tab-bar:not(:has(>button[data-icon])) [data-ui="bead"]:not(#_){top:auto;bottom:4px;height:6px;width:6px;left:calc(50% - 3px)}
 ui-tab-bar [data-ui="lights"]>i[data-none]{visibility:hidden}
-ui-tab-bar>button[aria-current]{color:var(--ui-ink);font-weight:700}
+ui-tab-bar[data-fitting]>button,ui-tab-bar>button[aria-current]{color:var(--ui-ink);font-weight:700}
 ui-tab-bar>button:active::before{scale:.84}
 ui-tab-bar>button:focus-visible{outline:3px solid var(--bead-live);outline-offset:-2px;border-radius:28px}
 ui-tab-bar>button[data-badge]::after{content:attr(data-badge);position:absolute;z-index:2;top:0;left:calc(50% + 7px);box-shadow:0 0 0 2px var(--ui-surface);box-sizing:border-box;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ui-accent);color:var(--ui-on-accent);-webkit-text-fill-color:currentColor;font-size:14px;font-weight:600;line-height:20px;text-align:center;animation:bead-grow .227s var(--bead-ease)}
 ui-tab-bar>[data-ui="room"]{position:absolute;z-index:1;inset:7px 8px;container-type:inline-size;pointer-events:none}
 ui-tab-bar>[data-ui="room"] *{transition:transform .347s var(--bead-glide)}
 ui-tab-bar>[data-ui="room"][data-still] *{transition:none}
-ui-tab-bar [data-ui="patch"]{position:absolute;top:0;bottom:0;left:0;width:calc(100%*var(--_wide));transform:translateX(calc(var(--_at)*100%));will-change:transform}
-ui-tab-bar [data-ui="bead"]{position:absolute;z-index:1;top:0;left:calc(50% - 21.5px);width:43px;height:43px;overflow:hidden;border-radius:50%;background:var(--bead-key);box-shadow:var(--bead-ksh)}
-ui-tab-bar [data-ui="lights"]{position:absolute;top:0;left:calc(21.5px - 50cqw*var(--_wide));display:flex;width:100cqw;height:43px;transform:translateX(calc(var(--_at)*var(--_wide)*-100%));will-change:transform}
-ui-tab-bar [data-ui="lights"]>i{flex:1 1 0;background:var(--_on);-webkit-mask:var(--_icon) center/23px no-repeat;mask:var(--_icon) center/23px no-repeat}
+ui-tab-bar [data-ui="patch"]{position:absolute;top:0;bottom:0;left:-21.5px;width:43px;transform:translateX(var(--_x));will-change:transform}
+ui-tab-bar [data-ui="bead"]{position:absolute;z-index:1;top:0;left:0;width:43px;height:43px;overflow:hidden;border-radius:50%;background:var(--bead-key);box-shadow:var(--bead-ksh)}
+ui-tab-bar [data-ui="lights"]{position:absolute;top:0;left:0;width:100cqw;height:43px;transform:translateX(calc(var(--_x)*-1));will-change:transform}
+ui-tab-bar [data-ui="lights"]>i{position:absolute;top:0;left:var(--_mid);width:43px;height:43px;background:var(--_on);-webkit-mask:var(--_icon) center/23px no-repeat;mask:var(--_icon) center/23px no-repeat}
 @media (prefers-reduced-motion:reduce){ui-tab-bar>[data-ui="room"] *,ui-tab-bar>button::before{transition:none}ui-tab-bar>button::after{animation:none!important}}`);
 
   class TabBar extends UI {
@@ -396,9 +396,36 @@ ui-tab-bar [data-ui="lights"]>i{flex:1 1 0;background:var(--_on);-webkit-mask:va
         requestAnimationFrame(() => setTimeout(tell));
         setTimeout(tell, 60);
       });
+      if (globalThis.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => { if (this._width !== this.clientWidth) { this.fit(); this.place(true); } })).observe(this);
+      doc.fonts?.ready?.then(() => { this.fit(); this.place(true); });
       new MutationObserver((list) => {
         if (list.length) this.draw();
       }).observe(this, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["data-icon"] });
+    }
+    /** Gives every tab the width of its word, as it is when it is the current one. Where they don't all fit, the words get smaller. */
+    fit() {
+      const all = this.tabs;
+      if (!this._ready || !all.length || !this.clientWidth) return;
+      this._width = this.clientWidth;
+      const words = (el) => { const line = doc.createRange(); line.selectNodeContents(el); return line.getBoundingClientRect().width / (this.getBoundingClientRect().width / this.offsetWidth || 1); };
+      this.toggleAttribute("data-fitting", true);
+      for (const [size, side] of [[14, 6], [13, 5], [12, 4], [11, 3]]) {
+        this.style.setProperty("--_size", `${size}px`);
+        const wide = all.map((el) => Math.ceil(words(el)) + 2 * side);
+        all.forEach((el, i) => { el.style.minWidth = `${wide[i]}px`; });
+        if (wide.reduce((a, b) => a + b) <= this.clientWidth - 16) break;
+      }
+      this.toggleAttribute("data-fitting", false);
+    }
+    /** Sends the bead to the current tab, and puts each light icon where its dark one is. */
+    place(still) {
+      const all = this.tabs, at = all.findIndex((el) => el.value === this.value);
+      if (at < 0 || !this.clientWidth) return;
+      const mid = all.map((el) => el.offsetLeft - 8 + el.offsetWidth / 2);
+      if (still) this.room.toggleAttribute("data-still", true);
+      this.room.style.setProperty("--_x", `${mid[at]}px`);
+      [...this.lights.children].forEach((light, i) => light.style.setProperty("--_mid", `${mid[i]}px`));
+      if (still) { this.room.getBoundingClientRect(); requestAnimationFrame(() => this.room.toggleAttribute("data-still", false)); }
     }
     draw() {
       const all = this.tabs;
@@ -417,15 +444,13 @@ ui-tab-bar [data-ui="lights"]>i{flex:1 1 0;background:var(--_on);-webkit-mask:va
       this.toggleAttribute("data-many", all.length > 4);
       const first = this._bead === undefined;
       this._bead = at;
-      this.room.toggleAttribute("data-still", first);
-      this.room.style.setProperty("--_wide", 1 / all.length);
-      this.room.style.setProperty("--_at", at);
-const icons = all.map((el) => el.dataset.icon || "").join();
+      this.fit();
+      const icons = all.map((el) => el.dataset.icon || "").join();
       if (icons !== this._icons) {
         this._icons = icons;
         this.lights.replaceChildren(...all.map((el) => { const light = doc.createElement("i"); light.toggleAttribute("data-none", !el.dataset.icon); setIcon(light, el.dataset.icon); return light; }));
       }
-      if (first) { this.room.getBoundingClientRect(); requestAnimationFrame(() => this.room.toggleAttribute("data-still", false)); }
+      this.place(first);
     }
   }
   reflect(TabBar, ["value", "label"]);
