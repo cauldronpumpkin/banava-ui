@@ -39,7 +39,7 @@ Banava reads `https://cauldronpumpkin.github.io/banava-ui/styles/`. `.github/wor
     "palettes": [ { "name": "Wine", "primary": "#7a2540", "accent": "#7a2540" } ],
     "pack": FILE, "page": FILE, "picture": FILE, "pictureDark": FILE
   } ],
-  "retired": [ "drift", "drape", "deck", "fan", "fold" ]
+  "retired": [ "drift", "drape", "deck", "fan", "fold", "inlay" ]
 }
 ```
 
@@ -74,7 +74,7 @@ Cove 1.0.0 has 90, those 88 and `cover` and `action-bar`, and names guide 1.5.0.
 
 Apps that exist keep the version they were built with. Nothing moves them to a newer one.
 
-**A set that is taken out** stands in `publish/retired.json`. Its entries and files stay in the catalog, because apps built with it need its pack, and the admin page looks every version up there. The admin page leaves a retired set out of its list once it is unpublished; while it is published it still shows, so it can be unpublished. Drift is one, since Dec 25, 2026, and so are Fan, Drape and Deck, since Dec 28, and Fold, since Jan 1, 2027.
+**A set that is taken out** stands in `publish/retired.json`. Its entries and files stay in the catalog, because apps built with it need its pack, and the admin page looks every version up there. The admin page leaves a retired set out of its list once it is unpublished; while it is published it still shows, so it can be unpublished. Drift is one, since Dec 25, 2026, and so are Fan, Drape and Deck, since Dec 28, and Fold and Inlay, since Jan 1, 2027.
 
 ## What has to stay as it is
 
