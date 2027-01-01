@@ -2,8 +2,8 @@
 // the app: dark in light mode, light in dark mode. This opens the set in a real Chrome, light and dark, in
 // every palette and some hard colours, and measures what lies behind them.
 //   node tests/clock.mjs                     every complete set
-//   node tests/clock.mjs inlay               one set, finished or not
-//   node tests/clock.mjs inlay --pictures d  and save what fails in the folder d
+//   node tests/clock.mjs etch                one set, finished or not
+//   node tests/clock.mjs etch --pictures d   and save what fails in the folder d
 //   node tests/clock.mjs --all               every colour on every screen, about three times as slow; without it
 //                                            the hard colours are tried everywhere, the others on 12 screens
 // It needs a Chrome or Chromium on this computer; CHROME=/path says where, if it isn't found.

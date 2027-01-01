@@ -30,8 +30,6 @@ Four of them give an app its colour:
 - `--ui-primary` and `--ui-on-primary`: main buttons and what is chosen, and the text on them.
 - `--ui-accent` and `--ui-on-accent`: the one thing to look at. Etch also writes what is chosen in the accent, and keeps the primary colour for its main button. It makes an accent that would be hard to read darker on a light page and lighter on a dark one.
 
-Inlay draws its header, tab bar and other pieces of its frame in the primary colour too, made darker when white text would be hard to read on it. On a dark page the frame is a deep shade of the same colour.
-
 Bead uses the primary colour for the bead, which marks what is chosen, and for main buttons. The accent is for live things: the chosen value of a chart, a goal that is reached, a ring round what you write in. It is made darker on a light page, and lighter on a dark one, where it would be hard to see.
 
 Cove uses the primary colour for what is chosen and for main buttons, and the accent as a full, flat colour for one thing on a screen: the round button, the circle in a main button, the chosen value of a chart, a dot for what is new. On its grey cards the accent alone is not strong enough to read, so words and signs on it take `--ui-on-accent`, and it is never the only sign. Lines and shares of a chart have a calm colour worked out from the accent, on the far side of the wheel.
@@ -40,7 +38,7 @@ Set all four together, light and dark. Whatever sits on the primary colour takes
 
 ## Palettes
 
-Every set comes with 8 or more palettes. `sets/<set>/palettes.json` names them and gives each a main colour and, if it isn't the same, an accent. The first is the set's own look and has no colours there. `spec/colour.mjs` works out the rest: the text on each colour, the dark versions, and in a set with tinted paper such as Fold the paper and text too. The pack holds the finished values.
+Every set comes with 8 or more palettes. `sets/<set>/palettes.json` names them and gives each a main colour and, if it isn't the same, an accent. The first is the set's own look and has no colours there. `spec/colour.mjs` works out the rest: the text on each colour, the dark versions, and in a set with tinted paper the paper and text too. The pack holds the finished values.
 
 `coloursFrom(pack.colours, main, accent)` does the same for any colour a person picks. It keeps the hue and changes the lightness until text on it can be read: 7 to 1 on the main colour, and at least 4.5 to 1 on the accent. The check measures every palette the same way, light and dark.
 
@@ -76,7 +74,7 @@ The first 36 components were drawn by hand in every set. The 18 after them, the 
 - `tools.js` has small helpers the extra components share, and `qr-code.js` draws the code of `qr` and `ticket`.
 - `<name>.js` has the behaviour as `class Shared<Name>` and the common CSS as `<name>Style`. `more-<name>.js` adds an option to one of the first 36: the CSS and the functions that the set's own component calls.
 - `sets/<set>/parts/look.js` is the set's hand. It says what a thing to choose looks like (`key`), a main button (`solid`), a small control (`knob`), a box to write in (`box`), a list over the page (`float`), how something arrives, the points along a ring, and the set's colours and type. The shared CSS asks it for all of those.
-- `sets/<set>/components/<name>.js` puts the two together, and adds what only that set does: a frame that opens into the page, a card with a corner cut out, a bead that glides. **A shared drawing that looks like the same component in five colours isn't finished.** Give it something of the set.
+- `sets/<set>/components/<name>.js` puts the two together, and adds what only that set does: a line that draws itself, a card with a corner cut out, a bead that glides. **A shared drawing that looks like the same component in five colours isn't finished.** Give it something of the set.
 
 A mark such as `/* week */` takes the text from the set's `parts/` first and from `spec/shared/` otherwise.
 
@@ -114,7 +112,7 @@ These come from what Banava accepts and tests (read in its code on Dec 24, 2026)
 Android draws its clock, battery and gesture line over the app: dark in light mode, light in dark mode. **Whatever is behind them must be light in light mode and dark in dark mode, in every set, every palette and every colour a person picks.** The dark ones are black at 60%, so in light mode that means a colour about as light as `#b8b8b8` or lighter.
 
 - **The page takes care of itself.** `core.js` keeps a strip of `--ui-bg` behind each bar, and whatever scrolls goes under it. It covers an app without a header or a tab bar too.
-- **A header, tab bar or side menu that reaches the edge** needs a light colour there in light mode. A set with a dark frame starts it below the clock and ends it above the gesture line, as Inlay does, and gives the frame an end of its own there, so it looks meant.
+- **A header, tab bar or side menu that reaches the edge** needs a light colour there in light mode. A set with a dark frame starts it below the clock and ends it above the gesture line, and gives the frame an end of its own there, so it looks meant.
 - **A panel or menu that scrolls** gives the bars a `border` as wide as `--safe-top` or `--safe-bottom`, not padding: what scrolls passes under padding, and stops at a border.
 - **What dims the page behind a sheet or dialog** comes from `veil(what, dark)` in `core.js`: a light veil in light mode, the set's own dark one in dark mode.
 - **What code puts on the screen**, such as a menu beside its button, keeps `bar("top")` and `bar("bottom")` clear.
