@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-tab-bar> 2.0.1. How to use it: spec/notes/tab-bar.md */
+/* Banava UI, Etch set. <ui-tab-bar> 2.0.2. How to use it: spec/notes/tab-bar.md */
 (() => {
   "use strict";
   /* core */
@@ -573,7 +573,6 @@ ui-tab-bar>svg[data-ui="ring"] path+path{fill:var(--etch-ac);stroke:none}`);
       this.setAttribute("role", "navigation");
       this.ring = stroke(this, "ring", 2);
       if (globalThis.ResizeObserver) new ResizeObserver(() => this.fit()).observe(this);
-      doc.fonts?.ready?.then(() => this.fit());
       this.addEventListener("click", (e) => {
         const tab = this.tabs.find((el) => el.contains(e.target));
         if (!tab || tab.value === this.value) return;
@@ -606,6 +605,8 @@ ui-tab-bar>svg[data-ui="ring"] path+path{fill:var(--etch-ac);stroke:none}`);
     fit() {
       const all = this.tabs, last = all.at(-1);
       if (!last || !this.clientWidth) return;
+      // Measured with other letters until the style's own are there; then once more.
+      if (!this._letters && doc.fonts?.status === "loading") { this._letters = true; doc.fonts.ready.then(() => { this._letters = false; this.fit(); }); }
       this.removeAttribute("data-fit");
       for (let k = 1; k < 5 && last.offsetLeft + last.offsetWidth > this.clientWidth; k++) this.setAttribute("data-fit", k);
       const range = doc.createRange();

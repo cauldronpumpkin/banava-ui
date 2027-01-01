@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-segments> 2.0.1. How to use it: spec/notes/segments.md */
+/* Banava UI, Etch set. <ui-segments> 2.0.2. How to use it: spec/notes/segments.md */
 (() => {
   "use strict";
   /* core */
@@ -559,7 +559,6 @@ ui-segments[data-many]>button::after{content:none}`);
       this.setAttribute("role", "radiogroup");
       this.ring = stroke(this, "ring");
       if (globalThis.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => { if (this._wide !== this.clientWidth) this.fit(true); })).observe(this);
-      doc.fonts?.ready?.then(() => this.fit(true));
       this.addEventListener("click", (e) => {
         const option = this.options.find((el) => el.contains(e.target));
         if (option) this.choose(option);
@@ -596,7 +595,10 @@ ui-segments[data-many]>button::after{content:none}`);
       const all = this.options;
       if (!this._ready || !all.length || !this.clientWidth) return;
       this._wide = this.clientWidth;
+      // Measured with other letters until the style's own are there; then once more.
+      if (!this._letters && doc.fonts?.status === "loading") { this._letters = true; doc.fonts.ready.then(() => { this._letters = false; this.fit(true); }); }
       const was = this.hasAttribute("data-many"), over = () => all.at(-1).offsetLeft + all.at(-1).offsetWidth > this.clientWidth - 11;
+      const left = this.scrollLeft;
       this.removeAttribute("data-fit");
       this.removeAttribute("data-many");
       let many = all.length > 5;
@@ -605,8 +607,9 @@ ui-segments[data-many]>button::after{content:none}`);
       if (many) {
         this.removeAttribute("data-fit");
         if (this._line) this._line.style.display = "none";
-        const one = all[Math.max(0, all.findIndex((el) => el.value === this.value))], first = now || !was;
-        requestAnimationFrame(() => this.scrollTo({ left: one.offsetLeft - (this.clientWidth - one.offsetWidth) / 2, behavior: first || calm.matches ? "instant" : "smooth" }));
+        const one = all[Math.max(0, all.findIndex((el) => el.value === this.value))], first = now || !was || !this._there;
+        if (!first) this.scrollLeft = left; // measuring it can take it back to the start
+        requestAnimationFrame(() => { this._there = true; this.scrollTo({ left: one.offsetLeft - (this.clientWidth - one.offsetWidth) / 2, behavior: first || calm.matches ? "instant" : "smooth" }); });
       } else if (this._line) this._line.style.display = "";
       if (now) lineUp(this);
     }

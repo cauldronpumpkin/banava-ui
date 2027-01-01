@@ -15,8 +15,8 @@
     "tab-bar": {
       "version": "1.0.4",
       "line": "Circles in a capsule. The current one has swollen into a black capsule with its name; the names of the others are there for screen readers. The capsule floats, and the page fades out under it",
-      "bytes": 31588,
-      "sha256": "8dd0cc5fc1c3ed00c352d47a39186cfa2dbef66948b7ae7eccc39d31e49c8c11"
+      "bytes": 31830,
+      "sha256": "63ceb535d90bae0c02b37453bef7f2c35314b985e54540e458bad4a224e5c9df"
     },
     "side-menu": {
       "version": "1.0.1",
@@ -33,8 +33,8 @@
     "segments": {
       "version": "1.0.4",
       "line": "The choice takes more room than the others and turns black where it is. With data-icon the choices are circles, and the chosen one swells into a capsule with a black line and its name",
-      "bytes": 31832,
-      "sha256": "6dd0f4e0009560beef968de69fe0df5ab6a58439e49daca8d4839fa093cfbaf9"
+      "bytes": 32191,
+      "sha256": "1c3515d2a70b6c7ff078628b207cbab6068419773cd690db3f1c482465715d61"
     },
     "button": {
       "version": "1.0.2",

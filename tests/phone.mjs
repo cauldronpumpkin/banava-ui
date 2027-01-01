@@ -86,7 +86,7 @@ const inPage = () => {
   window.words = async (given, size) => {
     const { WORDS, PLACES, TITLES } = given, found = [], note = ` (${innerWidth} wide, text ${size}px)`;
     document.documentElement.style.setProperty("--ui-text", `${size}px`);
-    const show = async (html) => { box.innerHTML = html; await frame(); await frame(); await soon(30); await frame(); };
+    const show = async (html) => { box.innerHTML = html; await frame(); await frame(); await document.fonts.ready; await soon(30); await frame(); await frame(); };
     await show(WORDS.flatMap((all) => all.map((_, at) => row("ui-segments", all, at))).join("<hr>"));
     q("ui-segments", box).forEach((el) => found.push(...look(el, `ui-segments with ${el.children.length > 2 ? q("button", el).map((b) => b.firstChild.data).join(", ") : ""}${note}`)));
     await show(PLACES.flatMap((all) => all.map((_, at) => row("ui-tab-bar", all, at, 'style="position:relative"'))).join("<hr>"));
@@ -141,7 +141,7 @@ const keyboardPage = () => {
   const frame = () => new Promise(requestAnimationFrame), input = () => [...document.querySelectorAll("input")].find(panel), el = () => panel(input());
   const panel = (one) => { while (one && getComputedStyle(one).position !== "fixed") one = one.parentElement; return one; };
   let log = null;
-  const watch = () => { if (log && el()) { const r = el().getBoundingClientRect(), skirt = document.querySelector("[data-ui-skirt]"); log.push([r.top, innerHeight, r.height, skirt ? skirt.getBoundingClientRect().top : null, getComputedStyle(el(), "::backdrop").bottom]); } requestAnimationFrame(watch); };
+  const watch = () => { if (log && el()) { const r = el().getBoundingClientRect(), skirt = document.querySelector("[data-ui-skirt]"); log.push([r.top, innerHeight, r.height, skirt ? skirt.getBoundingClientRect().top : null, getComputedStyle(el(), "::backdrop").bottom, performance.now()]); } requestAnimationFrame(watch); };
   watch();
   let late = innerHeight;
   const root = document.documentElement;
@@ -180,7 +180,9 @@ const keyboardIn = async (set) => {
     await tab.run("keys.blur()");
     const down = await steps(() => tab.size(393, TALL));
     for (const [way, log] of [["opens", up], ["closes", down]]) {
-      const tops = log.map(([top]) => top), far = Math.abs(tops.at(-1) - tops[0]), leap = Math.max(...tops.slice(1).map((top, i) => Math.abs(top - tops[i])));
+      const tops = log.map(([top]) => top), far = Math.abs(tops.at(-1) - tops[0]);
+      // A slow computer leaves frames out; what moves in two of them may go twice as far.
+      const leap = Math.max(...tops.slice(1).map((top, i) => Math.abs(top - tops[i]) / Math.max(1, (log[i + 1][5] - log[i][5]) / 17)));
       const back = Math.max(...tops) - Math.min(...tops) - far; // how far it goes beyond where it starts and ends
       if (/tall|long/.test(name) ? far + back > 1 : leap > Math.max(20, far * .45) || back > 1) all.add(`${name}: jumps ${Math.round(Math.max(leap, back))}px when the keyboard ${way}`);
     }
@@ -231,10 +233,11 @@ const formsIn = async (set) => {
 
 let code = 1;
 try {
-  await Promise.all(sets.map(async (set) => {
+  // One after the other, so that they don't take each other's time.
+  for (const set of sets) {
     const jobs = { "--words": wordsIn, "--keyboard": keyboardIn, "--forms": formsIn };
-    for (const one of (await Promise.all(Object.entries(jobs).filter(([name]) => !parts.length || parts.includes(name)).map(async ([, job]) => [...await job(set)]))).flat()) problems.push(`${set}, ${one}`);
-  }));
+    for (const name in jobs) if (!parts.length || parts.includes(name)) for (const one of await jobs[name](set)) problems.push(`${set}, ${one}`);
+  }
   problems.sort().slice(0, 60).forEach((line) => console.log("  ✗ " + line));
   if (problems.length > 60) console.log(`  and ${problems.length - 60} more`);
   console.log(problems.length ? `${problems.length} problems at phone size` : `${sets.join(", ")}: ${parts.length ? `nothing wrong with ${parts.map((one) => one.slice(2)).join(" and ")}` : "words keep clear, panels hold still for the keyboard, and one tap sends once"}`);

@@ -364,7 +364,6 @@ ui-segments[data-many]>button{height:46px;padding:0 18px;-webkit-text-fill-color
       this.patch = this.part("span", "patch", { "aria-hidden": "true" });
       this.append(this.patch);
       if (globalThis.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => { if (this._width !== this.clientWidth) { this.fit(true); this.place(true); } })).observe(this);
-      doc.fonts?.ready?.then(() => { this.fit(true); this.place(true); });
       this.addEventListener("click", (e) => {
         const option = this.options.find((el) => el.contains(e.target));
         if (option) this.choose(option);
@@ -395,7 +394,10 @@ ui-segments[data-many]>button{height:46px;padding:0 18px;-webkit-text-fill-color
       const all = this.options;
       if (!this._ready || !all.length || !this.clientWidth) return;
       this._width = this.clientWidth;
+      // Measured with other letters until the style's own are there; then once more.
+      if (!this._letters && doc.fonts?.status === "loading") { this._letters = true; doc.fonts.ready.then(() => { this._letters = false; this.fit(true); this.place(true); }); }
       const was = this.hasAttribute("data-many"), over = () => all.at(-1).offsetLeft + all.at(-1).offsetWidth > this.clientWidth - (parseFloat(getComputedStyle(this).paddingRight) - 1);
+      const left = this.scrollLeft;
       this.removeAttribute("data-fit");
       this.removeAttribute("data-many");
       let many = all.length > 5;
@@ -403,8 +405,9 @@ ui-segments[data-many]>button{height:46px;padding:0 18px;-webkit-text-fill-color
       this.toggleAttribute("data-many", many);
       if (!many) return;
       this.removeAttribute("data-fit");
-      const one = all[Math.max(0, all.findIndex((el) => el.value === this.value))], first = now || !was;
-      requestAnimationFrame(() => this.scrollTo({ left: one.offsetLeft - this.offsetLeft * (one.offsetParent !== this) - (this.clientWidth - one.offsetWidth) / 2, behavior: first || calm.matches ? "instant" : "smooth" }));
+      const one = all[Math.max(0, all.findIndex((el) => el.value === this.value))], first = now || !was || !this._there;
+      if (!first) this.scrollLeft = left; // measuring it can take it back to the start
+      requestAnimationFrame(() => { this._there = true; this.scrollTo({ left: one.offsetLeft - this.offsetLeft * (one.offsetParent !== this) - (this.clientWidth - one.offsetWidth) / 2, behavior: first || calm.matches ? "instant" : "smooth" }); });
     }
     /** Sends the bead to the chosen part. Each part knows where it starts, so its letters turn light as an edge of the bead passes. */
     place(jump) {

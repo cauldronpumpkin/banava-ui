@@ -392,7 +392,6 @@ ui-segments[data-round]>button:focus-visible{outline:2.5px solid var(--ui-ink);o
       if (globalThis.ResizeObserver) new ResizeObserver(() => { if (this.clientWidth && !this._swelled) again(); }).observe(this);
       doc.fonts?.ready.then(again);
       if (globalThis.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => { if (this._width !== this.clientWidth) this.fit(true); })).observe(this);
-      doc.fonts?.ready.then(() => this.fit(true));
       new MutationObserver((list) => {
         if (list.length) this.draw();
       }).observe(this, { childList: true, characterData: true, subtree: true });
@@ -402,8 +401,11 @@ ui-segments[data-round]>button:focus-visible{outline:2.5px solid var(--ui-ink);o
       const all = this.options;
       if (!this._ready || !all.length || !this.clientWidth || this.hasAttribute("data-round")) return;
       this._width = this.clientWidth;
+      // Measured with other letters until the style's own are there; then once more.
+      if (!this._letters && doc.fonts?.status === "loading") { this._letters = true; doc.fonts.ready.then(() => { this._letters = false; this.fit(true); }); }
       // Each word with its edges at their narrowest: a part may still be on its way to its width.
       const was = this.hasAttribute("data-many"), over = () => all.reduce((sum, el) => sum + wordsWide(el) + 2 * parseFloat(getComputedStyle(el).paddingLeft), 10 + 2 * (all.length - 1)) > this.clientWidth;
+      const left = this.scrollLeft;
       this.removeAttribute("data-fit");
       this.removeAttribute("data-many");
       let many = all.length > 5;
@@ -411,8 +413,9 @@ ui-segments[data-round]>button:focus-visible{outline:2.5px solid var(--ui-ink);o
       this.toggleAttribute("data-many", many);
       if (!many) return;
       this.removeAttribute("data-fit");
-      const one = all[Math.max(0, all.findIndex((el) => el.value === this.value))], first = now || !was;
-      requestAnimationFrame(() => this.scrollTo({ left: one.offsetLeft - this.offsetLeft * (one.offsetParent !== this) - (this.clientWidth - one.offsetWidth) / 2, behavior: first || calm.matches ? "instant" : "smooth" }));
+      const one = all[Math.max(0, all.findIndex((el) => el.value === this.value))], first = now || !was || !this._there;
+      if (!first) this.scrollLeft = left; // measuring it can take it back to the start
+      requestAnimationFrame(() => { this._there = true; this.scrollTo({ left: one.offsetLeft - this.offsetLeft * (one.offsetParent !== this) - (this.clientWidth - one.offsetWidth) / 2, behavior: first || calm.matches ? "instant" : "smooth" }); });
     }
     choose(option) {
       if (!option || option.value === this.value) return;

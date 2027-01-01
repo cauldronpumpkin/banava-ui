@@ -415,6 +415,8 @@ ui-tab-bar>button[data-badge]::after{content:attr(data-badge);position:absolute;
       if (one.dataset.icon && !fits(52)) { this.setAttribute("data-fit", 1); side = 46; if (!fits(46)) this.setAttribute("data-fit", 2); }
       swell(this, all, at, side);
       if (this.getAttribute("data-fit") === "2") one.style.width = `${Math.max(56, wordsWide(one) + 20)}px`;
+      // Measured with other letters until the style's own are there; then once more.
+      if (!this._letters && doc.fonts?.status === "loading") { this._letters = true; doc.fonts.ready.then(() => { this._letters = false; this.draw(); }); }
     }
   }
   reflect(TabBar, ["value", "label"]);

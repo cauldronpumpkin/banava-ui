@@ -16,8 +16,8 @@
     "tab-bar": {
       "version": "2.1.2",
       "line": "A white card above the edge; a round dark bead glides behind the icon of the tab you are on",
-      "bytes": 34297,
-      "sha256": "4f240357510ae13cbd81203986fce6e44cb7006e1c3f835b7b023a3e50b4947b"
+      "bytes": 34485,
+      "sha256": "a5064a26b3c25d4efaf70524dbbdcda655e84f374fe367ce9c190380d9330767"
     },
     "side-menu": {
       "version": "2.1.0",
@@ -34,8 +34,8 @@
     "segments": {
       "version": "2.1.2",
       "line": "One dark bead that glides to your choice; each letter turns light as it passes",
-      "bytes": 31833,
-      "sha256": "eeae835f686d6521eae3bfb4891d672d9f9d2ef21d3f324c55d5c19b11a8fe4f"
+      "bytes": 32186,
+      "sha256": "afa797425895ad537b42a352be934d18fa4b092601de3e412e5718135b1f1464"
     },
     "button": {
       "version": "2.1.0",

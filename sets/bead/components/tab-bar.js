@@ -397,7 +397,6 @@ ui-tab-bar [data-ui="lights"]>i{position:absolute;top:0;left:var(--_mid);width:4
         setTimeout(tell, 60);
       });
       if (globalThis.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => { if (this._width !== this.clientWidth) { this.fit(); this.place(true); } })).observe(this);
-      doc.fonts?.ready?.then(() => { this.fit(); this.place(true); });
       new MutationObserver((list) => {
         if (list.length) this.draw();
       }).observe(this, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["data-icon"] });
@@ -407,6 +406,8 @@ ui-tab-bar [data-ui="lights"]>i{position:absolute;top:0;left:var(--_mid);width:4
       const all = this.tabs;
       if (!this._ready || !all.length || !this.clientWidth) return;
       this._width = this.clientWidth;
+      // Measured with other letters until the style's own are there; then once more.
+      if (!this._letters && doc.fonts?.status === "loading") { this._letters = true; doc.fonts.ready.then(() => { this._letters = false; this.fit(); this.place(true); }); }
       const words = (el) => { const line = doc.createRange(); line.selectNodeContents(el); return line.getBoundingClientRect().width / (this.getBoundingClientRect().width / this.offsetWidth || 1); };
       this.toggleAttribute("data-fitting", true);
       for (const [size, side] of [[14, 6], [13, 5], [12, 4], [11, 3]]) {

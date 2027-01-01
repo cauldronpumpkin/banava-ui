@@ -1,6 +1,6 @@
 {
   "name": "etch",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "guide": "1.7.0",
   "status": "complete",
   "look": "One line: it runs down the screen and becomes each chart, slider and list on its way, thin and dark, heavy where something is chosen or has come so far; slab titles and figures on a plain warm page",
@@ -13,10 +13,10 @@
       "sha256": "9cb514905020af3acea98735659178d524d6ccf50be1b4061e4e0f373131bc5b"
     },
     "tab-bar": {
-      "version": "2.0.1",
+      "version": "2.0.2",
       "line": "The line runs over the tabs and dips round the one you are at, where it is heavy",
-      "bytes": 44752,
-      "sha256": "fbe06a6a5a4985217d59e7c69e8db48ba655a7d610db1a89a75338f3544867e3"
+      "bytes": 44945,
+      "sha256": "a51e1dcaf9d0a5010d8d36af5a939060deb3b0be425d72dfd53e5dc883b50280"
     },
     "side-menu": {
       "version": "2.0.1",
@@ -31,10 +31,10 @@
       "sha256": "0186b49e6883aae38363e9b5e29fd6b5b8ab02300a543fc1504a83bff838e4b5"
     },
     "segments": {
-      "version": "2.0.1",
+      "version": "2.0.2",
       "line": "The line runs under the words and turns up, heavy, round the chosen one",
-      "bytes": 44930,
-      "sha256": "e4dd55f375828ef3a13869201ac4104c65c2c33e6436f2cdbaf96fa344e50537"
+      "bytes": 45290,
+      "sha256": "628369404a456d7381df2a3fc6fb0704a8171ea6abb42d7c3b37d50fc3fbfdfb"
     },
     "button": {
       "version": "2.0.1",
