@@ -322,41 +322,46 @@ svg[data-ui="line"]:not(#_) circle{fill:var(--etch-page,var(--ui-bg));stroke:var
       return `L${at(b, before)}Q${n1(a[0])} ${n1(a[1])} ${at(c, after)}`;
     }).join("");
   };
-  /** The same way as points close to each other. */
+  /** The same way as points close to each other. `turns` has, for each of the given points, how far along its bend starts, is halfway and ends. */
   const along = (all, r = TURN) => {
-    const p = all.filter((a, i) => !i || Math.hypot(a[0] - all[i - 1][0], a[1] - all[i - 1][1]) > .4), out = [[p[0][0], p[0][1]]];
-    const to = (x, y) => { const [a, b] = out.at(-1), long = Math.hypot(x - a, y - b), n = Math.ceil(long / 3); for (let k = 1; k <= n; k++) out.push([a + (x - a) * k / n, b + (y - b) * k / n]); };
+    const seat = [], p = [];
+    for (const a of all) { const b = p.at(-1); if (!b || Math.hypot(a[0] - b[0], a[1] - b[1]) > .4) p.push(a); seat.push(p.length - 1); }
+    const way = [[p[0][0], p[0][1]]], far = [0], turns = [[0, 0, 0]];
+    const to = (x, y) => { const [a, b] = way.at(-1), long = Math.hypot(x - a, y - b); if (long > .05) { way.push([x, y]); far.push(far.at(-1) + long); } };
     p.slice(1).forEach((a, i) => {
       const b = p[i], c = p[i + 2];
-      if (!c) return to(a[0], a[1]);
-      const before = Math.hypot(b[0] - a[0], b[1] - a[1]), after = Math.hypot(c[0] - a[0], c[1] - a[1]), turn = Math.min(a[2] ?? r, before / 2, after / 2);
-      const s = [a[0] + (b[0] - a[0]) / before * turn, a[1] + (b[1] - a[1]) / before * turn], e = [a[0] + (c[0] - a[0]) / after * turn, a[1] + (c[1] - a[1]) / after * turn], n = Math.max(1, Math.ceil(turn / 2));
-      to(s[0], s[1]);
-      for (let k = 1; k <= n; k++) { const t = k / n, u = 1 - t; out.push([u * u * s[0] + 2 * t * u * a[0] + t * t * e[0], u * u * s[1] + 2 * t * u * a[1] + t * t * e[1]]); }
+      if (!c) { to(a[0], a[1]); turns.push([far.at(-1), far.at(-1), far.at(-1)]); return; }
+      const before = Math.hypot(b[0] - a[0], b[1] - a[1]), after = Math.hypot(c[0] - a[0], c[1] - a[1]), turn = Math.min(a[2] ?? r, before / 2, after / 2), mark = [];
+      const s = [a[0] + (b[0] - a[0]) / before * turn, a[1] + (b[1] - a[1]) / before * turn], e = [a[0] + (c[0] - a[0]) / after * turn, a[1] + (c[1] - a[1]) / after * turn], n = 2 * Math.ceil(turn / 2);
+      to(s[0], s[1]); mark.push(far.at(-1));
+      for (let k = 1; k <= n; k++) { const t = k / n, u = 1 - t; to(u * u * s[0] + 2 * t * u * a[0] + t * t * e[0], u * u * s[1] + 2 * t * u * a[1] + t * t * e[1]); if (k === n / 2) mark.push(far.at(-1)); }
+      turns.push([mark[0], mark[1] ?? mark[0], far.at(-1)]);
     });
-    return out;
+    return { way, far, turns: seat.map((k) => turns[k]) };
   };
   /**
-   * The line getting heavy from one place on its way to another, and thin again at both: one filled shape, so that it is the line
-   * itself that swells, and nothing lies on top of it with an end of its own.
+   * The line getting heavy on its way, from `from` to `to`, and thin again in the same easy curve on both sides and both edges, over
+   * `ease`: one filled shape, so that it is the line itself that swells and nothing lies on top of it with an end of its own.
    */
-  const swell = (way, from, to, wide, thin = 2, ease = 32) => {
-    const long = [0];
-    way.forEach((a, i) => { if (i) long.push(long[i - 1] + Math.hypot(a[0] - way[i - 1][0], a[1] - way[i - 1][1])); });
-    const all = long.at(-1), start = Math.max(0, from), end = Math.min(all, to), soft = Math.min(ease, (end - start) / 2);
-    const at = (d) => { let i = long.findIndex((v) => v >= d); if (i < 1) i = 1; const a = way[i - 1], b = way[i], k = (d - long[i - 1]) / (long[i] - long[i - 1] || 1); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; };
-    const steps = long.filter((d) => d > start + .5 && d < end - .5), left = [], right = [];
-    for (const d of [start, ...steps, end]) {
-      const [x, y] = at(d), [a, b] = at(Math.max(0, d - 1.5)), [c, e] = at(Math.min(all, d + 1.5)), size = Math.hypot(c - a, e - b) || 1;
-      // Where the way itself begins or ends the line stays heavy.
-      const k = Math.min(1, from <= 0 ? 1 : (d - start) / soft, to >= all ? 1 : (end - d) / soft), half = (thin + (wide - thin) * k * k * (3 - 2 * k)) / 2, nx = -(e - b) / size * half, ny = (c - a) / size * half;
-      left.push(`${n1(x + nx)} ${n1(y + ny)}`); right.push(`${n1(x - nx)} ${n1(y - ny)}`);
+  const swell = ({ way, far }, from, to, ease, wide, thin = 2) => {
+    const all = far.at(-1), start = Math.max(0, from - ease), end = Math.min(all, to + ease), n = Math.max(2, Math.ceil((end - start) / 1.5)), left = [], right = [];
+    let i = 1;
+    const at = (d) => { while (i > 1 && far[i - 1] > d) i--; while (i < far.length - 1 && far[i] < d) i++; const a = way[i - 1], b = way[i], k = (d - far[i - 1]) / (far[i] - far[i - 1] || 1); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; };
+    const f = (v) => +v.toFixed(2);
+    for (let s = 0; s <= n; s++) {
+      const d = start + (end - start) * s / n, [x, y] = at(d), [a, b] = at(Math.max(0, d - 2)), [c, e] = at(Math.min(all, d + 2)), size = Math.hypot(c - a, e - b) || 1;
+      const k = Math.max(0, Math.min(1, (d - from) / ease + 1, (to - d) / ease + 1)), half = (thin + (wide - thin) * (1 - Math.cos(Math.PI * k)) / 2) / 2, nx = -(e - b) / size * half, ny = (c - a) / size * half;
+      left.push(`${f(x + nx)} ${f(y + ny)}`); right.push(`${f(x - nx)} ${f(y - ny)}`);
     }
     return `M${left.join("L")}L${right.reverse().join("L")}Z`;
   };
-  /** Heavy where the line leaves its course and goes round something: all but so much before it and after it. */
-  const pocket = (path, points, before, after, wide = 6, r = TURN) => { const way = along(points, r); put(path, "d", swell(way, before, length(way) - after, wide)); return points; };
-  const length = (way) => way.reduce((sum, a, i) => (i ? sum + Math.hypot(a[0] - way[i - 1][0], a[1] - way[i - 1][1]) : 0), 0);
+  /** From where to where the line is heavy as it runs over points i and i + 1, and how much room it has to get there: the same on both sides. */
+  const heft = ({ far, turns }, i, reach = 64) => {
+    const from = turns[i][1], to = turns[i + 1][1];
+    return [from, to, Math.max(20, Math.min(reach, from - (turns[i - 1]?.[0] ?? 0), (turns[i + 2]?.[2] ?? far.at(-1)) - to))];
+  };
+  /** Heavy where the line leaves its course and goes round something, along points i and i + 1. */
+  const pocket = (path, points, i, wide = 6, r = TURN) => { const way = along(points, r); put(path, "d", swell(way, ...heft(way, i), wide)); return points; };
   /** A piece of line a component draws itself, heavy or dark, over the thin one. */
   const stroke = (host, name = "art", count = 1) => {
     const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -568,7 +573,7 @@ ${manyStyle}`);
     get _rail() { return this.hasAttribute("data-many") ? undefined : this._pocket; }
     _pocket(side, lone) {
       const w = this.offsetWidth, y = this.offsetHeight - 4, each = (w - 28) / Math.max(1, this.options.length), x = 14 + (this._x || 0) * each, up = [[x, y], [x, 4], [x + each, 4], [x + each, y]];
-      return pocket(this.ring.firstChild, [[EDGE, y], ...up, [w - EDGE, y]], x - EDGE, w - EDGE - x - each);
+      return pocket(this.ring.firstChild, [[EDGE, y], ...up, [w - EDGE, y]], 2);
     }
     choose(option) {
       if (!option || option.value === this.value) return;
