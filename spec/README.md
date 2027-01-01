@@ -27,7 +27,7 @@ For an agent: start from one set, and swap in at most two or three pieces from o
 
 Four of them give an app its colour:
 
-- `--ui-primary` and `--ui-on-primary`: main buttons and what is chosen, and the text on them. Fold uses its text colour until an app sets another.
+- `--ui-primary` and `--ui-on-primary`: main buttons and what is chosen, and the text on them.
 - `--ui-accent` and `--ui-on-accent`: the one thing to look at. Etch also writes what is chosen in the accent, and keeps the primary colour for its main button. It makes an accent that would be hard to read darker on a light page and lighter on a dark one.
 
 Inlay draws its header, tab bar and other pieces of its frame in the primary colour too, made darker when white text would be hard to read on it. On a dark page the frame is a deep shade of the same colour.
@@ -76,7 +76,7 @@ The first 36 components were drawn by hand in every set. The 18 after them, the 
 - `tools.js` has small helpers the extra components share, and `qr-code.js` draws the code of `qr` and `ticket`.
 - `<name>.js` has the behaviour as `class Shared<Name>` and the common CSS as `<name>Style`. `more-<name>.js` adds an option to one of the first 36: the CSS and the functions that the set's own component calls.
 - `sets/<set>/parts/look.js` is the set's hand. It says what a thing to choose looks like (`key`), a main button (`solid`), a small control (`knob`), a box to write in (`box`), a list over the page (`float`), how something arrives, the points along a ring, and the set's colours and type. The shared CSS asks it for all of those.
-- `sets/<set>/components/<name>.js` puts the two together, and adds what only that set does: a bar that folds, a ring with twelve sides, a bead that glides. **A shared drawing that looks like the same component in five colours isn't finished.** Give it something of the set.
+- `sets/<set>/components/<name>.js` puts the two together, and adds what only that set does: a frame that opens into the page, a card with a corner cut out, a bead that glides. **A shared drawing that looks like the same component in five colours isn't finished.** Give it something of the set.
 
 A mark such as `/* week */` takes the text from the set's `parts/` first and from `spec/shared/` otherwise.
 
@@ -97,7 +97,7 @@ These come from what Banava accepts and tests (read in its code on Dec 24, 2026)
 - **Whatever is typed or picked stays in an ordinary input.** `field`, `search`, `select`, `date`, `slider`, `suggest`, `message-box` and `photo-picker` hold the app's own `<input>` or `<select>`, reachable and on top, so forms, listeners and Banava's typing work as usual. A value set by code shows at once.
 - **It can be copied, cut and refilled.** A component made from a `<template>`, cloned, or written again with `innerHTML` draws itself once. One whose `innerHTML` the app replaces puts its parts back. `core.js` does this for whatever carries `data-ui`; listeners on the app's own input go in `wire()`.
 - **It says what is missing.** A component that can't work without the app's own input names it in `static needs`; `core.js` waits for it and writes a console error if it doesn't come. Banava hands console errors to its agent.
-- **Parts outside the tag carry the set's name.** A panel or a month appears in several components, and two sets can be on one page, so their styles hang on an attribute like `data-fold-panel`.
+- **Parts outside the tag carry the set's name.** A panel or a month appears in several components, and two sets can be on one page, so their styles hang on an attribute like `data-bead-panel`.
 - **An app's own CSS can't break the inside.** `style()` in `core.js` gives rules for the inside more weight than an app's `button { … }`. The tag itself is easy to restyle on purpose.
 - **No internet, browser storage, `alert`, or leaving the page.** Banava refuses apps that do these.
 - **Whatever opens over the page uses `layer()` in `core.js`.** It adds one history entry, so Android's Back closes it, keeps the page behind out of reach, and puts focus back. Never write your own version of this in a set or a component: every set shares this code, so a fault in it is a fault in all of them, as in Dec 2026, and is fixed once, in `core.js`. What has to keep working:

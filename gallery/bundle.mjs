@@ -1,7 +1,7 @@
 // Makes one self-contained page from a scene, to open on a phone or publish privately.
 //   node gallery/bundle.mjs gallery/scenes/everything.html out.html          with Etch
-//   node gallery/bundle.mjs gallery/scenes/everything.html out.html fold     the same scene in another set
-//   node gallery/bundle.mjs gallery/scenes/practice.html out.html etch fold/card fold/tab-bar     two pieces from elsewhere
+//   node gallery/bundle.mjs gallery/scenes/everything.html out.html inlay    the same scene in another set
+//   node gallery/bundle.mjs gallery/scenes/practice.html out.html etch inlay/card inlay/tab-bar     two pieces from elsewhere
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -28,7 +28,7 @@ const withMore = (page, near, has) => {
     .replace(/<\/body>\s*<\/html>\s*$/, () => `${tail}</body>\n</html>\n`);
 };
 
-/** A scene as one page, in one set, with single components from others when `others` names them ("fold/card"). */
+/** A scene as one page, in one set, with single components from others when `others` names them ("inlay/card"). */
 export const bundled = (from, set = "etch", others = []) => {
   const near = (path) => readFileSync(resolve(dirname(from), path), "utf8");
   const names = [];
