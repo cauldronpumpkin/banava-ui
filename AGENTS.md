@@ -35,6 +35,7 @@ Bead 1.2.0 made every button and bead one flat colour, with a thin shadow. The o
 Bead 2.0.0 is a new look the owner chose from pictures on Jan 1, 2027: amounts are strings of beads that can be counted. It also has Cove's two extras, `cover` and `action-bar`, drawn its own way (round bites for the buttons, the title under the picture). What to know before changing it:
 
 - `sets/bead/parts/beads.js` draws every string and ring. `beadUnit` picks what one bead stands for (1, 2, 5, 10, 20, 25, 50 and so on, the smallest that fits), and the last bead is as large as what is left over. `beadKey` writes it out, as in "= 250 steps". Show that line wherever a bead isn't one unit.
+- Nothing may cut a bead. A chart's goal line has room of its own between two rows, with the beads up to the goal under it and the rest above it, and `fit` prefers a bead that makes the goal full rows (2.0.1).
 - Beads that aren't reached use `--bead-rest`, kept above 3 to 1 on the card and the page in all nine palettes, light and dark, because pale looks are hard to read for people with weak eyes. Don't make them fainter.
 - The font is Instrument Sans with somewhat wider spaces, as data in `theme.css`, named "Bead Sans"; the signs for rupee, lira and rouble come from Arimo. Both licences are in `sets/bead/OFL.txt`.
 - `sets/bead/guide.md` tells the model how to put a screen together, like Cove's.

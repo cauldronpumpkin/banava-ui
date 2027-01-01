@@ -246,6 +246,19 @@
     // data
     await go("data"); await wait(900); measure();
     await tap(q('[data-ui="bar"]', $("bars")), 500); ok($("bars").selected === 0 && q('[data-ui="number"]', $("bars")).textContent === "32", "bar picks");
+    if (q('[data-ui="dots"]', $("bars"))) {
+      // Beads under and over a goal's line, at an even goal and at an odd one: none may lie on the line.
+      const bars = $("bars"), had = bars.getAttribute("goal");
+      const cut = () => {
+        const plot = q('[data-ui="plot"]', bars).getBoundingClientRect(), line = q('[data-ui="goal"]', bars).getBoundingClientRect(), y = line.top + line.height / 2;
+        return [...bars.querySelectorAll('[data-ui="dots"] path')].some((path) => {
+          const style = getComputedStyle(path), half = parseFloat(style.strokeWidth) / 2, step = parseFloat(style.strokeDasharray.split(/[ ,]+/)[1]);
+          return [...(path.getAttribute("d") || "").matchAll(/M[\d.-]+ ([\d.-]+)(?:v([\d.-]+))?/g)].some(([, from, up]) => Array.from({ length: up ? Math.round(-up / step) + 1 : 1 }, (_, k) => plot.top + +from - k * step).some((at) => Math.abs(at - y) < half + 1));
+        });
+      };
+      for (const goal of ["30", "37", "19.5"]) { bars.setAttribute("goal", goal); await wait(80); ok(!cut(), `a goal of ${goal} has its line between the beads`); }
+      bars.setAttribute("goal", had);
+    }
     await tap(q('[data-ui="bar"]', $("line")), 500); ok($("line").selected === 0, "point picks");
     const full = getComputedStyle(q('[data-ui="fill"]', $("packing"))).getPropertyValue("--_r"); ok(parseFloat(full) > 32 && parseFloat(full) < 34, `progress stands at two thirds: ${full}`);
     await tap($("drink"), 400); ok($("water").textContent.includes("6"), "ring fills");

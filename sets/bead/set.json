@@ -1,6 +1,6 @@
 {
   "name": "bead",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "guide": "1.6.0",
   "status": "complete",
   "look": "Counted beads: white cards on a pale page, amounts as beads you can count, a round near-black bead for what is chosen and one colour for where you are",
@@ -199,10 +199,10 @@
       "sha256": "f80ebda96cc7471b06ff3f33eee3f0c45ce2862e13bbe5ad09669a85a8adf2e9"
     },
     "chart": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "line": "Columns of beads that can be counted, with what one stands for under them; a line is a thread with beads, and the space under it a field of them",
-      "bytes": 55683,
-      "sha256": "4ecfaaa89add0543cddbe265baca384f7f95fa6ab872eb676cdc603c429fc707"
+      "bytes": 57077,
+      "sha256": "939749ae166ccccef1493d648eda236e443770bbe375bbc8cdc0173f08be140f"
     },
     "ring": {
       "version": "2.0.0",

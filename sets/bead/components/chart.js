@@ -1,4 +1,4 @@
-/* Banava UI, Bead set. <ui-chart> 2.0.0. How to use it: spec/notes/chart.md */
+/* Banava UI, Bead set. <ui-chart> 2.0.1. How to use it: spec/notes/chart.md */
 (() => {
   "use strict";
   /* core */
@@ -458,6 +458,7 @@ ui-chart [data-ui="series"] b{font-weight:${look.strong};font-variant-numeric:ta
 
   // Every bar is a column of beads, each of which stands for so many: 1, 2, 5, 10 and so on, as the line under the chart says.
   // The last bead is as large as what is left over. When the values change, the beads build up or go from left to right.
+  // A goal is a line with room of its own: a column has its beads up to the goal under it, and only what is more above it.
   // With the space under a line filled, that space is beads too: dark up to the chosen place, which is live.
   style("bead-chart", `
 ui-chart{--_foot:30px;display:block;color:var(--ui-ink);font:500 15px/1 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
@@ -476,8 +477,8 @@ ui-chart [data-ui="dots"] path{fill:none;stroke:var(--bead-rest);stroke-linecap:
 ui-chart [data-ui="dots"] [data-met] path{stroke:color-mix(in srgb,var(--ui-ink) 78%,var(--bead-page))}
 ui-chart [data-ui="dots"] [data-on] path{stroke:var(--bead-live)}
 ui-chart[type="area"] [data-ui="dots"] [data-past] path{stroke:var(--ui-ink)}
-ui-chart [data-ui="goal"]{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--_goal)*1px);height:0;border-top:1.75px dashed var(--ui-ink);box-shadow:0 0 0 1.5px var(--bead-page);background:var(--bead-page);pointer-events:none}
-ui-chart[type="line"] [data-ui="goal"]{z-index:0;box-shadow:none}
+ui-chart [data-ui="goal"]{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--_goal)*1px);height:0;border-top:1.75px dashed var(--ui-ink);translate:0 50%;pointer-events:none}
+ui-chart[type="line"] [data-ui="goal"]{z-index:0}
 ui-chart>[data-ui="labels"]{position:relative;isolation:isolate;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:var(--_foot);align-items:end;text-align:center;font-size:15px;line-height:22px;color:var(--bead-quiet);pointer-events:none}
 ui-chart>[data-ui="labels"]>span:not([data-ui]){grid-row:1;overflow:hidden;white-space:nowrap;transition:color .24s}
 ui-chart>[data-ui="labels"]>[data-on]{color:var(--ui-ink);font-weight:700;overflow:visible!important}
@@ -509,6 +510,9 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
 @media (prefers-reduced-motion:reduce){ui-chart [data-ui="dot"],ui-chart [data-ui="patch"],ui-chart path{transition:none!important}}`);
 
   const list = (text) => (text || "").split(",").map((item) => item.trim());
+
+  /** The room a goal's line has between two rows of beads. */
+  const GAP = 9;
 
   class Chart extends UI {
     static observedAttributes = ["type", "values", "labels", "names", "selected", "goal", "max", "unit", "label", "series"];
@@ -555,18 +559,23 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       const all = seriesIn(this);
       this.tell("change", { selected: at, value: all.length > 1 ? all.map((row) => row[at]) : all[0][at] });
     }
-    /** What one bead stands for, how many lie side by side in a column, and how far apart they are: the largest beads that fit. */
-    fit(top, n, wide, tall, whole) {
-      const room = wide / n, least = Math.min(9.4, room * .9);
+    /** What one bead stands for, how many lie side by side in a column, and how far apart they are: the largest beads that fit.
+        With a goal, rather such that the goal is so many full rows. */
+    fit(top, n, wide, tall, whole, goal) {
+      const room = wide / n, least = Math.min(9.4, room * .9), rows = (v, per, across) => Math.ceil(v / per / across - 1e-9);
+      let first = null;
       for (const per of beadSteps(whole || top >= 8 ? 1 : 10 ** Math.floor(Math.log10(top) - 2))) {
+        if (first && per > first.per * 5.01) break;
         let best = null;
         for (let across = 1; across <= 6; across++) {
-          const step = Math.min(19, room * (n > 12 ? .9 : .82) / across, tall / Math.ceil(top / per / across - 1e-9));
-          if (step >= least - 1e-6 && (!best || step > best.step + .3)) best = { per, across, step };
+          const step = Math.min(19, room * (n > 12 ? .9 : .82) / across, (goal ? tall - GAP : tall) / (rows(goal, per, across) + rows(top - goal, per, across)));
+          const full = goal / per / across, even = Math.abs(full - Math.round(full)) < 1e-6;
+          if (step >= least - 1e-6 && (!best || even > best.even || even === best.even && step > best.step + .3)) best = { per, across, step, even };
         }
-        if (best) return best;
+        if (best?.even) return best;
+        first ||= best;
       }
-      return { per: top, across: 1, step: least };
+      return first || { per: top, across: 1, step: least };
     }
     /** Draws the columns. They set off from what is shown now, also when there were more or fewer of them. */
     beads(still) {
@@ -575,20 +584,21 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       this._size = `${wide} ${tall}`;
       if (!wide || !tall || !values.length) return;
       const f = (v) => v.toFixed(2), count = values.length, make = (tag) => doc.createElementNS("http://www.w3.org/2000/svg", tag);
-      let to = values, n = count, fit;
+      let to = values, n = count, fit, line = goal;
       if (field) {
         // The space under a line: narrow columns, whose tops follow it.
         n = Math.max(1, Math.round(wide / 7.56));
-        const step = wide / n, most = Math.floor(tall / 8.4), per = beadUnit(top, most, whole || top >= 8);
+        const step = wide / n, most = Math.floor(tall / 8.4), per = beadUnit(top, goal ? most - 2 : most, whole || top >= 8), aim = Math.max(1, Math.round(goal / per));
         fit = { per, across: 1, step: Math.min(8.4, step * 1.12), room: step };
-        to = Array.from({ length: n }, (_, i) => { const x = Math.min(count - 1, Math.max(0, (i + .5) / n * count - .5)), a = Math.floor(x), b = Math.min(count - 1, a + 1), t = x - a; return Math.max(1, Math.round((values[a] + (values[b] - values[a]) * t * t * (3 - 2 * t)) / per)) * per; });
-      } else fit = { ...this.fit(top, n, wide, tall, whole), room: wide / n };
+        to = Array.from({ length: n }, (_, i) => { const x = Math.min(count - 1, Math.max(0, (i + .5) / n * count - .5)), a = Math.floor(x), b = Math.min(count - 1, a + 1), t = x - a, v = values[a] + (values[b] - values[a]) * t * t * (3 - 2 * t), high = Math.max(1, Math.round(v / per)); return (!goal ? high : v > goal ? Math.max(aim + 1, high) : Math.min(aim, high)) * per; });
+        if (goal) line = aim * per;
+      } else fit = { ...this.fit(top, n, wide, tall, whole, goal), room: wide / n };
       const { per, across, step, room } = fit, size = field ? step * .74 : step * .8, floor = tall - size / 2 - 1, spot = Math.floor((at + .5) / count * n);
       const shown = this._now, was = shown?.length ? shown : null;
-      const now = to.map((_, i) => { if (!was) return 0; const x = Math.max(0, (i + .5) / n * was.length - .5), a = Math.floor(x), b = Math.min(was.length - 1, a + 1); return was[a] + (was[b] - was[a]) * (x - a); });
+      const now = to.map((_, i) => { if (!was) return 0; const x = Math.max(0, (i + .5) / n * was.length - .5), a = Math.floor(x), b = Math.min(was.length - 1, a + 1); return Math.min(top, was[a] + (was[b] - was[a]) * (x - a)); });
       const from = [...now], same = was?.length === n && to.every((v, i) => Math.abs(v - was[i]) < 1e-6);
       this._now = now;
-      if (this.dotted.childElementCount !== n) this.dotted.replaceChildren(...to.map(() => { const one = make("g"); one.append(make("path"), make("path"), make("path")); return one; }));
+      if (this.dotted.childElementCount !== n) this.dotted.replaceChildren(...to.map(() => { const one = make("g"); one.append(...[1, 2, 3, 4].map(() => make("path"))); return one; }));
       const all = [...this.dotted.children];
       all.forEach((one, i) => {
         one.toggleAttribute("data-on", i === spot);
@@ -597,15 +607,23 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
         one.firstChild.style.cssText = `stroke-width:${f(size)};stroke-dasharray:0 ${step.toFixed(3)}`;
         one.lastChild.style.strokeWidth = "3.5";
       });
-      this.goalLine.style.setProperty("--_goal", f(goal / per / across * step));
+      // The line lies over the last row that leads to the goal, and the rows above it move up to make room.
+      const under = Math.ceil(line / per / across - 1e-9), lift = line ? under * step + GAP - (step - size) : 0;
+      if (line) this.goalLine.style.setProperty("--_goal", f(tall - floor - size / 2 + under * step - (step - size) + GAP / 2));
       this.key.textContent = beadKey(per, this._unit, this._tight);
       const x = (i, k) => (i + .5) * room + (k - (across - 1) / 2) * step;
       const show = (i) => {
-        const beads = Math.max(0, now[i] / per), full = Math.floor(beads + 1e-6), left = beads - full, [column, tip, none] = all[i].children;
-        column.setAttribute("d", Array.from({ length: Math.min(across, full) }, (_, k) => `M${f(x(i, k))} ${f(floor)}v${f(-(Math.ceil((full - k) / across) - 1) * step - .02)}`).join(""));
-        // Less than a whole bead is a smaller one, with as much area as is left.
-        tip.setAttribute("d", left > .04 ? `M${f(x(i, full % across))} ${f(floor - Math.floor(full / across) * step)}h.01` : "");
-        tip.style.strokeWidth = f(size * Math.sqrt(left));
+        const beads = Math.max(0, now[i] / per), [column, tip, more, none] = all[i].children;
+        let d = "";
+        // First what leads to the goal, then what is more than it; without a goal it is all one.
+        [[line ? Math.min(beads, line / per) : beads, 0, tip], [line ? Math.max(0, beads - line / per) : 0, lift, more]].forEach(([part, up, rest]) => {
+          const full = Math.floor(part + 1e-6), left = part - full, low = floor - up;
+          for (let k = 0; k < Math.min(across, full); k++) d += `M${f(x(i, k))} ${f(low)}v${f(-(Math.ceil((full - k) / across) - 1) * step - .02)}`;
+          // Less than a whole bead is a smaller one, with as much area as is left.
+          rest.setAttribute("d", left > .04 ? `M${f(x(i, full % across))} ${f(low - Math.floor(full / across) * step)}h.01` : "");
+          rest.style.strokeWidth = f(size * Math.sqrt(left));
+        });
+        column.setAttribute("d", d);
         // A day with nothing keeps its place.
         none.setAttribute("d", to[i] > 0 || beads > .04 ? "" : [-1, 0, 1].map((k) => `M${f((i + .5) * room + k * Math.min(10, room / 4))} ${f(floor)}h.01`).join(""));
       };
@@ -648,7 +666,7 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
       const names = this.hasAttribute("names") ? list(this.getAttribute("names")) : labels;
       const goal = this.num("goal", 0);
       const word = this.getAttribute("unit") || "", tight = /^[°%]$/.test(word) ? word : "", unit = tight ? "" : word;
-      const top = this.num("max", Math.max(goal, ...values, 0)) || 1;
+      const top = Math.max(goal, this.num("max", Math.max(...values, 0))) || 1;
       const at = this.selected;
       let bars = this.bars();
       const fresh = bars.length !== values.length;
@@ -672,7 +690,7 @@ ui-chart [data-ui="many-labels"]>[data-on],ui-chart [data-ui="series"] b{font-we
         if (values.length) this.line(values, top, at, fresh || name === "type");
         this.goalLine.style.setProperty("--_goal", goal / top * ((this.plot.clientHeight || 158) - 14));
       } else {
-        this._cols = { values: values.map((v) => Math.max(0, Math.min(top, v))), top, at, goal: Math.min(goal, top), whole: values.every(Number.isInteger) && Number.isInteger(top), field };
+        this._cols = { values: values.map((v) => Math.max(0, Math.min(top, v))), top, at, goal: Math.max(0, goal), whole: values.every(Number.isInteger) && Number.isInteger(top), field };
         this.beads();
       }
       this.foot.style.setProperty("--_count", values.length || 1);
