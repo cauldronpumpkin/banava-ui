@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-skeleton> 1.0.2. How to use it: spec/notes/skeleton.md */
+/* Banava UI, Etch set. <ui-skeleton> 2.0.0. How to use it: spec/notes/skeleton.md */
 (() => {
   "use strict";
   /* core */
@@ -248,9 +248,9 @@ ui-skeleton>[data-ui="row"]>i:first-child{grid-row:1/3;align-self:center;height:
 ui-skeleton>[data-ui="row"]>i:nth-child(2){align-self:end}
 ui-skeleton>[data-ui="row"]>i:nth-child(3){height:9px}
 ui-skeleton[shape="row"]{gap:0}
-ui-skeleton[shape="row"]>[data-ui="row"]+[data-ui="row"]{border-top:1px solid var(--ui-line)}
-ui-skeleton>[data-ui="card"]{height:148px;border:1.5px solid var(--ui-line);border-radius:14px;background:none}
-ui-skeleton>[data-ui="circle"]{width:56px;height:56px;border:1.5px solid var(--ui-line);border-radius:50%;background:none}
+ui-skeleton[shape="row"]>[data-ui="row"]+[data-ui="row"]{border-top:1.5px solid var(--ui-line)}
+ui-skeleton>[data-ui="card"]{height:148px;border:2px solid var(--ui-line);border-radius:22px;background:none}
+ui-skeleton>[data-ui="circle"]{width:56px;height:56px;border:2px solid var(--ui-line);border-radius:50%;background:none}
 @media (prefers-reduced-motion:reduce){ui-skeleton i{animation:none}}`);
 
   const WIDTHS = [100, 92, 78, 96, 64];

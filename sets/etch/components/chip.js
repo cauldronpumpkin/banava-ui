@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-chip> 1.0.3. How to use it: spec/notes/chip.md */
+/* Banava UI, Etch set. <ui-chip> 2.0.0. How to use it: spec/notes/chip.md */
 (() => {
   "use strict";
   /* core */
@@ -304,7 +304,7 @@
     undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
@@ -368,22 +368,22 @@ ui-stat [data-long]{min-width:0;white-space:normal;overflow-wrap:anywhere}`;
   /* component */
 
   style("etch-chip", `
-ui-chip{position:relative;display:inline-flex;align-items:center;gap:7px;box-sizing:border-box;height:40px;padding:0 17px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink);font:500 calc(var(--ui-text)*.9375)/1 var(--ui-font);white-space:nowrap;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-chip{position:relative;display:inline-flex;align-items:center;gap:7px;box-sizing:border-box;height:42px;padding:0 18px;border-radius:21px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);color:var(--ui-ink);font:500 calc(var(--ui-text)*.9375)/1 var(--ui-font);white-space:nowrap;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-chip::after{content:"";position:absolute;inset:-2px 0}
 ui-chip::before{content:none;flex:none;width:19px;height:19px;margin-left:-4px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-chip[icon]::before,ui-chip[selected]::before{content:""}
-ui-chip[selected]{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac);font-weight:650}
+ui-chip[selected]{box-shadow:inset 0 0 0 4px var(--etch-ac);color:var(--etch-ac);font-weight:700}
 ui-chip[selected]::before{animation:etch-tick .24s var(--etch-ease)}
 @keyframes etch-tick{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0)}}
 ui-chip:active{background:var(--ui-fill)}
-ui-chip:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}
+ui-chip:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
 ui-chip[disabled]{opacity:.42;pointer-events:none}
 ui-chip[removable]{padding-right:6px}
 ui-chip>[data-ui="remove"]{all:unset;position:relative;z-index:1;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;cursor:pointer}
 ui-chip>[data-ui="remove"]::before{content:"";width:17px;height:17px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-chip>[data-ui="remove"]::after{content:"";position:absolute;inset:-7px}
-ui-chip>[data-ui="remove"]:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
-ui-chip>[data-ui="remove"]:focus-visible{outline:3px solid var(--etch-ac)}
+ui-chip>[data-ui="remove"]:active{box-shadow:inset 0 0 0 5px var(--etch-ac)}
+ui-chip>[data-ui="remove"]:focus-visible{outline:3px solid var(--ui-ink)}
 @media (prefers-reduced-motion:reduce){ui-chip[selected]::before{animation:none}}
 ${chipFit}`);
 

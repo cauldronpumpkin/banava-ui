@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-message-box> 1.0.1. How to use it: spec/notes/message-box.md */
+/* Banava UI, Etch set. <ui-message-box> 2.0.0. How to use it: spec/notes/message-box.md */
 (() => {
   "use strict";
   /* core */
@@ -248,7 +248,7 @@
     stop: '<path d="M6 6h12v12H6z"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
@@ -259,28 +259,28 @@
   const look = {
     ac: "var(--etch-ac)", pick: "var(--ui-accent)", onPick: "var(--ui-on-accent)", edge: "var(--ui-ink-3)", line: "var(--ui-line)", quiet: "var(--ui-ink-2)",
     slot: "color-mix(in srgb,var(--ui-ink) 7%,var(--ui-bg))", well: "var(--ui-raised)", page: "var(--ui-bg)", mid: "var(--ui-ink-3)", good: "var(--ui-good)", warn: "var(--ui-warn)", bad: "var(--ui-bad)",
-    ease: "var(--etch-ease)", time: ".26s", round: "14px", small: "10px", strong: 650, plain: 400,
-    title: (px) => `font:450 ${px}px/1.2 ${big};letter-spacing:-.01em`,
-    figure: (px) => `font:400 ${px}px/1 ${big};letter-spacing:-.03em;font-variant-numeric:lining-nums`,
-    focus: "outline:3px solid var(--etch-ac);outline-offset:2px",
-    /** Something to tap that can be chosen: a fine outline that turns heavy. */
-    key: (s, on) => `${s}{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink)}${s}:active{background:var(--ui-fill)}${s}${on}{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac);font-weight:650}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:2px}`,
+    ease: "var(--etch-ease)", time: ".3s", round: "22px", small: "13px", strong: 700, plain: 500,
+    title: (px) => `font:450 ${px}px/1.25 ${big};letter-spacing:-.015em`,
+    figure: (px) => `font:450 ${px}px/1 ${big};letter-spacing:-.035em`,
+    focus: "outline:3px solid var(--ui-ink);outline-offset:3px",
+    /** Something to tap that can be chosen: the thin line goes round it, and turns heavy. */
+    key: (s, on) => `${s}{border-radius:20px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);color:var(--ui-ink);transition:box-shadow .2s var(--etch-ease)}${s}:active{box-shadow:inset 0 0 0 4px var(--etch-ac)}${s}${on}{box-shadow:inset 0 0 0 5px var(--etch-ac);color:var(--etch-ac);font-weight:700}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
     /** The main thing to press. */
-    solid: (s) => `${s}{border-radius:26px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:600}${s}:active{box-shadow:inset 0 0 0 60px color-mix(in srgb,currentColor 16%,transparent)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}`,
+    solid: (s) => `${s}{border-radius:32px;background:var(--ui-primary);color:var(--ui-on-primary);font-weight:700}${s}:active{box-shadow:inset 0 0 0 60px color-mix(in srgb,currentColor 16%,transparent)}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
     /** A small control beside other things: ringed. */
-    knob: (s) => `${s}{border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:2px}`,
+    knob: (s) => `${s}{border-radius:24px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}`,
     /** An icon to tap without a face of its own. */
-    bare: (s) => `${s}{border-radius:50%;color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--etch-ac);outline-offset:-2px}`,
-    /** The frame of something you write in: an empty part behind it. */
-    box: (s, busy, wrong) => `${s}{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3)}${busy}{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}${wrong}{box-shadow:inset 0 0 0 2.5px var(--ui-bad)}`,
+    bare: (s) => `${s}{border-radius:24px;color:var(--ui-ink)}${s}:active{box-shadow:inset 0 0 0 5px var(--etch-ac);color:var(--etch-ac)}${s}:focus-visible{outline:3px solid var(--ui-ink);outline-offset:-2px}`,
+    /** The frame of something you write in. */
+    box: (s, busy, wrong) => `${s}{border-radius:22px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);transition:box-shadow .2s var(--etch-ease)}${busy}{box-shadow:inset 0 0 0 4px var(--etch-ac)}${wrong}{box-shadow:inset 0 0 0 4px var(--ui-bad)}`,
     /** A surface of its own on the page. */
-    group: (s) => `${s}{border-top:1px solid var(--ui-ink-3)}`,
+    group: (s) => `${s}{border-radius:22px;box-shadow:inset 0 0 0 2px var(--ui-ink-3)}`,
     /** A list that lies over the page for a moment. */
-    float: (s) => `${s}{border:1.5px solid var(--ui-ink-3);border-radius:14px;background:var(--ui-raised);color:var(--ui-ink)}`,
-    /** Something new comes in: it is uncovered from its top edge. */
-    arrive: (el, time = 260, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ clipPath: "inset(-4px -4px 100% -4px)" }, { clipPath: "inset(-4px)" }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
+    float: (s) => `${s}{border:2px solid var(--ui-ink-3);border-radius:22px;background:var(--ui-raised);color:var(--ui-ink)}`,
+    /** Something new comes in: it is uncovered from its left, as a line is drawn. */
+    arrive: (el, time = 320, delay = 0) => { if (!calm.matches && el.animate) el.animate([{ clipPath: "inset(-6px 100% -6px -6px)" }, { clipPath: "inset(-6px)" }], { duration: time, delay, easing: EASE, fill: "backwards" }); },
     /** Rings: the point at t, 0 to 1 clockwise from the top, in a picture of 200 by 200, and how thick the line is. */
-    ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 9, thick: 20,
+    ring: (t) => [100 + 88 * Math.sin(t * 2 * Math.PI), 100 - 88 * Math.cos(t * 2 * Math.PI)], band: 12, thick: 20,
   };
   /* end look */
   /* message-box */
@@ -368,9 +368,16 @@ ${look.box('ui-message-box>[data-ui="box"]', 'ui-message-box:focus-within>[data-
   /* end message-box */
   /* component */
 
+  // You write on the line; it is heavy where the words begin, and all along while you write.
   style("etch-message-box", messageBoxStyle + `
-ui-message-box>[data-ui="box"]{border-radius:30px}
-ui-message-box [data-ui="send"]{border-radius:50%}`);
+ui-message-box{padding:2px 0 6px}
+ui-message-box:not([attach])>textarea{padding-left:0}
+ui-message-box [data-ui="send"]{border-radius:50%}
+ui-message-box>[data-ui="box"]{border-radius:0;box-shadow:none}
+ui-message-box:focus-within>[data-ui="box"]{box-shadow:none}
+ui-message-box>[data-ui="box"]::before,ui-message-box>[data-ui="box"]::after{content:"";position:absolute;left:0;right:0;bottom:1.5px;height:2px;border-radius:3px;background:var(--ui-ink-3)}
+ui-message-box>[data-ui="box"]::after{right:auto;bottom:0;width:44px;height:5px;background:var(--etch-ac);transition:width .3s var(--etch-ease)}
+ui-message-box:focus-within>[data-ui="box"]::after{width:100%}`);
 
   class MessageBox extends SharedMessageBox {}
   define("ui-message-box", MessageBox);

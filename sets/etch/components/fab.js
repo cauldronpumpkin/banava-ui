@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-fab> 1.0.2. How to use it: spec/notes/fab.md */
+/* Banava UI, Etch set. <ui-fab> 2.0.0. How to use it: spec/notes/fab.md */
 (() => {
   "use strict";
   /* core */
@@ -304,7 +304,7 @@
     undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
@@ -312,21 +312,21 @@
   /* component */
 
   style("etch-fab", `
-ui-fab{position:fixed;z-index:45;right:max(20px,var(--safe-right,0px));bottom:var(--ui-tab-bar-room,calc(20px + var(--safe-bottom,env(safe-area-inset-bottom,0px))));display:block;width:60px;height:60px;font:600 var(--ui-text)/1 var(--ui-font);-webkit-user-select:none;user-select:none}
-ui-fab>[data-ui="main"]{all:unset;position:absolute;z-index:2;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--ui-primary);color:var(--ui-on-primary);box-shadow:0 0 0 4px var(--ui-bg);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-fab{position:fixed;z-index:45;right:max(20px,var(--safe-right,0px));bottom:var(--ui-tab-bar-room,calc(20px + var(--safe-bottom,env(safe-area-inset-bottom,0px))));display:block;width:62px;height:62px;font:600 var(--ui-text)/1 var(--ui-font);-webkit-user-select:none;user-select:none}
+ui-fab>[data-ui="main"]{all:unset;position:absolute;z-index:2;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--ui-primary);color:var(--ui-on-primary);box-shadow:0 0 0 5px var(--ui-bg);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-fab>[data-ui="main"]::before{content:"";width:28px;height:28px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat;transition:rotate .24s var(--etch-ease)}
 ui-fab>[data-ui="main"]:active{box-shadow:0 0 0 4px var(--ui-bg),inset 0 0 0 5px color-mix(in srgb,currentColor 35%,transparent)}
-ui-fab>[data-ui="main"]:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}
+ui-fab>[data-ui="main"]:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
 ui-fab[open]>[data-ui="main"]::before{rotate:45deg}
 ui-fab>[data-ui="veil"]{position:fixed;z-index:0;inset:0;background:var(--ui-bg);opacity:0;pointer-events:none;transition:opacity .18s}
 ui-fab[open]>[data-ui="veil"]{opacity:.94}
-ui-fab>button:not([data-ui]){all:unset;position:absolute;z-index:1;right:0;bottom:calc(74px + var(--_i)*62px);display:flex;align-items:center;gap:11px;box-sizing:border-box;height:52px;padding:0 24px 0 18px;border-radius:26px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);white-space:nowrap;visibility:hidden;clip-path:inset(0 0 0 100%);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:clip-path .14s,visibility 0s .14s}
+ui-fab>button:not([data-ui]){all:unset;position:absolute;z-index:1;right:0;bottom:calc(74px + var(--_i)*62px);display:flex;align-items:center;gap:11px;box-sizing:border-box;height:52px;padding:0 24px 0 18px;border-radius:26px;background:var(--ui-raised);color:var(--ui-ink);box-shadow:inset 0 0 0 2px var(--ui-ink-3);white-space:nowrap;visibility:hidden;clip-path:inset(0 0 0 100%);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:clip-path .14s,visibility 0s .14s}
 ui-fab[open]>button:not([data-ui]){visibility:visible;clip-path:inset(-6px);transition:clip-path .26s var(--etch-ease),visibility 0s;transition-delay:calc(var(--_i)*40ms)}
-ui-fab[open]>button:not([data-ui]):active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}
+ui-fab[open]>button:not([data-ui]):active{box-shadow:inset 0 0 0 5px var(--etch-ac);color:var(--etch-ac)}
 ui-fab>button:not([data-ui])::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-fab>button:not([data-icon])::before{display:none}
 ui-fab>[data-ui="main"]::before{display:block!important}
-ui-fab>button:not([data-ui]):focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}
+ui-fab>button:not([data-ui]):focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){ui-fab>[data-ui],ui-fab>[data-ui="main"]::before,ui-fab>button:not([data-ui]),ui-fab[open]>button:not([data-ui]){transition:none}}`);
 
   class Fab extends UI {

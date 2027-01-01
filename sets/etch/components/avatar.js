@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-avatar> 1.0.2. How to use it: spec/notes/avatar.md */
+/* Banava UI, Etch set. <ui-avatar> 2.0.0. How to use it: spec/notes/avatar.md */
 (() => {
   "use strict";
   /* core */
@@ -241,7 +241,7 @@
   /* component */
 
   style("etch-avatar", `
-ui-avatar{--_size:44px;position:relative;flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:var(--_size);height:var(--_size);border-radius:50%;background:var(--ui-bg);box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);color:var(--ui-ink);font:500 max(14px,calc(var(--_size)*.36))/1 ${big};vertical-align:middle;-webkit-user-select:none;user-select:none}
+ui-avatar{--_size:44px;position:relative;flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:var(--_size);height:var(--_size);border-radius:50%;background:var(--ui-bg);box-shadow:inset 0 0 0 2px var(--ui-ink-3);color:var(--ui-ink);font:600 max(14px,calc(var(--_size)*.36))/1 ${big};vertical-align:middle;-webkit-user-select:none;user-select:none}
 ui-avatar[data-deep]{background:var(--ui-ink-2);color:var(--ui-bg);box-shadow:none}
 ui-avatar>img[data-ui]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:0;transition:opacity .2s}
 ui-avatar>img[data-ui][data-in]{opacity:1}

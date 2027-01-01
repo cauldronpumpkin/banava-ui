@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-switch> 1.0.2. How to use it: spec/notes/switch.md */
+/* Banava UI, Etch set. <ui-switch> 2.0.0. How to use it: spec/notes/switch.md */
 (() => {
   "use strict";
   /* core */
@@ -245,33 +245,30 @@
     check: '<path d="M4.5 12.5l5 5L19.5 7"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
   /* end icons */
   /* component */
 
-  // Off is an empty ring on the left; on is a solid disc with a tick on the right.
+  // A small loop of the line with a dot in it. On, the loop is heavy and the dot has gone over to the right.
   style("etch-switch", `
-ui-switch{position:relative;display:inline-block;flex:none;width:54px;height:32px;vertical-align:middle;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-ui-switch::before{content:"";position:absolute;inset:-6px}
-ui-switch>button{all:unset;position:absolute;inset:0;box-sizing:border-box;border-radius:16px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);cursor:pointer}
-ui-switch>button::before{content:"";position:absolute;top:6px;left:6px;box-sizing:border-box;width:20px;height:20px;border:2px solid var(--ui-ink-3);border-radius:50%;transition:transform .22s var(--etch-ease),background .12s .06s,border-color .12s .06s,scale .22s var(--etch-ease)}
-ui-switch>button::after{content:"";position:absolute;top:8px;right:8px;width:16px;height:16px;background:var(--ui-bg);-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat;clip-path:inset(0 100% 0 0)}
-ui-switch>button[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--etch-ac)}
-ui-switch>button[aria-checked="true"]::before{transform:translateX(22px);scale:1.15;background:var(--etch-ac);border-color:var(--etch-ac)}
-ui-switch>button[aria-checked="true"]::after{clip-path:inset(0);transition:clip-path .16s .14s}
-ui-switch>button:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
-ui-switch>button:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}
+ui-switch{position:relative;display:inline-block;flex:none;width:58px;height:34px;vertical-align:middle;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-switch::before{content:"";position:absolute;inset:-5px}
+ui-switch>button{all:unset;position:absolute;inset:0;box-sizing:border-box;border-radius:14px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);cursor:pointer;transition:box-shadow .2s var(--etch-ease)}
+ui-switch>button::before{content:"";position:absolute;top:10px;left:11px;box-sizing:border-box;width:14px;height:14px;border:2px solid var(--ui-ink-3);border-radius:50%;transition:transform .24s var(--etch-ease),background .12s .06s,border-color .12s .06s}
+ui-switch>button[aria-checked="true"]{box-shadow:inset 0 0 0 5px var(--etch-ac)}
+ui-switch>button[aria-checked="true"]::before{transform:translateX(21px);background:var(--etch-ac);border-color:var(--etch-ac)}
+ui-switch>button:active{box-shadow:inset 0 0 0 5px var(--etch-ac)}
+ui-switch>button:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
 ui-switch[disabled]{opacity:.42;pointer-events:none}
-@media (prefers-reduced-motion:reduce){ui-switch>button::before,ui-switch>button::after{transition:none!important}}`);
+@media (prefers-reduced-motion:reduce){ui-switch>button,ui-switch>button::before{transition:none!important}}`);
 
   class Switch extends UI {
     static observedAttributes = ["checked", "disabled", "label"];
     build() {
       this.button = this.part("button", "track", { role: "switch" });
-      setIcon(this.button, "check", 3.6);
       this.append(this.button);
       this.addEventListener("click", () => {
         if (this.disabled) return;

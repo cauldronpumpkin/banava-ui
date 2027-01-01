@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-screens> 1.0.2. How to use it: spec/notes/screens.md */
+/* Banava UI, Etch set. <ui-screens> 2.0.0. How to use it: spec/notes/screens.md */
 (() => {
   "use strict";
   /* core */

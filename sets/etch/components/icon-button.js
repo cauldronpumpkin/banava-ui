@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-icon-button> 1.0.2. How to use it: spec/notes/icon-button.md */
+/* Banava UI, Etch set. <ui-icon-button> 2.0.0. How to use it: spec/notes/icon-button.md */
 (() => {
   "use strict";
   /* core */
@@ -304,7 +304,7 @@
     undo: '<path d="M9 5L4.5 9.5 9 14M4.5 9.5H15a5 5 0 0 1 0 10H9.5"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
@@ -313,15 +313,15 @@
 
   style("etch-icon-button", `
 ui-icon-button{position:relative;flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:50%;color:var(--ui-ink);font:600 14px/1 var(--ui-font);-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-ui-icon-button::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
-ui-icon-button[kind="quiet"]{box-shadow:inset 0 0 0 1.5px var(--ui-ink-3)}
+ui-icon-button::before{content:"";width:25px;height:25px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
+ui-icon-button[kind="quiet"]{box-shadow:inset 0 0 0 2px var(--ui-ink-3)}
 ui-icon-button[kind="main"]{background:var(--ui-primary);color:var(--ui-on-primary)}
-ui-icon-button[kind="accent"]{color:var(--etch-ac);box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
+ui-icon-button[kind="accent"]{color:var(--etch-ac);box-shadow:inset 0 0 0 5px var(--etch-ac)}
 ui-icon-button[pressed="true"]{background:var(--etch-ac);color:var(--ui-bg);box-shadow:none;transition:background .15s}
 ui-icon-button[badge]::after{content:attr(badge);position:absolute;top:-1px;left:24px;box-sizing:border-box;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--etch-ac);color:var(--ui-bg);line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--ui-bg)}
 ui-icon-button[badge=""]::after{top:7px;left:27px;min-width:10px;width:10px;height:10px;padding:0}
-ui-icon-button:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
-ui-icon-button:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}
+ui-icon-button:active{box-shadow:inset 0 0 0 5px var(--etch-ac)}
+ui-icon-button:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
 ui-icon-button[disabled]{opacity:.42;pointer-events:none}
 @media (prefers-reduced-motion:reduce){ui-icon-button[pressed]{transition:none}}`);
 

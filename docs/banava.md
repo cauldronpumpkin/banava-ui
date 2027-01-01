@@ -63,7 +63,7 @@ The same pack and names always give the same bytes, whatever order they were ask
 
 **A set may have components that others lack.** Bead 1.1.0 has 88, the others 54, and its entry names guide 1.4.0 while theirs name 1.3.0. The model of a Bead app reads of all 88. In an app of another style it never reads of the 34, and if it asks for one all the same, `ui_components` answers that there is none by that name and to build it.
 
-Cove 1.0.0 has 90, those 88 and `cover` and `action-bar`, and names guide 1.5.0. Bead 2.0.0 has the same 90 and names guide 1.6.0, which ends with `sets/bead/guide.md`. The rules in that guide end with `sets/cove/guide.md`, a page on how a Cove screen is put together. `ui_components` hands it over with the rules, so nothing in Banava has to change for it.
+Cove 1.0.0 has 90, those 88 and `cover` and `action-bar`, and names guide 1.5.0. Bead 2.0.0 has the same 90 and names guide 1.6.0, which ends with `sets/bead/guide.md`. Etch 2.0.0 has them too and names guide 1.7.0, with `sets/etch/guide.md`. The rules in that guide end with `sets/cove/guide.md`, a page on how a Cove screen is put together. `ui_components` hands it over with the rules, so nothing in Banava has to change for it.
 
 **A change that adds a component needs this order:**
 
@@ -99,7 +99,7 @@ What components meet inside an app, so nobody has to look it up again:
 
 Small, and nothing depends on them. Each needs the owner's yes first.
 
-- **Two names for the contents list.** `KIT_CONTROLS` in `agent/contents/ContentsParsers.kt` has the extra components of Bead but not `action-bar` and `cover`, which Cove has, and Bead from 2.0.0. It matters only for an app too large to send whole. Its test reads the published packs, so add them once Cove is published.
+- **Two names for the contents list.** `KIT_CONTROLS` in `agent/contents/ContentsParsers.kt` has the extra components of Bead but not `action-bar` and `cover`, which Cove has, and Bead and Etch from 2.0.0. It matters only for an app too large to send whole. Its test reads the published packs, so add them once Cove is published.
 - **The tap test.** It taps a sheet's Close button before what is inside. Every Close and Back here carries `data-ui-exit`; sorting those last lets the test reach the form.
 
 ## Keep the repo public

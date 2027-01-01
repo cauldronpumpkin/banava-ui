@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-dialog> 1.0.2. How to use it: spec/notes/dialog.md */
+/* Banava UI, Etch set. <ui-dialog> 2.0.0. How to use it: spec/notes/dialog.md */
 (() => {
   "use strict";
   /* core */
@@ -289,21 +289,21 @@
   /* component */
 
   style("etch-dialog", `
-ui-dialog{display:none;position:fixed;z-index:80;inset:var(--safe-top,0px) 0 var(--safe-bottom,0px);margin:auto;box-sizing:border-box;width:min(352px,calc(100vw - 40px));height:fit-content;max-height:calc(100vh - 32px - var(--safe-top,0px) - var(--safe-bottom,0px));overflow:hidden auto;border:1.5px solid var(--ui-ink-3);border-radius:20px;padding:26px 22px 22px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--ui-raised);color:var(--ui-ink);font:400 calc(var(--ui-text)*1.0625)/1.45 var(--ui-font);outline:0}
+ui-dialog{display:none;position:fixed;z-index:80;inset:var(--safe-top,0px) 0 var(--safe-bottom,0px);margin:auto;box-sizing:border-box;width:min(352px,calc(100vw - 40px));height:fit-content;max-height:calc(100vh - 32px - var(--safe-top,0px) - var(--safe-bottom,0px));overflow:hidden auto;border:2px solid var(--ui-ink-3);border-radius:30px;padding:28px 22px 22px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--ui-raised);color:var(--ui-ink);font:400 calc(var(--ui-text)*1.0625)/1.45 var(--ui-font);outline:0}
 ui-dialog[data-shown]{display:grid}
 ${veil("ui-dialog","rgb(20 17 18/.6)")}
 ui-dialog>*{grid-column:1/-1}
-ui-dialog>[data-ui="label"]{margin:0;font:450 25px/1.25 ${big};letter-spacing:-.012em;text-wrap:balance}
+ui-dialog>[data-ui="label"]{margin:0;font:450 27px/1.25 ${big};letter-spacing:-.012em;text-wrap:balance}
 ui-dialog>[data-ui="note"]{margin:-4px 0 0;color:var(--ui-ink-2)}
 ui-dialog>[data-ui]:empty{display:none}
-ui-dialog>button{all:unset;order:9;margin-top:12px;box-sizing:border-box;min-height:52px;padding:8px 14px;display:grid;place-items:center;border-radius:26px;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);text-align:center;font:600 calc(var(--ui-text)*1.0625)/1.15 var(--ui-font);-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-dialog>button{all:unset;order:9;margin-top:12px;box-sizing:border-box;min-height:54px;padding:8px 14px;display:grid;place-items:center;border-radius:30px;box-shadow:inset 0 0 0 2px var(--ui-ink-3);text-align:center;font:700 calc(var(--ui-text)*1.0625)/1.15 var(--ui-font);-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-dialog:not([data-many])>button{grid-column:auto}
 ui-dialog[data-many]>button~button{margin-top:0}
 ui-dialog>button:last-of-type{background:var(--ui-primary);color:var(--ui-on-primary);box-shadow:none}
 ui-dialog>button[data-tone="danger"]{background:var(--ui-bad);color:var(--ui-surface);box-shadow:none}
-ui-dialog>button[data-tone="quiet"]{background:none;color:var(--ui-ink);box-shadow:inset 0 0 0 1.5px var(--ui-ink-3)}
-ui-dialog>button:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac)}
-ui-dialog>button:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}
+ui-dialog>button[data-tone="quiet"]{background:none;color:var(--ui-ink);box-shadow:inset 0 0 0 2px var(--ui-ink-3)}
+ui-dialog>button:active{box-shadow:inset 0 0 0 5px var(--etch-ac)}
+ui-dialog>button:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
 ui-dialog>button:disabled{opacity:.42;pointer-events:none}`);
 
   class Dialog extends UI {

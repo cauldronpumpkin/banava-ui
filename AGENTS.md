@@ -14,7 +14,7 @@ Read `spec/README.md` first: it holds the rules. `docs/adding-a-set.md` is the w
 - **Taking a set out:** delete its folder and add its name to `publish/retired.json`. Never take its files or entries off the website: apps built with it need them, and Banava's admin page stops working without the entries. Taken out so far, by the owner's choice: Drift on Dec 25, 2026, Fan, Drape and Deck on Dec 28, and Fold and Inlay on Jan 1, 2027.
 - Don't change files in the Banava repo from here. `docs/banava.md` says how Banava uses the sets and what must not change shape; keep it true.
 
-State on Dec 28, 2026: Etch 1.1.0 is complete, 54 components and 9 palettes. `tests/behaviour.js` passes in desktop Chrome (289 of 289, light and dark), also with less motion. Nothing of the 18 newest components has been tried on a phone, in Android WebView, or inside Banava.
+State on Dec 28, 2026: Etch 1.1.0 was complete, 54 components and 9 palettes. `tests/behaviour.js` passed in desktop Chrome (289 of 289, light and dark), also with less motion. Nothing of the 18 newest components has been tried on a phone, in Android WebView, or inside Banava.
 
 The owner wants looks that are calm and easy to read, never very colourful or cartoony, and wants to see a new one as a picture before it is built.
 
@@ -45,5 +45,19 @@ Bead 2.0.0 is a new look the owner chose from pictures on Jan 1, 2027: amounts a
 - `ui-slide-confirm` has the new look only. More movement and a height option are for later, when the owner asks.
 
 `tests/behaviour.js` (508 of 508) and `tests/behaviour-more.js` (230 of 230) pass in desktop Chrome, light and dark, with less motion, and the first half and half with Cove and Etch. It hasn't been on a phone or in Banava.
+
+Etch 2.0.0 is a new look the owner chose from pictures on Jan 1, 2027: one line runs down the screen, through everything that stands in a column. It has all 90 components. What to know before changing it:
+
+- `sets/etch/parts/line.js` draws the line. A component that takes part has `_rail(side, lone, first, last)`, the points where the line crosses it from left to right, or `_room`: the line goes over it, down one side and back under it. `"soft"` is a room that draws nothing when it stands alone. The column they stand in draws one path for each stretch, in the first component of it, and sets `--etch-al`, `-ar`, `-bl` and `-br` (room at each side, above and below where it crosses). Words or pieces of another set between two components end a stretch.
+- A card that holds only such pieces lets the line through (`data-through`), and so does a wrapper of the app's own with pieces side by side. A component that could not be built doesn't take part, so it can't stop the line of the others.
+- The line comes last in its component, under its heavy parts by `z-index`, so that an app that reads `children` finds its own first. What is heavy and what the thin line leaves beside it move together: `glide` steps one number and draws both in the same frame.
+- A goal in `ui-chart` stops short of the line on both sides (the path `air`), so the two never run into each other.
+- Colours are tinted from the accent, in `theme.css`. The thin line (`--ui-ink-3`) has more than 4.5 to 1 on the page in all nine palettes. Keep it there: it carries the layout.
+- The fonts are Hepta Slab and Schibsted Grotesk, as data in `theme.css`, with their licences in `sets/etch/OFL.txt`. In the second the even figures leave points and colons alone.
+- `ui-header` is what the owner picked from two drawings ("round the title"): the line goes round the title, heavy, as round a chosen tab. The bar in the layout always has its small size and the rest is its margin, so nothing in the page moves; `size()` works out the line at the top of the page and in the bar, and `follow()` goes from one to the other with the scrolling. With less motion it changes at once.
+- Section titles are the app's own `h2` and `h3`. `theme.css` sets them in the slab font, with `:where()`, so anything the app writes wins.
+- `ui-slide-confirm` has the new look only, as in Bead.
+
+`tests/behaviour.js` (508 of 508) and `tests/behaviour-more.js` (218 of 218) pass in desktop Chrome, light and dark, with less motion, and half and half with Cove and Bead. It hasn't been on a phone or in Banava.
 
 Cove 1.0.0 is complete: the 54, Bead's 34 extra components, and two of its own, `cover` (a picture with its corners cut out) and `action-bar` (the one step that finishes a screen). The owner approved it as a picture and asked for no generic look, so what makes it itself is inside the components: the bay in a pressable `ui-card` and in `ui-cover` (`path()` and masks, not pieces laid on top, so any page colour shows through), two-tone titles in `ui-header`, the lines of `ui-gauge`, and circles that swell into capsules (`swell` in `sets/cove/parts/motion.js`). `sets/cove/guide.md` tells the model how to put a screen together with them; `makeAgent` adds such a file to the rules of a set that has a guide version of its own, so changing it needs a new version too. `tests/behaviour.js` (289 of 289) and `tests/behaviour-more.js` (218 of 218) pass in desktop Chrome, light and dark, with less motion, and the first half and half with Etch. It hasn't been on a phone or in Banava. Its font is Manrope, as data in `theme.css`, with the licence in `sets/cove/OFL.txt`. Its blue for data is worked out from the accent, so a palette needs no third colour.

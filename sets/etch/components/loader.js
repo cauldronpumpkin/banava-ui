@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-loader> 1.1.1. How to use it: spec/notes/loader.md */
+/* Banava UI, Etch set. <ui-loader> 2.0.0. How to use it: spec/notes/loader.md */
 (() => {
   "use strict";
   /* core */
@@ -258,8 +258,8 @@ ui-loader[over][hidden]{display:none}`;
 
   style("etch-loader", `
 ui-loader{--_size:40px;display:inline-flex;flex-direction:column;align-items:center;gap:14px;color:var(--ui-ink-2);font:400 var(--ui-text)/1.3 var(--ui-font)}
-ui-loader>[data-ui="track"]{position:relative;display:block;width:var(--_size);height:var(--_size);border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3)}
-ui-loader>[data-ui="track"]::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:conic-gradient(var(--etch-ac) 27%,transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4.5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 4.5px),#000 calc(100% - 4px));animation:etch-turn 1.3s linear infinite}
+ui-loader>[data-ui="track"]{position:relative;display:block;width:var(--_size);height:var(--_size);border-radius:50%;box-shadow:inset 0 0 0 2px var(--ui-ink-3)}
+ui-loader>[data-ui="track"]::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:conic-gradient(var(--etch-ac) 27%,transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6.5px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 6.5px),#000 calc(100% - 6px));animation:etch-turn 1.3s linear infinite}
 ui-loader>[data-ui="label"]:empty{display:none}
 ${overStyle}
 @media (prefers-reduced-motion:reduce){ui-loader>[data-ui="track"]::before{animation:etch-breathe 2.4s ease-in-out infinite}}`);

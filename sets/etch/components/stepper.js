@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-stepper> 1.0.2. How to use it: spec/notes/stepper.md */
+/* Banava UI, Etch set. <ui-stepper> 2.0.0. How to use it: spec/notes/stepper.md */
 (() => {
   "use strict";
   /* core */
@@ -246,7 +246,7 @@
     minus: '<path d="M4.5 12h15"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
@@ -267,18 +267,21 @@
 
   style("etch-stepper", `
 ui-stepper{display:inline-flex;align-items:center;box-sizing:border-box;gap:2px;color:var(--ui-ink);font:600 calc(var(--ui-text)*1.0625)/1 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
-ui-stepper>button{all:unset;position:relative;box-sizing:border-box;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ui-ink-3);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-ui-stepper>button::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
-ui-stepper>button:active{box-shadow:inset 0 0 0 2.5px var(--etch-ac);color:var(--etch-ac)}
+ui-stepper>button{all:unset;position:relative;box-sizing:border-box;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-stepper>button::before{content:"";width:25px;height:25px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
+ui-stepper>button:active{box-shadow:inset 0 0 0 5px var(--etch-ac);color:var(--etch-ac)}
 ui-stepper>button:disabled{opacity:.42;pointer-events:none}
-ui-stepper>button:focus-visible{outline:3px solid var(--etch-ac);outline-offset:3px}
-ui-stepper>[data-ui="value"]{display:flex;align-items:baseline;justify-content:center;gap:.28em;min-width:2.9em;white-space:nowrap}
+ui-stepper>button:focus-visible{outline:3px solid var(--ui-ink);outline-offset:3px}
+ui-stepper>[data-ui="value"]{display:flex;align-items:baseline;justify-content:center;gap:.28em;min-width:2.2em;white-space:nowrap}
+ui-stepper:not([size="large"])>button:last-of-type{margin-right:-9px}
+ui-stepper:not([size="large"]) [data-ui="figure"]{font:450 23px/1 ${big};letter-spacing:-.02em}
 ui-stepper [data-ui="unit"]{color:var(--ui-ink-2);font-weight:400}
 ui-stepper [data-ui="unit"]:empty{display:none}
 ui-stepper[size="large"]{display:flex;justify-content:space-between;gap:8px}
-ui-stepper[size="large"]>button{width:60px;height:60px}
+ui-stepper[size="large"]>button{width:60px;height:60px;box-shadow:inset 0 0 0 2px var(--ui-ink-3)}
+ui-stepper[size="large"]>button:active{box-shadow:inset 0 0 0 5px var(--etch-ac)}
 ui-stepper[size="large"]>button::before{width:27px;height:27px}
-ui-stepper[size="large"]>[data-ui="value"]{min-width:0;gap:8px;font:400 76px/1 ${big};font-variant-numeric:lining-nums;letter-spacing:-.03em}
+ui-stepper[size="large"]>[data-ui="value"]{min-width:0;gap:8px;font:450 82px/1 ${big};font-variant-numeric:lining-nums;letter-spacing:-.03em}
 ui-stepper[size="large"] [data-ui="unit"]{font:400 20px/1 var(--ui-font);letter-spacing:0}
 ui-stepper[disabled]{opacity:.42;pointer-events:none}`);
 

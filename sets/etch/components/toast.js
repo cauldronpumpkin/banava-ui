@@ -1,4 +1,4 @@
-/* Banava UI, Etch set. <ui-toast> 1.0.2. How to use it: spec/notes/toast.md */
+/* Banava UI, Etch set. <ui-toast> 2.0.0. How to use it: spec/notes/toast.md */
 (() => {
   "use strict";
   /* core */
@@ -246,7 +246,7 @@
     warn: '<path d="M12 3.5l9.5 17h-19zM12 9.5v5M12 17.3v.4"/>',
   };
   /** A CSS image of an icon, for mask. An unknown name draws nothing and says so. */
-  const icon = (name, weight = 1.8) => ICONS[name]
+  const icon = (name, weight = 1.9) => ICONS[name]
     ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`)}")`
     : (console.error(`No icon is called "${name}"`), "linear-gradient(#0000,#0000)");
   const setIcon = (el, name, weight) => name ? el.style.setProperty("--_icon", icon(name, weight)) : el.style.removeProperty("--_icon");
@@ -254,13 +254,13 @@
   /* component */
 
   style("etch-toast", `
-ui-toast{display:none;position:fixed;z-index:90;inset:auto 16px var(--ui-tab-bar-room,calc(20px + var(--safe-bottom,env(safe-area-inset-bottom,0px))));width:fit-content;max-width:min(440px,calc(100vw - 32px));height:auto;margin:0 auto;box-sizing:border-box;border:0;overflow:hidden;align-items:center;gap:11px;min-height:54px;padding:6px 22px;border-radius:14px;background:var(--ui-ink);color:var(--ui-bg);font:500 var(--ui-text)/1.3 var(--ui-font);touch-action:none;-webkit-user-select:none;user-select:none}
+ui-toast{display:none;position:fixed;z-index:90;inset:auto 16px var(--ui-tab-bar-room,calc(20px + var(--safe-bottom,env(safe-area-inset-bottom,0px))));width:fit-content;max-width:min(440px,calc(100vw - 32px));height:auto;margin:0 auto;box-sizing:border-box;border:0;overflow:hidden;align-items:center;gap:11px;min-height:56px;padding:6px 24px;border-radius:28px;background:var(--ui-ink);color:var(--ui-bg);font:500 var(--ui-text)/1.3 var(--ui-font);touch-action:none;-webkit-user-select:none;user-select:none}
 ui-toast[data-shown]{display:flex}
 ui-toast[action]:not([action=""]){padding-right:6px}
 ui-toast>[data-ui="mark"]{flex:none;width:24px;height:24px;margin-left:-4px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 ui-toast:not([tone])>[data-ui="mark"]{display:none}
 ui-toast>[data-ui="text"]{flex:1;min-width:0}
-ui-toast>[data-ui="action"]{all:unset;position:relative;flex:none;box-sizing:border-box;min-height:44px;display:grid;place-items:center;margin-left:4px;padding:0 16px;border-radius:10px;font-weight:700;text-decoration:underline 2px;text-underline-offset:5px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ui-toast>[data-ui="action"]{all:unset;position:relative;flex:none;box-sizing:border-box;min-height:44px;display:grid;place-items:center;margin-left:4px;padding:0 18px;border-radius:22px;font-weight:700;text-decoration:underline 2px;text-underline-offset:5px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ui-toast>[data-ui="action"]:active{box-shadow:inset 0 0 0 2px currentColor}
 ui-toast>[data-ui="action"]:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
 ui-toast:not([action])>[data-ui="action"],ui-toast[action=""]>[data-ui="action"]{display:none}`);
