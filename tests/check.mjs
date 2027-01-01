@@ -8,7 +8,7 @@ import { join } from "node:path";
 import vm from "node:vm";
 import { root, partsOf, fill, split, sharedNames } from "../spec/parts.mjs";
 import { contrast, palettesOf, themeOf } from "../spec/colour.mjs";
-import { kit, kitHeader, packFile, agentFile } from "../spec/pack.mjs";
+import { kit, kitHeader, packFile, agentFile, makeAgent } from "../spec/pack.mjs";
 
 const read = (...path) => readFileSync(join(root, ...path), "utf8");
 const stamp = process.argv.includes("--stamp");
@@ -153,6 +153,13 @@ for (const set of readdirSync(join(root, "sets"))) {
   }
   const more = files.filter((file) => contract.components[file.slice(0, -3)]?.extra).length;
   console.log(`${set}: ${files.length - more} of ${every.length} components${more ? ` and ${more} extra` : ""}, ${info.status}`);
+}
+// Each guide version is one file on the website, whichever set it is for.
+const guides = new Map([[contract.version, ["spec/contract.json", JSON.stringify(makeAgent())]]]);
+for (const set of readdirSync(join(root, "sets"))) {
+  const guide = makeAgent(set), { version } = guide, text = JSON.stringify(guide), other = guides.get(version);
+  if (other && other[1] !== text) bad(`sets/${set}/set.json`, `names guide ${version} with other text than ${other[0]}; give it a version no other set has`);
+  else guides.set(version, [`sets/${set}`, text]);
 }
 if (!problems.length) made("spec/agent.json", agentFile());
 problems.forEach((line) => console.log("  ✗ " + line));
