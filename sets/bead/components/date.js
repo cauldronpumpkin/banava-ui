@@ -363,7 +363,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
 [data-bead-panel]:not(#_)[data-shown]{display:block}
 ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
 [data-ui="bead-head"]:not(#_){position:sticky;z-index:4;top:0;display:flex;align-items:center;gap:10px;margin:0 -18px 16px;padding:20px 10px 10px 20px;background:linear-gradient(var(--bead-edge) 0 0) 50% 8px/34px 4px no-repeat,linear-gradient(var(--ui-line) 0 0) 0 100%/100% 1px no-repeat,var(--ui-raised);touch-action:none;cursor:grab}
-[data-ui="bead-title"]:not(#_){flex:1;min-width:0;margin:0;font:600 20px/1.25 var(--ui-font);letter-spacing:-.01em;color:inherit;overflow-wrap:break-word}
+[data-ui="bead-title"]:not(#_){flex:1;min-width:0;margin:0;font:560 22px/1.2 var(--ui-display,var(--ui-font));letter-spacing:-.014em;color:inherit;overflow-wrap:break-word}
 [data-ui="bead-close"]:not(#_){all:unset;position:relative;flex:none;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:22px;color:var(--bead-quiet);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .213s var(--bead-ease)}
 [data-ui="bead-close"]:not(#_)::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 [data-ui="bead-close"]:not(#_):active{scale:.85;transition-duration:.053s}
@@ -429,7 +429,7 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
   style("bead-month", `
 [data-bead-month]:not(#_):not(#_){display:block;color:var(--ui-ink);font:500 17px/1 var(--ui-font);font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;touch-action:pan-y}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-head"]{all:unset;display:flex;align-items:center;gap:9px;margin:0 0 10px}
-[data-bead-month]:not(#_):not(#_) [data-ui="month-name"]{all:unset;flex:1;font:600 20px/1.2 var(--ui-font);letter-spacing:-.01em}
+[data-bead-month]:not(#_):not(#_) [data-ui="month-name"]{all:unset;flex:1;font:560 21px/1.2 var(--ui-display,var(--ui-font));letter-spacing:-.012em}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]{all:unset;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:22px;background:var(--bead-top);box-shadow:var(--bead-sh);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .213s var(--bead-ease)}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]::before{all:unset;content:"";width:21px;height:21px;background:currentColor;-webkit-mask:var(--_icon) center/contain no-repeat;mask:var(--_icon) center/contain no-repeat}
 [data-bead-month]:not(#_):not(#_) [data-ui="month-turn"]:active{scale:.92;transition-duration:.053s}
@@ -555,7 +555,7 @@ ${veil("[data-bead-panel]:not(#_)","rgb(8 9 10/.66)")}
     ac: "var(--bead-live)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--bead-edge)", line: "var(--ui-line)", quiet: "var(--bead-quiet)",
     slot: "var(--bead-slot)", well: "var(--bead-top)", page: "var(--bead-page)", mid: "var(--bead-edge)", good: "var(--bead-good)", warn: "var(--bead-warn)", bad: "var(--bead-bad)",
     ease: "var(--bead-ease)", time: ".5s", round: "20px", small: "14px", strong: 650, plain: 500,
-    title: (px) => `font:600 ${px}px/1.2 var(--ui-font);letter-spacing:-.018em`,
+    title: (px) => `font:560 ${px}px/1.14 var(--ui-display,var(--ui-font));letter-spacing:-.016em`,
     figure: (px) => `font:600 ${px}px/1 var(--ui-font);letter-spacing:-.022em`,
     focus: SHOWN,
     /** Something to tap that can be chosen: a plain piece; chosen, it is the dark bead. */

@@ -293,7 +293,7 @@ ${nights("--bead-dim:44%;--bead-soft:0 0 0 1px rgb(255 255 255/.045);--bead-sh:0
     ac: "var(--bead-live)", pick: "var(--ui-primary)", onPick: "var(--ui-on-primary)", edge: "var(--bead-edge)", line: "var(--ui-line)", quiet: "var(--bead-quiet)",
     slot: "var(--bead-slot)", well: "var(--bead-top)", page: "var(--bead-page)", mid: "var(--bead-edge)", good: "var(--bead-good)", warn: "var(--bead-warn)", bad: "var(--bead-bad)",
     ease: "var(--bead-ease)", time: ".5s", round: "20px", small: "14px", strong: 650, plain: 500,
-    title: (px) => `font:600 ${px}px/1.2 var(--ui-font);letter-spacing:-.018em`,
+    title: (px) => `font:560 ${px}px/1.14 var(--ui-display,var(--ui-font));letter-spacing:-.016em`,
     figure: (px) => `font:600 ${px}px/1 var(--ui-font);letter-spacing:-.022em`,
     focus: SHOWN,
     /** Something to tap that can be chosen: a plain piece; chosen, it is the dark bead. */
@@ -332,7 +332,7 @@ ui-cover>ui-icon-button:not(#_){position:absolute;z-index:1;right:calc(var(--_i,
 ui-cover>ui-icon-button:not([kind],[pressed="true"]):not(#_){background:var(--bead-top);box-shadow:var(--bead-sh)}
 ui-cover>[data-ui="text"]{flex:none;display:grid;gap:2px;padding:0 4px}
 ui-cover [data-ui="label"],ui-cover [data-ui="note"]{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-ui-cover [data-ui="label"]{font:650 34px/1.16 var(--ui-font);letter-spacing:-.028em}
+ui-cover [data-ui="label"]{font:560 40px/1.05 var(--ui-display,var(--ui-font));letter-spacing:-.022em}
 ui-cover [data-ui="note"]{font:500 calc(var(--ui-text)*1.0625)/1.3 var(--ui-font);color:var(--bead-quiet)}
 ui-cover [data-ui="note"]:empty,ui-cover [data-ui="label"]:empty,ui-cover>[data-ui="text"][data-none]{display:none}
 @media (prefers-reduced-motion:reduce){ui-cover>[data-ui="back"]{transition:none}}`);
